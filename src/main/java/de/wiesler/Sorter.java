@@ -24,15 +24,15 @@ public final class Sorter {
         /*@ assert sample0: \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values))) \by {
                 oss;
                 assert "seqDef{int j;}(begin, end, any::select(heap, values, arr(j))) = seqDef{int j;}(begin, end, any::select(heapAfter_SampleParameters, values, arr(j)))" \by {
-                    auto;
+                    tryclose branch steps=4000;
                 }
-                auto;
+                tryclose branch steps=4000;
             }
           @*/
 
         Functions.select_n(values, begin, end, parameters.num_samples);
         /*@ assert sample1: \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values))) \by {
-                auto;
+                tryclose branch steps=4000;
             };
           @*/
 
@@ -40,7 +40,9 @@ public final class Sorter {
         sort(values, begin, begin + parameters.num_samples, storage);
         /*@ assert sample2: \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), before_sort) \by {
                 oss;
-                assert "wellFormed(heapAfter_sort)" \by { auto; }                   // this is missing in the original proof by JW, but somehow needed here (automode does not find it)
+                assert "wellFormed(heapAfter_sort)" \by {
+                    tryclose branch steps=4000;
+                }                   // this is missing in the original proof by JW, but somehow needed here (automode does not find it)
 
                 // TODO: not very robust: "self" is frequently renamed (e.g. to self_25)
                 let @numSamplesFinal="int::final(self, de.wiesler.SampleParameters::$num_samples)";
@@ -49,15 +51,15 @@ public final class Sorter {
                                 seqDef{int j;}(add(begin, @numSamplesFinal), end, any::select(heapAfter_select_n, values, arr(j))))" \by {
                     assert "seqDef{int j;}(begin + @numSamplesFinal, end, any::select(heapAfter_select_n, values, arr(j)))
                           = seqDef{int j;}(begin + @numSamplesFinal, end, values[j]@heapAfter_sort)" \by {
-                        auto;
+                        tryclose branch steps=4000;
                     }
-                    auto;
+                    tryclose branch steps=4000;
                 }
 
                 //rule seqPermConcatFW on="seqPerm(seqDef{int j;}(begin, add(int::_, int::_)), seqDef{int j;}(begin, add(int::_, int::_)))";            // not needed
                 rule seqDef_split on="seqDef{int j;}(begin, end, any::select(heapAfter_sort, values, arr(j)))" inst_idx="begin+@numSamplesFinal";
                 rule seqDef_split on="seqDef{int j;}(begin, end, any::select(heapAfter_select_n, values, arr(j)))" inst_idx="begin+@numSamplesFinal" occ=2;
-                auto;
+                tryclose branch steps=4000;
             }
           @*/
 
@@ -460,10 +462,6 @@ public final class Sorter {
                 rule seqDef_split on="seqDef{int uSub1;}(@middle, end, any::select(heap, values, arr(uSub1)))" inst_idx="@middleSucc";
                 rule seqDef_split on="seqDef{int uSub1;}(@middle, end, any::select(anon(Heap::_, LocSet::_, Heap::_), values, arr(uSub1)))" inst_idx="@middleSucc";
 
-                // TODO: same problem as always: does not work
-                //auto steps=1000 dependencies=false classAxioms=false modelSearch=false expandQueries=false;
-                //leave;
-
                 // workaround: this also affects all branches visited afterwards!
                 set key="CLASS_AXIOM_OPTIONS_KEY" value="CLASS_AXIOM_OFF";
                 set key="DEP_OPTIONS_KEY" value="DEP_OFF";
@@ -734,8 +732,7 @@ public final class Sorter {
             }
         }
 
-        /*@ assert sortednessFromPartitionSorted(values, begin, end, bucket_starts, num_buckets);
-          @*/
+        //@ assert sortednessFromPartitionSorted(values, begin, end, bucket_starts, num_buckets);
     }
 
     /*@ public normal_behaviour
@@ -757,10 +754,6 @@ public final class Sorter {
                 oss;
                 rule allRight;
 
-                // of these two, always only the first one works for some reason:
-                //expand on="de.wiesler.Functions.countElement(values, begin, end, element_0)";
-                //expand on="de.wiesler.Functions.countElement(values, begin, end, element_0)@heapAfter_insertion_sort";
-
                 expand on="de.wiesler.Functions::countElement(heap, values, begin, end, element_0)";
                 expand on="de.wiesler.Functions::countElement(heapAfter_insertion_sort, values, begin, end, element_0)";
                 rule seqPermCountsInt;
@@ -776,15 +769,13 @@ public final class Sorter {
                 assert "bsum{int uSub1;}(0, end - begin, \if (values[uSub1 + begin] = element_0) \then (1) \else (0))
                       = bsum{int iv;}(0, end - begin, \if (seqDef{int j;}(begin, end, values[j])[iv] = element_0) \then (1) \else (0))";
 
-                // None of those is able close the goal for some reason. In the GUI, it works fine.
-                // auto;
-                // Not sure if the parameters actually affect anything ...
-                //auto classAxioms=true expandQueries=true modelSearch=true dependencies=true proofSplitting=true steps=2000;
-
-                // workaround (more detailed params not supported at the moment)
+                // workaround: this also affects all branches visited afterwards!
+                set key="CLASS_AXIOM_OPTIONS_KEY" value="CLASS_AXIOM_DELAYED";
+                set key="DEP_OPTIONS_KEY" value="DEP_ON";
+                set key="NON_LIN_ARITH_OPTIONS_KEY" value="NON_LIN_ARITH_DEF_OPS";
+                set key="QUERYAXIOM_OPTIONS_KEY" value="QUERYAXIOM_OFF";
                 tryclose branch steps=2000;
-            };
-          @*/
+            }; */
     }
 
     /*@ model_behaviour
@@ -838,7 +829,7 @@ public final class Sorter {
                         auto steps=7000 classAxioms=true dependency=false modelSearch=false expandQueries=false;
                     }
                     auto steps=200 add_applyEqReverse=high classAxioms=false dependency=false modelSearch=false expandQueries=false;
-                } @*/
+                } */
 
             /*@ loop_invariant hole == i + 1;
               @ loop_invariant begin-1 <= i < k;
@@ -858,7 +849,7 @@ public final class Sorter {
                 // TODO: there seems to be a bug in interplay of loop scopes and script ("program variable h not known") -> make sure to use loop transformation rule here!
                 /*@ assert insSort1: \dl_seqPerm(seqUpd(\dl_seq_def_workaround(begin, end, values), hole - begin, value), \old(\dl_seq_def_workaround(begin, end, values))) \by {
                         leave;
-                    } @*/
+                    } */
                 /* @ assert insSort1: \dl_seqPerm(seqUpd(\dl_seq_def_workaround(begin, end, values), hole - begin, value), \old(\dl_seq_def_workaround(begin, end, values))) \by {
 
                     oss;
@@ -890,8 +881,8 @@ public final class Sorter {
                     set key="DEP_OPTIONS_KEY" value="DEP_OFF";
                     set key="NON_LIN_ARITH_OPTIONS_KEY" value="NON_LIN_ARITH_DEF_OPS";
                     set key="QUERYAXIOM_OPTIONS_KEY" value="QUERYAXIOM_OFF";
-                    tryclose;
-                } @*/
+                    tryclose branch;
+                } */
             }
 
             // @ ghost \dl_seq tmp = \dl_seq_def_workaround(begin, end, values);
@@ -902,14 +893,14 @@ public final class Sorter {
             /* @ assert insSort2: \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values))) \by {
                     assert \dl_seq_def_workaround(begin, end, values) = seqUpd(tmp, begin * -1 + hole, values[k]);
                     auto;
-                } @*/
+                } */
         }
 
         /* @ assert insSort3: true \by {
 
                 // the last branch still needs quite heavy automation ...
                 auto steps=11000 dependency=false classAxioms=false expandQueries=false modelSearch=false;
-            } @*/
+            } */
     }
 
     /*@ public normal_behaviour
@@ -961,21 +952,21 @@ public final class Sorter {
         /*@ assert sort0: \disjoint(storage.allArrays, values[*]) \by {
                 oss;
                 rule disjointToElementOf;
-                auto;
-            }; @*/
+                tryclose branch steps=2000;
+            }; */
         sort(values, 0, values.length, storage);
         /*@ assert sort1: \dl_seqPerm(\dl_array2seq(values), \old(\dl_array2seq(values))) \by {
                 oss;
                 assert "seqDef{int u;}(0, values.length, any::select(heap, values, arr(u))) = seqDef{int j;}(0, values.length, any::select(heapAfter_Storage, values, arr(j)))" \by {
-                    auto;
+                    tryclose branch steps=2000;
                 }
-                auto;
-            } @*/
+                tryclose branch steps=2000;
+            } */
         /*@ assert sort2: \dl_assignable(\old(\dl_heap()), values[*]) \by {
                 oss;
                 rule assignableDefinition;
                 macro "simp-heap";
-                auto;
-            } @*/
+                tryclose branch steps=2000;
+            } */
     }
 }

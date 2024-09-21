@@ -10,14 +10,14 @@
 [NewSMT]Presburger=false
 [NewSMT]identifier=OPEN
 [NewSMT]sqrtSMTTranslation=SMT
-[SMTSettings]SelectedTaclets=
-[SMTSettings]UseBuiltUniqueness=false
 [SMTSettings]explicitTypeHierarchy=false
 [SMTSettings]instantiateHierarchyAssumptions=true
 [SMTSettings]integersMaximum=2147483645
 [SMTSettings]integersMinimum=-2147483645
 [SMTSettings]invariantForall=false
 [SMTSettings]maxGenericSorts=2
+[SMTSettings]SelectedTaclets=
+[SMTSettings]UseBuiltUniqueness=false
 [SMTSettings]useConstantsForBigOrSmallIntegers=true
 [SMTSettings]useUninterpretedMultiplication=true
 [StrategyProperty]AUTO_INDUCTION_OPTIONS_KEY=AUTO_INDUCTION_OFF
@@ -35,6 +35,8 @@
 [StrategyProperty]QUERY_NEW_OPTIONS_KEY=QUERY_OFF
 [StrategyProperty]SPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
 [StrategyProperty]STOPMODE_OPTIONS_KEY=STOPMODE_DEFAULT
+[StrategyProperty]SYMBOLIC_EXECUTION_ALIAS_CHECK_OPTIONS_KEY=SYMBOLIC_EXECUTION_ALIAS_CHECK_NEVER
+[StrategyProperty]SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OPTIONS_KEY=SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OFF
 [StrategyProperty]USER_TACLETS_OPTIONS_KEY1=USER_TACLETS_OFF
 [StrategyProperty]USER_TACLETS_OPTIONS_KEY2=USER_TACLETS_OFF
 [StrategyProperty]USER_TACLETS_OPTIONS_KEY3=USER_TACLETS_OFF
