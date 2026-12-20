@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class SampleParameters {
     public final int num_samples;
     public final int num_buckets;
@@ -8,7 +9,7 @@ public final class SampleParameters {
     /*@ public normal_behaviour
       @ requires_free n >= Constants.BASE_CASE_SIZE;
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public static int log_buckets(int n) {
         if (n <= Constants.SINGLE_LEVEL_THRESHOLD) {
@@ -27,7 +28,7 @@ public final class SampleParameters {
     /*@ public normal_behaviour
       @ requires_free n >= Constants.BASE_CASE_SIZE;
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public static int oversampling_factor(int n) {
         return Constants.log2(n) / 5;
@@ -73,7 +74,7 @@ public final class SampleParameters {
     /*@ public normal_behaviour
       @ requires_free n >= Constants.ACTUAL_BASE_CASE_SIZE;
       @ ensures_free this.isValidForLen(n) && this.isInInt();
-      @ assignable_free \nothing;
+      @ assignable \nothing;
       @*/
     public SampleParameters(int n) {
         int log_buckets = log_buckets(n);

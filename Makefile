@@ -1,10 +1,16 @@
-KEY_JAR=tools/key-2.11.0-exe.jar
-KEY_OVERFLOW_JAR=tools/key-2.11.0-o-exe.jar
-CI_TOOL=tools/citool-1.4.0-mini.jar
+KEY_JAR=tools/key-cli-3.1.0-dev.jar
+CI_TOOL=tools/key-citool-1.7.0-mini.jar
 
-checkCommand=java -Dlogback.configurationFile=./gradle/disablelogging.xml -Dkey.contractOrder="contract-order.txt" -cp "$(KEY_JAR):$(CI_TOOL)" de.uka.ilkd.key.CheckerKt --no-auto-mode --proof-path src/main/key
+CHECKER=java -Dlogback.configurationFile=./gradle/disablelogging.xml -Dkey.contractOrder="contract-order.txt" -cp "$(KEY_JAR):$(CI_TOOL)" io.github.wadoon.keycitool.CheckerKt
+checkCommand=$(CHECKER) --no-auto-mode --proof-path src/main/key
+checkOverflowCommand=$(CHECKER) -v --no-auto-mode --proof-path src/main/key-overflow
 
-checkOverflowCommand=java -Dlogback.configurationFile=./gradle/disablelogging.xml -Dkey.contractOrder="contract-order.txt" -cp "$(KEY_OVERFLOW_JAR):$(CI_TOOL)" de.uka.ilkd.key.CheckerKt -v --no-auto-mode --proof-path src/main/key-overflow
+# Translate a contracts file into repeated shell-quoted CLI arguments.
+# Usage: $(call contract_args,<option>,<file>)
+# Skips blank lines and lines starting with '#' (after optional whitespace).
+define contract_args
+$(shell awk -v flag='$(1)' 'function q(s) { gsub(/\047/, "\047\\\047\047", s); return "\047" s "\047" } { sub(/\r$$/, "") } /^[[:space:]]*#/ { next } /^[[:space:]]*$$/ { next } { if (n++) printf " "; printf "%s %s", flag, q($$0) }' '$(2)')
+endef
 
 default:
 	@echo Available targets:
@@ -16,14 +22,10 @@ proofSettings:
 	touch $${HOME}/.key/proof-settings.props
 
 overflow-run: proofSettings
-	@echo Consider loading one of the following files:
-	@find -iname "project*.key"
-	java -Dkey.contractOrder="contract-order.txt" -jar $(KEY_OVERFLOW_JAR)
+	java -Dkey.contractOrder="contract-order.txt" -jar $(KEY_JAR) prove src/main/key-overflow/project.key
 
 run: proofSettings
-	@echo Consider loading one of the following files:
-	@find -iname "project*.key"
-	java -Dkey.contractOrder="contract-order.txt" -jar $(KEY_JAR)
+	java -Dkey.contractOrder="contract-order.txt" -jar $(KEY_JAR) prove src/main/key/project.key
 
 compile:
 	./gradlew compileJava
@@ -46,13 +48,13 @@ constr-overflow-src:
 check: check-methods check-constructors check-overflow-methods check-overflow-constructors
 
 check-methods: proofSettings
-	$(checkCommand) --forbid-contracts-file "contracts/ignore.txt" --forbid-contracts-file "contracts/constructors.txt" -s statistics-methods.json src/main/key/project.key
+	$(checkCommand) $(call contract_args,--forbid-contract,contracts/ignore.txt) $(call contract_args,--forbid-contract,contracts/constructors.txt) --statistics statistics-methods.json src/main/key/project.key
 
 check-constructors: constr-src proofSettings
-	$(checkCommand) --contracts-file contracts/constructors.txt -s statistics-constructors.json  src/main/key/project-constr.key
+	$(checkCommand) $(call contract_args,--contract,contracts/constructors.txt) --statistics statistics-constructors.json src/main/key/project-constr.key
 
 check-overflow-methods: proofSettings
-	$(checkOverflowCommand) --contracts-file "contracts/overflow.txt" --forbid-contracts-file "contracts/constructors.txt" -s statistics-overflow-methods.json  src/main/key-overflow/project.key
+	$(checkOverflowCommand) $(call contract_args,--contract,contracts/overflow.txt) $(call contract_args,--forbid-contract,contracts/constructors.txt) --statistics statistics-overflow-methods.json src/main/key-overflow/project.key
 
 check-overflow-constructors: constr-overflow-src proofSettings
-	$(checkOverflowCommand) --contracts-file "contracts/constructors.txt" -s statistics-overflow-constructors.json  src/main/key-overflow/project-constr.key
+	$(checkOverflowCommand) $(call contract_args,--contract,contracts/constructors.txt) --statistics statistics-overflow-constructors.json src/main/key-overflow/project-constr.key

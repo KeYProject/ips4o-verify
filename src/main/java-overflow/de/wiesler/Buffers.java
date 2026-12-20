@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Buffers {
     public static final int BUFFER_SIZE = 1024 / 4;
     public static final int MAX_INT = 0x7FFFFFFF;
@@ -73,7 +74,7 @@ public final class Buffers {
       @
       @ ensures_free \result == blockAligned(offset);
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public static int align_to_next_block(int offset) {
         return (offset + BUFFER_SIZE - 1) & (-BUFFER_SIZE);
@@ -177,7 +178,7 @@ public final class Buffers {
       @ ensures_free this.indices == indices;
       @ ensures_free this.isEmpty();
       @
-      @ assignable_free indices[0..num_buckets - 1];
+      @ assignable indices[0..num_buckets - 1];
       @*/
     public Buffers(int[] buffer, int[] indices, int num_buckets) {
         this.buffer = buffer;
@@ -198,8 +199,8 @@ public final class Buffers {
       @
       @ ensures_free (\forall int element; true; this.countElement(element) == \old(this.countElement(element)) + (element == value ? 1 : 0));
       @
-      @ assignable_free this.indices[bucket];
-      @ assignable_free this.buffer[bucket * BUFFER_SIZE + this.bufferLen(bucket)];
+      @ assignable this.indices[bucket];
+      @ assignable this.buffer[bucket * BUFFER_SIZE + this.bufferLen(bucket)];
       @*/
     public void push(int bucket, int value) {
         /*@ normal_behaviour
@@ -231,8 +232,8 @@ public final class Buffers {
       @ );
       @ ensures_free this.count() == \old(this.count()) - BUFFER_SIZE;
       @
-      @ assignable_free this.indices[bucket];
-      @ assignable_free values[write..write + BUFFER_SIZE - 1];
+      @ assignable this.indices[bucket];
+      @ assignable values[write..write + BUFFER_SIZE - 1];
       @*/
     public void flush(int bucket, int[] values, int write, int end) {
         int buffer_offset = bucket * BUFFER_SIZE;
@@ -261,8 +262,8 @@ public final class Buffers {
       @     \old(this.countElementInBucket(bucket, element))
       @ );
       @
-      @ assignable_free values[head_start..(head_start + head_len - 1)];
-      @ assignable_free values[tail_start..(tail_start + tail_len - 1)];
+      @ assignable values[head_start..(head_start + head_len - 1)];
+      @ assignable values[tail_start..(tail_start + tail_len - 1)];
       @*/
     public void distribute(int bucket, int[] values, int head_start, int head_len, int tail_start, int tail_len) {
         //@ assume head_len + tail_len == this.indices[bucket];
@@ -275,7 +276,7 @@ public final class Buffers {
     /*@ public normal_behaviour
       @ requires_free 0 <= bucket < this.num_buckets;
       @ ensures_free \result == this.bufferLen(bucket);
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public int len(int bucket) {
         return this.indices[bucket];

@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Tree {
     private /*@ spec_public @*/ final int[] tree;
     private /*@ spec_public @*/ final int log_buckets;

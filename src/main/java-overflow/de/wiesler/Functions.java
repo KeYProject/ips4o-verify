@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Functions {
     /*@ public model_behaviour
       @ accessible values[begin..end - 1];
@@ -72,13 +73,13 @@ public final class Functions {
       @
       @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)));
       @
-      @ assignable_free values[begin..end - 1];
+      @ assignable values[begin..end - 1];
       @*/
     public static void select_n(int[] values, int begin, int end, int num_samples) {}
 
     /*@ public normal_behaviour
       @ ensures_free \result == ((a >= b) ? a : b);
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public static int max(int a, int b) {
         return (a >= b) ? a : b;
@@ -86,7 +87,7 @@ public final class Functions {
 
     /*@ public normal_behaviour
       @ ensures_free \result == ((a <= b) ? a : b);
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public static int min(int a, int b) {
         return (a <= b) ? a : b;
@@ -97,12 +98,12 @@ public final class Functions {
       @
       @ ensures_free (\forall int i; begin <= i < end; values[i] == value);
       @
-      @ assignable_free values[begin..end - 1];
+      @ assignable values[begin..end - 1];
       @*/
     public static void fill(int[] values, int begin, int end, int value) {
         /*@ loop_invariant_free begin <= i <= end;
           @ loop_invariant_free (\forall int j; begin <= j < i; values[j] == value);
-          @ assignable_free values[begin..end - 1];
+          @ assignable values[begin..end - 1];
           @ decreases end - i;
           @*/
         for (int i = begin; i < end; i++) {
@@ -122,7 +123,7 @@ public final class Functions {
       @     countElement(dest, destPos, destPos + length, element) == countElement(src, srcPos, srcPos + length, element)
       @ );
       @
-      @ assignable_free dest[destPos..destPos + length - 1];
+      @ assignable dest[destPos..destPos + length - 1];
       @*/
     public static void copy_nonoverlapping(int[] src, int srcPos, int[] dest, int destPos, int length) {
         /*@ loop_invariant_free 0 <= i <= length;
@@ -130,7 +131,7 @@ public final class Functions {
           @
           @ decreases length - i;
           @
-          @ assignable_free dest[destPos..destPos + length - 1];
+          @ assignable dest[destPos..destPos + length - 1];
           @*/
         for (int i = 0; i < length; ++i) {
             dest[destPos + i] = src[srcPos + i];
@@ -163,7 +164,7 @@ public final class Functions {
       @ );
       @ ensures_free 1 <= \result <= count;
       @
-      @ assignable_free target[0..count - 1];
+      @ assignable target[0..count - 1];
       @*/
     public static int copy_unique(
             int[] values,
@@ -201,7 +202,7 @@ public final class Functions {
           @ );
           @
           @ decreases count - i;
-          @ assignable_free target[1..count - 1];
+          @ assignable target[1..count - 1];
           @*/
         for (int i = 1; i < count; ++i) {
             // multiply both sides by step, this can't be proven automatically

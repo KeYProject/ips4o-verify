@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class SampleParameters {
     public final int num_samples;
     public final int num_buckets;

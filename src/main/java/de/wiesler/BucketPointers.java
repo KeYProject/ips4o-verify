@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class BucketPointers {
     // 2 * n integer (read, write)
     private /*@ spec_public @*/ final int[] buffer;

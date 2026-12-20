@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Permute {
     // Places the block in current_swap into target_bucket
     // Might skip blocks in current_swap if they are occupied and already in the right bucket
@@ -75,9 +76,9 @@ public final class Permute {
       @ ensures_free \invariant_free_for(bucket_pointers) && \invariant_free_for(classifier);
       @ ensures \invariant_for(bucket_pointers) && \invariant_for(classifier);
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free bucket_pointers.buffer[2 * target_bucket + 1];
-      @ assignable_free other_swap[*], overflow[*];
+      @ assignable values[begin..end - 1];
+      @ assignable bucket_pointers.buffer[2 * target_bucket + 1];
+      @ assignable other_swap[*], overflow[*];
       @*/
     private static int swap_block(
             int target_bucket,
@@ -111,7 +112,7 @@ public final class Permute {
           @
           @ loop_invariant_free \invariant_for(bucket_pointers) && \invariant_for(classifier);
           @
-          @ assignable_free bucket_pointers.buffer[2 * target_bucket + 1];
+          @ assignable bucket_pointers.buffer[2 * target_bucket + 1];
           @
           @ decreases bucket_pointers.remainingWriteCountOfBucket(target_bucket);
           @*/
@@ -273,7 +274,7 @@ public final class Permute {
                   @ );
                   @ ensures_free \invariant_free_for(classifier) && \invariant_free_for(bucket_pointers);
                   @ ensures \invariant_for(classifier) && \invariant_for(bucket_pointers);
-                  @ assignable_free values[write..write + (write + Buffers.BUFFER_SIZE <= end ? Buffers.BUFFER_SIZE - 1 : 0)], overflow[*];
+                  @ assignable values[write..write + (write + Buffers.BUFFER_SIZE <= end ? Buffers.BUFFER_SIZE - 1 : 0)], overflow[*];
                   @*/
                 {
                     if (end < write + Buffers.BUFFER_SIZE) {
@@ -376,9 +377,9 @@ public final class Permute {
       @ ensures_free \invariant_free_for(bucket_pointers) && \invariant_free_for(classifier);
       @ ensures \invariant_for(bucket_pointers) && \invariant_for(classifier);
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free bucket_pointers.buffer[*];
-      @ assignable_free swap_1[*], swap_2[*], overflow[*];
+      @ assignable values[begin..end - 1];
+      @ assignable bucket_pointers.buffer[*];
+      @ assignable swap_1[*], swap_2[*], overflow[*];
       @*/
     private static void place_block(
             int target_bucket,
@@ -419,9 +420,9 @@ public final class Permute {
           @         \old(Functions.countElement(swap_1, 0, Buffers.BUFFER_SIZE, element))
           @ );
           @
-          @ assignable_free values[begin..end - 1];
-          @ assignable_free bucket_pointers.buffer[*];
-          @ assignable_free swap_1[*], swap_2[*], overflow[*];
+          @ assignable values[begin..end - 1];
+          @ assignable bucket_pointers.buffer[*];
+          @ assignable swap_1[*], swap_2[*], overflow[*];
           @
           @ decreases (\sum int b; 0 <= b < classifier.num_buckets; bucket_pointers.remainingWriteCountOfBucket(b));
           @*/
@@ -492,9 +493,9 @@ public final class Permute {
       @ ensures_free \invariant_free_for(bucket_pointers) && \invariant_free_for(classifier);
       @ ensures \invariant_for(bucket_pointers) && \invariant_for(classifier);
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free bucket_pointers.buffer[*];
-      @ assignable_free swap_1[*], swap_2[*], overflow[*];
+      @ assignable values[begin..end - 1];
+      @ assignable bucket_pointers.buffer[*];
+      @ assignable swap_1[*], swap_2[*], overflow[*];
       @*/
     public static void permute(
             final int[] values,
@@ -526,9 +527,9 @@ public final class Permute {
           @         \old(bucket_pointers.elementsToReadCountElement(values, begin, end, element))
           @ );
           @
-          @ assignable_free values[begin..end - 1];
-          @ assignable_free bucket_pointers.buffer[*];
-          @ assignable_free swap_1[*], swap_2[*], overflow[*];
+          @ assignable values[begin..end - 1];
+          @ assignable bucket_pointers.buffer[*];
+          @ assignable swap_1[*], swap_2[*], overflow[*];
           @
           @ decreases num_buckets - bucket;
           @*/
@@ -549,9 +550,9 @@ public final class Permute {
               @         \old(bucket_pointers.elementsToReadCountElement(values, begin, end, element))
               @ );
               @
-              @ assignable_free values[begin..end - 1];
-              @ assignable_free bucket_pointers.buffer[*];
-              @ assignable_free swap_1[*], swap_2[*], overflow[*];
+              @ assignable values[begin..end - 1];
+              @ assignable bucket_pointers.buffer[*];
+              @ assignable swap_1[*], swap_2[*], overflow[*];
               @
               @ decreases bucket_pointers.toReadCountOfBucket(bucket);
               @*/

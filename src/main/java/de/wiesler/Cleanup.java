@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Cleanup {
     /*@ public model_behaviour
       @ requires \invariant_for(classifier);

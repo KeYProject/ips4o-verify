@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Cleanup {
     /*@ public model_behaviour
       @ requires \invariant_for(classifier);
@@ -50,7 +51,7 @@ public final class Cleanup {
       @         Functions.countElement(values, begin, end, element)
       @ );
       @
-      @ assignable_free values[begin..end - 1];
+      @ assignable values[begin..end - 1];
       @*/
     public static void cleanup(
             final int[] values,
@@ -88,7 +89,7 @@ public final class Cleanup {
           @
           @ loop_invariant_free \invariant_for(classifier) && \invariant_for(bucket_pointers) && \invariant_for(buffers);
           @
-          @ assignable_free values[begin..end - 1];
+          @ assignable values[begin..end - 1];
           @
           @ decreases num_buckets - bucket;
           @*/
@@ -116,7 +117,7 @@ public final class Cleanup {
               @     Functions.countElement(values, start, stop, element)
               @ );
               @
-              @ assignable_free values[start..stop - 1];
+              @ assignable values[start..stop - 1];
               @*/
             {
                 /*@ assume relative_write == \old(bucket_pointers.nextWriteOf(bucket)) &&
@@ -145,7 +146,7 @@ public final class Cleanup {
                   @         \at(bucket_pointers.writtenElementsOfBucketCountElement(values, begin, end, overflow, bucket, element), heapOld)
                   @ );
                   @
-                  @ assignable_free values[start..stop - 1];
+                  @ assignable values[start..stop - 1];
                   @*/
                 {
                     // Overflow happened:
@@ -318,7 +319,7 @@ public final class Cleanup {
               @     Functions.countElement(values, start, stop, element)
               @ );
               @
-              @ assignable_free values[start..stop - 1];
+              @ assignable values[start..stop - 1];
               @*/
             {}
 

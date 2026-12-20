@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class BucketPointers {
     // 2 * n integer (read, write)
     private /*@ spec_public @*/ final int[] buffer;
@@ -454,7 +455,7 @@ public final class BucketPointers {
       @ );
       @ ensures_free (\forall int b; 0 <= b <= num_buckets; this.bucketStart(b) == Buffers.blockAligned(bucket_starts[b]));
       @
-      @ assignable_free buffer[0..2 * num_buckets - 1];
+      @ assignable buffer[0..2 * num_buckets - 1];
       @*/
     public BucketPointers(final int[] bucket_starts, final int num_buckets, final int first_empty_position, final int[] buffer) {
         //@ set this.num_buckets = num_buckets;
@@ -477,7 +478,7 @@ public final class BucketPointers {
           @
           @ decreases num_buckets - bucket;
           @
-          @ assignable_free this.buffer[0..2 * num_buckets - 1];
+          @ assignable this.buffer[0..2 * num_buckets - 1];
           @*/
         for (int bucket = 0; bucket < num_buckets; ++bucket) {
             //@ assume 0 <= bucket_starts[bucket] <= bucket_starts[bucket + 1] <= bucket_starts[num_buckets];
@@ -491,7 +492,7 @@ public final class BucketPointers {
               @ ensures_free Buffers.isBlockAligned(read);
               @ ensures_free BucketPointers.readIsMaximal(start, read, stop, this.first_empty_position);
               @
-              @ assignable_free \strictly_nothing;
+              @ assignable \strictly_nothing;
               @*/
             {
                 if (first_empty_position <= start) {
@@ -516,7 +517,7 @@ public final class BucketPointers {
       @ ensures_free \result == this.nextWriteOf(bucket);
       @ ensures_free \result == this.writtenCountOfBucket(bucket) + this.bucketStart(bucket);
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public int write(int bucket) {
         final int write_pos = 2 * bucket + 1;
@@ -539,7 +540,7 @@ public final class BucketPointers {
       @ ensures_free \result.position == \old(this.nextWriteOf(bucket));
       @ ensures_free \result.occupied <==> \old(this.toReadCountOfBucket(bucket)) >= Buffers.BUFFER_SIZE;
       @
-      @ assignable_free this.buffer[2 * bucket + 1];
+      @ assignable this.buffer[2 * bucket + 1];
       @*/
     public Increment increment_write(int bucket) {
         final int read_pos = 2 * bucket;
@@ -554,7 +555,7 @@ public final class BucketPointers {
       @
       @ ensures_free \result <==> this.toReadCountOfBucket(bucket) >= Buffers.BUFFER_SIZE;
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public boolean hasRemainingRead(int bucket) {
         final int read_pos = 2 * bucket;
@@ -575,7 +576,7 @@ public final class BucketPointers {
       @ // ensures (\forall int b; 0 <= b < this.num_buckets && b != bucket; this.toReadCountOfBucket(b) == \old(this.toReadCountOfBucket(b)));
       @ // ensures (\forall int b; 0 <= b < this.num_buckets; this.writtenCountOfBucket(b) == \old(this.writtenCountOfBucket(b)));
       @
-      @ assignable_free this.buffer[2 * bucket];
+      @ assignable this.buffer[2 * bucket];
       @*/
     public int decrement_read(int bucket) {
         final int read_pos = 2 * bucket;

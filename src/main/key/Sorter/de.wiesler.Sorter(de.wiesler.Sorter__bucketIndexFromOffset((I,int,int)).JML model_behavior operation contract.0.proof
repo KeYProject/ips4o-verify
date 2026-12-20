@@ -1,69 +1,106 @@
 \profile "Java Profile";
 
 \settings {
-"#Proof-Settings-Config-File
-#Wed Apr 06 12:29:46 CEST 2022
-[NewSMT]NoTypeHierarchy=false
-[Labels]UseOriginLabels=true
-[StrategyProperty]QUERYAXIOM_OPTIONS_KEY=QUERYAXIOM_ON
-[NewSMT]Presburger=false
-[SMTSettings]invariantForall=false
-[Strategy]ActiveStrategy=JavaCardDLStrategy
-[StrategyProperty]USER_TACLETS_OPTIONS_KEY1=USER_TACLETS_OFF
-[StrategyProperty]QUANTIFIERS_OPTIONS_KEY=QUANTIFIERS_NON_SPLITTING_WITH_PROGS
-[StrategyProperty]USER_TACLETS_OPTIONS_KEY2=USER_TACLETS_OFF
-[Choice]DefaultChoices=JavaCard-JavaCard\\:on , Strings-Strings\\:on , assertions-assertions\\:safe , bigint-bigint\\:on , finalFields-finalFields\\:immutable , floatRules-floatRules\\:strictfpOnly , initialisation-initialisation\\:disableStaticInitialisation , intRules-intRules\\:arithmeticSemanticsIgnoringOF , integerSimplificationRules-integerSimplificationRules\\:full , javaLoopTreatment-javaLoopTreatment\\:efficient , mergeGenerateIsWeakeningGoal-mergeGenerateIsWeakeningGoal\\:off , methodExpansion-methodExpansion\\:modularOnly , modelFields-modelFields\\:treatAsAxiom , moreSeqRules-moreSeqRules\\:on , permissions-permissions\\:off , programRules-programRules\\:Java , reach-reach\\:on , runtimeExceptions-runtimeExceptions\\:ban , sequences-sequences\\:on , wdChecks-wdChecks\\:off , wdOperator-wdOperator\\:L
-[StrategyProperty]LOOP_OPTIONS_KEY=LOOP_INVARIANT
-[StrategyProperty]INF_FLOW_CHECK_PROPERTY=INF_FLOW_CHECK_FALSE
-[SMTSettings]UseBuiltUniqueness=false
-[SMTSettings]explicitTypeHierarchy=false
-[SMTSettings]instantiateHierarchyAssumptions=true
-[StrategyProperty]NON_LIN_ARITH_OPTIONS_KEY=NON_LIN_ARITH_DEF_OPS
-[SMTSettings]SelectedTaclets=
-[StrategyProperty]DEP_OPTIONS_KEY=DEP_ON
-[StrategyProperty]AUTO_INDUCTION_OPTIONS_KEY=AUTO_INDUCTION_OFF
-[Strategy]MaximumNumberOfAutomaticApplications=10000
-[StrategyProperty]STOPMODE_OPTIONS_KEY=STOPMODE_DEFAULT
-[StrategyProperty]CLASS_AXIOM_OPTIONS_KEY=CLASS_AXIOM_DELAYED
-[SMTSettings]useConstantsForBigOrSmallIntegers=true
-[StrategyProperty]MPS_OPTIONS_KEY=MPS_MERGE
-[StrategyProperty]SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OPTIONS_KEY=SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OFF
-[Strategy]Timeout=-1
-[StrategyProperty]SYMBOLIC_EXECUTION_ALIAS_CHECK_OPTIONS_KEY=SYMBOLIC_EXECUTION_ALIAS_CHECK_NEVER
-[StrategyProperty]QUERY_NEW_OPTIONS_KEY=QUERY_OFF
-[SMTSettings]useUninterpretedMultiplication=true
-[NewSMT]sqrtSMTTranslation=SMT
-[StrategyProperty]BLOCK_OPTIONS_KEY=BLOCK_CONTRACT_INTERNAL
-[StrategyProperty]METHOD_OPTIONS_KEY=METHOD_CONTRACT
-[StrategyProperty]USER_TACLETS_OPTIONS_KEY3=USER_TACLETS_OFF
-[NewSMT]identifier=OPEN
-[SMTSettings]maxGenericSorts=2
-[StrategyProperty]OSS_OPTIONS_KEY=OSS_ON
-[NewSMT]Axiomatisations=false
-[StrategyProperty]SPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
-[SMTSettings]integersMinimum=-2147483645
-[StrategyProperty]VBT_PHASE=VBT_SYM_EX
-[SMTSettings]integersMaximum=2147483645
-"
+    "Choice" : {
+        "JavaCard" : "JavaCard:on",
+        "Strings" : "Strings:on",
+        "assertions" : "assertions:safe",
+        "bigint" : "bigint:on",
+        "finalFields" : "finalFields:immutable",
+        "floatRules" : "floatRules:strictfpOnly",
+        "initialisation" : "initialisation:disableStaticInitialisation",
+        "intRules" : "intRules:arithmeticSemanticsIgnoringOF",
+        "integerSimplificationRules" : "integerSimplificationRules:full",
+        "javaLoopTreatment" : "javaLoopTreatment:efficient",
+        "mergeGenerateIsWeakeningGoal" : "mergeGenerateIsWeakeningGoal:off",
+        "methodExpansion" : "methodExpansion:modularOnly",
+        "modelFields" : "modelFields:treatAsAxiom",
+        "moreSeqRules" : "moreSeqRules:on",
+        "permissions" : "permissions:off",
+        "programRules" : "programRules:Java",
+        "reach" : "reach:on",
+        "runtimeExceptions" : "runtimeExceptions:ban",
+        "sequences" : "sequences:on",
+        "soundDefaultContracts" : "soundDefaultContracts:on",
+        "wdChecks" : "wdChecks:off",
+        "wdOperator" : "wdOperator:L"
+    },
+    "Labels" : {
+        "UseOriginLabels" : true
+    },
+    "NewSMT" : {
+        "Axiomatisations" : "false",
+        "NoTypeHierarchy" : "false",
+        "Presburger" : "false",
+        "identifier" : "OPEN",
+        "sqrtSMTTranslation" : "SMT"
+    },
+    "SMTSettings" : {
+        "SelectedTaclets" : [
+            
+        ],
+        "UseBuiltUniqueness" : false,
+        "explicitTypeHierarchy" : false,
+        "instantiateHierarchyAssumptions" : true,
+        "integersMaximum" : 2147483645,
+        "integersMinimum" : -2147483645,
+        "invariantForall" : false,
+        "maxGenericSorts" : 2,
+        "useConstantsForBigOrSmallIntegers" : true,
+        "useUninterpretedMultiplication" : true
+    },
+    "Strategy" : {
+        "ActiveStrategy" : "Modular JavaDL Strategy",
+        "MaximumNumberOfAutomaticApplications" : 10000,
+        "Timeout" : -1,
+        "options" : {
+            "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
+            "BLOCK_OPTIONS_KEY" : "BLOCK_CONTRACT_INTERNAL",
+            "CLASS_AXIOM_OPTIONS_KEY" : "CLASS_AXIOM_DELAYED",
+            "DEP_OPTIONS_KEY" : "DEP_ON",
+            "HEAP_REDUCTION_OPTIONS_KEY" : "HEAP_REDUCTION_NORMAL",
+            "LOOP_OPTIONS_KEY" : "LOOP_INVARIANT",
+            "METHOD_OPTIONS_KEY" : "METHOD_CONTRACT",
+            "MPS_OPTIONS_KEY" : "MPS_MERGE",
+            "NON_LIN_ARITH_OPTIONS_KEY" : "NON_LIN_ARITH_DEF_OPS",
+            "OSS_OPTIONS_KEY" : "OSS_ON",
+            "QUANTIFIERS_OPTIONS_KEY" : "QUANTIFIERS_NON_SPLITTING_WITH_PROGS",
+            "QUERYAXIOM_OPTIONS_KEY" : "QUERYAXIOM_ON",
+            "QUERY_NEW_OPTIONS_KEY" : "QUERY_OFF",
+            "SPLITTING_OPTIONS_KEY" : "SPLITTING_DELAYED",
+            "STOPMODE_OPTIONS_KEY" : "STOPMODE_DEFAULT",
+            "SYMBOLIC_EXECUTION_ALIAS_CHECK_OPTIONS_KEY" : "SYMBOLIC_EXECUTION_ALIAS_CHECK_NEVER",
+            "SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OPTIONS_KEY" : "SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OFF",
+            "TRIGGERS_OPTIONS_KEY" : "TRIGGERS_BEST",
+            "USER_TACLETS_OPTIONS_KEY1" : "USER_TACLETS_OFF",
+            "USER_TACLETS_OPTIONS_KEY2" : "USER_TACLETS_OFF",
+            "USER_TACLETS_OPTIONS_KEY3" : "USER_TACLETS_OFF",
+            "VBT_PHASE" : "VBT_SYM_EX"
+        }
+    }
+} 
+
+
+\javaSource "../../java";
+\include "../../../../tools/compat_legacy_ignore.key";
+
+\proofObligation 
+// 
+{
+    "class" : "de.uka.ilkd.key.proof.init.FunctionalOperationContractPO",
+    "contract" : "de.wiesler.Sorter[de.wiesler.Sorter::bucketIndexFromOffset([I,int,int)].JML model_behavior operation contract.0",
+    "name" : "de.wiesler.Sorter[de.wiesler.Sorter::bucketIndexFromOffset([I,int,int)].JML model_behavior operation contract.0"
 }
-
-\javaSource "../../../main/java";
-
-\proofObligation "#Proof Obligation Settings
-#Wed Apr 06 12:29:46 CEST 2022
-contract=de.wiesler.Sorter[de.wiesler.Sorter\\:\\:bucketIndexFromOffset([I,int,int)].JML model_behavior operation contract.0
-name=de.wiesler.Sorter[de.wiesler.Sorter\\:\\:bucketIndexFromOffset([I,int,int)].JML model_behavior operation contract.0
-class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
-";
 
 \proof {
 (keyLog "0" (keyUser "Julian" ) (keyVersion "666bcb0c95"))
 (keyLog "1" (keyUser "Julian" ) (keyVersion "802059dea3"))
+(keyLog "2" (keyUser "weigl" ) (keyVersion "c2105cd7ac14013ebf7d46f0184fb281b49292b3"))
 
 (autoModeTime "18441")
 
 (branch "dummy ID"
-(rule "impRight" (formula "1"))
+(rule "impRight" (formula "1") (newnames "heapAtPre,heapBefore,o,f"))
 (rule "andLeft" (formula "1"))
 (rule "andLeft" (formula "1"))
 (rule "andLeft" (formula "3"))
@@ -73,37 +110,37 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
 (rule "notLeft" (formula "7"))
 (rule "andLeft" (formula "2"))
 (rule "Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions" (formula "6") (term "0") (userinteraction))
- (builtin "One Step Simplification" (formula "6") (userinteraction))
+ (builtin "One Step Simplification" (formula "6"))
 (rule "andLeft" (formula "6"))
 (rule "andLeft" (formula "6"))
 (rule "andLeft" (formula "6"))
 (rule "Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions" (formula "8") (term "0") (inst "i=i") (inst "j=j") (userinteraction))
- (builtin "One Step Simplification" (formula "8") (userinteraction))
- (builtin "One Step Simplification" (formula "12") (userinteraction))
-(rule "allRight" (formula "12") (inst "sk=i_0") (userinteraction))
+ (builtin "One Step Simplification" (formula "8"))
+ (builtin "One Step Simplification" (formula "12"))
+(rule "allRight" (formula "12") (inst "sk=i_0:int") (userinteraction))
 (rule "impRight" (formula "12") (userinteraction))
 (rule "int_induction" (inst "b=(   geq(nv, Z(0(#)))<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>
  -> ((  leq(nv,
             num_buckets<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>
       & lt(i_0,
-           int::select(heap, bucket_starts, arr(nv)))<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>
+           select<int>(heap, bucket_starts, arr(nv)))<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>
  -> (\\exists int b;
        ((  ((leq(Z(0(#)), b)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>
          & lt(b, nv)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>
-         & leq(int::select(heap, bucket_starts, arr(b)),
+         & leq(select<int>(heap, bucket_starts, arr(b)),
                i_0)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>
          & lt(i_0,
-              int::select(heap,
+              select<int>(heap,
                           bucket_starts,
                           arr(add(b, Z(1(#))))))<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>))<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>)<<origin(\"User_Interaction @ node 37 (int_induction)\",\"[]\")>>") (inst "nv=nv") (userinteraction))
 (branch "Base Case"
     (builtin "One Step Simplification" (formula "5"))
     (builtin "One Step Simplification" (formula "4"))
    (rule "true_left" (formula "4"))
-   (rule "translateJavaAddInt" (formula "12") (term "0,2,1,1,1,0"))
-   (rule "translateJavaAddInt" (formula "7") (term "1,1,0,0,1,0"))
-   (rule "translateJavaAddInt" (formula "7") (term "1,1,0,0"))
-   (rule "translateJavaAddInt" (formula "6") (term "0"))
+   (rule "legacyTranslateJavaAddInt" (formula "12") (term "0,2,1,1,1,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "7") (term "1,1,0,0,1,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "7") (term "1,1,0,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "6") (term "0"))
    (rule "qeq_literals" (formula "10") (term "0"))
     (builtin "One Step Simplification" (formula "10"))
    (rule "andLeft" (formula "1"))
@@ -191,12 +228,12 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
     (builtin "One Step Simplification" (formula "5"))
     (builtin "One Step Simplification" (formula "4"))
    (rule "true_left" (formula "4"))
-   (rule "translateJavaAddInt" (formula "7") (term "1,1,0,0"))
-   (rule "translateJavaAddInt" (formula "7") (term "1,1,0,0,1,0"))
-   (rule "translateJavaAddInt" (formula "6") (term "0"))
-   (rule "translateJavaAddInt" (formula "12") (term "0,2,1,1,1,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "7") (term "1,1,0,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "7") (term "1,1,0,0,1,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "6") (term "0"))
+   (rule "legacyTranslateJavaAddInt" (formula "12") (term "0,2,1,1,1,0"))
    (rule "andLeft" (formula "1"))
-   (rule "allRight" (formula "11") (inst "sk=nv_0"))
+   (rule "allRight" (formula "11") (inst "sk=nv_0:int"))
    (rule "impRight" (formula "11"))
    (rule "impRight" (formula "12"))
    (rule "andLeft" (formula "2"))
@@ -455,7 +492,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "cut_direct" (formula "6") (term "0"))
    (branch "CUT: bucket_starts[nv_0] >= 1 + i_0 TRUE"
        (builtin "One Step Simplification" (formula "7"))
-      (rule "exLeft" (formula "7") (inst "sk=b_0"))
+      (rule "exLeft" (formula "7") (inst "sk=b_0:int"))
       (rule "andLeft" (formula "7"))
       (rule "andLeft" (formula "7"))
       (rule "andLeft" (formula "7"))
@@ -479,7 +516,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
       (rule "polySimp_mulLiterals" (formula "8") (term "1,1"))
       (rule "mul_literals" (formula "8") (term "0,1"))
       (rule "polySimp_elimOne" (formula "8") (term "1,1"))
-      (rule "allLeft" (formula "2") (inst "t=b_0"))
+      (rule "allLeft" (formula "2") (inst "t=b_0:int"))
       (rule "inEqSimp_commuteGeq" (formula "2") (term "1,0,0"))
       (rule "inEqSimp_contradInEq1" (formula "2") (term "0,0,0") (ifseqformula "8"))
       (rule "qeq_literals" (formula "2") (term "0,0,0,0"))
@@ -522,7 +559,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
       (rule "inEqSimp_sepPosMonomial0" (formula "1"))
       (rule "polySimp_mulLiterals" (formula "1") (term "1"))
       (rule "polySimp_elimOne" (formula "1") (term "1"))
-      (rule "allLeft" (formula "3") (inst "t=nv_0"))
+      (rule "allLeft" (formula "3") (inst "t=nv_0:int"))
       (rule "inEqSimp_contradInEq1" (formula "3") (term "0,0,0") (ifseqformula "7"))
       (rule "qeq_literals" (formula "3") (term "0,0,0,0"))
        (builtin "One Step Simplification" (formula "3"))
@@ -562,10 +599,10 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
     (builtin "One Step Simplification" (formula "6"))
     (builtin "One Step Simplification" (formula "5"))
    (rule "true_left" (formula "5"))
-   (rule "translateJavaAddInt" (formula "8") (term "1,1,0,0"))
-   (rule "translateJavaAddInt" (formula "12") (term "0,2,1,1,1,0"))
-   (rule "translateJavaAddInt" (formula "7") (term "0"))
-   (rule "translateJavaAddInt" (formula "8") (term "1,1,0,0,1,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "8") (term "1,1,0,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "12") (term "0,2,1,1,1,0"))
+   (rule "legacyTranslateJavaAddInt" (formula "7") (term "0"))
+   (rule "legacyTranslateJavaAddInt" (formula "8") (term "1,1,0,0,1,0"))
    (rule "andLeft" (formula "2"))
    (rule "replace_known_right" (formula "5") (term "0") (ifseqformula "12"))
     (builtin "One Step Simplification" (formula "5"))
@@ -792,7 +829,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "commute_or" (formula "2") (term "0,0,0,0,0,0,0,0"))
     (builtin "One Step Simplification" (formula "2"))
    (rule "commute_and_2" (formula "2") (term "0,0,0"))
-   (rule "allLeft" (formula "11") (inst "t=Z(0(#))"))
+   (rule "allLeft" (formula "11") (inst "t=Z(0(#)):int"))
    (rule "add_zero_right" (formula "11") (term "1,1,0,0"))
    (rule "leq_literals" (formula "11") (term "0,0,0,0,0"))
     (builtin "One Step Simplification" (formula "11"))
@@ -806,7 +843,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "qeq_literals" (formula "11") (term "0,0,0,0,0"))
     (builtin "One Step Simplification" (formula "11"))
    (rule "commute_or" (formula "11") (term "0,0"))
-   (rule "allLeft" (formula "11") (inst "t=num_buckets"))
+   (rule "allLeft" (formula "11") (inst "t=num_buckets:int"))
    (rule "inEqSimp_homoInEq1" (formula "11") (term "1,0"))
    (rule "polySimp_pullOutFactor1b" (formula "11") (term "0,1,0"))
    (rule "add_literals" (formula "11") (term "1,1,0,1,0"))
@@ -818,7 +855,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_contradInEq1" (formula "11") (term "0") (ifseqformula "8"))
    (rule "qeq_literals" (formula "11") (term "0,0"))
     (builtin "One Step Simplification" (formula "11"))
-   (rule "allLeft" (formula "12") (inst "t=Z(0(#))"))
+   (rule "allLeft" (formula "12") (inst "t=Z(0(#)):int"))
    (rule "leq_literals" (formula "12") (term "0,0"))
     (builtin "One Step Simplification" (formula "12"))
    (rule "inEqSimp_homoInEq1" (formula "12") (term "0"))
@@ -828,7 +865,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "qeq_literals" (formula "12") (term "1"))
     (builtin "One Step Simplification" (formula "12"))
    (rule "true_left" (formula "12"))
-   (rule "allLeft" (formula "1") (inst "t=Z(0(#))"))
+   (rule "allLeft" (formula "1") (inst "t=Z(0(#)):int"))
    (rule "add_zero_right" (formula "1") (term "0,2,0,1"))
    (rule "leq_literals" (formula "1") (term "0,0,0"))
     (builtin "One Step Simplification" (formula "1"))
@@ -845,7 +882,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_contradInEq1" (formula "1") (term "0") (ifseqformula "9"))
    (rule "qeq_literals" (formula "1") (term "0,0"))
     (builtin "One Step Simplification" (formula "1"))
-   (rule "allLeft" (formula "2") (inst "t=Z(1(#))"))
+   (rule "allLeft" (formula "2") (inst "t=Z(1(#)):int"))
    (rule "add_literals" (formula "2") (term "0,2,0,1"))
    (rule "leq_literals" (formula "2") (term "0,0,0"))
     (builtin "One Step Simplification" (formula "2"))
@@ -861,7 +898,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_contradInEq1" (formula "2") (term "0") (ifseqformula "10"))
    (rule "qeq_literals" (formula "2") (term "0,0"))
     (builtin "One Step Simplification" (formula "2"))
-   (rule "allLeft" (formula "15") (inst "t=Z(1(#))"))
+   (rule "allLeft" (formula "15") (inst "t=Z(1(#)):int"))
    (rule "add_literals" (formula "15") (term "1,1,0,0"))
    (rule "leq_literals" (formula "15") (term "0,0,0,0,0"))
     (builtin "One Step Simplification" (formula "15"))
@@ -874,7 +911,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "qeq_literals" (formula "15") (term "0,0,0,0,0"))
     (builtin "One Step Simplification" (formula "15"))
    (rule "commute_or" (formula "15") (term "0,0"))
-   (rule "allLeft" (formula "14") (inst "t=Z(1(#))"))
+   (rule "allLeft" (formula "14") (inst "t=Z(1(#)):int"))
    (rule "leq_literals" (formula "14") (term "0,0"))
     (builtin "One Step Simplification" (formula "14"))
    (rule "inEqSimp_homoInEq1" (formula "14") (term "0"))
@@ -888,7 +925,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_exactShadow3" (formula "14") (ifseqformula "1"))
    (rule "times_zero_1" (formula "14") (term "0,0"))
    (rule "add_zero_left" (formula "14") (term "0"))
-   (rule "allLeft" (formula "17") (inst "t=Z(2(#))"))
+   (rule "allLeft" (formula "17") (inst "t=Z(2(#)):int"))
    (rule "add_literals" (formula "17") (term "1,1,0,0"))
    (rule "leq_literals" (formula "17") (term "0,0,0,0,0"))
     (builtin "One Step Simplification" (formula "17"))
@@ -902,7 +939,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "qeq_literals" (formula "17") (term "0,0,0,0,0"))
     (builtin "One Step Simplification" (formula "17"))
    (rule "commute_or" (formula "17") (term "0,0"))
-   (rule "allLeft" (formula "15") (inst "t=Z(2(#))"))
+   (rule "allLeft" (formula "15") (inst "t=Z(2(#)):int"))
    (rule "leq_literals" (formula "15") (term "0,0"))
     (builtin "One Step Simplification" (formula "15"))
    (rule "inEqSimp_homoInEq1" (formula "15") (term "0"))
@@ -917,7 +954,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_exactShadow3" (formula "15") (ifseqformula "2"))
    (rule "times_zero_1" (formula "15") (term "0,0"))
    (rule "add_zero_left" (formula "15") (term "0"))
-   (rule "allLeft" (formula "17") (inst "t=num_buckets"))
+   (rule "allLeft" (formula "17") (inst "t=num_buckets:int"))
    (rule "inEqSimp_homoInEq1" (formula "17") (term "1,0"))
    (rule "polySimp_pullOutFactor1b" (formula "17") (term "0,1,0"))
    (rule "add_literals" (formula "17") (term "1,1,0,1,0"))
@@ -933,7 +970,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_exactShadow3" (formula "14") (ifseqformula "17"))
    (rule "times_zero_1" (formula "14") (term "0,0"))
    (rule "add_zero_left" (formula "14") (term "0"))
-   (rule "allLeft" (formula "18") (inst "t=Z(2(#))"))
+   (rule "allLeft" (formula "18") (inst "t=Z(2(#)):int"))
    (rule "leq_literals" (formula "18") (term "0,0"))
     (builtin "One Step Simplification" (formula "18"))
    (rule "inEqSimp_homoInEq1" (formula "18") (term "0"))
@@ -951,7 +988,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_sepNegMonomial1" (formula "18"))
    (rule "polySimp_mulLiterals" (formula "18") (term "0"))
    (rule "polySimp_elimOne" (formula "18") (term "0"))
-   (rule "allLeft" (formula "20") (inst "t=num_buckets"))
+   (rule "allLeft" (formula "20") (inst "t=num_buckets:int"))
    (rule "inEqSimp_homoInEq1" (formula "20") (term "1,0"))
    (rule "polySimp_pullOutFactor1b" (formula "20") (term "0,1,0"))
    (rule "add_literals" (formula "20") (term "1,1,0,1,0"))
@@ -973,13 +1010,13 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "inEqSimp_sepNegMonomial1" (formula "18"))
    (rule "polySimp_mulLiterals" (formula "18") (term "0"))
    (rule "polySimp_elimOne" (formula "18") (term "0"))
-   (rule "allLeft" (formula "3") (inst "t=i_0"))
+   (rule "allLeft" (formula "3") (inst "t=i_0:int"))
    (rule "inEqSimp_commuteGeq" (formula "3") (term "1,0,0"))
    (rule "inEqSimp_contradInEq1" (formula "3") (term "0,0,0") (ifseqformula "6"))
    (rule "qeq_literals" (formula "3") (term "0,0,0,0"))
     (builtin "One Step Simplification" (formula "3"))
-   (rule "allLeft" (formula "5") (inst "t=num_buckets"))
-   (rule "exLeft" (formula "5") (inst "sk=b_0"))
+   (rule "allLeft" (formula "5") (inst "t=num_buckets:int"))
+   (rule "exLeft" (formula "5") (inst "sk=b_0:int"))
    (rule "andLeft" (formula "5"))
    (rule "andLeft" (formula "5"))
    (rule "andLeft" (formula "5"))
@@ -1059,7 +1096,7 @@ class=de.uka.ilkd.key.proof.init.FunctionalOperationContractPO
    (rule "add_zero_right" (formula "8") (term "0,0,1"))
    (rule "leq_literals" (formula "8") (term "0,1"))
     (builtin "One Step Simplification" (formula "8"))
-   (rule "allLeft" (formula "4") (inst "t=b_0"))
+   (rule "allLeft" (formula "4") (inst "t=b_0:int"))
    (rule "inEqSimp_commuteGeq" (formula "4") (term "1,0,0"))
    (rule "inEqSimp_contradInEq0" (formula "4") (term "1,0") (ifseqformula "8"))
    (rule "inEqSimp_homoInEq1" (formula "4") (term "0,1,0"))

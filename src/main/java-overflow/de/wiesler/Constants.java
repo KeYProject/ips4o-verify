@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Constants {
     public static final int BASE_CASE_SIZE = 32;
     public static final int ACTUAL_BASE_CASE_SIZE = 4 * BASE_CASE_SIZE;
@@ -24,7 +25,7 @@ public final class Constants {
       @
       @ ensures_free isLog2Of(n, \result);
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public static int log2(int n) {
         int log = 0;

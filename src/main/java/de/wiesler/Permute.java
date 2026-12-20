@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Permute {
     // Places the block in current_swap into target_bucket
     // Might skip blocks in current_swap if they are occupied and already in the right bucket

@@ -1,12 +1,13 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Storage {
     /*@ public normal_behaviour
       @ requires_free length >= 0;
       @ ensures_free \result.length == length;
       @ ensures_free \fresh(\result);
       @ ensures_free (\forall int i; 0 <= i < length; \result[i] == 0);
-      @ assignable_free \nothing;
+      @ assignable \nothing;
       @*/
     static int[] createArray(int length) {
         return new int[length];
@@ -73,7 +74,7 @@ public final class Storage {
 
     /*@ public normal_behaviour
       @ ensures_free \fresh(this.allArrays);
-      @ assignable_free \nothing;
+      @ assignable \nothing;
       @*/
     public Storage() {
         this.splitters = createArray(Classifier.STORAGE_SIZE);
