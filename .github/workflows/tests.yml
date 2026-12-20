@@ -1,45 +1,54 @@
 name: Proof Replay
 
-on: [ push ]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 permissions:
-    checks: write
+  contents: read
+  checks: write
 
 jobs:
-    compile_and_test:
-        runs-on: ubuntu-latest
-        steps:
-            -   uses: actions/checkout@v3
-            -   name: Set up JDK 21
-                uses: actions/setup-java@v3
-                with:
-                    java-version: 21
-                    distribution: 'corretto'
-            -   name: Build with Gradle
-                uses: gradle/gradle-build-action@v2.4.2
-                with:
-                    arguments: --continue assemble check
+  compile_and_test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'corretto'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build and test with Gradle
+        run: ./gradlew --continue assemble check
 
-    replay-proofs:
-        strategy:
-            fail-fast: false
-            matrix:
-                target: [ check-overflow-methods, check-overflow-constructors, check-methods, check-constructors ]
-                # target: [ check-overflow-methods, check-methods, check-constructors ]
+  replay-proofs:
+    strategy:
+      fail-fast: false
+      matrix:
+        target:
+          - check-overflow-methods
+          - check-overflow-constructors
+          - check-methods
+          - check-constructors
 
-        runs-on: ubuntu-latest
-        env:
-            GH_TOKEN: ${{ github.token }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ github.token }}
 
-        steps:
-            -   uses: actions/checkout@v3
-            -   name: Set up JDK 21
-                uses: actions/setup-java@v3
-                with:
-                    java-version: 21
-                    distribution: 'corretto'
-            -   name: Install SMT-Solvers
-                run: .github/dlsmt.sh
-                shell: bash                    
-            -   name: "Verify with KeY ${{ matrix.target }}"
-                run: make ${{ matrix.target }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'corretto'
+      - name: Install SMT solvers
+        run: bash .github/dlsmt.sh
+      - name: "Verify with KeY 3.1: ${{ matrix.target }}"
+        run: make ${{ matrix.target }}
