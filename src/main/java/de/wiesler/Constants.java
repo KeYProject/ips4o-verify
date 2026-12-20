@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Constants {
     public static final int BASE_CASE_SIZE = 32;
     public static final int ACTUAL_BASE_CASE_SIZE = 4 * BASE_CASE_SIZE;

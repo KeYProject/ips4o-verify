@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Classifier {
     public static final int STORAGE_SIZE = (1 << Constants.LOG_MAX_BUCKETS);
 

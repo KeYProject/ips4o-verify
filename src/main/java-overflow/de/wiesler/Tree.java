@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Tree {
     private /*@ spec_public @*/ final int[] tree;
     private /*@ spec_public @*/ final int log_buckets;
@@ -287,7 +288,7 @@ public final class Tree {
       @ // Needed to bring this method to logic
       @ ensures_free \result == this.classify(value);
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @
       @ accessible this.tree[*], this.sorted_splitters[*];
       @*/
@@ -347,7 +348,7 @@ public final class Tree {
 
         //@ assert \dl_pow(2, 1) <= \dl_pow(2, this.log_buckets) <= \dl_pow(2, Constants.LOG_MAX_BUCKETS);
         //@ assert \dl_pow(2, this.log_buckets) == this.num_buckets;
-        //@ ghost int[] b_bins = new int[indices.length];
+        int[] b_bins = new int[indices.length];
         //@ ghost int d_bin = this.num_buckets;
 
         //@ assert Tree.piOf1(this.log_buckets);
@@ -363,7 +364,7 @@ public final class Tree {
           @ assignable b_bins[*];
           @*/
         for (int o = 0; o < indices.length; ++o) {
-            //@ set b_bins[o] = this.num_buckets - 1;
+            b_bins[o] = this.num_buckets - 1;
         }
 
         /*@ loop_invariant 0 <= l && l <= this.log_buckets;
@@ -430,7 +431,7 @@ public final class Tree {
                     //@ assert d_bin == \dl_pow(2, this.log_buckets - l - 1);
                     //@ assert \dl_inInt(l + 1);
                     //@ assert \dl_inInt(2 * b + (this.tree[b] < value ? 1 : 0));
-                    //@ set b_bins[j] = this.sorted_splitters[b_bin - d_bin] < value ? b_bin : b_bin - d_bin;
+                    b_bins[j] = this.sorted_splitters[b_bin - d_bin] < value ? b_bin : b_bin - d_bin;
                     indices[j] = 2 * b + (this.tree[b] < value ? 1 : 0);
                 }
                 {;;}

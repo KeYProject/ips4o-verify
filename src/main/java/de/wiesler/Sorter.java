@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;

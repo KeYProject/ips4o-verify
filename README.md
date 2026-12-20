@@ -95,23 +95,41 @@ and find the jar file in `./build/libs/ips4o-verify-1.0.jar`.
 
 ### Verification
 
-In order to check / redo the proofs, you can load the interactive interface of KeY using
+This repository uses the headless KeY 3.1.0 command-line interface
+(`key-cli`) together with the KeY CI checker tool.  In order to prove
+the contracts in the default load file, invoke
 ```
 make run
 ```
+The overflow proofs can be run similarly with
+```
+make overflow-run
+```
 
-To check whether all proofs can be replpayed, invoke
+To check whether all proofs can be replayed, invoke
 ```
 make check
 ```
 This may take some time (possible hours).
 
-You find the respective KeY binaries in the directory
-[`tools`](tools). The [`Makefile`](Makefile) gives you hints on how to
-execute the checker.
+You find the respective KeY jars in the directory [`tools`](tools):
+`key-cli-3.1.0-dev.jar` and `key-citool-1.7.0-mini.jar`.  The
+[`Makefile`](Makefile) shows how to invoke the headless checker
+(`io.github.wadoon.keycitool.CheckerKt`) for the normal and overflow
+proofs.  Note that the interactive KeY GUI is not bundled here; use
+`key-cli` (for example, `java -jar tools/key-cli-3.1.0-dev.jar prove
+<load-file>.key`) or an external KeY 3.1.0 installation to inspect
+proofs interactively.
 
 The sources and proofs are located in [`src`](src) and can be loaded using
-the KeY binaries in [`tools`](tools).
+the KeY jars in [`tools`](tools).  The proof files are stored in the
+KeY 3.1 proof format and replay with `key-cli replay`.  Proofs migrated
+from the legacy KeY 2.11 proofs reference compatibility taclet files in
+[`tools`](tools) (`compat_legacy_ignore.key` and
+`compat_legacy_check.key`); keep these files alongside the proofs when
+copying or archiving them.  Legacy KeY 2.11 proof files that no longer
+matched the current sources or proof obligations were removed during
+the migration.
 
 The [`contracts`](contracts) folder contains listing of subsets of all
 contracts used for filtering.  The proof statistics can be found in
@@ -127,8 +145,12 @@ to java such that the contract order file is loaded.
   [`src/main/java-overflow`](src/main/java-overflow). In them most
   artifacts are assumed without proving them (using the `_free`) since
   they have been shown in the original proof obligations.  They have
-  to be loaded using the second KeY binary
-  [`key-2.11.0-o-exe.jar`](tools/key-2.11.0-o-exe.jar).
+  to be loaded using the overflow load files under
+  [`src/main/key-overflow`](src/main/key-overflow) and the
+  `check-overflow-*` / `overflow-run` targets.  Both normal and overflow
+  checks use the same KeY 3.1.0 CLI jar
+  [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar); no separate
+  overflow binary is required.
   
 * The functional proofs of the methods `Tree::classify`,
   `Tree::classify_all` as well as `Tree::build` were mostly done

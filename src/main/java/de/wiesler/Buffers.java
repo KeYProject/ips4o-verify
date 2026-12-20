@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Buffers {
     public static final int BUFFER_SIZE = 1024 / 4;
     public static final int MAX_INT = 0x7FFFFFFF;

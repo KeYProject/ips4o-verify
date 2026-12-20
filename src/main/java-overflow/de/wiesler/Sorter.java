@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Sorter {
     /*@ public normal_behaviour
       @ requires_free 0 <= begin <= end <= values.length;
@@ -19,15 +20,15 @@ public final class Sorter {
       @ // Calls sort directly => +0
       @ measured_by end - begin, 0;
       @
-      @ assignable_free storage.allArrays;
-      @ assignable_free values[begin..end - 1];
+      @ assignable storage.allArrays;
+      @ assignable values[begin..end - 1];
       @*/
     private static SampleParameters sample(int[] values, int begin, int end, Storage storage) {
         SampleParameters parameters = new SampleParameters(end - begin);
         /*@ normal_behaviour
           @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)));
           @ measured_by end - begin, 0;
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @*/
         {;;}
 
@@ -35,7 +36,7 @@ public final class Sorter {
         /*@ normal_behaviour
           @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)));
           @ measured_by end - begin, 0;
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @*/
         {;;}
         //@ ghost \seq before_sort = \dl_seq_def_workaround(begin, end, values);
@@ -43,7 +44,7 @@ public final class Sorter {
         /*@ normal_behaviour
           @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), before_sort);
           @ measured_by end - begin, 0;
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @*/
         {;;}
 
@@ -259,9 +260,9 @@ public final class Sorter {
       @ // Calls sample which has +0 => +1
       @ measured_by end - begin, 1;
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free storage.allArrays;
-      @ assignable_free bucket_starts[*];
+      @ assignable values[begin..end - 1];
+      @ assignable storage.allArrays;
+      @ assignable bucket_starts[*];
       @*/
     private static /*@ nullable */ PartitionResult partition(
             int[] values,
@@ -284,7 +285,7 @@ public final class Sorter {
           @   storage.overflow[*]
           @ );
           @
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @
           @ measured_by end - begin, 1;
           @*/
@@ -306,13 +307,13 @@ public final class Sorter {
         //@ ghost \seq before_from_sorted_samples = \dl_seq_def_workaround(begin, end, values);
         /*@ normal_behaviour
           @ ensures_free before_from_sorted_samples == before_copy_unique;
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
         /*@ normal_behaviour
           @ ensures_free \dl_seqPerm(before_from_sorted_samples, oldValues);
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
@@ -332,14 +333,14 @@ public final class Sorter {
           @ ensures_free valuesBeforePartition == before_from_sorted_samples;
           @ ensures_free \invariant_free_for(classifier);
           @ ensures \invariant_for(classifier);
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
         /*@ normal_behaviour
           @ ensures_free \dl_seqPerm(valuesBeforePartition, oldValues);
           @ ensures_free (\exists int i; begin <= i < end; (\exists int j; begin <= j < end; classifier.classOf(values[i]) != classifier.classOf(values[j])));
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
@@ -352,7 +353,7 @@ public final class Sorter {
           @     (\exists int j; 0 <= j < valuesAfterPartition.length;
           @         classifier.classOf((int) valuesAfterPartition[i]) != classifier.classOf((int) valuesAfterPartition[j]))
           @ );
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
@@ -361,7 +362,7 @@ public final class Sorter {
           @ ensures_free (\exists int i; begin <= i < end; (\exists int j; begin <= j < end; classifier.classOf(values[i]) != classifier.classOf(values[j])));
           @ ensures_free nonEmptyBucketsLemma(classifier, values, begin, end, bucket_starts);
           @ ensures_free equalityBucketsLemma(classifier, values, begin, end, bucket_starts);
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
@@ -369,7 +370,7 @@ public final class Sorter {
         /*@ normal_behaviour
           @ ensures_free notAllValuesInOneBucketLemma(bucket_starts, classifier.num_buckets, end - begin);
           @ ensures_free allBucketsPartitionedLemma(classifier, values, begin, end, bucket_starts);
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
@@ -414,8 +415,8 @@ public final class Sorter {
       @ ensures_free \invariant_free_for(storage);
       @ ensures \invariant_for(storage);
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free storage.allArrays;
+      @ assignable values[begin..end - 1];
+      @ assignable storage.allArrays;
       @
       @ measured_by end - begin, 1;
       @*/
@@ -425,7 +426,7 @@ public final class Sorter {
 
         /*@ normal_behaviour
           @ ensures_free Functions.bucketStartsOrdering(bucket_starts, num_buckets, bucket);
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
@@ -434,14 +435,14 @@ public final class Sorter {
           @     (\forall int b; 0 <= b < num_buckets && b != bucket;
           @         (b < bucket ==> 0 <= bucket_starts[b] <= bucket_starts[b + 1] <= bucket_starts[bucket]) &&
           @         (b > bucket ==> bucket_starts[bucket + 1] <= bucket_starts[b] <= bucket_starts[b + 1] <= bucket_starts[num_buckets]));
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
         /*@ normal_behaviour
           @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(begin + bucket_starts[bucket], inner_end, values), \old(\dl_seq_def_workaround(begin + bucket_starts[bucket], begin + bucket_starts[bucket + 1], values)));
           @ ensures_free Functions.isSortedSlice(values, begin + bucket_starts[bucket], inner_end);
-          @ assignable_free values[inner_begin..inner_end - 1], storage.allArrays;
+          @ assignable values[inner_begin..inner_end - 1], storage.allArrays;
           @ measured_by end - begin, 1;
           @*/
         {
@@ -454,14 +455,14 @@ public final class Sorter {
         /*@ normal_behaviour
           @ ensures_free \dl_seq_def_workaround(begin, inner_begin, values) == \old(\dl_seq_def_workaround(begin, begin + bucket_starts[bucket], values));
           @ ensures_free \dl_seq_def_workaround(inner_end, end, values) == \old(\dl_seq_def_workaround(begin + bucket_starts[bucket + 1], end, values));
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
         /*@ normal_behaviour
           @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(begin, inner_begin, values), \old(\dl_seq_def_workaround(begin, begin + bucket_starts[bucket], values)));
           @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(inner_end, end, values), \old(\dl_seq_def_workaround(begin + bucket_starts[bucket + 1], end, values)));
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
@@ -483,8 +484,8 @@ public final class Sorter {
       @ // partition has +1, sample_sort_recurse +0 => +2
       @ measured_by end - begin, 2;
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free storage.allArrays;
+      @ assignable values[begin..end - 1];
+      @ assignable storage.allArrays;
       @*/
     private static void sample_sort(int[] values, int begin, int end, Storage storage) {
         int[] bucket_starts = Storage.createArray(Constants.MAX_BUCKETS + 1);
@@ -494,7 +495,7 @@ public final class Sorter {
           @ ensures_free \disjoint(\all_fields(values), \all_fields(bucket_starts), storage.allArrays);
           @ ensures_free \disjoint(storage.*, storage.allArrays);
           @
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @
           @ measured_by end - begin, 2;
           @*/
@@ -518,8 +519,8 @@ public final class Sorter {
           @ ensures_free Sorter.allBucketsInRangeSorted(values, begin, end, bucket_starts, num_buckets, 0, num_buckets);
           @ ensures_free Sorter.allBucketsPartitioned(values, begin, end, bucket_starts, num_buckets);
           @
-          @ assignable_free values[begin..end - 1];
-          @ assignable_free storage.allArrays;
+          @ assignable values[begin..end - 1];
+          @ assignable storage.allArrays;
           @
           @ measured_by end - begin, 2;
           @*/
@@ -540,8 +541,8 @@ public final class Sorter {
               @
               @ decreases num_buckets - bucket;
               @
-              @ assignable_free values[begin..end - 1];
-              @ assignable_free storage.allArrays;
+              @ assignable values[begin..end - 1];
+              @ assignable storage.allArrays;
               @*/
             for (int bucket = 0; bucket < num_buckets; bucket += 1 + Constants.toInt(equal_buckets)) {
                 sample_sort_recurse_on(values, begin, end, storage, bucket_starts, num_buckets, equal_buckets, bucket);
@@ -555,7 +556,7 @@ public final class Sorter {
         /*@ normal_behaviour
           @ ensures_free sortednessFromPartitionSorted(values, begin, end, bucket_starts, num_buckets);
           @
-          @ assignable_free \strictly_nothing;
+          @ assignable \strictly_nothing;
           @
           @ measured_by end - begin, 2;
           @*/
@@ -572,7 +573,7 @@ public final class Sorter {
       @ );
       @ ensures_free Functions.isSortedSlice(values, begin, end);
       @
-      @ assignable_free values[begin..end - 1];
+      @ assignable values[begin..end - 1];
       @*/
     public static void fallback_sort(int[] values, int begin, int end) {
         // insertion_sort(values, begin, end);
@@ -598,7 +599,7 @@ public final class Sorter {
       @ ensures_free \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)));
       @ ensures_free Functions.isSortedSlice(values, begin, end);
       @
-      @ assignable_free values[begin..end - 1];
+      @ assignable values[begin..end - 1];
       @*/
     private static void base_case_sort(int[] values, int begin, int end) {
         fallback_sort(values, begin, end);
@@ -619,8 +620,8 @@ public final class Sorter {
       @ // sample_sort has +2 => +3
       @ measured_by end - begin, 3;
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free storage.allArrays;
+      @ assignable values[begin..end - 1];
+      @ assignable storage.allArrays;
       @*/
     public static void sort(int[] values, int begin, int end, Storage storage) {
         if (end - begin <= Constants.ACTUAL_BASE_CASE_SIZE) {
@@ -636,7 +637,7 @@ public final class Sorter {
       @ ensures_free \dl_seqPerm(\dl_array2seq(values), \old(\dl_array2seq(values)));
       @ ensures_free Functions.isSortedSlice(values, 0, values.length);
       @
-      @ assignable_free values[*];
+      @ assignable values[*];
       @*/
     public static void sort(int[] values) {
         Storage storage = new Storage();

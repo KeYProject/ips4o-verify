@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Classifier {
     public static final int STORAGE_SIZE = (1 << Constants.LOG_MAX_BUCKETS);
 
@@ -140,7 +141,7 @@ public final class Classifier {
       @ ensures_free this.tree.tree == tree && this.sorted_splitters == sorted_splitters;
       @ ensures_free this.tree.log_buckets == log_buckets && this.equal_buckets == equal_buckets && this.num_buckets == (equal_buckets ? 2 * (1 << log_buckets) : (1 << log_buckets));
       @
-      @ assignable_free tree[*];
+      @ assignable tree[*];
       @*/
     public Classifier(int[] sorted_splitters, int[] tree, int log_buckets, boolean equal_buckets) {
         int num_buckets = 1 << log_buckets;
@@ -155,7 +156,7 @@ public final class Classifier {
         this.sorted_splitters = sorted_splitters;
         /*@ normal_behaviour
           @ ensures_free this.num_buckets == (equal_buckets ? 2 * num_buckets : num_buckets);
-          @ assignable_free this.num_buckets;
+          @ assignable this.num_buckets;
           @*/
         {
             this.num_buckets = equal_buckets ? 2 * num_buckets : num_buckets;
@@ -194,7 +195,7 @@ public final class Classifier {
       @ ensures_free splitters[0] == \old(splitters[0]) && splitters[1] == \old(splitters[1]);
       @ ensures_free \result.classOf(splitters[0]) != \result.classOf(splitters[1]);
       @
-      @ assignable_free splitters[*], tree[*];
+      @ assignable splitters[*], tree[*];
       @*/
     public static Classifier from_sorted_samples(
             int[] splitters,
@@ -225,7 +226,7 @@ public final class Classifier {
           @ loop_invariant_free Functions.isSortedSlice(splitters, 0, i);
           @
           @ decreases actual_num_buckets - i;
-          @ assignable_free splitters[num_splitters..actual_num_buckets - 1];
+          @ assignable splitters[num_splitters..actual_num_buckets - 1];
           @*/
         for (int i = num_splitters; i < actual_num_buckets; ++i) {
             splitters[i] = splitters[num_splitters - 1];
@@ -238,7 +239,7 @@ public final class Classifier {
 
     /*@ public normal_behaviour
       @ ensures_free \result == this.num_buckets;
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public int num_buckets() {
         return this.num_buckets;
@@ -246,7 +247,7 @@ public final class Classifier {
 
     /*@ public normal_behaviour
       @ ensures_free \result == this.equal_buckets;
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @*/
     public boolean equal_buckets() {
         return this.equal_buckets;
@@ -288,7 +289,7 @@ public final class Classifier {
       @ // Needed to bring this method to logic
       @ ensures_free \result == this.classify(value);
       @
-      @ assignable_free \strictly_nothing;
+      @ assignable \strictly_nothing;
       @
       @ accessible this.sorted_splitters[*], this.tree.tree[*];
       @*/
@@ -318,7 +319,7 @@ public final class Classifier {
       @
       @ ensures_free (\forall int i; 0 <= i && i < indices.length; this.classOf(values[begin + i]) == indices[i]);
       @
-      @ assignable_free indices[*];
+      @ assignable indices[*];
       @*/
     public void classify_all(int[] values, int begin, int end, int[] indices) {
         this.tree.classify_all(values, begin, end, indices);
@@ -329,7 +330,7 @@ public final class Classifier {
               @ loop_invariant_free \invariant_for(this) && \invariant_for(this.tree);
               @
               @ decreases indices.length - i;
-              @ assignable_free indices[*];
+              @ assignable indices[*];
               @*/
             for (int i = 0; i < indices.length; ++i) {
                 final int value = values[begin + i];
@@ -348,7 +349,7 @@ public final class Classifier {
               @ loop_invariant_free \invariant_for(this) && \invariant_for(this.tree);
               @
               @ decreases indices.length - i;
-              @ assignable_free indices[*];
+              @ assignable indices[*];
               @*/
             for (int i = 0; i < indices.length; ++i) {
                 //@ assume \dl_inInt(values[begin + i]);
@@ -454,9 +455,9 @@ public final class Classifier {
       @
       @ // Bucket starts
       @
-      @ assignable_free values[write..i - 1];
-      @ assignable_free bucket_starts[0..this.num_buckets - 1];
-      @ assignable_free buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
+      @ assignable values[write..i - 1];
+      @ assignable bucket_starts[0..this.num_buckets - 1];
+      @ assignable buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
       @*/
     private int finish_batch(int[] indices, int[] values, int begin, int write, int i, int end, int[] bucket_starts, Buffers buffers) {
         //@ ghost int old_write = write;
@@ -476,9 +477,9 @@ public final class Classifier {
           @
           @ decreases indices.length - j;
           @
-          @ assignable_free buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
-          @ assignable_free values[old_write..i - 1];
-          @ assignable_free bucket_starts[0..this.num_buckets - 1];
+          @ assignable buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
+          @ assignable values[old_write..i - 1];
+          @ assignable bucket_starts[0..this.num_buckets - 1];
           @*/
         for (int j = 0; j < indices.length; ++j) {
             //@ ghost \dl_Heap heapAtLoopBodyBegin = \dl_heap();
@@ -512,9 +513,9 @@ public final class Classifier {
               @ ensures_free \invariant_free_for(buffers) && \invariant_free_for(this);
               @ ensures \invariant_for(buffers) && \invariant_for(this);
               @
-              @ assignable_free buffers.indices[bucket];
-              @ assignable_free values[old_write..i - 1];
-              @ assignable_free bucket_starts[bucket];
+              @ assignable buffers.indices[bucket];
+              @ assignable values[old_write..i - 1];
+              @ assignable bucket_starts[bucket];
               @*/
             {
                 if (buffers.len(bucket) == Buffers.BUFFER_SIZE) {
@@ -587,9 +588,9 @@ public final class Classifier {
       @          Classifier.countElement(values, begin, \result, end - (end - begin) % BATCH_SIZE, end, buffers, element)
       @ );
       @
-      @ assignable_free values[begin..end - (end - begin) % BATCH_SIZE - 1];
-      @ assignable_free bucket_starts[0..this.num_buckets - 1];
-      @ assignable_free buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
+      @ assignable values[begin..end - (end - begin) % BATCH_SIZE - 1];
+      @ assignable bucket_starts[0..this.num_buckets - 1];
+      @ assignable buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
       @*/
     public int classify_locally_batched(int[] values, int begin, int end, int[] bucket_starts, Buffers buffers) {
         int write = begin;
@@ -625,10 +626,10 @@ public final class Classifier {
               @
               @ decreases end - i;
               @
-              @ assignable_free buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
-              @ assignable_free values[begin..end - (end - begin) % BATCH_SIZE - 1];
-              @ assignable_free bucket_starts[0..this.num_buckets - 1];
-              @ assignable_free indices[*];
+              @ assignable buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
+              @ assignable values[begin..end - (end - begin) % BATCH_SIZE - 1];
+              @ assignable bucket_starts[0..this.num_buckets - 1];
+              @ assignable indices[*];
               @*/
             while (i <= cutoff) {
                 this.classify_all(values, i, i + BATCH_SIZE, indices);
@@ -660,7 +661,7 @@ public final class Classifier {
       @         \old(this.countClassOfSliceEq(values, begin, write, b)) + \old(buffers.bufferLen(b))
       @ );
       @
-      @ assignable_free bucket_starts[0..this.num_buckets];
+      @ assignable bucket_starts[0..this.num_buckets];
       @*/
     public void calculate_bucket_starts(int[] values, int begin, int write, int end, int[] bucket_starts, Buffers buffers) {
         // bucket_starts contains the bucket counts without buffer contents
@@ -681,7 +682,7 @@ public final class Classifier {
           @
           @ decreases this.num_buckets - j;
           @
-          @ assignable_free bucket_starts[0..this.num_buckets];
+          @ assignable bucket_starts[0..this.num_buckets];
           @*/
         for (int j = 0; j < this.num_buckets; ++j) {
             //@ assume \invariant_for(buffers);
@@ -735,9 +736,9 @@ public final class Classifier {
       @ // All values are either in a buffer or in values[..\result]
       @ // Bucket starts
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free bucket_starts[0..this.num_buckets];
-      @ assignable_free buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
+      @ assignable values[begin..end - 1];
+      @ assignable bucket_starts[0..this.num_buckets];
+      @ assignable buffers.indices[0..this.num_buckets - 1], buffers.buffer[0..Buffers.BUFFER_SIZE * this.num_buckets - 1];
       @*/
     public int classify_locally(int[] values, int begin, int end, int[] bucket_starts, Buffers buffers) {
         /*@ assume (\forall int element; true;

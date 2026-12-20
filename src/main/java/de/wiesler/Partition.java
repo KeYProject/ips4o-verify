@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Partition {
     /*@ public model_behaviour
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets);

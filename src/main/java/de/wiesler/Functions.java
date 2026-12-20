@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Functions {
     /*@ public model_behaviour
       @ accessible values[begin..end - 1];

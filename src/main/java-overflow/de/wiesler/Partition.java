@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Partition {
     /*@ public model_behaviour
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets);
@@ -55,14 +56,14 @@ public final class Partition {
       @ ensures_free \invariant_free_for(storage) && \invariant_free_for(classifier);
       @ ensures \invariant_for(storage) && \invariant_for(classifier);
       @
-      @ assignable_free values[begin..end - 1];
-      @ assignable_free bucket_starts[*];
-      @ assignable_free storage.bucket_pointers[*];
-      @ assignable_free storage.buffers_buffer[*];
-      @ assignable_free storage.buffers_indices[*];
-      @ assignable_free storage.swap_1[*];
-      @ assignable_free storage.swap_2[*];
-      @ assignable_free storage.overflow[*];
+      @ assignable values[begin..end - 1];
+      @ assignable bucket_starts[*];
+      @ assignable storage.bucket_pointers[*];
+      @ assignable storage.buffers_buffer[*];
+      @ assignable storage.buffers_indices[*];
+      @ assignable storage.swap_1[*];
+      @ assignable storage.swap_2[*];
+      @ assignable storage.overflow[*];
       @*/
     public static void partition(
         int[] values,
