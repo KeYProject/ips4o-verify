@@ -138,6 +138,30 @@ contracts used for filtering.  The proof statistics can be found in
 Make sure to pass `-Dkey.contractOrder="<path to contract-order.txt>"`
 to java such that the contract order file is loaded.
 
+### Current proof status
+
+`key-citool` reports both contracts excluded via `--forbid-contract` and
+contracts without a matching proof file (skipped under `--no-auto-mode`)
+as `ignored`.  The current status is:
+
+| Target | Closed | Ignored | Failure | Error |
+|---|---:|---:|---:|---:|
+| `check-methods` | 141 | 70 | 0 | 0 |
+| `check-overflow-methods` | 26 | 25 | 0 | 0 |
+| `check-constructors` | 6 | 4 | 0 | 0 |
+| `check-overflow-constructors` | 7 | 3 | 0 | 0 |
+
+For `check-methods`, the 70 ignored obligations consist of 34 explicitly
+excluded contracts (22 inline block contracts, 10 constructors checked
+by the constructor targets, and 2 `no_state` model contracts) and 36
+obligations skipped because no proof file exists under `src/main/key`.
+Of those 36, 12 have overflow proofs only and 24 currently have no proof
+file anywhere in the repository.  In addition, 3 constructor obligations
+(`BucketPointers::BucketPointers`, `Tree::Tree`, and `Tree::build`) have
+no proof file, and 4 overflow obligations have only normal proofs
+(`BucketPointers::decrement_read`, `Classifier::classify`,
+`Cleanup::cleanup`, and `Sorter::fallback_sort`).
+
 ## Caveats
 
 * The overflow proofs have been conducted after the other proofs. The
