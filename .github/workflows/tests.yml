@@ -9,6 +9,10 @@ permissions:
   contents: read
   checks: write
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+
 jobs:
   compile_and_test:
     runs-on: ubuntu-latest
@@ -23,7 +27,25 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
       - name: Build and test with Gradle
-        run: ./gradlew --continue assemble check
+        shell: bash
+        run: |
+          set +e
+          for attempt in 1 2 3 4; do
+            log="gradle-attempt-${attempt}.log"
+            ./gradlew --continue assemble check 2>&1 | tee "$log"
+            status=${PIPESTATUS[0]}
+            if [ "$status" -eq 0 ]; then
+              exit 0
+            fi
+            if ! grep -Eqi 'status code 429|Too Many Requests|Could not (GET|HEAD|resolve)|Connection reset|Read timed out|remote end closed|SSLHandshakeException' "$log"; then
+              exit "$status"
+            fi
+            if [ "$attempt" -eq 4 ]; then
+              exit "$status"
+            fi
+            echo "Transient dependency resolution failure (attempt ${attempt}); retrying..." >&2
+            sleep $((attempt * 20))
+          done
 
   replay-proofs:
     strategy:
@@ -34,6 +56,8 @@ jobs:
           - check-overflow-constructors
           - check-methods
           - check-constructors
+          - check-double-methods
+          - check-double-constructors
 
     runs-on: ubuntu-latest
     timeout-minutes: 360

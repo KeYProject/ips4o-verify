@@ -1,0 +1,225 @@
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::$init([I,int,int,[I)].JML normal_behavior block contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::BucketPointers([I,int,int,[I)].JML normal_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::alignedBoundariesKeepEnoughSpace(int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::bucketSize(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::bucketStart(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::countElement([D,int,int,[D,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::decrement_read(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::disjointBucketsAreaLemma([D,int,int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::disjointBucketsLemma(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadCountClassEq(de.wiesler.doubles.Classifier,[D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadCountClassEqSplitBucket(de.wiesler.doubles.Classifier,[D,int,int,int,int,boolean)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadCountElement([D,int,int,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadCountElementSplitBucket([D,int,int,int,int,boolean)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadOfBucketBlockClassified(de.wiesler.doubles.Classifier,[D,int,int,int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadOfBucketBlockClassified(de.wiesler.doubles.Classifier,[D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadOfBucketCountClassEq(de.wiesler.doubles.Classifier,[D,int,int,int,int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadOfBucketCountClassEq(de.wiesler.doubles.Classifier,[D,int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadOfBucketCountElement([D,int,int,int,double)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::elementsToReadOfBucketCountElement([D,int,int,int,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::hasRemainingRead(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::increment_write(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::initialReadAreasBlockClassified(de.wiesler.doubles.Classifier,[D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::initialReadAreasCount([D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::initialReadAreasCountBucketElements(de.wiesler.doubles.Classifier,[D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::initialReadAreasCountBucketElementsLemma(de.wiesler.doubles.Classifier,[D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::initialReadAreasCountLemma([D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::isAtInitialBucketState(int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::isAtInitialBucketState(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::isAtInitialState()].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::isValidBucketPointer(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::lastReadOf(int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::lastReadOf(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::nextWriteOf(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::overflowBucketCharacteristic(int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::overflowBucketUniqueLemma(int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::readIsMaximal(int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::remainingWriteCountOfBucket(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::toReadCountOfBucket(int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::toReadCountOfBucket(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::write(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenCountOfBucket(int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenCountOfBucket(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenElementsCountElement([D,int,int,[D,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenElementsCountElementSplitBucket([D,int,int,[D,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenElementsOfBucketClassified(de.wiesler.doubles.Classifier,[D,int,int,[D,int)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenElementsOfBucketClassified(de.wiesler.doubles.Classifier,[D,int,int,[D,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenElementsOfBucketCountElement([D,int,int,[D,int,double)].JML accessible clause.0
+de.wiesler.doubles.BucketPointers[de.wiesler.doubles.BucketPointers::writtenElementsOfBucketCountElement([D,int,int,[D,int,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.BucketPointers[java.lang.Object::$inv()].JML accessible clause.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::Buffers([D,[I,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::align_to_next_block(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::blockAligned(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::bufferElement(int,int)].JML accessible clause.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::bufferElement(int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::bufferLen(int)].JML accessible clause.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::bufferLen(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::bufferSizeForBucketLen(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::count()].JML accessible clause.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::count()].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::countElement(double)].JML accessible clause.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::countElement(double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::countElementInBucket(int,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::distribute(int,[D,int,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::flush(int,[D,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::isBlockAligned(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::isBlockAlignedAdd(int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::isBlockAlignedSub(int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::isClassifiedWith(de.wiesler.doubles.Classifier)].JML accessible clause.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::isClassifiedWith(de.wiesler.doubles.Classifier)].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::isEmpty()].JML model_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::len(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::push(int,double)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Buffers[java.lang.Object::$inv()].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::$init([D,[D,int,boolean)].JML normal_behavior block contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::Classifier([D,[D,int,boolean)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::allElementsCounted([D,int,int,[I)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::allElementsCounted([D,int,int,[I)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::calculate_bucket_starts([D,int,int,int,[I,de.wiesler.doubles.Buffers)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classOf(double)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classOf(double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classOfClassifiedBlockFromFirst([D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classOfFirstSplitters()].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classOfTrans()].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classify(double)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classify(double)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classify_all([D,int,int,[I)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classify_locally([D,int,int,[I,de.wiesler.doubles.Buffers)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::classify_locally_batched([D,int,int,[I,de.wiesler.doubles.Buffers)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::countClassOfSliceEq([D,int,int,int)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::countClassOfSliceEq([D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::countClassOfSliceEqLemma([D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::countElement([D,int,int,int,int,de.wiesler.doubles.Buffers,double)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::countElement([D,int,int,int,int,de.wiesler.doubles.Buffers,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::equal_buckets()].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::finish_batch([I,[D,int,int,int,int,[I,de.wiesler.doubles.Buffers)].JML normal_behavior block contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::finish_batch([I,[D,int,int,int,int,[I,de.wiesler.doubles.Buffers)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::from_sorted_samples([D,[D,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassOfSlice([D,int,int,int)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassOfSlice([D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassOfSliceCopy([D,int,[D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassOfSliceSplit([D,int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedAs(double,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedBlock([D,int,int)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedBlock([D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedBlocksRange([D,int,int)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedBlocksRange([D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedBlocksRangeSplit([D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedUntil([D,int,int,int,[I,de.wiesler.doubles.Buffers)].JML accessible clause.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isClassifiedUntil([D,int,int,int,[I,de.wiesler.doubles.Buffers)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::isValidBufferLen(int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Classifier[de.wiesler.doubles.Classifier::num_buckets()].JML normal_behavior operation contract.0
+de.wiesler.doubles.Classifier[java.lang.Object::$inv()].JML accessible clause.0
+de.wiesler.doubles.Cleanup[de.wiesler.doubles.Cleanup::cleanedUpSlice([D,int,int,int,int,de.wiesler.doubles.Classifier,int)].JML accessible clause.0
+de.wiesler.doubles.Cleanup[de.wiesler.doubles.Cleanup::cleanedUpSlice([D,int,int,int,int,de.wiesler.doubles.Classifier,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Cleanup[de.wiesler.doubles.Cleanup::cleanup([D,int,int,de.wiesler.doubles.Buffers,[I,de.wiesler.doubles.BucketPointers,de.wiesler.doubles.Classifier,[D)].JML normal_behavior block contract.0
+de.wiesler.doubles.Cleanup[de.wiesler.doubles.Cleanup::cleanup([D,int,int,de.wiesler.doubles.Buffers,[I,de.wiesler.doubles.BucketPointers,de.wiesler.doubles.Classifier,[D)].JML normal_behavior block contract.1
+de.wiesler.doubles.Cleanup[de.wiesler.doubles.Cleanup::cleanup([D,int,int,de.wiesler.doubles.Buffers,[I,de.wiesler.doubles.BucketPointers,de.wiesler.doubles.Classifier,[D)].JML normal_behavior block contract.2
+de.wiesler.doubles.Cleanup[de.wiesler.doubles.Cleanup::cleanup([D,int,int,de.wiesler.doubles.Buffers,[I,de.wiesler.doubles.BucketPointers,de.wiesler.doubles.Classifier,[D)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Constants[de.wiesler.doubles.Constants::isLog2Of(int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Constants[de.wiesler.doubles.Constants::log2(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::bucketStartsOrdering([I,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::copy_nonoverlapping([D,int,[D,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::copy_unique([D,int,int,int,int,[D)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::countElement([D,int,int,double)].JML accessible clause.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::countElement([D,int,int,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::countElementSplit([D,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::fill([D,int,int,double)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::fillInt([I,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedIntSlice([I,int,int)].JML accessible clause.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedIntSlice([I,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedIntSliceTransitive([I,int,int)].JML accessible clause.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedIntSliceTransitive([I,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedSeqTransitive(\seq)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedSeqTransitiveFromSlice([I,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedSlice([D,int,int)].JML accessible clause.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedSlice([D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedSliceTransitive([D,int,int)].JML accessible clause.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isSortedSliceTransitive([D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::isValidBucketStarts([I,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::max(int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::min(int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Functions[de.wiesler.doubles.Functions::select_n([D,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Increment[de.wiesler.doubles.Increment::Increment(boolean,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::less(double,double)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::same(double,double)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalLess(double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalLessAsymmetric(double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalLessIrreflexive(double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalLessTotal(double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalLessTransitive(double,double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalSame(double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalSameCongruentLeft(double,double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalSameCongruentRight(double,double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalSameReflexive(double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalSameSymmetric(double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.Ordering[de.wiesler.doubles.Ordering::totalSameTransitive(double,double,double)].JML model_behavior operation contract.0
+de.wiesler.doubles.PartitionResult[de.wiesler.doubles.PartitionResult::PartitionResult(int,boolean)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Partition[de.wiesler.doubles.Partition::allBucketsClassified([D,int,int,de.wiesler.doubles.Classifier,[I)].JML model_behavior operation contract.0
+de.wiesler.doubles.Partition[de.wiesler.doubles.Partition::bucketCountsToTotalCount([D,int,int,[I,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Partition[de.wiesler.doubles.Partition::partition([D,int,int,[I,de.wiesler.doubles.Classifier,de.wiesler.doubles.Storage)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Permute[de.wiesler.doubles.Permute::countBucketElementsEverywhere([D,int,int,int,de.wiesler.doubles.BucketPointers,de.wiesler.doubles.Classifier)].JML model_behavior operation contract.0
+de.wiesler.doubles.Permute[de.wiesler.doubles.Permute::permute([D,int,int,de.wiesler.doubles.Classifier,de.wiesler.doubles.BucketPointers,[D,[D,[D)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Permute[de.wiesler.doubles.Permute::place_block(int,[D,int,int,de.wiesler.doubles.Classifier,de.wiesler.doubles.BucketPointers,[D,[D,[D)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Permute[de.wiesler.doubles.Permute::swap_block(int,[D,int,int,de.wiesler.doubles.Classifier,de.wiesler.doubles.BucketPointers,[D,[D,[D)].JML normal_behavior block contract.0
+de.wiesler.doubles.Permute[de.wiesler.doubles.Permute::swap_block(int,[D,int,int,de.wiesler.doubles.Classifier,de.wiesler.doubles.BucketPointers,[D,[D,[D)].JML normal_behavior operation contract.0
+de.wiesler.doubles.SampleParameters[de.wiesler.doubles.SampleParameters::SampleParameters(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.SampleParameters[de.wiesler.doubles.SampleParameters::isValidForLen(int)].JML accessible clause.0
+de.wiesler.doubles.SampleParameters[de.wiesler.doubles.SampleParameters::isValidForLen(int)].JML model_behavior operation contract.0
+de.wiesler.doubles.SampleParameters[de.wiesler.doubles.SampleParameters::log_buckets(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.SampleParameters[de.wiesler.doubles.SampleParameters::oversampling_factor(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::allBucketsInRangeSorted([D,int,int,[I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::allBucketsPartitioned([D,int,int,[I,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::allBucketsPartitionedLemma(de.wiesler.doubles.Classifier,[D,int,int,[I)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::base_case_sort([D,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::bucketIndexFromOffset([I,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::equalityBucketsInRange([D,int,int,[I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::equalityBucketsLemma(de.wiesler.doubles.Classifier,[D,int,int,[I)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::fallback_sort([D,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::insertion_sort([D,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::isBucketPartitioned([D,int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::isEqualityBucket([D,int,int)].JML accessible clause.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::isEqualityBucket([D,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::nonEmptyBucketsLemma(de.wiesler.doubles.Classifier,[D,int,int,[I)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::notAllValuesInOneBucket([I,int,int)].JML accessible clause.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::notAllValuesInOneBucket([I,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::notAllValuesInOneBucketLemma([I,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::partition([D,int,int,[I,de.wiesler.doubles.Storage)].JML normal_behavior block contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::partition([D,int,int,[I,de.wiesler.doubles.Storage)].JML normal_behavior block contract.1
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::partition([D,int,int,[I,de.wiesler.doubles.Storage)].JML normal_behavior block contract.2
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::partition([D,int,int,[I,de.wiesler.doubles.Storage)].JML normal_behavior block contract.3
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::partition([D,int,int,[I,de.wiesler.doubles.Storage)].JML normal_behavior block contract.4
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::partition([D,int,int,[I,de.wiesler.doubles.Storage)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior block contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior block contract.1
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior block contract.2
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior block contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior block contract.1
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior block contract.2
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort_recurse_on([D,int,int,de.wiesler.doubles.Storage,[I,int,boolean,int)].JML normal_behavior block contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort_recurse_on([D,int,int,de.wiesler.doubles.Storage,[I,int,boolean,int)].JML normal_behavior block contract.1
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort_recurse_on([D,int,int,de.wiesler.doubles.Storage,[I,int,boolean,int)].JML normal_behavior block contract.2
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort_recurse_on([D,int,int,de.wiesler.doubles.Storage,[I,int,boolean,int)].JML normal_behavior block contract.3
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sample_sort_recurse_on([D,int,int,de.wiesler.doubles.Storage,[I,int,boolean,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::smallBucketIsSorted([D,int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::smallBucketsInRangeSorted([D,int,int,[I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sort([D)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sort([D,int,int,de.wiesler.doubles.Storage)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Sorter[de.wiesler.doubles.Sorter::sortednessFromPartitionSorted([D,int,int,[I,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Storage[de.wiesler.doubles.Storage::Storage()].JML normal_behavior operation contract.0
+de.wiesler.doubles.Storage[de.wiesler.doubles.Storage::createArray(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Storage[de.wiesler.doubles.Storage::createDoubleArray(int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Storage[java.lang.Object::$inv()].JML accessible clause.0
+de.wiesler.doubles.Tree[de.wiesler.doubles.Tree::Tree([D,[D,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Tree[de.wiesler.doubles.Tree::build(int,[D,int,int)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Tree[de.wiesler.doubles.Tree::classOfFirstSplitters()].JML model_behavior operation contract.0
+de.wiesler.doubles.Tree[de.wiesler.doubles.Tree::classify(double)].JML accessible clause.0
+de.wiesler.doubles.Tree[de.wiesler.doubles.Tree::classify(double)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Tree[de.wiesler.doubles.Tree::classify_all([D,int,int,[I)].JML normal_behavior operation contract.0
+de.wiesler.doubles.Tree[de.wiesler.doubles.Tree::isClassifiedAs(double,int)].JML model_behavior operation contract.0
+de.wiesler.doubles.Tree[java.lang.Object::$inv()].JML accessible clause.0

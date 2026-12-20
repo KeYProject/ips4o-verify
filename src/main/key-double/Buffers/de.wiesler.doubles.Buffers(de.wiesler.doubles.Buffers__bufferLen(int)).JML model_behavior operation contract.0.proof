@@ -1,0 +1,291 @@
+\profile "Java Profile";
+
+\settings {
+    "Choice" : {
+        "JavaCard" : "JavaCard:on",
+        "Strings" : "Strings:on",
+        "assertions" : "assertions:safe",
+        "bigint" : "bigint:on",
+        "finalFields" : "finalFields:immutable",
+        "floatRules" : "floatRules:strictfpOnly",
+        "initialisation" : "initialisation:disableStaticInitialisation",
+        "intRules" : "intRules:javaSemantics",
+        "integerSimplificationRules" : "integerSimplificationRules:full",
+        "javaLoopTreatment" : "javaLoopTreatment:efficient",
+        "mergeGenerateIsWeakeningGoal" : "mergeGenerateIsWeakeningGoal:off",
+        "methodExpansion" : "methodExpansion:modularOnly",
+        "modelFields" : "modelFields:treatAsAxiom",
+        "moreSeqRules" : "moreSeqRules:on",
+        "permissions" : "permissions:off",
+        "programRules" : "programRules:Java",
+        "reach" : "reach:on",
+        "runtimeExceptions" : "runtimeExceptions:ban",
+        "sequences" : "sequences:on",
+        "soundDefaultContracts" : "soundDefaultContracts:on",
+        "wdChecks" : "wdChecks:off",
+        "wdOperator" : "wdOperator:L"
+    },
+    "Labels" : {
+        "UseOriginLabels" : true
+    },
+    "NewSMT" : {
+        "Axiomatisations" : "false",
+        "NoTypeHierarchy" : "false",
+        "Presburger" : "false",
+        "identifier" : "OPEN",
+        "sqrtSMTTranslation" : "SMT"
+    },
+    "SMTSettings" : {
+        "SelectedTaclets" : [
+            
+        ],
+        "UseBuiltUniqueness" : false,
+        "explicitTypeHierarchy" : false,
+        "instantiateHierarchyAssumptions" : true,
+        "integersMaximum" : 2147483645,
+        "integersMinimum" : -2147483645,
+        "invariantForall" : false,
+        "maxGenericSorts" : 2,
+        "useConstantsForBigOrSmallIntegers" : true,
+        "useUninterpretedMultiplication" : true
+    },
+    "Strategy" : {
+        "ActiveStrategy" : "Modular JavaDL Strategy",
+        "MaximumNumberOfAutomaticApplications" : 10000,
+        "Timeout" : -1,
+        "options" : {
+            "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
+            "BLOCK_OPTIONS_KEY" : "BLOCK_CONTRACT_INTERNAL",
+            "CLASS_AXIOM_OPTIONS_KEY" : "CLASS_AXIOM_DELAYED",
+            "DEP_OPTIONS_KEY" : "DEP_ON",
+            "HEAP_REDUCTION_OPTIONS_KEY" : "HEAP_REDUCTION_NORMAL",
+            "LOOP_OPTIONS_KEY" : "LOOP_SCOPE_INV_TACLET",
+            "METHOD_OPTIONS_KEY" : "METHOD_CONTRACT",
+            "MPS_OPTIONS_KEY" : "MPS_MERGE",
+            "NON_LIN_ARITH_OPTIONS_KEY" : "NON_LIN_ARITH_DEF_OPS",
+            "OSS_OPTIONS_KEY" : "OSS_ON",
+            "QUANTIFIERS_OPTIONS_KEY" : "QUANTIFIERS_NON_SPLITTING_WITH_PROGS",
+            "QUERYAXIOM_OPTIONS_KEY" : "QUERYAXIOM_OFF",
+            "QUERY_NEW_OPTIONS_KEY" : "QUERY_OFF",
+            "SPLITTING_OPTIONS_KEY" : "SPLITTING_DELAYED",
+            "STOPMODE_OPTIONS_KEY" : "STOPMODE_DEFAULT",
+            "SYMBOLIC_EXECUTION_ALIAS_CHECK_OPTIONS_KEY" : "SYMBOLIC_EXECUTION_ALIAS_CHECK_NEVER",
+            "SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OPTIONS_KEY" : "SYMBOLIC_EXECUTION_NON_EXECUTION_BRANCH_HIDING_OFF",
+            "TRIGGERS_OPTIONS_KEY" : "TRIGGERS_BEST",
+            "USER_TACLETS_OPTIONS_KEY1" : "USER_TACLETS_OFF",
+            "USER_TACLETS_OPTIONS_KEY2" : "USER_TACLETS_OFF",
+            "USER_TACLETS_OPTIONS_KEY3" : "USER_TACLETS_OFF",
+            "VBT_PHASE" : "VBT_SYM_EX"
+        }
+    }
+} 
+
+
+\javaSource "../../java-double";
+
+\proofObligation 
+// 
+{
+    "class" : "de.uka.ilkd.key.proof.init.FunctionalOperationContractPO",
+    "contract" : "de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::bufferLen(int)].JML model_behavior operation contract.0",
+    "name" : "de.wiesler.doubles.Buffers[de.wiesler.doubles.Buffers::bufferLen(int)].JML model_behavior operation contract.0"
+}
+
+\proof {
+(keyLog "0" (keyUser "Julian" ) (keyVersion "802059dea3"))
+(keyLog "1" (keyUser "Julian" ) (keyVersion "e1a85b31e7"))
+(keyLog "2" (keyUser "weigl" ) (keyVersion "c2105cd7ac14013ebf7d46f0184fb281b49292b3"))
+
+(autoModeTime "2922")
+
+(branch "dummy ID"
+ (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f"))
+(rule "impRight" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "3"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "4"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "1"))
+(rule "expandInRangeInt" (formula "4"))
+(rule "replace_int_MAX" (formula "4") (term "1,0"))
+(rule "replace_int_MIN" (formula "4") (term "0,1"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "5"))
+(rule "notLeft" (formula "2"))
+(rule "replace_known_left" (formula "11") (term "1") (ifseqformula "9"))
+ (builtin "One Step Simplification" (formula "11"))
+(rule "inEqSimp_ltToLeq" (formula "8"))
+(rule "polySimp_mulComm0" (formula "8") (term "1,0,0"))
+(rule "polySimp_addComm1" (formula "8") (term "0"))
+(rule "inEqSimp_commuteLeq" (formula "7"))
+(rule "inEqSimp_commuteLeq" (formula "5"))
+(rule "inEqSimp_commuteLeq" (formula "11") (term "0"))
+(rule "inEqSimp_sepNegMonomial0" (formula "8"))
+(rule "polySimp_mulLiterals" (formula "8") (term "0"))
+(rule "polySimp_elimOne" (formula "8") (term "0"))
+(rule "inEqSimp_subsumption1" (formula "5") (ifseqformula "7"))
+(rule "leq_literals" (formula "5") (term "0"))
+ (builtin "One Step Simplification" (formula "5"))
+(rule "true_left" (formula "5"))
+(rule "Class_invariant_axiom_for_de_wiesler_doubles_Buffers" (formula "8") (inst "b=b") (ifseqformula "9"))
+ (builtin "One Step Simplification" (formula "8"))
+(rule "expandInRangeInt" (formula "8") (term "1,0,0,1"))
+(rule "replace_int_MAX" (formula "8") (term "1,0,1,0,0,1"))
+(rule "replace_int_MIN" (formula "8") (term "0,1,1,0,0,1"))
+(rule "andLeft" (formula "8"))
+(rule "andLeft" (formula "8"))
+(rule "andLeft" (formula "9"))
+(rule "andLeft" (formula "8"))
+(rule "andLeft" (formula "8"))
+(rule "andLeft" (formula "8"))
+(rule "andLeft" (formula "8"))
+(rule "notLeft" (formula "10"))
+(rule "notLeft" (formula "9"))
+(rule "notLeft" (formula "8"))
+(rule "eqSymm" (formula "15"))
+(rule "inEqSimp_ltToLeq" (formula "12") (term "1,0,0,0"))
+(rule "polySimp_mulComm0" (formula "12") (term "1,0,0,1,0,0,0"))
+(rule "inEqSimp_commuteLeq" (formula "12") (term "0,0,0,0"))
+(rule "inEqSimp_commuteLeq" (formula "12") (term "1,1,0,0"))
+(rule "inEqSimp_commuteLeq" (formula "12") (term "0,1,0"))
+(rule "inEqSimp_commuteLeq" (formula "10"))
+(rule "inEqSimp_sepPosMonomial0" (formula "12") (term "1,0,0,0"))
+(rule "polySimp_mulComm0" (formula "12") (term "1,1,0,0,0"))
+(rule "polySimp_rightDist" (formula "12") (term "1,1,0,0,0"))
+(rule "mul_literals" (formula "12") (term "0,1,1,0,0,0"))
+(rule "polySimp_mulLiterals" (formula "12") (term "1,1,1,0,0,0"))
+(rule "polySimp_elimOne" (formula "12") (term "1,1,1,0,0,0"))
+(rule "inEqSimp_exactShadow3" (formula "7") (ifseqformula "11"))
+(rule "polySimp_rightDist" (formula "7") (term "0,0"))
+(rule "mul_literals" (formula "7") (term "0,0,0"))
+(rule "polySimp_addComm1" (formula "7") (term "0"))
+(rule "add_literals" (formula "7") (term "0,0"))
+(rule "inEqSimp_sepNegMonomial1" (formula "7"))
+(rule "polySimp_mulLiterals" (formula "7") (term "0"))
+(rule "polySimp_elimOne" (formula "7") (term "0"))
+(rule "inEqSimp_subsumption0" (formula "4") (ifseqformula "7"))
+(rule "leq_literals" (formula "4") (term "0"))
+ (builtin "One Step Simplification" (formula "4"))
+(rule "true_left" (formula "4"))
+(rule "expand_mulJint" (formula "8") (term "1"))
+(rule "mul_literals" (formula "8") (term "0,1"))
+(rule "nnf_imp2or" (formula "12") (term "0"))
+(rule "expand_moduloInteger" (formula "8") (term "1"))
+(rule "replace_int_MIN" (formula "8") (term "0,1"))
+(rule "replace_int_HALFRANGE" (formula "8") (term "0,0,1,1"))
+(rule "replace_int_RANGE" (formula "8") (term "1,1,1"))
+(rule "add_literals" (formula "8") (term "0,1,1"))
+(rule "mod_axiom" (formula "8") (term "1,1"))
+(rule "polySimp_mulLiterals" (formula "8") (term "1,1,1"))
+(rule "div_literals" (formula "8") (term "0,1,1,1"))
+(rule "mul_literals" (formula "8") (term "1,1,1"))
+(rule "add_literals" (formula "8") (term "1,1"))
+(rule "add_literals" (formula "8") (term "1"))
+(rule "nnf_notAnd" (formula "12") (term "0,0"))
+(rule "nnf_notAnd" (formula "12") (term "0,0,0"))
+(rule "inEqSimp_notGeq" (formula "12") (term "0,0,0,0"))
+(rule "mul_literals" (formula "12") (term "1,0,0,0,0,0,0"))
+(rule "add_literals" (formula "12") (term "0,0,0,0,0,0"))
+(rule "inEqSimp_sepPosMonomial0" (formula "12") (term "0,0,0,0"))
+(rule "mul_literals" (formula "12") (term "1,0,0,0,0"))
+(rule "inEqSimp_notLeq" (formula "12") (term "1,0,0,0"))
+(rule "polySimp_rightDist" (formula "12") (term "1,0,0,1,0,0,0"))
+(rule "mul_literals" (formula "12") (term "0,1,0,0,1,0,0,0"))
+(rule "polySimp_addAssoc" (formula "12") (term "0,0,1,0,0,0"))
+(rule "add_literals" (formula "12") (term "0,0,0,1,0,0,0"))
+(rule "add_zero_left" (formula "12") (term "0,0,1,0,0,0"))
+(rule "inEqSimp_sepPosMonomial1" (formula "12") (term "1,0,0,0"))
+(rule "polySimp_mulLiterals" (formula "12") (term "1,1,0,0,0"))
+(rule "polySimp_elimOne" (formula "12") (term "1,1,0,0,0"))
+(rule "nnf_notAnd" (formula "12") (term "1,0,0"))
+(rule "inEqSimp_notLeq" (formula "12") (term "0,1,0,0"))
+(rule "mul_literals" (formula "12") (term "1,0,0,0,1,0,0"))
+(rule "add_literals" (formula "12") (term "0,0,0,1,0,0"))
+(rule "inEqSimp_sepPosMonomial1" (formula "12") (term "0,1,0,0"))
+(rule "mul_literals" (formula "12") (term "1,0,1,0,0"))
+(rule "inEqSimp_notGeq" (formula "12") (term "1,1,0,0"))
+(rule "mul_literals" (formula "12") (term "1,0,0,1,1,0,0"))
+(rule "add_literals" (formula "12") (term "0,0,1,1,0,0"))
+(rule "inEqSimp_sepPosMonomial0" (formula "12") (term "1,1,0,0"))
+(rule "mul_literals" (formula "12") (term "1,1,1,0,0"))
+(rule "commute_or_2" (formula "12") (term "0,0"))
+(rule "shift_paren_or" (formula "12") (term "0,0,0"))
+(rule "commute_or_2" (formula "12") (term "0,0,0"))
+(rule "cnf_rightDist" (formula "12") (term "0"))
+(rule "distr_forallAnd" (formula "12"))
+(rule "andLeft" (formula "12"))
+(rule "commute_or" (formula "13") (term "0"))
+(rule "commute_or" (formula "12") (term "0,0,0,0"))
+(rule "inEqSimp_or_subsumption0" (formula "12") (term "0,0,0,0"))
+(rule "qeq_literals" (formula "12") (term "0,0,0,0,0,0"))
+ (builtin "One Step Simplification" (formula "12"))
+(rule "commute_or" (formula "13") (term "0,0,0,0"))
+(rule "inEqSimp_or_subsumption0" (formula "13") (term "0,0,0,0"))
+(rule "qeq_literals" (formula "13") (term "0,0,0,0,0,0"))
+ (builtin "One Step Simplification" (formula "13"))
+(rule "cut_direct" (formula "18") (term "0"))
+(branch "CUT: geq(select<int>(heap, final<int[]>(self, de.wiesler.doubles.Buffers::#indices), arr(bucket)), Z(0(#))) TRUE"
+    (builtin "One Step Simplification" (formula "19"))
+   (rule "inEqSimp_leqRight" (formula "19"))
+   (rule "mul_literals" (formula "1") (term "1,0,0"))
+   (rule "add_literals" (formula "1") (term "0,0"))
+   (rule "inEqSimp_sepPosMonomial1" (formula "1"))
+   (rule "mul_literals" (formula "1") (term "1"))
+   (rule "inEqSimp_subsumption1" (formula "2") (ifseqformula "1"))
+   (rule "leq_literals" (formula "2") (term "0"))
+    (builtin "One Step Simplification" (formula "2"))
+   (rule "true_left" (formula "2"))
+   (rule "allLeft" (formula "14") (inst "t=bucket:int"))
+   (rule "inEqSimp_commuteGeq" (formula "14") (term "1,0"))
+   (rule "inEqSimp_contradInEq1" (formula "14") (term "0,0,0") (ifseqformula "6"))
+   (rule "qeq_literals" (formula "14") (term "0,0,0,0"))
+    (builtin "One Step Simplification" (formula "14"))
+   (rule "inEqSimp_contradInEq0" (formula "14") (term "0,0") (ifseqformula "7"))
+   (rule "qeq_literals" (formula "14") (term "0,0,0"))
+    (builtin "One Step Simplification" (formula "14"))
+   (rule "inEqSimp_contradInEq1" (formula "14") (term "0") (ifseqformula "8"))
+   (rule "inEqSimp_homoInEq1" (formula "14") (term "0,0"))
+   (rule "polySimp_pullOutFactor1b" (formula "14") (term "0,0,0"))
+   (rule "add_literals" (formula "14") (term "1,1,0,0,0"))
+   (rule "times_zero_1" (formula "14") (term "1,0,0,0"))
+   (rule "add_literals" (formula "14") (term "0,0,0"))
+   (rule "leq_literals" (formula "14") (term "0,0"))
+    (builtin "One Step Simplification" (formula "14"))
+   (rule "inEqSimp_contradInEq0" (formula "1") (ifseqformula "14"))
+   (rule "qeq_literals" (formula "1") (term "0"))
+    (builtin "One Step Simplification" (formula "1"))
+   (rule "closeFalse" (formula "1"))
+)
+(branch "CUT: geq(select<int>(heap, final<int[]>(self, de.wiesler.doubles.Buffers::#indices), arr(bucket)), Z(0(#))) FALSE"
+    (builtin "One Step Simplification" (formula "19"))
+   (rule "false_right" (formula "19"))
+   (rule "inEqSimp_geqRight" (formula "18"))
+   (rule "mul_literals" (formula "1") (term "1,0,0"))
+   (rule "add_literals" (formula "1") (term "0,0"))
+   (rule "inEqSimp_sepPosMonomial0" (formula "1"))
+   (rule "mul_literals" (formula "1") (term "1"))
+   (rule "allLeft" (formula "13") (inst "t=bucket:int"))
+   (rule "inEqSimp_commuteGeq" (formula "13") (term "1,0"))
+   (rule "inEqSimp_contradInEq1" (formula "13") (term "0,0,0") (ifseqformula "6"))
+   (rule "qeq_literals" (formula "13") (term "0,0,0,0"))
+    (builtin "One Step Simplification" (formula "13"))
+   (rule "inEqSimp_contradInEq0" (formula "13") (term "0,0") (ifseqformula "7"))
+   (rule "qeq_literals" (formula "13") (term "0,0,0"))
+    (builtin "One Step Simplification" (formula "13"))
+   (rule "inEqSimp_contradInEq1" (formula "13") (term "0") (ifseqformula "8"))
+   (rule "inEqSimp_homoInEq1" (formula "13") (term "0,0"))
+   (rule "polySimp_pullOutFactor1b" (formula "13") (term "0,0,0"))
+   (rule "add_literals" (formula "13") (term "1,1,0,0,0"))
+   (rule "times_zero_1" (formula "13") (term "1,0,0,0"))
+   (rule "add_literals" (formula "13") (term "0,0,0"))
+   (rule "leq_literals" (formula "13") (term "0,0"))
+    (builtin "One Step Simplification" (formula "13"))
+   (rule "inEqSimp_contradInEq0" (formula "13") (ifseqformula "1"))
+   (rule "qeq_literals" (formula "13") (term "0"))
+    (builtin "One Step Simplification" (formula "13"))
+   (rule "closeFalse" (formula "13"))
+)
+)
+}
