@@ -13,7 +13,13 @@ group = "org.key-project.ips4o"
 version = "1.0"
 
 repositories {
-    mavenCentral()
+    mavenCentral {
+        // Avoid Gradle module metadata requests that Maven Central may rate-limit (HTTP 429).
+        metadataSources {
+            mavenPom()
+            artifact()
+        }
+    }
 }
 
 sourceSets {
