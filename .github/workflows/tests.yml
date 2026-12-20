@@ -34,6 +34,8 @@ jobs:
           - check-overflow-constructors
           - check-methods
           - check-constructors
+          - check-double-methods
+          - check-double-constructors
 
     runs-on: ubuntu-latest
     timeout-minutes: 360

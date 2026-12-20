@@ -112,6 +112,19 @@ make check
 ```
 This may take some time (possible hours).
 
+The repository also contains a verified `double[]` variant in package
+`de.wiesler.doubles` under [`src/main/java-double`](src/main/java-double),
+with its proofs in [`src/main/key-double`](src/main/key-double).  It uses
+Java's total order (`Double.compare` semantics: `-0.0 < +0.0`, all NaNs
+equivalent and ordered after non-NaNs) via the proved `Ordering` helper.
+Its functional proofs can be replayed with
+```
+make check-double
+```
+which runs the method and constructor checks against
+[`contracts/double`](contracts/double) and
+[`contract-order-double.txt`](contract-order-double.txt).
+
 You find the respective KeY jars in the directory [`tools`](tools):
 `key-cli-3.1.0-dev.jar` and `key-citool-1.7.0-mini.jar`.  The
 [`Makefile`](Makefile) shows how to invoke the headless checker
