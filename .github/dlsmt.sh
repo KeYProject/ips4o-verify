@@ -31,17 +31,19 @@ echo "::endgroup::"
 
 #################################################
 echo "::group::{install cvc5}"
-if [[ -f cvc5-Linux ]]; then
+if find . -path '*/bin/cvc5' -type f | grep -q .; then
   echo "::notice::{CVC5 found. Caching works! Skip installation}"
 else
   echo "Install CVC5"
-  gh release download --skip-existing -p 'cvc5-Linux' -R cvc5/cvc5
+  gh release download --skip-existing -p 'cvc5-Linux-x86_64-static.zip' -R cvc5/cvc5
+  unzip -n cvc5-Linux-x86_64-static.zip
+  rm -f cvc5-Linux-x86_64-static.zip
 fi
 
-CVC5="$PWD/cvc5-Linux"
+CVC5=$(find "$PWD" -path '*/bin/cvc5' -type f | head -n 1)
 chmod u+x "$CVC5"
 echo "CVC5 installed and added to path: $CVC5"
-echo "$PWD" >> "$GITHUB_PATH"
+echo "$(dirname "$CVC5")" >> "$GITHUB_PATH"
 
 echo "::endgroup::"
 #################################################
