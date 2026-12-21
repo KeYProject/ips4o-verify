@@ -33,28 +33,16 @@ compile:
 test:
 	./gradlew test
 
-constr-src:
+check: proofSettings
+	$(checkCommand) $(call contract_args,--forbid-contract,contracts/ignore.txt) $(call contract_args,--forbid-contract,contracts/constructors.txt) --statistics statistics-methods.json src/main/key/project.key
 	rm -rf src/main/java-constr
 	cp -r src/main/java src/main/java-constr
 	sed -i 's/no_state int bucketStart/int bucketStart/' src/main/java-constr/de/wiesler/BucketPointers.java
 	sed -i 's/no_state int bucketSize/int bucketSize/' src/main/java-constr/de/wiesler/BucketPointers.java
-
-constr-overflow-src:
+	$(checkCommand) $(call contract_args,--contract,contracts/constructors.txt) --statistics statistics-constructors.json src/main/key/project-constr.key
+	$(checkOverflowCommand) $(call contract_args,--contract,contracts/overflow.txt) $(call contract_args,--forbid-contract,contracts/constructors.txt) --statistics statistics-overflow-methods.json src/main/key-overflow/project.key
 	rm -rf src/main/java-constr-overflow
 	cp -r src/main/java src/main/java-constr-overflow
 	sed -i 's/no_state int bucketStart/int bucketStart/' src/main/java-constr-overflow/de/wiesler/BucketPointers.java
 	sed -i 's/no_state int bucketSize/int bucketSize/' src/main/java-constr-overflow/de/wiesler/BucketPointers.java
-
-check: check-methods check-constructors check-overflow-methods check-overflow-constructors
-
-check-methods: proofSettings
-	$(checkCommand) $(call contract_args,--forbid-contract,contracts/ignore.txt) $(call contract_args,--forbid-contract,contracts/constructors.txt) --statistics statistics-methods.json src/main/key/project.key
-
-check-constructors: constr-src proofSettings
-	$(checkCommand) $(call contract_args,--contract,contracts/constructors.txt) --statistics statistics-constructors.json src/main/key/project-constr.key
-
-check-overflow-methods: proofSettings
-	$(checkOverflowCommand) $(call contract_args,--contract,contracts/overflow.txt) $(call contract_args,--forbid-contract,contracts/constructors.txt) --statistics statistics-overflow-methods.json src/main/key-overflow/project.key
-
-check-overflow-constructors: constr-overflow-src proofSettings
 	$(checkOverflowCommand) $(call contract_args,--contract,contracts/constructors.txt) --statistics statistics-overflow-constructors.json src/main/key-overflow/project-constr.key

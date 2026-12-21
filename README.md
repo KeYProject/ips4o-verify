@@ -146,7 +146,7 @@ to java such that the contract order file is loaded.
   clauses where both versions existed. The proof sets remain in
   [`src/main/key`](src/main/key) and
   [`src/main/key-overflow`](src/main/key-overflow) and are run by the
-  `check-*` / `run` and `check-overflow-*` / `overflow-run` targets.
+  `check`, `run` and `overflow-run` targets.
   Both normal and overflow checks use the same KeY 3.1.0 CLI jar
   [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar); no separate
   overflow binary is required.
