@@ -50,6 +50,17 @@ public final class SampleParameters {
       @ }
       @*/
 
+    /*@ public model_behaviour
+      @ requires true;
+      @ accessible \nothing;
+      @ model boolean isInInt() {
+      @     return
+      @         \dl_inInt(this.num_samples) &&
+      @         \dl_inInt(this.step) &&
+      @         \dl_inInt(this.num_buckets);
+      @ }
+      @*/
+
     private static boolean isValidForLen(SampleParameters p, int n) {
         return
             3 <= p.num_samples && p.num_samples <= n / 2 &&
@@ -62,7 +73,7 @@ public final class SampleParameters {
 
     /*@ public normal_behaviour
       @ requires n >= Constants.ACTUAL_BASE_CASE_SIZE;
-      @ ensures_free this.isValidForLen(n);
+      @ ensures this.isValidForLen(n) && this.isInInt();
       @ assignable \nothing;
       @*/
     public SampleParameters(int n) {

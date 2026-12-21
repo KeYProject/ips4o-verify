@@ -5,14 +5,15 @@ public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires Constants.ACTUAL_BASE_CASE_SIZE < end - begin <= Buffers.MAX_LEN;
-      @ requires \invariant_for(storage);
       @ requires \disjoint(storage.allArrays, values[*]);
+      @ requires \invariant_for(storage);
       @
       @ ensures \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)));
       @ ensures \result.isValidForLen(end - begin);
       @ ensures Functions.isSortedSlice(values, begin, begin + \result.num_samples);
-      @ ensures \invariant_for(storage);
       @ ensures \fresh(\result);
+      @ ensures \invariant_for(storage);
+      @ ensures \result.isInInt();
       @
       @ // Calls sort directly => +0
       @ measured_by end - begin, 0;

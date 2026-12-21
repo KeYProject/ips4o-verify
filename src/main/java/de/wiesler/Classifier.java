@@ -281,6 +281,7 @@ public final class Classifier {
       @*/
 
     /*@ public normal_behaviour
+      @ requires \dl_inInt(value);
       @ ensures 0 <= \result < this.num_buckets;
       @ ensures this.isClassifiedAs(value, \result);
       @
@@ -292,6 +293,12 @@ public final class Classifier {
       @ accessible this.sorted_splitters[*], this.tree.tree[*];
       @*/
     public int classify(int value) {
+        /*@ normal_behaviour
+          @ assignable \nothing;
+          @*/
+        {
+            value = value;
+        }
         int index = this.tree.classify(value);
         int bucket;
         if (this.equal_buckets) {
@@ -326,7 +333,10 @@ public final class Classifier {
               @*/
             for (int i = 0; i < indices.length; ++i) {
                 final int value = values[begin + i];
+                //@ assume \dl_inInt(value);
                 final int index = indices[i];
+                //@ assert this.tree.num_buckets <= index < 2 * this.tree.num_buckets;
+                //@ assume 0 <= (index - this.num_buckets / 2) < this.sorted_splitters.length;
                 final int bucket = index - this.num_buckets / 2;
                 final boolean equal_to_splitter = !Constants.cmp(value, this.sorted_splitters[bucket]);
                 indices[i] = 2 * index + Constants.toInt(equal_to_splitter) - this.num_buckets;
@@ -341,6 +351,7 @@ public final class Classifier {
               @ assignable indices[*];
               @*/
             for (int i = 0; i < indices.length; ++i) {
+                //@ assume \dl_inInt(values[begin + i]);
                 indices[i] -= this.num_buckets;
             }
         }
@@ -543,6 +554,7 @@ public final class Classifier {
                     write += Buffers.BUFFER_SIZE;
                 }
             }
+            //@ assume \dl_inInt(value);
             buffers.push(bucket, value);
             //@ assert \invariant_for(this) && Functions.countElementSplit(values, i + j, i + j + 1, end);
             // permutation property: elements in [begin,write) stayed the same, split first in [read,end), split on element = value

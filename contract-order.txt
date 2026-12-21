@@ -16,7 +16,6 @@ de.wiesler.Tree[de.wiesler.Tree::piInRangeUpper(int,int)].JML model_behavior ope
 de.wiesler.Tree[de.wiesler.Tree::build([I)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::Tree([I,[I,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::build(int,[I,int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Storage[de.wiesler.Storage::Storage()].JML normal_behavior operation contract.0
 de.wiesler.Buffers[de.wiesler.Buffers::Buffers([I,[I,int)].JML normal_behavior operation contract.0

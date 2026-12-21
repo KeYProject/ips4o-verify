@@ -140,15 +140,14 @@ to java such that the contract order file is loaded.
 
 ## Caveats
 
-* The overflow proofs have been conducted after the other proofs. The
-  annotated sources can be found under
-  [`src/main/java-overflow`](src/main/java-overflow). In them most
-  artifacts are assumed without proving them (using the `_free`) since
-  they have been shown in the original proof obligations.  They have
-  to be loaded using the overflow load files under
-  [`src/main/key-overflow`](src/main/key-overflow) and the
-  `check-overflow-*` / `overflow-run` targets.  Both normal and overflow
-  checks use the same KeY 3.1.0 CLI jar
+* The overflow proofs have been conducted after the other proofs. Their
+  specifications have been merged into the single annotated source tree
+  under [`src/main/java`](src/main/java), keeping the stronger non-free
+  clauses where both versions existed. The proof sets remain in
+  [`src/main/key`](src/main/key) and
+  [`src/main/key-overflow`](src/main/key-overflow) and are run by the
+  `check-*` / `run` and `check-overflow-*` / `overflow-run` targets.
+  Both normal and overflow checks use the same KeY 3.1.0 CLI jar
   [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar); no separate
   overflow binary is required.
   
