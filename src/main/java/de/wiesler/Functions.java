@@ -61,7 +61,7 @@ public final class Functions {
       @ accessible bucket_starts[0..num_buckets];
       @ static model boolean isValidBucketStarts(int[] bucket_starts, int num_buckets) {
       @     return 2 <= num_buckets &&
-      @         num_buckets + 1 <= bucket_starts.length &&
+      @         num_buckets < bucket_starts.length &&
       @         isSortedSliceTransitive(bucket_starts, 0, num_buckets + 1) &&
       @         bucket_starts[0] == 0;
       @ }
