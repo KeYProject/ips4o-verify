@@ -37,8 +37,6 @@ jobs:
 
     runs-on: ubuntu-latest
     timeout-minutes: 360
-    env:
-      GH_TOKEN: ${{ github.token }}
 
     steps:
       - name: Check out repository
@@ -48,7 +46,5 @@ jobs:
         with:
           java-version: '21'
           distribution: 'corretto'
-      - name: Install SMT solvers
-        run: bash .github/dlsmt.sh
-      - name: "Verify with KeY 3.1: ${{ matrix.target }}"
+      - name: "Verify proofs with key-cli: ${{ matrix.target }}"
         run: make ${{ matrix.target }}

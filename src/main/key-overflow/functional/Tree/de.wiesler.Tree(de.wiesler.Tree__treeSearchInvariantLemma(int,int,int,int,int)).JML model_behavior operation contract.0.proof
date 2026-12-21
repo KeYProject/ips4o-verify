@@ -77,7 +77,7 @@
 } 
 
 
-\javaSource "../../../java-overflow";
+\javaSource "../../../java";
 
 \proofObligation 
 // 

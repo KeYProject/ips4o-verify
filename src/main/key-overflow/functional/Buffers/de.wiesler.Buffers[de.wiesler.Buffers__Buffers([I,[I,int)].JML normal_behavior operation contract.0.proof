@@ -81,7 +81,7 @@
 } 
 
 
-\javaSource "../../../java-overflow";
+\javaSource "../../../java-constr-overflow";
 
 \proofObligation 
 // 

@@ -81,7 +81,7 @@
 } 
 
 
-\javaSource "../../java-overflow";
+\javaSource "../../java";
 \include "../../../../tools/compat_legacy_ignore.key";
 
 \proofObligation 
