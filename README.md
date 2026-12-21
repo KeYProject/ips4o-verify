@@ -96,8 +96,8 @@ and find the jar file in `./build/libs/ips4o-verify-1.0.jar`.
 ### Verification
 
 This repository uses the headless KeY 3.1.0 command-line interface
-(`key-cli`).  In order to prove the contracts in the default load file,
-invoke
+(`key-cli`) together with the KeY CI checker tool.  In order to prove
+the contracts in the default load file, invoke
 ```
 make run
 ```
@@ -110,16 +110,15 @@ To check whether all proofs can be replayed, invoke
 ```
 make check
 ```
-This may take some time (possible hours).  The proof replay targets use
-[`tools/verify-proofs.py`](tools/verify-proofs.py), which invokes
-`key-cli replay` for every proof in the selected proof directory.
+This may take some time (possible hours).
 
-You find the KeY jar in the directory [`tools`](tools):
-`key-cli-3.1.0-dev.jar`.  The [`Makefile`](Makefile) shows how to
-invoke the headless prover, proof replay and the normal and overflow
-proof checks.  Note that the interactive KeY GUI is not bundled here;
-use `key-cli` (for example, `java -jar tools/key-cli-3.1.0-dev.jar
-prove <load-file>.key`) or an external KeY 3.1.0 installation to inspect
+You find the respective KeY jars in the directory [`tools`](tools):
+`key-cli-3.1.0-dev.jar` and `key-citool-1.7.0-mini.jar`.  The
+[`Makefile`](Makefile) shows how to invoke the headless checker
+(`io.github.wadoon.keycitool.CheckerKt`) for the normal and overflow
+proofs.  Note that the interactive KeY GUI is not bundled here; use
+`key-cli` (for example, `java -jar tools/key-cli-3.1.0-dev.jar prove
+<load-file>.key`) or an external KeY 3.1.0 installation to inspect
 proofs interactively.
 
 The sources and proofs are located in [`src`](src) and can be loaded using
