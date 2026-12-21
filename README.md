@@ -132,6 +132,11 @@ At present, not all checked-in proofs satisfy the overflow-aware goal:
 Constructor proofs use `finalFields:onHeap`; method proofs use
 `finalFields:immutable`.
 
+A direct `key-cli replay` run over all 311 proof files currently closes 170
+proofs (131 of 149 in `src/main/key`, 39 of 162 in `src/main/key-overflow`);
+the other 141 do not replay against the unified source and still need to be
+updated.
+
 ## Usage
 
 ### Compilation
