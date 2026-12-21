@@ -127,15 +127,15 @@ goal above: it also has to replay closed with the overflow-aware settings.
 ### Proof settings status
 
 At present, not all checked-in proofs satisfy the overflow-aware goal:
-248 proof files use `intRules:javaSemantics`, 58 still use the legacy
+251 proof files use `intRules:javaSemantics`, 55 still use the legacy
 `arithmeticSemanticsIgnoringOF`, and 5 use `arithmeticSemanticsCheckingOF`.
 Constructor proofs use `finalFields:onHeap`; method proofs use
 `finalFields:immutable`.
 
-A direct `key-cli replay` run over all 311 proof files currently closes 170
-proofs (131 of 149 in `src/main/key`, 39 of 162 in `src/main/key-overflow`);
-the other 141 do not replay against the unified source and still need to be
-updated.
+The legacy `compat_legacy_*.key` compatibility taclets have been removed.
+Of the 54 contracts whose proofs depended on them, 3 accessible-invariant
+proofs were regenerated automatically with `javaSemantics`; the remaining 51
+contracts (60 proof files) still need new overflow-aware proofs.
 
 ## Usage
 
@@ -185,13 +185,9 @@ use an external KeY 3.1.0 installation to inspect proofs interactively.
 
 The sources and proofs are located in [`src`](src) and can be loaded using
 the KeY jars in [`tools`](tools).  The proof files are stored in the
-KeY 3.1 proof format and replay with `key-cli replay`.  Proofs migrated
-from the legacy KeY 2.11 proofs reference compatibility taclet files in
-[`tools`](tools) (`compat_legacy_ignore.key` and
-`compat_legacy_check.key`); keep these files alongside the proofs when
-copying or archiving them.  Legacy KeY 2.11 proof files that no longer
-matched the current sources or proof obligations were removed during
-the migration.
+KeY 3.1 proof format and replay with `key-cli replay`.  Legacy KeY 2.11
+proof files that no longer matched the current sources or proof
+obligations were removed during the migration.
 
 The [`contracts`](contracts) folder contains listing of subsets of all
 contracts used for filtering.  The proof statistics can be found in
