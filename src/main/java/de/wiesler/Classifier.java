@@ -414,7 +414,7 @@ public final class Classifier {
     /*@ model_behaviour
       @ requires 0 <= len <= Buffers.BUFFER_SIZE;
       @
-      @ ensures \result ==> Buffers.bufferSizeForBucketLen(len + writtenElements) == len;
+      @ ensures (\result && writtenElements <= 2147483647 - len) ==> Buffers.bufferSizeForBucketLen(len + writtenElements) == len;
       @ static model no_state boolean isValidBufferLen(int len, int writtenElements) {
       @     return
       @         0 <= writtenElements &&
