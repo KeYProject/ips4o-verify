@@ -1,0 +1,26 @@
+diff --git a/src/main/java/de/wiesler/Tree.java b/src/main/java/de/wiesler/Tree.java
+index 931e785..e3a1598 100644
+--- a/src/main/java/de/wiesler/Tree.java
++++ b/src/main/java/de/wiesler/Tree.java
+@@ -244,6 +244,10 @@ public final class Tree {
+       @ requires 0 <= l < this.log_buckets;
+       @ requires d_bin == \dl_pow(2, this.log_buckets - l);
+       @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
++      @ requires this.log_buckets <= Constants.LOG_MAX_BUCKETS;
++      @ requires 2 <= d_bin <= this.num_buckets;
++      @ requires 1 <= b < this.num_buckets;
++      @ requires 0 <= b_bin < this.num_buckets;
+       @ ensures treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2, d_bin / 2);
+       @ ensures \result;
+       @ assignable \strictly_nothing;
+@@ -273,6 +277,10 @@ public final class Tree {
+       @ requires 0 <= l < this.log_buckets;
+       @ requires d_bin == \dl_pow(2, this.log_buckets - l);
+       @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
++      @ requires this.log_buckets <= Constants.LOG_MAX_BUCKETS;
++      @ requires 2 <= d_bin <= this.num_buckets;
++      @ requires 1 <= b < this.num_buckets;
++      @ requires 0 <= b_bin < this.num_buckets;
+       @ ensures \result ==> treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2, d_bin / 2);
+       @ ensures \result;
+       @
