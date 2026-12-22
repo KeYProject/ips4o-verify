@@ -171,7 +171,7 @@ public final class Tree {
 
     /*@ model_behaviour
       @ requires 1 <= b < \dl_pow(2, log_buckets - 1);
-      @ requires 1 <= log_buckets;
+      @ requires 1 <= log_buckets <= Constants.LOG_MAX_BUCKETS;
       @ ensures \result;
       @ static model boolean piLemmaLeft(int b, int log_buckets) {
       @     return Tree.pi(b, log_buckets) - Tree.pi(2 * b, log_buckets) == \dl_pow(2, log_buckets - 2 - \dl_log(2, b));
@@ -180,7 +180,7 @@ public final class Tree {
 
     /*@ model_behaviour
       @ requires 1 <= b < \dl_pow(2, log_buckets - 1);
-      @ requires 1 <= log_buckets;
+      @ requires 1 <= log_buckets <= Constants.LOG_MAX_BUCKETS;
       @ ensures \result;
       @ static model boolean piLemmaRight(int b, int log_buckets) {
       @     return Tree.pi(2 * b + 1, log_buckets) - Tree.pi(b, log_buckets) == \dl_pow(2, log_buckets - 2 - \dl_log(2, b));
@@ -189,7 +189,7 @@ public final class Tree {
 
     /*@ model_behaviour
       @ requires 1 <= b < \dl_pow(2, log_buckets - 1);
-      @ requires 1 <= log_buckets;
+      @ requires 1 <= log_buckets <= Constants.LOG_MAX_BUCKETS;
       @ ensures \result;
       @ static model boolean piLemma(int b, int log_buckets) {
       @     return Tree.piLemmaLeft(b, log_buckets) && Tree.piLemmaRight(b, log_buckets);

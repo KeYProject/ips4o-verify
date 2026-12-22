@@ -1,3 +1,4 @@
+// KEY_PROOF_STATUS closed 0
 \profile "Java Profile";
 
 \settings {
@@ -51,18 +52,18 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 10000,
+        "MaximumNumberOfAutomaticApplications" : 1000000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
             "BLOCK_OPTIONS_KEY" : "BLOCK_CONTRACT_INTERNAL",
             "CLASS_AXIOM_OPTIONS_KEY" : "CLASS_AXIOM_DELAYED",
-            "DEP_OPTIONS_KEY" : "DEP_ON",
+            "DEP_OPTIONS_KEY" : "DEP_OFF",
             "HEAP_REDUCTION_OPTIONS_KEY" : "HEAP_REDUCTION_NORMAL",
             "LOOP_OPTIONS_KEY" : "LOOP_SCOPE_INV_TACLET",
             "METHOD_OPTIONS_KEY" : "METHOD_CONTRACT",
             "MPS_OPTIONS_KEY" : "MPS_MERGE",
-            "NON_LIN_ARITH_OPTIONS_KEY" : "NON_LIN_ARITH_COMPLETION",
+            "NON_LIN_ARITH_OPTIONS_KEY" : "NON_LIN_ARITH_DEF_OPS",
             "OSS_OPTIONS_KEY" : "OSS_ON",
             "QUANTIFIERS_OPTIONS_KEY" : "QUANTIFIERS_NON_SPLITTING_WITH_PROGS",
             "QUERYAXIOM_OPTIONS_KEY" : "QUERYAXIOM_ON",
@@ -81,7 +82,7 @@
 } 
 
 
-\javaSource "../../../main/java";
+\javaSource "../../java";
 
 \proofObligation 
 // 
@@ -92,17 +93,21 @@
 }
 
 \proof {
-(keyLog "0" (keyUser "Julian" ) (keyVersion "82c4308ea5"))
-(keyLog "1" (keyUser "weigl" ) (keyVersion "c2105cd7ac14013ebf7d46f0184fb281b49292b3"))
+(keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "33")
+(autoModeTime "107")
 
 (branch "dummy ID"
  (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f"))
+(rule "expandInRangeInt" (formula "1") (term "0,1,0,0,0"))
+(rule "expandInRangeInt" (formula "1") (term "1,1,0,0,0"))
+(rule "replace_int_MAX" (formula "1") (term "1,0,0,1,0,0,0"))
+(rule "replace_int_MIN" (formula "1") (term "0,1,0,1,0,0,0"))
+(rule "replace_int_MAX" (formula "1") (term "1,0,1,1,0,0,0"))
+(rule "replace_int_MIN" (formula "1") (term "0,1,1,1,0,0,0"))
 (rule "impRight" (formula "1"))
 (rule "andLeft" (formula "1"))
-(rule "andLeft" (formula "1"))
-(rule "andLeft" (formula "3"))
-(rule "close" (formula "5") (ifseqformula "4"))
+(rule "andLeft" (formula "2"))
+(rule "close" (formula "4") (ifseqformula "3"))
 )
 }
