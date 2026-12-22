@@ -134,6 +134,7 @@ public final class Classifier {
       @ requires tree != sorted_splitters;
       @ requires 1 <= log_buckets <= Constants.LOG_MAX_BUCKETS;
       @ requires 0 <= (1 << log_buckets) <= sorted_splitters.length;
+      @ requires 2 <= (1 << log_buckets) <= (1 << Constants.LOG_MAX_BUCKETS);
       @ requires Functions.isSortedSliceTransitive(sorted_splitters, 0, 1 << log_buckets);
       @ requires (1 << log_buckets) <= tree.length;
       @ requires sorted_splitters[(1 << log_buckets) - 1] == sorted_splitters[(1 << log_buckets) - 2];
