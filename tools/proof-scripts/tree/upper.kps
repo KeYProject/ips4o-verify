@@ -1,0 +1,12 @@
+auto;
+rule logPositive on="log(2, b)" occ=1;
+cut "log(2, b) < log_buckets";
+cut "pow(2, (-1 + log_buckets - log(2, b)) + (1 + log(2, b))) = pow(2, -1 + log_buckets - log(2, b)) * pow(2, 1 + log(2, b))";
+rule powPositive on="pow(2, -1 + log_buckets + log(2, b) * -1)" occ=1;
+rule powSplitFactor on="pow(2, 1 + log(2, b))" formula="pow(2, -1 + log_buckets - log(2, b) + (1 + log(2, b))) = pow(2, -1 + log_buckets - log(2, b)) * pow(2, 1 + log(2, b))";
+rule powSplitFactor on="pow(2, 1 + log(2, b))" formula="pow(2, 1 + log(2, b)) >= 2 + b * 2 + pow(2, log(2, b)) * -2";
+auto;
+rule powAdd on="pow(2, -1 + log_buckets - log(2, b) + (1 + log(2, b)))";
+auto;
+rule logLessThanPowConcrete on="log(2, b) < log_buckets";
+auto;

@@ -1,0 +1,13 @@
+auto;
+cut "pow(2, -1 + log_buckets) <= pow(2, 7)";
+cut "log(2, b) < log_buckets - 1";
+cut "pow(2, -1 + log_buckets - log(2, b)) = 2 * pow(2, -2 + log_buckets - log(2, b))";
+cut "pow(2, 1 + log(2, b)) = 2 * pow(2, log(2, b))";
+cut "pow(2, -1 + log_buckets - log(2, b)) <= pow(2, 7)";
+cut "pow(2, -2 + log_buckets - log(2, b)) <= pow(2, 7)";
+cut "log(2, 1 + 2 * b) = 1 + log(2, b)";
+rule powLogLess on="pow(2, log(2, b))" occ=0;
+rule logPositive on="log(2, b)" occ=0;
+rule powLogMore2 on="pow(2, log(2, b))" occ=0;
+rule powPositive on="pow(2, -2 + log_buckets + log(2, b) * -1)" occ=0;
+auto;
