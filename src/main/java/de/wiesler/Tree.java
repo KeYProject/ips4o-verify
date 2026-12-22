@@ -319,6 +319,16 @@ public final class Tree {
         return true;
     }
 
+    /*@ normal_behaviour
+      @ requires 0 <= lb <= 8;
+      @ ensures (1 << lb) == \dl_pow(2, lb);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean shiftPow(int lb) {
+        return true;
+    }
+
     /*@ normal_behavior
       @ requires 1 <= lb <= 8;
       @ requires 0 <= l < lb;
@@ -354,6 +364,16 @@ public final class Tree {
         }
         return true;
     }
+
+    /*@ model_behaviour
+      @ requires 1 <= i < this.num_buckets;
+      @ ensures \result;
+      @
+      @ model boolean treeSplitterLemma(int i) {
+      @     return this.tree[i] == this.sorted_splitters[Tree.pi(i, this.log_buckets) - 1] &&
+      @         1 <= Tree.pi(i, this.log_buckets) < this.num_buckets;
+      @ }
+      @*/
 
     /*@ normal_behaviour
       @ requires this.binarySearchInvariant(b_bin, d_bin, value);
@@ -402,6 +422,56 @@ public final class Tree {
       @     return treeSearchInvariantLemmaImpl(b, l, b_bin, d_bin, value);
       @ }
       @*/
+
+    /*@ normal_behaviour
+      @ requires this.binarySearchInvariant(b, d, value);
+      @ requires 1 <= d;
+      @ requires this.num_buckets <= 256;
+      @ ensures 0 <= b <= 255;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean bsiRange(int b, int d, int value) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.treeSearchInvariant(b, l, b_bin, d);
+      @ requires 0 <= l < this.log_buckets;
+      @ requires d == \dl_pow(2, this.log_buckets - l);
+      @ requires 0 <= b_bin <= 255;
+      @ ensures 1 <= b <= 255 && 2 <= d <= this.num_buckets && d <= 256 && d % 2 == 0;
+      @ ensures this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ ensures this.tree[b] == this.sorted_splitters[b_bin - d / 2];
+      @ ensures 1 <= Tree.pi(b, this.log_buckets) < 256;
+      @ ensures l + 1 < this.log_buckets ==> (1 <= Tree.pi(2 * b, this.log_buckets) < 256 && 1 <= Tree.pi(2 * b + 1, this.log_buckets) < 256);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyStepPre(int b, int l, int b_bin, int d, int value) {
+        final int lb = this.log_buckets;
+        //@ assert 0 <= l <= 7 && l + 1 <= lb;
+        Tree.shiftPow(lb);
+        Tree.powDouble(l);
+        Tree.powDouble(l + 1);
+        Tree.powDouble(lb - l - 1);
+        Tree.powMono(l + 1, lb);
+        Tree.powMono(lb - l, lb);
+        Tree.powMono(lb, lb);
+        //@ assert this.num_buckets == \dl_pow(2, lb);
+        //@ assert 1 <= b <= 255 && 2 <= d <= 256;
+        //@ assert 1 <= b < this.num_buckets;
+        //@ assert this.treeSplitterLemma(b);
+        if (l + 1 < lb) {
+            Tree.powMono(l + 2, lb);
+            Tree.levelBounds(b, l, 0);
+            Tree.levelBounds(b, l, 1);
+            //@ assert 2 <= 2 * b && 2 * b + 1 < this.num_buckets;
+            //@ assert this.treeSplitterLemma(2 * b);
+            //@ assert this.treeSplitterLemma(2 * b + 1);
+        }
+        return true;
+    }
 
     /*@ normal_behaviour
       @ requires \dl_inInt(value);

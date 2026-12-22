@@ -1,0 +1,9 @@
+auto steps=40;
+rule Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree on="self.treeSearchInvariant(b, l, b_bin, d)";
+auto steps=400000;
+rule Contract_axiom_for_treeSplitterLemma_in_de_wiesler_Tree on="self.treeSplitterLemma(b)";
+auto steps=30000;
+rule Contract_axiom_for_treeSplitterLemma_in_de_wiesler_Tree on="self.treeSplitterLemma(b * 2)";
+auto steps=30000;
+rule Contract_axiom_for_treeSplitterLemma_in_de_wiesler_Tree on="self.treeSplitterLemma(1 + b * 2)";
+auto steps=30000;

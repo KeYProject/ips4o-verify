@@ -50,13 +50,18 @@ de.wiesler.Tree[de.wiesler.Tree::quarterStep(int,int)].JML normal_behavior opera
 de.wiesler.Tree[de.wiesler.Tree::piStep(int,int,int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::piLastLevel(int,int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::powMono(int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::shiftPow(int)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::stepCore(int,int,int,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::treeSplitterLemma(int)].JML model_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemmaImpl(int,int,int,int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemma(int,int,int,int,int)].JML model_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariantLemma(int,int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::bsiRange(int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyStepPre(int,int,int,int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::classOfFirstSplitters()].JML model_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::isClassifiedAs(int,int)].JML model_behavior operation contract.0
