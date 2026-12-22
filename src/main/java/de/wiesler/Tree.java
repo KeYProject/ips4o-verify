@@ -308,32 +308,77 @@ public final class Tree {
         return true;
     }
 
+    /*@ normal_behavior
+      @ requires 0 <= x <= y <= 8;
+      @ ensures \dl_pow(2, x) <= \dl_pow(2, y);
+      @ ensures \dl_pow(2, y) <= 256;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean powMono(int x, int y) {
+        return true;
+    }
+
+    /*@ normal_behavior
+      @ requires 1 <= lb <= 8;
+      @ requires 0 <= l < lb;
+      @ requires \dl_pow(2, l) <= b < \dl_pow(2, l + 1);
+      @ requires d == \dl_pow(2, lb - l);
+      @ requires b_bin - d / 2 == Tree.pi(b, lb) - 1;
+      @ requires 0 <= c <= 1;
+      @ requires 1 <= b <= 255;
+      @ requires 0 <= b_bin <= 255;
+      @ requires 2 <= d <= 256;
+      @ requires 1 <= Tree.pi(b, lb) < 256;
+      @ requires l + 1 < lb ==> (1 <= Tree.pi(2 * b, lb) < 256 && 1 <= Tree.pi(2 * b + 1, lb) < 256);
+      @ ensures l + 1 < lb ==> (c == 1 ? b_bin : b_bin - d / 2) - d / 2 / 2 == Tree.pi(2 * b + c, lb) - 1;
+      @ ensures l + 1 == lb ==> (c == 1 ? b_bin : b_bin - d / 2) == 2 * b + c - \dl_pow(2, lb);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean stepCore(int lb, int l, int b, int b_bin, int d, int c) {
+        Tree.powDouble(l);
+        Tree.powDouble(l + 1);
+        Tree.powMono(l + 1, lb);
+        if (l < lb - 1) {
+            Tree.quarterStep(lb, l);
+            Tree.powDouble(lb - 2 - l);
+            Tree.powMono(l + 2, lb);
+            Tree.powMono(l + 1, lb - 1);
+            Tree.powDouble(lb - 1);
+            Tree.powMono(lb, lb);
+            //@ assert 1 <= b <= 127;
+            Tree.piStep(b, l, lb);
+        } else {
+            Tree.piLastLevel(b, lb);
+        }
+        return true;
+    }
+
     /*@ normal_behaviour
       @ requires this.binarySearchInvariant(b_bin, d_bin, value);
       @ requires treeSearchInvariant(b, l, b_bin, d_bin);
       @ requires 0 <= l < this.log_buckets;
       @ requires d_bin == \dl_pow(2, this.log_buckets - l);
       @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ requires 1 <= this.log_buckets <= Constants.LOG_MAX_BUCKETS;
+      @ requires 1 <= b <= 255;
+      @ requires 0 <= b_bin <= 255;
+      @ requires 2 <= d_bin <= 256;
+      @ requires this.tree[b] == this.sorted_splitters[b_bin - d_bin / 2];
+      @ requires 1 <= Tree.pi(b, this.log_buckets) < 256;
+      @ requires l + 1 < this.log_buckets ==> (1 <= Tree.pi(2 * b, this.log_buckets) < 256 && 1 <= Tree.pi(2 * b + 1, this.log_buckets) < 256);
       @ ensures treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2, d_bin / 2);
       @ ensures \result;
       @ assignable \strictly_nothing;
       @*/
     boolean treeSearchInvariantLemmaImpl(int b, int l, int b_bin, int d_bin, int value) {
-        //@ assert 1 <= \dl_pow(2, l);
-        //@ assert \dl_pow(2, l + 1) == 2 * \dl_pow(2, l);
-        //@ assert \dl_pow(2, l + 2) == 2 * \dl_pow(2, l + 1);
-        //@ assert \dl_pow(2, l + 1) <= \dl_pow(2, this.log_buckets);
-        //@ assert this.sorted_splitters[b_bin - d_bin / 2] == this.tree[b];
-        //@ assert \dl_log(2, 2 * b + (this.tree[b] < value ? 1 : 0)) == l + 1;
-        if (l < this.log_buckets - 1) {
-            //@ assert \dl_pow(2, l + 1) <= \dl_pow(2, this.log_buckets - 1);
-            //@ assert Tree.piLemma(b, this.log_buckets);
-            /*@ assert Tree.pi(2 * b + (this.tree[b] < value ? 1 : 0), this.log_buckets) - Tree.pi(b, this.log_buckets) == (
-              @     this.tree[b] < value ? (\dl_pow(2, this.log_buckets - 2 - \dl_log(2, b))) : -(\dl_pow(2, this.log_buckets - 2 - \dl_log(2, b)))
-              @ );
-              @*/
-            //@ assert \dl_pow(2, this.log_buckets - 2 - \dl_log(2, b)) == d_bin / 2 / 2;
-        }
+        final int lb = this.log_buckets;
+        //@ assert 0 <= l <= 7 && l + 1 <= lb;
+        Tree.powMono(l + 1, lb);
+        final int c = this.tree[b] < value ? 1 : 0;
+        Tree.levelBounds(b, l, c);
+        Tree.stepCore(lb, l, b, b_bin, d_bin, c);
         return true;
     }
 
@@ -343,6 +388,13 @@ public final class Tree {
       @ requires 0 <= l < this.log_buckets;
       @ requires d_bin == \dl_pow(2, this.log_buckets - l);
       @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ requires 1 <= this.log_buckets <= Constants.LOG_MAX_BUCKETS;
+      @ requires 1 <= b <= 255;
+      @ requires 0 <= b_bin <= 255;
+      @ requires 2 <= d_bin <= 256;
+      @ requires this.tree[b] == this.sorted_splitters[b_bin - d_bin / 2];
+      @ requires 1 <= Tree.pi(b, this.log_buckets) < 256;
+      @ requires l + 1 < this.log_buckets ==> (1 <= Tree.pi(2 * b, this.log_buckets) < 256 && 1 <= Tree.pi(2 * b + 1, this.log_buckets) < 256);
       @ ensures \result ==> treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2, d_bin / 2);
       @ ensures \result;
       @

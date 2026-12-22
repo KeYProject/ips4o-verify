@@ -1,0 +1,4 @@
+cut "pow(2, y) <= pow(2, 8)";
+auto;
+auto;
+auto;
