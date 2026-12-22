@@ -1,4 +1,3 @@
-// KEY_PROOF_STATUS closed 0
 \profile "Java Profile";
 
 \settings {
@@ -95,10 +94,10 @@
 \proof {
 (keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "397")
+(autoModeTime "420")
 
 (branch "dummy ID"
- (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f"))
+ (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f") (proofscript))
 (rule "expandInRangeInt" (formula "1") (term "0,1,0,0,0"))
 (rule "expandInRangeInt" (formula "1") (term "1,1,0,0,0"))
 (rule "replace_int_MAX" (formula "1") (term "1,0,0,1,0,0,0"))

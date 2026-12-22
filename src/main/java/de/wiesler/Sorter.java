@@ -106,7 +106,7 @@ public final class Sorter {
       @
       @ static model boolean isEqualityBucket(int[] values, int begin, int end) {
       @     return
-      @         (\forall int i; begin <= i < end - 1; values[i] == values[i + 1]);
+      @         (\forall int i; begin <= i < end && i + 1 < end; values[i] == values[i + 1]);
       @ }
       @*/
 
@@ -571,7 +571,7 @@ public final class Sorter {
     }
 
     /*@ model_behaviour
-      @   requires 0 <= idx < seq.length;
+      @   requires 0 <= idx < seq.length && seq.length <= 2147483647;
       @   ensures (\forall int x; 0 <= x < seq.length; 
       @              \result[x] == (x == idx ? value : seq[x]));
       @   ensures \result.length == seq.length;

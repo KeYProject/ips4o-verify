@@ -5,6 +5,7 @@ public final class Partition {
     /*@ public model_behaviour
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets);
       @ requires 0 <= begin <= end <= values.length;
+      @ requires bucket_starts[num_buckets] <= end - begin;
       @
       @ ensures \result;
       @ static model boolean bucketCountsToTotalCount(int[] values, int begin, int end, int[] bucket_starts, int num_buckets) {

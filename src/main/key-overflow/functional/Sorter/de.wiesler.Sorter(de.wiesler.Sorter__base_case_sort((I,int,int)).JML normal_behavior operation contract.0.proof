@@ -1,3 +1,4 @@
+// KEY_PROOF_STATUS closed 0
 \profile "Java Profile";
 
 \settings {
@@ -51,13 +52,13 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 10000,
+        "MaximumNumberOfAutomaticApplications" : 1000000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
             "BLOCK_OPTIONS_KEY" : "BLOCK_CONTRACT_INTERNAL",
             "CLASS_AXIOM_OPTIONS_KEY" : "CLASS_AXIOM_DELAYED",
-            "DEP_OPTIONS_KEY" : "DEP_ON",
+            "DEP_OPTIONS_KEY" : "DEP_OFF",
             "HEAP_REDUCTION_OPTIONS_KEY" : "HEAP_REDUCTION_NORMAL",
             "LOOP_OPTIONS_KEY" : "LOOP_SCOPE_INV_TACLET",
             "METHOD_OPTIONS_KEY" : "METHOD_CONTRACT",
@@ -92,10 +93,9 @@
 }
 
 \proof {
-(keyLog "0" (keyUser "Julian" ) (keyVersion "e1a85b31e7"))
-(keyLog "1" (keyUser "weigl" ) (keyVersion "c2105cd7ac14013ebf7d46f0184fb281b49292b3"))
+(keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "1892")
+(autoModeTime "484")
 
 (branch "dummy ID"
  (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,o,f"))
@@ -110,7 +110,7 @@
 (rule "andLeft" (formula "1"))
 (rule "andLeft" (formula "3"))
 (rule "andLeft" (formula "1"))
-(rule "notLeft" (formula "4"))
+(rule "notLeft" (formula "5"))
 (rule "andLeft" (formula "4"))
 (rule "andLeft" (formula "2"))
 (rule "andLeft" (formula "5"))
@@ -156,16 +156,16 @@
 (branch "Post (fallback_sort)"
     (builtin "One Step Simplification" (formula "13"))
     (builtin "One Step Simplification" (formula "11"))
-   (rule "expandInRangeInt" (formula "11") (term "0,0,0,1,1,0,1"))
-   (rule "replace_int_MAX" (formula "11") (term "1,0,0,0,0,1,1,0,1"))
-   (rule "replace_int_MIN" (formula "11") (term "0,1,0,0,0,1,1,0,1"))
+   (rule "expandInRangeInt" (formula "11") (term "0,0,0,1,0,1,1"))
+   (rule "replace_int_MAX" (formula "11") (term "1,0,0,0,0,1,0,1,1"))
+   (rule "replace_int_MIN" (formula "11") (term "0,1,0,0,0,1,0,1,1"))
    (rule "andLeft" (formula "11"))
    (rule "andLeft" (formula "12"))
-   (rule "andLeft" (formula "12"))
-   (rule "andLeft" (formula "12"))
    (rule "andLeft" (formula "13"))
-   (rule "narrowSelectArrayType" (formula "12") (term "2,1") (ifseqformula "1") (ifseqformula "16"))
-   (rule "inEqSimp_commuteLeq" (formula "13") (term "1,0,0"))
+   (rule "andLeft" (formula "13"))
+   (rule "andLeft" (formula "14"))
+   (rule "narrowSelectArrayType" (formula "13") (term "2,1") (ifseqformula "1") (ifseqformula "16"))
+   (rule "inEqSimp_commuteLeq" (formula "14") (term "1,0,0"))
    (rule "expand_subJint" (formula "11") (term "2,1,0"))
    (rule "polySimp_elimSub" (formula "11") (term "0,2,1,0"))
    (rule "mul_literals" (formula "11") (term "1,0,2,1,0"))
@@ -181,28 +181,31 @@
    (rule "polySimp_addAssoc" (formula "11") (term "2,1,0"))
    (rule "polySimp_addAssoc" (formula "11") (term "0,2,1,0"))
    (rule "add_literals" (formula "11") (term "0,0,2,1,0"))
-   (rule "nnf_imp2or" (formula "13") (term "0"))
-   (rule "nnf_notAnd" (formula "13") (term "0,0"))
-   (rule "inEqSimp_notLeq" (formula "13") (term "0,0,0"))
-   (rule "mul_literals" (formula "13") (term "1,0,0,0,0,0"))
-   (rule "add_literals" (formula "13") (term "0,0,0,0,0"))
-   (rule "inEqSimp_sepPosMonomial1" (formula "13") (term "0,0,0"))
-   (rule "mul_literals" (formula "13") (term "1,0,0,0"))
-   (rule "inEqSimp_notGeq" (formula "13") (term "1,0,0"))
-   (rule "mul_literals" (formula "13") (term "1,0,0,1,0,0"))
-   (rule "add_literals" (formula "13") (term "0,0,1,0,0"))
-   (rule "inEqSimp_sepPosMonomial0" (formula "13") (term "1,0,0"))
-   (rule "mul_literals" (formula "13") (term "1,1,0,0"))
-   (rule "commute_or" (formula "13") (term "0,0"))
+   (rule "nnf_imp2or" (formula "14") (term "0"))
+   (rule "nnf_notAnd" (formula "14") (term "0,0"))
+   (rule "inEqSimp_notLeq" (formula "14") (term "0,0,0"))
+   (rule "mul_literals" (formula "14") (term "1,0,0,0,0,0"))
+   (rule "add_literals" (formula "14") (term "0,0,0,0,0"))
+   (rule "inEqSimp_sepPosMonomial1" (formula "14") (term "0,0,0"))
+   (rule "mul_literals" (formula "14") (term "1,0,0,0"))
+   (rule "inEqSimp_notGeq" (formula "14") (term "1,0,0"))
+   (rule "mul_literals" (formula "14") (term "1,0,0,1,0,0"))
+   (rule "add_literals" (formula "14") (term "0,0,1,0,0"))
+   (rule "inEqSimp_sepPosMonomial0" (formula "14") (term "1,0,0"))
+   (rule "mul_literals" (formula "14") (term "1,1,0,0"))
+   (rule "commute_or" (formula "14") (term "0,0"))
    (rule "methodCallEmpty" (formula "17") (term "1"))
    (rule "tryEmpty" (formula "17") (term "1"))
    (rule "emptyModality" (formula "17") (term "1"))
+    (builtin "One Step Simplification" (formula "17") (ifInst ""  (formula "15")))
+   (rule "eqSymm" (formula "17") (term "1,0,0,1"))
+   (rule "narrowSelectArrayType" (formula "17") (term "2,1,0") (ifseqformula "1") (ifseqformula "16"))
+   (rule "replace_known_left" (formula "17") (term "0") (ifseqformula "13"))
     (builtin "One Step Simplification" (formula "17"))
    (rule "allRight" (formula "17") (inst "sk=f_0:Field"))
    (rule "allRight" (formula "17") (inst "sk=o_0:java.lang.Object"))
    (rule "orRight" (formula "17"))
    (rule "orRight" (formula "17"))
-   (rule "eqSymm" (formula "19"))
    (rule "eqSymm" (formula "17") (term "0,0,0,1"))
    (rule "mod_axiom" (formula "17") (term "1,1,1,0,1"))
    (rule "polySimp_mulLiterals" (formula "17") (term "1,1,1,1,0,1"))
@@ -224,22 +227,35 @@
 (branch "Exceptional Post (fallback_sort)"
     (builtin "One Step Simplification" (formula "13"))
     (builtin "One Step Simplification" (formula "11"))
+   (rule "expandInRangeInt" (formula "11") (term "0,0,0,1,0,1,1"))
+   (rule "replace_int_MAX" (formula "11") (term "1,0,0,0,0,1,0,1,1"))
+   (rule "replace_int_MIN" (formula "11") (term "0,1,0,0,0,1,0,1,1"))
    (rule "andLeft" (formula "11"))
    (rule "andLeft" (formula "12"))
    (rule "andLeft" (formula "12"))
+   (rule "andLeft" (formula "14"))
    (rule "notLeft" (formula "12"))
-   (rule "close" (formula "14") (ifseqformula "13"))
+   (rule "close" (formula "15") (ifseqformula "14"))
 )
 (branch "Pre (fallback_sort)"
     (builtin "One Step Simplification" (formula "11") (ifInst ""  (formula "10")) (ifInst ""  (formula "1")) (ifInst ""  (formula "10")) (ifInst ""  (formula "2")))
-   (rule "expandInRangeInt" (formula "11") (term "0"))
-   (rule "expandInRangeInt" (formula "11") (term "1"))
-   (rule "replace_int_MAX" (formula "11") (term "1,0,0"))
-   (rule "replace_int_MIN" (formula "11") (term "0,1,0"))
-   (rule "replace_int_MAX" (formula "11") (term "1,0,1"))
-   (rule "replace_int_MIN" (formula "11") (term "0,1,1"))
-   (rule "replace_known_left" (formula "11") (term "0,0") (ifseqformula "3"))
+   (rule "expandInRangeInt" (formula "11") (term "0,1"))
+   (rule "expandInRangeInt" (formula "11") (term "1,1"))
+   (rule "replace_int_MAX" (formula "11") (term "1,0,0,1"))
+   (rule "replace_int_MIN" (formula "11") (term "0,1,0,1"))
+   (rule "replace_int_MAX" (formula "11") (term "1,0,1,1"))
+   (rule "replace_int_MIN" (formula "11") (term "0,1,1,1"))
+   (rule "replace_known_left" (formula "11") (term "0,0,1") (ifseqformula "3"))
     (builtin "One Step Simplification" (formula "11") (ifInst ""  (formula "4")))
+   (rule "inEqSimp_commuteLeq" (formula "11") (term "0,0,0"))
+   (rule "replace_known_left" (formula "11") (term "0,0,0") (ifseqformula "7"))
+    (builtin "One Step Simplification" (formula "11"))
+   (rule "inEqSimp_commuteLeq" (formula "11") (term "0,0"))
+   (rule "replace_known_left" (formula "11") (term "0,0") (ifseqformula "8"))
+    (builtin "One Step Simplification" (formula "11"))
+   (rule "inEqSimp_commuteLeq" (formula "11") (term "0"))
+   (rule "replace_known_left" (formula "11") (term "0") (ifseqformula "9"))
+    (builtin "One Step Simplification" (formula "11"))
    (rule "inEqSimp_commuteLeq" (formula "11") (term "0"))
    (rule "inEqSimp_commuteLeq" (formula "11") (term "1"))
    (rule "replace_known_left" (formula "11") (term "1") (ifseqformula "5"))

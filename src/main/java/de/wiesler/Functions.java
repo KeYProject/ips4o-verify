@@ -3,6 +3,8 @@ package de.wiesler;
 /*@ spec_java_math @*/
 public final class Functions {
     /*@ public model_behaviour
+      @ ensures 0 <= \result;
+      @ ensures 0 <= begin <= end ==> \result <= end - begin;
       @ accessible values[begin..end - 1];
       @
       @ static model int countElement(int[] values, int begin, int end, int element) {
@@ -16,7 +18,7 @@ public final class Functions {
       @ ensures \result;
       @
       @ static model boolean countElementSplit(int[] values, int begin, int mid, int end) {
-      @     return (\forall int element; true; countElement(values, begin, end, element) == countElement(values, begin, mid, element) + countElement(values, mid, end, element));
+      @     return (\forall int element; true; (\bigint) countElement(values, begin, end, element) == (\bigint) countElement(values, begin, mid, element) + (\bigint) countElement(values, mid, end, element));
       @ }
       @*/
 
@@ -25,7 +27,7 @@ public final class Functions {
       @
       @ accessible values[begin..end - 1];
       @ static model boolean isSortedSlice(int[] values, int begin, int end) {
-      @     return (\forall int i; begin <= i && i < end - 1; values[i] <= values[i + 1]);
+      @     return (\forall int i; begin <= i && i < end && i + 1 < end; values[i] <= values[i + 1]);
       @ }
       @*/
 
@@ -42,6 +44,7 @@ public final class Functions {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
       @ ensures \result;
       @ static model boolean isSortedSeqTransitiveFromSlice(int[] values, int begin, int end) {
       @     return isSortedSliceTransitive(values, begin, end) ==> isSortedSeqTransitive(\dl_seq_def_workaround(begin, end, values));
