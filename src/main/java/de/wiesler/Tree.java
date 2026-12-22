@@ -218,6 +218,8 @@ public final class Tree {
       @ requires this.binarySearchInvariant(b, d, value);
       @ requires 0 <= l < this.log_buckets;
       @ requires d == \dl_pow(2, this.log_buckets - l);
+      @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ requires 2 <= d <= this.num_buckets && d % 2 == 0;
       @ ensures \result;
       @
       @ model boolean binarySearchInvariantLemma(int b, int d, int value, int l) {
