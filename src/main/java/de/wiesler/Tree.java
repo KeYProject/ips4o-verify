@@ -239,6 +239,76 @@ public final class Tree {
       @*/
 
     /*@ normal_behaviour
+      @ requires 0 <= l <= 7;
+      @ requires \dl_pow(2, l) <= b < \dl_pow(2, l + 1);
+      @ requires 0 <= c <= 1;
+      @ requires 1 <= b <= 255;
+      @ ensures \dl_pow(2, l + 1) <= 2 * b + c < \dl_pow(2, l + 2);
+      @ ensures \dl_log(2, 2 * b + c) == l + 1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean levelBounds(int b, int l, int c) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= l <= 6;
+      @ requires l + 2 <= lb <= 8;
+      @ ensures \dl_pow(2, lb - l) == 4 * \dl_pow(2, lb - 2 - l);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean quarterStep(int lb, int l) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= l <= 6;
+      @ requires l + 2 <= lb <= 8;
+      @ requires 1 <= b <= 127;
+      @ requires \dl_pow(2, l) <= b < \dl_pow(2, l + 1);
+      @ requires 1 <= Tree.pi(b, lb) < 256;
+      @ requires 1 <= Tree.pi(2 * b, lb) < 256;
+      @ requires 1 <= Tree.pi(2 * b + 1, lb) < 256;
+      @ ensures Tree.pi(2 * b, lb) == Tree.pi(b, lb) - \dl_pow(2, lb - 2 - l);
+      @ ensures Tree.pi(2 * b + 1, lb) == Tree.pi(b, lb) + \dl_pow(2, lb - 2 - l);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean piStep(int b, int l, int lb) {
+        //@ assert \dl_pow(2, l + 1) <= \dl_pow(2, lb - 1);
+        //@ assert 1 <= b < \dl_pow(2, lb - 1);
+        //@ assert Tree.piLemmaLeft(b, lb);
+        //@ assert Tree.piLemmaRight(b, lb);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= lb <= 8;
+      @ requires 1 <= b <= 255;
+      @ requires \dl_pow(2, lb - 1) <= b < \dl_pow(2, lb);
+      @ requires 1 <= Tree.pi(b, lb) < 256;
+      @ ensures Tree.pi(b, lb) == 2 * (b - \dl_pow(2, lb - 1)) + 1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean piLastLevel(int b, int lb) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= l <= 8;
+      @ ensures \dl_pow(2, l + 1) == 2 * \dl_pow(2, l);
+      @ ensures 1 <= \dl_pow(2, l);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean powDouble(int l) {
+        return true;
+    }
+
+    /*@ normal_behaviour
       @ requires this.binarySearchInvariant(b_bin, d_bin, value);
       @ requires treeSearchInvariant(b, l, b_bin, d_bin);
       @ requires 0 <= l < this.log_buckets;

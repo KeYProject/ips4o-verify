@@ -44,6 +44,11 @@ de.wiesler.Tree[de.wiesler.Tree::piLemmaLeft(int,int)].JML model_behavior operat
 de.wiesler.Tree[de.wiesler.Tree::piLemmaRight(int,int)].JML model_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::piLemma(int,int)].JML model_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::powDouble(int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::levelBounds(int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::quarterStep(int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::piStep(int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::piLastLevel(int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemmaImpl(int,int,int,int,int)].JML normal_behavior operation contract.0
 
