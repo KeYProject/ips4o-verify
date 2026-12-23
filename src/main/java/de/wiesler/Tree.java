@@ -611,7 +611,6 @@ public final class Tree {
       @ requires \dl_inInt(value);
       @ ensures \result == this.classify(value);
       @ assignable \strictly_nothing;
-      @ accessible this.tree[*], this.sorted_splitters[*];
       @*/
     int classify(int value) {
         //@ ghost boolean r1 = this.classifyInit(value);

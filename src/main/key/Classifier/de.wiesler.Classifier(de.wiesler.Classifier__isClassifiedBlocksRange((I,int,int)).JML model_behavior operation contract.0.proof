@@ -92,13 +92,12 @@
 }
 
 \proof {
-(keyLog "0" (keyUser "Julian" ) (keyVersion "802059dea3"))
-(keyLog "1" (keyUser "weigl" ) (keyVersion "c2105cd7ac14013ebf7d46f0184fb281b49292b3"))
+(keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "353")
+(autoModeTime "209")
 
 (branch "dummy ID"
- (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f"))
+ (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f") (proofscript))
 (rule "expandInRangeInt" (formula "1") (term "1,0,1,0,0,0"))
 (rule "expandInRangeInt" (formula "1") (term "1,1,0,0,0"))
 (rule "replace_int_MAX" (formula "1") (term "1,0,1,0,1,0,0,0"))
@@ -111,6 +110,9 @@
 (rule "andLeft" (formula "3"))
 (rule "andLeft" (formula "1"))
 (rule "andLeft" (formula "5"))
-(rule "close" (formula "7") (ifseqformula "5"))
+(rule "andLeft" (formula "1"))
+(rule "andLeft" (formula "3"))
+(rule "andLeft" (formula "8"))
+(rule "close" (formula "10") (ifseqformula "8"))
 )
 }
