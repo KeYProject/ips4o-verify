@@ -129,8 +129,8 @@ counterexample. Replaced by `num_buckets < bucket_starts.length`
 
 ## 6. Current proof status (honest summary)
 
-As of `bd85ce5` (2026-12-23): of the 188 non-block contracts in `main`'s `contracts/all.txt`,
-**144 replay closed under `intRules:javaSemantics`**, 1 closes only under legacy settings, and 43 are
+As of `657d97e` (2026-12-24): of the 188 non-block contracts in `main`'s `contracts/all.txt`,
+**149 replay closed under `intRules:javaSemantics`**, 1 closes only under legacy settings, and 38 are
 open. About 60 new helper lemmas exist only on `unify-src`; almost all of them are proved. The per-contract
 table is on the wiki page
 [Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status), and the PR #4
@@ -139,7 +139,7 @@ description lists the spec changes and the open work.
 Open in-scope work:
 
 * **Permute.** `swap_block`, `place_block` and `permute` need `values.length <= Buffers.MAX_LEN` along the call chain.
-* **Tree.** `build` and the constructor.
+* **Tree.** `build` (its helpers are proved; the inner loop is still open).
 * **Classifier.** `from_sorted_samples`, `finish_batch`, the constructor, and five legacy-rule lemma proofs.
 * **BucketPointers.** The constructor, `bucketStart`/`bucketSize`, the SplitBucket and `initialReadAreas*` lemmas.
 * **Accessible clauses** in Sorter, BucketPointers, Buffers and Cleanup.
