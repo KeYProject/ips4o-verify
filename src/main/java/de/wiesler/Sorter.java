@@ -203,6 +203,7 @@ public final class Sorter {
 
     /*@ public model_behaviour
       @ requires \invariant_for(classifier);
+      @ requires 0 <= begin <= end <= values.length;
       @ requires Functions.isValidBucketStarts(bucket_starts, classifier.num_buckets) && end - begin == bucket_starts[classifier.num_buckets];
       @ requires bucketIndexFromOffset(bucket_starts, classifier.num_buckets, end - begin);
       @ requires Partition.allBucketsClassified(values, begin, end, classifier, bucket_starts);
