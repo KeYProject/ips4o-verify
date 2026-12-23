@@ -38,6 +38,7 @@ de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML mode
 de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariant(int,int,int)].JML model_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariant(int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariant(int,int,int,int)].JML accessible clause.0
 
 de.wiesler.Tree[de.wiesler.Tree::piOf1(int)].JML model_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::piLemmaLeft(int,int)].JML model_behavior operation contract.0
@@ -57,7 +58,6 @@ de.wiesler.Tree[de.wiesler.Tree::treeSplitterLemma(int)].JML model_behavior oper
 
 de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemmaImpl(int,int,int,int,int)].JML normal_behavior operation contract.0
 
-de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemma(int,int,int,int,int)].JML model_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariantLemma(int,int,int,int)].JML model_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::bsiRange(int,int,int)].JML normal_behavior operation contract.0
@@ -185,10 +185,12 @@ de.wiesler.Functions[de.wiesler.Functions::isSortedSliceTransitive([I,int,int)].
 de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
 
 de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+de.wiesler.Tree[java.lang.Object::$inv()].JML accessible clause.0
 
 de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
 
 de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+de.wiesler.Classifier[java.lang.Object::$inv()].JML accessible clause.0
 
 de.wiesler.Classifier[de.wiesler.Classifier::classify(int)].JML accessible clause.0
 
@@ -206,6 +208,7 @@ de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)
 de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedUntil([I,int,int,int,[I,de.wiesler.Buffers)].JML accessible clause.0
 
 de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+de.wiesler.Buffers[java.lang.Object::$inv()].JML accessible clause.0
 
 de.wiesler.Buffers[de.wiesler.Buffers::bufferElement(int,int)].JML accessible clause.0
 de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
@@ -215,6 +218,7 @@ de.wiesler.Buffers[de.wiesler.Buffers::countElement(int)].JML accessible clause.
 de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
 
 de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
+de.wiesler.BucketPointers[java.lang.Object::$inv()].JML accessible clause.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
@@ -244,6 +248,7 @@ de.wiesler.Sorter[de.wiesler.Sorter::smallBucketIsSorted([I,int,int,int,int)].JM
 de.wiesler.Sorter[de.wiesler.Sorter::smallBucketsInRangeSorted([I,int,int,[I,int,int,int)].JML accessible clause.0
 
 de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+de.wiesler.Storage[java.lang.Object::$inv()].JML accessible clause.0
 
 # methods
 de.wiesler.Functions[de.wiesler.Functions::copy_nonoverlapping([I,int,[I,int,int)].JML normal_behavior operation contract.0

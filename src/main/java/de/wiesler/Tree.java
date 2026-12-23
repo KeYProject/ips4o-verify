@@ -246,6 +246,7 @@ public final class Tree {
     /*@ model_behaviour
       @ requires true;
       @ // final only no_state
+      @ accessible \nothing;
       @ model boolean treeSearchInvariant(int b, int l, int b_bin, int d_bin) {
       @     return \dl_pow(2, l) <= b < \dl_pow(2, l + 1) &&
       @         \dl_log(2, b) == l &&
@@ -417,27 +418,6 @@ public final class Tree {
         Tree.stepCore(lb, l, b, b_bin, d_bin, c);
         return true;
     }
-
-    /*@ model_behaviour
-      @ requires this.binarySearchInvariant(b_bin, d_bin, value);
-      @ requires treeSearchInvariant(b, l, b_bin, d_bin);
-      @ requires 0 <= l < this.log_buckets;
-      @ requires d_bin == \dl_pow(2, this.log_buckets - l);
-      @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
-      @ requires 1 <= this.log_buckets <= Constants.LOG_MAX_BUCKETS;
-      @ requires 1 <= b <= 255;
-      @ requires 0 <= b_bin <= 255;
-      @ requires 2 <= d_bin <= 256;
-      @ requires this.tree[b] == this.sorted_splitters[b_bin - d_bin / 2];
-      @ requires 1 <= Tree.pi(b, this.log_buckets) < 256;
-      @ requires l + 1 < this.log_buckets ==> (1 <= Tree.pi(2 * b, this.log_buckets) < 256 && 1 <= Tree.pi(2 * b + 1, this.log_buckets) < 256);
-      @ ensures \result ==> treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2, d_bin / 2);
-      @ ensures \result;
-      @
-      @ model boolean treeSearchInvariantLemma(int b, int l, int b_bin, int d_bin, int value) {
-      @     return treeSearchInvariantLemmaImpl(b, l, b_bin, d_bin, value);
-      @ }
-      @*/
 
     /*@ normal_behaviour
       @ requires this.binarySearchInvariant(b, d, value);
@@ -730,14 +710,14 @@ public final class Tree {
       @ assignable indices[*];
       @*/
     void classify_all(int[] values, int begin, int end, int[] indices) {
+        //@ assert values != indices && values != this.tree && values != this.sorted_splitters && indices != this.tree && indices != this.sorted_splitters;
+        //@ assert this.tree != this.sorted_splitters;
         Functions.fill(indices, 0, indices.length, 1);
 
-        //@ assert \dl_pow(2, 1) <= \dl_pow(2, this.log_buckets) <= \dl_pow(2, Constants.LOG_MAX_BUCKETS);
-        //@ assert \dl_pow(2, this.log_buckets) == this.num_buckets;
+        //@ assert \invariant_for(this);
+        //@ ghost boolean r0 = this.classifyInit(0);
         int[] b_bins = new int[indices.length];
         int d_bin = 1 << this.log_buckets;
-
-        //@ assert Tree.piOf1(this.log_buckets);
 
         /*@ loop_invariant 0 <= o <= indices.length;
           @
@@ -753,34 +733,39 @@ public final class Tree {
             b_bins[o] = (1 << this.log_buckets) - 1;
         }
 
+        //@ ghost boolean r1 = this.classifyInitAll(values, begin, indices.length, indices, b_bins);
+
         /*@ loop_invariant 0 <= l && l <= this.log_buckets;
           @ loop_invariant d_bin == \dl_pow(2, this.log_buckets - l);
           @
           @ // Ghost binary search
           @ loop_invariant (\forall int i; 0 <= i < indices.length;
           @     this.binarySearchInvariant(b_bins[i], d_bin, values[begin + i]) &&
-          @         this.treeSearchInvariant(indices[i], l, b_bins[i], d_bin)
+          @         this.treeSearchInvariant(indices[i], l, b_bins[i], d_bin) &&
+          @         0 <= b_bins[i] <= 255
           @ );
           @
           @ decreases this.log_buckets - l;
           @ assignable b_bins[*], indices[*];
           @*/
         for (int l = 0; l < this.log_buckets; ++l) {
+            //@ ghost boolean q0 = Tree.powDouble(this.log_buckets - l - 1);
             //@ assert (d_bin / 2) * 2 == d_bin;
             d_bin = d_bin / 2;
 
-            //@ assert \dl_pow(2, l + 1) == 2 * \dl_pow(2, l) && \dl_pow(2, l + 2) == 2 * \dl_pow(2, l + 1);
-
             /*@ loop_invariant 0 <= j && j <= indices.length;
+              @ loop_invariant d_bin * 2 == \dl_pow(2, this.log_buckets - l);
               @
               @ loop_invariant (\forall int i; 0 <= i < j;
               @     this.binarySearchInvariant(b_bins[i], d_bin, values[begin + i]) &&
-              @         this.treeSearchInvariant(indices[i], l + 1, b_bins[i], d_bin)
+              @         this.treeSearchInvariant(indices[i], l + 1, b_bins[i], d_bin) &&
+              @         0 <= b_bins[i] <= 255
               @ );
               @
               @ loop_invariant (\forall int i; j <= i < indices.length;
               @     this.binarySearchInvariant(b_bins[i], 2 * d_bin, values[begin + i]) &&
-              @         this.treeSearchInvariant(indices[i], l, b_bins[i], 2 * d_bin)
+              @         this.treeSearchInvariant(indices[i], l, b_bins[i], 2 * d_bin) &&
+              @         0 <= b_bins[i] <= 255
               @ );
               @
               @ decreases indices.length - j;
@@ -792,7 +777,8 @@ public final class Tree {
 
                 /*@ normal_behaviour
                   @ ensures this.binarySearchInvariant(b_bins[j], d_bin, values[begin + j]) &&
-                  @     this.treeSearchInvariant(indices[j], l + 1, b_bins[j], d_bin);
+                  @     this.treeSearchInvariant(indices[j], l + 1, b_bins[j], d_bin) &&
+                  @     0 <= b_bins[j] <= 255;
                   @ assignable b_bins[j], indices[j];
                   @*/
                 {
@@ -800,24 +786,13 @@ public final class Tree {
                     int b = indices[j];
 
                     int b_bin = b_bins[j];
-                    /*@ assert this.binarySearchInvariant(b_bin, 2 * d_bin, value) &&
-                      @     this.treeSearchInvariant(b, l, b_bin, 2 * d_bin);
-                      @*/
 
-                    //@ assert treeSearchInvariantLemma(b, l, b_bin, 2 * d_bin, value);
-                    //@ assert \invariant_for(this);
-                    //@ assert this.binarySearchInvariantLemma(b_bin, 2 * d_bin, value, l);
-                    //@ assert treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d_bin] < value ? b_bin : b_bin - d_bin, d_bin);
-                    //@ assert this.binarySearchInvariant(this.sorted_splitters[b_bin - d_bin] < value ? b_bin : b_bin - d_bin, d_bin, value);
-
-                    //@ assert 0 <= \dl_pow(2, this.log_buckets - l) <= \dl_pow(2, this.log_buckets);
-                    //@ assert 0 <= b_bin - d_bin < this.num_buckets;
-                    //@ assert \dl_pow(2, l + 1) <= \dl_pow(2, this.log_buckets);
-                    //@ assert 0 <= b < this.num_buckets;
-                    //@ assert d_bin == \dl_pow(2, this.log_buckets - l - 1);
-                    //@ assert \dl_inInt(l + 1);
-                    //@ assert \dl_inInt(2 * b + (this.tree[b] < value ? 1 : 0));
+                    //@ ghost boolean r2 = this.classifyIdx(b, l, b_bin, 2 * d_bin);
+                    //@ ghost boolean r2b = this.classifyStepPre(b, l, b_bin, 2 * d_bin, value);
                     //@ assert this.tree[b] == this.sorted_splitters[b_bin - d_bin];
+                    //@ ghost int c = this.tree[b] < value ? 1 : 0;
+                    //@ ghost int nb_bin = this.sorted_splitters[b_bin - (2 * d_bin) / 2] < value ? b_bin : b_bin - (2 * d_bin) / 2;
+                    //@ ghost boolean r3 = this.classifyStep(b, l, b_bin, 2 * d_bin, value, c, nb_bin);
                     b_bins[j] = this.tree[b] < value ? b_bin : b_bin - d_bin;
                     indices[j] = 2 * b + (this.tree[b] < value ? 1 : 0);
                 }
@@ -826,5 +801,6 @@ public final class Tree {
         }
 
         //@ assert d_bin == 1;
+        //@ ghost boolean r4 = this.classifyExitAll(values, begin, indices.length, indices, b_bins);
     }
 }
