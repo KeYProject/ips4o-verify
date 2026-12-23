@@ -276,6 +276,24 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= x <= y <= Buffers.MAX_LEN;
+      @ // see alignedBoundariesKeepEnoughSpace for why the range of blockAligned is required
+      @ requires Buffers.blockAligned(x) <= Buffers.MAX_LEN && Buffers.blockAligned(y) <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedMonotone(int x, int y) {
+      @     return Buffers.blockAligned(x) <= Buffers.blockAligned(y);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= i <= j <= this.num_buckets;
+      @ ensures \result;
+      @ model boolean bucketStartMonotone(int i, int j) {
+      @     return this.bucketStart(i) <= this.bucketStart(j);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ ensures \result;
       @ model boolean disjointBucketsLemma(int bucket) {
@@ -433,6 +451,9 @@ public final class BucketPointers {
 
     /*@ model_behaviour
       @ requires 0 <= start <= stop <= Buffers.MAX_LEN;
+      @ // Under Java int semantics the (free) contract of blockAligned does not bound its result to int range
+      @ // (KeY has no theory of binaryAnd); callers get these bounds from Buffers.align_to_next_block or bucketStart.
+      @ requires Buffers.blockAligned(start) <= Buffers.MAX_LEN && Buffers.blockAligned(stop) <= Buffers.MAX_LEN;
       @ ensures \result;
       @ static model no_state boolean alignedBoundariesKeepEnoughSpace(int start, int stop) {
       @     return stop - start - Buffers.bufferSizeForBucketLen(stop - start) <= Buffers.blockAligned(stop) - Buffers.blockAligned(start);
