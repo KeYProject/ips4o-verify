@@ -129,30 +129,26 @@ counterexample. Replaced by `num_buckets < bucket_starts.length`
 
 ## 6. Current proof status (honest summary)
 
-Full `key-cli replay` of all 311 proof files after the changes:
+As of `bd85ce5` (2026-12-23): of the 188 non-block contracts in `main`'s `contracts/all.txt`,
+**144 replay closed under `intRules:javaSemantics`**, 1 closes only under legacy settings, and 43 are
+open. About 60 new helper lemmas exist only on `unify-src`; almost all of them are proved. The per-contract
+table is on the wiki page
+[Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status), and the PR #4
+description lists the spec changes and the open work.
 
-- 125 closed.
-- 186 not closed: 57 legacy-settings proofs (expected), 129 proofs that already
-  use `javaSemantics` but no longer replay (mostly because rules or settings
-  changed in the 3.1 jar or earlier spec edits, not because of the
-  unification itself; only 5 of them were broken by the
-  `isValidBucketStarts` change, and 3 of those contracts are re-proved).
-- 230 contracts in total; 62 have no proof file (29 are block contracts that
-  are checked inside their enclosing contract, 33 are real gaps, including
-  `Tree::build`, `Tree::classify`, `Tree::classify_all`, `Classifier::*`,
-  `Sorter::{partition, sample_sort, insertion_sort}`, `Permute::*`).
+Open in-scope work:
 
-New closed proofs under `javaSemantics`: `Functions::bucketStartsOrdering`,
-`Functions::isValidBucketStarts` (model), `Sorter::notAllValuesInOneBucket`
-(model and accessible).
+* **Permute.** `swap_block`, `place_block` and `permute` need `values.length <= Buffers.MAX_LEN` along the call chain.
+* **Tree.** `build` and the constructor.
+* **Classifier.** `from_sorted_samples`, `finish_batch`, the constructor, and five legacy-rule lemma proofs.
+* **BucketPointers.** The constructor, `bucketStart`/`bucketSize`, the SplitBucket and `initialReadAreas*` lemmas.
+* **Accessible clauses** in Sorter, BucketPointers, Buffers and Cleanup.
 
-Known regressions that still need a proof: `Functions::isValidBucketStarts`
-accessible clause (now closes with a larger step cap, proof not yet
-installed) and `Sorter::sample_sort_recurse_on`.
+Remaining unproved `ensures_free` clauses:
 
-A batch run of 100 contracts at a 280 s limit was aborted after 26 results
-(24 timeouts, 2 expected errors) so the tree could be edited; it must be
-repeated after the source edits in 3.3.
+* `Buffers.blockAligned`. KeY has no `binaryAnd` theory.
+* `Tree::classify_all`.
+* `Constants.log2`.
 
 ## 7. Risks and open items
 
