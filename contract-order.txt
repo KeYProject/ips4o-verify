@@ -218,6 +218,7 @@ de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::isValidBucketPointer(int)].JML accessible clause.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketBlockClassified(de.wiesler.Classifier,[I,int,int,int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketCountClassEq(de.wiesler.Classifier,[I,int,int,int,int)].JML accessible clause.0

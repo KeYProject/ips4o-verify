@@ -18,6 +18,7 @@ public final class BucketPointers {
 
     /*@ model_behaviour
       @     requires true;
+      @ accessible this.buffer[2 * bucket], this.buffer[2 * bucket + 1];
       @ model boolean isValidBucketPointer(int bucket) {
       @     return 0 <= this.bucketStart(bucket) && this.bucketStart(bucket + 1) <= Buffers.MAX_LEN &&
       @         this.bucketStart(bucket) <= this.buffer[2 * bucket] <= this.bucketStart(bucket + 1) &&
@@ -529,7 +530,8 @@ public final class BucketPointers {
 
     /*@ public normal_behaviour
       @ requires 0 <= bucket < this.num_buckets;
-      @ requires this.bucketSize(bucket) >= this.writtenCountOfBucket(bucket) + Buffers.BUFFER_SIZE;
+      @ // stated without overflow: under Java int semantics, writtenCount + BUFFER_SIZE wraps for writtenCount == MAX_LEN
+      @ requires this.bucketSize(bucket) - this.writtenCountOfBucket(bucket) >= Buffers.BUFFER_SIZE;
       @
       @ ensures \old(this.nextWriteOf(bucket)) + Buffers.BUFFER_SIZE == this.nextWriteOf(bucket);
       @ ensures \old(this.remainingWriteCountOfBucket(bucket)) == this.remainingWriteCountOfBucket(bucket) + Buffers.BUFFER_SIZE;
@@ -547,10 +549,24 @@ public final class BucketPointers {
       @*/
     public Increment increment_write(int bucket) {
         //@ assert this.isValidBucketPointer(bucket);
+        //@ assert (\bigint) this.buffer[2 * bucket + 1] + Buffers.BUFFER_SIZE <= this.bucketStart(bucket + 1);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.writtenCountOfBucket(bucket) == this.buffer[2 * bucket + 1] - this.bucketStart(bucket);
+        //@ assert this.remainingWriteCountOfBucket(bucket) == this.bucketStart(bucket + 1) - this.buffer[2 * bucket + 1];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.buffer[2 * bucket + 1] < this.buffer[2 * bucket] ? this.buffer[2 * bucket] - this.buffer[2 * bucket + 1] : 0);
         final int read_pos = 2 * bucket;
         final int write_pos = 2 * bucket + 1;
         final int write = this.buffer[write_pos];
         this.buffer[write_pos] += Buffers.BUFFER_SIZE;
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.writtenCountOfBucket(bucket) == this.buffer[2 * bucket + 1] - this.bucketStart(bucket);
+        //@ assert this.remainingWriteCountOfBucket(bucket) == this.bucketStart(bucket + 1) - this.buffer[2 * bucket + 1];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.buffer[2 * bucket + 1] < this.buffer[2 * bucket] ? this.buffer[2 * bucket] - this.buffer[2 * bucket + 1] : 0);
+        //@ assert (\forall int b; 0 <= b < this.num_buckets; this.isValidBucketPointer(b));
+        //@ assert \invariant_for(this);
         return new Increment(this.buffer[read_pos] > write, write);
     }
 
@@ -591,13 +607,17 @@ public final class BucketPointers {
         //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
         //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
         //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
+        //@ assert (\bigint) this.buffer[2 * bucket + 1] + Buffers.BUFFER_SIZE <= this.buffer[2 * bucket];
+        //@ assert this.buffer[2 * bucket] <= this.first_empty_position;
         final int read_pos = 2 * bucket;
         int read = this.buffer[read_pos];
         read -= Buffers.BUFFER_SIZE;
         this.buffer[read_pos] = read;
+        //@ assert this.isValidBucketPointer(bucket);
         //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
         //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
         //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
+        //@ assert (\forall int b; 0 <= b < this.num_buckets; this.isValidBucketPointer(b));
         return read;
     }
 }
