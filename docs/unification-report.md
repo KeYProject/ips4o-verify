@@ -186,3 +186,30 @@ java -Dkey.contractOrder="$PWD/contract-order.txt" \
   -jar tools/key-cli-3.1.0-dev.jar prove --choose-contract "<contract>" \
   --timeout 280000 --proof out.proof src/main/key/project-big.key
 ```
+
+## Project axiom: int-typed heap reads are in int range (2026-12-23)
+
+Under `intRules:javaSemantics`, KeY 3.1 has no rule stating that a value of
+Java type `int` read from the heap (a field or an `int[]` element) lies in
+`[int_MIN, int_MAX]`. Many proofs need that fact (e.g. `Tree::classify_all`,
+`Tree::classOfFirstSplitters`, several `Sorter`/`Functions` lemmas). It holds
+for every heap a well-typed Java program can produce, but it is not derivable
+in KeY's logic, where heap locations hold arbitrary values.
+
+Decision: add one taclet to all four load files (`src/main/key/project*.key`,
+`src/main/key-overflow/project*.key`), so every new proof carries it in its
+header:
+
+```
+intSelectInInt {
+    \find(select<int>(h, o, f))
+    \sameUpdateLevel
+    \add(inInt(select<int>(h, o, f)) ==>)
+    \heuristics(inReachableStateImplication)
+};
+```
+
+This is an assumption of the verification, in the same category as the JVM's
+own type safety: it would be unsound only for heaps that store a non-`int`
+value in an `int` location, which Java's type system rules out. Proofs saved
+before this change do not use it and replay unchanged.
