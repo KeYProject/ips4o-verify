@@ -33,7 +33,12 @@ compile:
 test:
 	./gradlew test
 
-check: proofSettings
+# Proof files over GitHub's 100 MB limit are stored gzipped (*.proof.gz);
+# key-cli cannot read .gz, so unpack them next to the archive before checking.
+unpack-proofs:
+	find src/main -name '*.proof.gz' -exec sh -c 'p="$${1%.gz}"; [ "$$p" -nt "$$1" ] || gzip -dkf "$$1"' _ {} \;
+
+check: proofSettings unpack-proofs
 	$(checkCommand) $(call contract_args,--forbid-contract,contracts/ignore.txt) $(call contract_args,--forbid-contract,contracts/constructors.txt) --statistics statistics-methods.json src/main/key/project.key
 	rm -rf src/main/java-constr
 	cp -r src/main/java src/main/java-constr

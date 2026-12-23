@@ -46,7 +46,9 @@ public final class SampleParameters {
       @         2 <= this.num_buckets <= 1 << Constants.LOG_MAX_BUCKETS &&
       @         this.num_buckets % 2 == 0 &&
       @         // there are enough samples to perform num_buckets selections with the given step size
-      @         this.step * this.num_buckets - 1 <= this.num_samples;
+      @         this.step * this.num_buckets - 1 <= this.num_samples &&
+      @         // the same without overflow
+      @         (\bigint) this.step * (\bigint) this.num_buckets - 1 <= this.num_samples;
       @ }
       @*/
 

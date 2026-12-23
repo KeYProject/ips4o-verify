@@ -1,0 +1,450 @@
+RUN 0
+macro symbex;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL Precondition
+rule andRight;
+GO
+NAME a @0
+NAME b @1
+KEEP $a measuredBy
+RUN @0
+rule expand_subJint;
+auto steps=300;
+GO
+RUN $b
+auto steps=300;
+GO
+RUNL =Validity
+auto steps=20000;
+GO
+RUNL (_storage != null) / Validity
+auto steps=20000;
+GO
+RUNL Post (copy_unique) / Validity
+auto steps=20000;
+GO
+RUNL Pre (sample)
+auto steps=20000;
+GO
+RUNL Null Reference (sample = null)
+auto steps=20000;
+GO
+RUNL Null Reference (sample = null)
+auto steps=20000;
+GO
+RUNL Null Reference (sample = null)
+auto steps=20000;
+GO
+RUNL Null Reference (_storage = null)
+auto steps=20000;
+GO
+RUNL Null Reference (_storage = null)
+auto steps=20000;
+GO
+RUNL Null reference (classifier = null)
+auto steps=20000;
+GO
+RUNL Null reference (classifier = null)
+auto steps=20000;
+GO
+RUNL Pre (num_buckets)
+auto steps=20000;
+GO
+RUNL Pre (equal_buckets)
+auto steps=20000;
+GO
+RUNL Pre (PartitionResult)
+auto steps=20000;
+GO
+KEEP L:Index_SP_Out_SP_of_SP_Bounds_SP_(splitters_SP_!=_SP_null,_SP_but_SP_0_SP_Out_SP_of_SP_Bounds!) splitters\.length|splitters = null|^storage\.\$inv$|false$|^wellFormed\(heap\)$|^storage = null$|^storage\.\$created = TRUE$
+RUN @0
+rule Class_invariant_axiom_for_de_wiesler_Storage;
+auto steps=3000;
+GO
+KEEP L:Null_SP_Reference_SP_(splitters_SP_=_SP_null) splitters\.length|splitters = null|^storage\.\$inv$|false$|^wellFormed\(heap\)$|^storage = null$|^storage\.\$created = TRUE$
+RUN @0
+rule Class_invariant_axiom_for_de_wiesler_Storage;
+auto steps=3000;
+GO
+KEEP L:Index_SP_Out_SP_of_SP_Bounds_SP_(splitters_SP_!=_SP_null,_SP_but_SP_1_SP_Out_SP_of_SP_Bounds!) splitters\.length|splitters = null|^storage\.\$inv$|false$|^wellFormed\(heap\)$|^storage = null$|^storage\.\$created = TRUE$
+RUN @0
+rule Class_invariant_axiom_for_de_wiesler_Storage;
+auto steps=3000;
+GO
+KEEP L:Null_SP_Reference_SP_(splitters_SP_=_SP_null) splitters\.length|splitters = null|^storage\.\$inv$|false$|^wellFormed\(heap\)$|^storage = null$|^storage\.\$created = TRUE$
+RUN @0
+rule Class_invariant_axiom_for_de_wiesler_Storage;
+auto steps=3000;
+GO
+AUTOSUB L:Pre_SP_(copy_unique) steps=100000
+RUNL if b_4 true
+macro "simp-upd";
+macro "nosplit-prop";
+rule andRight;
+rule andRight;
+GO
+NAME b4frame @0
+NAME b4perm @1
+NAME b4inv @2
+RUN $b4perm
+auto steps=5000;
+GO
+RUN $b4inv
+rule applyEqReverse formula="java.lang.Object::$inv(heapAfter_copy_unique, storage)" occ=0;
+GO
+KEEP @0 ^storage\.\$inv|^storage = null$|^wellFormed|^storage\.\$created|^heapAfter_sample = 
+RUN @0
+auto steps=3000 dependencies=true;
+GO
+KEEP $b4frame ^storage\.\$inv$|^storage = null$|^wellFormed|heap\[anon|heapAfter_sample\[anon|forall Field f|^storage\.\$created
+RUN @0
+rule Class_invariant_axiom_for_de_wiesler_Storage formula="java.lang.Object::$inv(heap, storage)";
+auto steps=5000 classAxioms=false;
+GO
+RUNL Pre (from_sorted_samples)
+macro "simp-upd";
+GO
+HIDE @0 result_partition|seqPerm|seqDef|bucket_starts|measuredBy|isInInt|^storage\.[a-z_0-9]* = |^values = 
+RUN @0
+rule Class_invariant_axiom_for_de_wiesler_Storage formula="java.lang.Object::$inv(heap, storage)";
+auto steps=10000 classAxioms=false;
+GO
+RUNL Pre (partition)
+macro "simp-upd";
+GO
+HIDE @0 result_partition|seqPerm|measuredBy|isInInt|classOf|sorted_splitters\[|i_0|i_1
+AUTOSUB @0 steps=50000 classAxioms=false dependencies=true
+AUTOSUB 2162 steps=20000 dependencies=true
+AUTOSUB 2114 steps=20000 dependencies=true
+AUTOSUB 2005 steps=20000 dependencies=true
+RUN 1978
+macro "simp-upd";
+macro "nosplit-prop";
+GO
+NAME q @0
+RUN $q
+rule andRight;
+GO
+NAME qb @0
+NAME qr @1
+RUN $qr
+rule andRight;
+GO
+NAME qc @0
+NAME qp @1
+RUN $qp
+rule andRight;
+GO
+NAME qp0 @0
+NAME qp1 @1
+RUN $qp0
+rule Contract_axiom_for_permContainsLemma_in_de_wiesler_Sorter;
+GO
+TOPRULE @0 impLeft L permContainsLemma
+NAME qp0a @0
+NAME qp0b @1
+RUN $qp0b
+auto steps=1000;
+GO
+RUN $qp0a
+rule andRight;
+GO
+NAME qp0perm @0
+NAME qp0ex @1
+RUN $qp0perm
+auto steps=5000;
+GO
+RUN $qp0ex
+rule andRight;
+GO
+NAME qp0len @0
+NAME qp0e @1
+KEEP $qp0len ^begin >= 0$|^end >= begin$|^values\.length|^inRangeInt\((begin|end)\)$|^inInt\(seqDef
+RUN @0
+auto steps=5000;
+GO
+HIDE $qp0e result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|classOf|i_1|sorted_splitters\[1\]|permContainsLemma|forall int i;
+RUN @0
+instantiate var="i" with="i_0";
+GO
+HIDE @0 exists int i;
+RUN @0
+auto steps=20000;
+GO
+RUN $qp1
+rule Contract_axiom_for_permContainsLemma_in_de_wiesler_Sorter;
+GO
+TOPRULE @0 impLeft L permContainsLemma
+NAME qp1a @0
+NAME qp1b @1
+RUN $qp1b
+auto steps=1000;
+GO
+RUN $qp1a
+rule andRight;
+GO
+NAME qp1perm @0
+NAME qp1ex @1
+RUN $qp1perm
+auto steps=5000;
+GO
+RUN $qp1ex
+rule andRight;
+GO
+NAME qp1len @0
+NAME qp1e @1
+KEEP $qp1len ^begin >= 0$|^end >= begin$|^values\.length|^inRangeInt\((begin|end)\)$|^inInt\(seqDef
+RUN @0
+auto steps=5000;
+GO
+HIDE $qp1e result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|classOf|i_0|sorted_splitters\[0\]|permContainsLemma|forall int i;
+RUN @0
+instantiate var="i" with="i_1";
+GO
+HIDE @0 exists int i;
+RUN @0
+auto steps=20000;
+GO
+RUN $qb
+rule Contract_axiom_for_bucketIndexFromOffset_in_de_wiesler_Sorter;
+GO
+TOPRULE @0 impLeft L bucketIndexFromOffset
+NAME qba @0
+NAME qbb @1
+RUN $qbb
+auto steps=1000;
+GO
+HIDE $qba result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|classOf|i_0|i_1|permContainsLemma|forall int i;|seqPerm
+RUN @0
+auto steps=20000;
+GO
+RUN 1887
+macro "simp-upd";
+macro "nosplit-prop";
+GO
+NAME r @0
+RUN $r
+rule andRight;
+GO
+NAME rx0 @0
+NAME rrest @1
+RUN $rrest
+rule andRight;
+GO
+NAME rx1 @0
+NAME rrest2 @1
+RUN $rrest2
+rule andRight;
+GO
+NAME rne @0
+NAME req @1
+HIDE $rx0 result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|classOf|forall int i;|sorted_splitters\[1\]
+RUN @0
+rule Definition_axiom_for_permContainsLemma_in_de_wiesler_Sorter occ=0;
+oss;
+rule exLeft occ=0;
+GO
+RUN @0
+instantiate var="i" with="add(begin, i_2)";
+GO
+KEEP @0 i_2|^begin >= 0$|^end >= begin$|^values\.length|inRangeInt\((begin|end)\)$
+RUN @0
+auto steps=10000;
+GO
+HIDE $rx1 result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|classOf|forall int i;|sorted_splitters\[0\]
+RUN @0
+rule Definition_axiom_for_permContainsLemma_in_de_wiesler_Sorter occ=0;
+oss;
+rule exLeft occ=0;
+GO
+RUN @0
+instantiate var="i" with="add(begin, i_2)";
+GO
+KEEP @0 i_2|^begin >= 0$|^end >= begin$|^values\.length|inRangeInt\((begin|end)\)$
+RUN @0
+auto steps=10000;
+GO
+RUN $rne
+rule Contract_axiom_for_nonEmptyBucketsLemma_in_de_wiesler_Sorter;
+GO
+TOPRULE @0 impLeft L nonEmptyBucketsLemma
+NAME rnea @0
+NAME rneb @1
+RUN $rneb
+auto steps=1000;
+GO
+HIDE $rnea result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0|i_1|permContainsLemma|forall int i;|seqPerm|sorted_splitters\[
+RUN @0
+auto steps=20000;
+GO
+RUN $req
+rule Contract_axiom_for_equalityBucketsLemma_in_de_wiesler_Sorter;
+GO
+TOPRULE @0 impLeft L equalityBucketsLemma
+NAME reqa @0
+NAME reqb @1
+RUN $reqb
+auto steps=1000;
+GO
+HIDE $reqa result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0|i_1|permContainsLemma|forall int i;|seqPerm|sorted_splitters\[
+RUN @0
+auto steps=20000;
+GO
+RUN 1861
+macro "simp-upd";
+macro "nosplit-prop";
+GO
+NAME s @0
+RUN $s
+rule andRight;
+GO
+NAME s1 @0
+NAME s2 @1
+RUN $s1
+rule Contract_axiom_for_notAllValuesInOneBucketFromClassesLemma_in_de_wiesler_Sorter;
+GO
+TOPRULE @0 impLeft L notAllValuesInOneBucketFromClassesLemma
+NAME s1a @0
+NAME s1b @1
+RUN $s1b
+auto steps=1000;
+GO
+HIDE $s1a result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0|i_1|permContainsLemma|forall int i;|seqPerm|allBucketsPartitionedLemma
+AUTOSUB @0 steps=20000
+RUN $s2
+rule Contract_axiom_for_allBucketsPartitionedLemma_in_de_wiesler_Sorter;
+GO
+TOPRULE @0 impLeft L allBucketsPartitionedLemma
+NAME s2a @0
+NAME s2b @1
+RUN $s2b
+auto steps=1000;
+GO
+HIDE $s2a result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0|i_1|permContainsLemma|forall int i;|seqPerm|notAllValuesInOneBucketFromClassesLemma
+AUTOSUB @0 steps=20000
+RUN 1837
+macro "simp-upd";
+macro "nosplit-prop";
+GO
+NAME f @0
+RUN $f
+rule andRight;
+GO
+NAME fperm @0
+NAME fframe @1
+HIDE $fperm result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0|i_1|i_2|i_3|Lemma|forall int i;|classOf
+AUTOSUB @0 steps=20000
+KEEP $fframe ^storage\.\$inv$|^storage = null$|^wellFormed|anon\(|forall Field f|^storage\.\$created|= heapAfter_|^heapAfter_.* = |^self = null$|^self\.\$created
+RUN @0
+rule Class_invariant_axiom_for_de_wiesler_Storage formula="java.lang.Object::$inv(heap, storage)";
+GO
+AUTOSUB @0 steps=20000 classAxioms=false
+TOPRULE $qc notRight R ^!
+RULEIN @0 applyEqReverse L classOf heapAfter_partition
+RULEIN @0 applyEqReverse L classOf heapAfter_partition
+HIDE @0 result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0|i_1|permContainsLemma|forall int i;|seqPerm|Lemma|exists
+AUTOSUB @0 steps=20000 dependencies=true

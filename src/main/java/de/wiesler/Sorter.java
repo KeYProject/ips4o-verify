@@ -230,6 +230,34 @@ public final class Sorter {
       @ }
       @*/
 
+    /*@ public model_behaviour
+      @ requires \dl_seqPerm(a, b);
+      @ requires \dl_inInt(b.length);
+      @ requires (\exists int i; 0 <= i < b.length; b[i] == x);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean permContainsLemma(\seq a, \seq b, int x) {
+      @     return (\exists int i; 0 <= i < a.length; a[i] == x);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(classifier);
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires Functions.isValidBucketStarts(bucket_starts, classifier.num_buckets) && end - begin == bucket_starts[classifier.num_buckets];
+      @ requires nonEmptyBucketsLemma(classifier, values, begin, end, bucket_starts);
+      @ requires (\exists int i; begin <= i < end; values[i] == x);
+      @ requires (\exists int i; begin <= i < end; values[i] == y);
+      @ requires classifier.classOf(x) != classifier.classOf(y);
+      @
+      @ ensures \result;
+      @
+      @ static model boolean notAllValuesInOneBucketFromClassesLemma(Classifier classifier, int[] values, int begin, int end, int[] bucket_starts, int x, int y) {
+      @     return notAllValuesInOneBucket(bucket_starts, classifier.num_buckets, end - begin);
+      @ }
+      @*/
+
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires bucket_starts.length == Constants.MAX_BUCKETS + 1;
@@ -295,6 +323,14 @@ public final class Sorter {
         final int num_buckets = sample.num_buckets;
         final int step = sample.step;
         final int[] splitters = storage.splitters;
+        /*@ normal_behaviour
+          @ ensures 3 <= num_samples && num_samples < end - begin && 1 <= step &&
+          @     2 <= num_buckets && num_buckets <= (1 << Constants.LOG_MAX_BUCKETS) && num_buckets % 2 == 0 &&
+          @     (\bigint) step * (\bigint) num_buckets - 1 <= num_samples;
+          @ assignable \strictly_nothing;
+          @ measured_by end - begin, 1;
+          @*/
+        {;;}
 
         //@ ghost \seq before_copy_unique = \dl_seq_def_workaround(begin, end, values);
 
@@ -321,6 +357,8 @@ public final class Sorter {
 
         // >= 2 unique splitters, therefore >= 3 buckets and >= 2 nonempty buckets
         final Classifier classifier = Classifier.from_sorted_samples(splitters, storage.tree, num_splitters, num_buckets);
+        //@ ghost int split0 = splitters[0];
+        //@ ghost int split1 = splitters[1];
 
         // Create this first, classifier is immutable and this removes heap mutations after partition
         final PartitionResult r = new PartitionResult(classifier.num_buckets(), classifier.equal_buckets());
@@ -335,7 +373,9 @@ public final class Sorter {
         {;;}
         /*@ normal_behaviour
           @ ensures \dl_seqPerm(valuesBeforePartition, oldValues);
-          @ ensures (\exists int i; begin <= i < end; (\exists int j; begin <= j < end; classifier.classOf(values[i]) != classifier.classOf(values[j])));
+          @ ensures classifier.classOf(split0) != classifier.classOf(split1);
+          @ ensures (\exists int i; 0 <= i < valuesBeforePartition.length; valuesBeforePartition[i] == split0);
+          @ ensures (\exists int i; 0 <= i < valuesBeforePartition.length; valuesBeforePartition[i] == split1);
           @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
@@ -345,17 +385,17 @@ public final class Sorter {
         //@ ghost \seq valuesAfterPartition = \dl_seq_def_workaround(begin, end, values);
         /*@ normal_behaviour
           @ ensures bucketIndexFromOffset(bucket_starts, classifier.num_buckets, end - begin);
-          @ ensures (\exists int i; 0 <= i < valuesAfterPartition.length;
-          @     (\exists int j; 0 <= j < valuesAfterPartition.length;
-          @         classifier.classOf((int) valuesAfterPartition[i]) != classifier.classOf((int) valuesAfterPartition[j]))
-          @ );
+          @ ensures classifier.classOf(split0) != classifier.classOf(split1);
+          @ ensures permContainsLemma(valuesAfterPartition, valuesBeforePartition, split0);
+          @ ensures permContainsLemma(valuesAfterPartition, valuesBeforePartition, split1);
           @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
 
         /*@ normal_behaviour
-          @ ensures (\exists int i; begin <= i < end; (\exists int j; begin <= j < end; classifier.classOf(values[i]) != classifier.classOf(values[j])));
+          @ ensures (\exists int i; begin <= i < end; values[i] == split0);
+          @ ensures (\exists int i; begin <= i < end; values[i] == split1);
           @ ensures nonEmptyBucketsLemma(classifier, values, begin, end, bucket_starts);
           @ ensures equalityBucketsLemma(classifier, values, begin, end, bucket_starts);
           @ assignable \strictly_nothing;
@@ -364,7 +404,7 @@ public final class Sorter {
         {;;}
 
         /*@ normal_behaviour
-          @ ensures notAllValuesInOneBucketLemma(bucket_starts, classifier.num_buckets, end - begin);
+          @ ensures notAllValuesInOneBucketFromClassesLemma(classifier, values, begin, end, bucket_starts, split0, split1);
           @ ensures allBucketsPartitionedLemma(classifier, values, begin, end, bucket_starts);
           @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
