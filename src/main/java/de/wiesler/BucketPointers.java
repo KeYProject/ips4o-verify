@@ -243,13 +243,56 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= b < this.num_buckets;
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires this.num_buckets == classifier.num_buckets;
+      @ requires \invariant_for(classifier);
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ // each bucket contributes at most its size
+      @ model boolean elementsToReadOfBucketCountClassEqBounds(Classifier classifier, int[] values, int begin, int end, int b, int cls) {
+      @     return 0 <= this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls) &&
+      @         (\bigint) this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls) <= (\bigint) this.bucketStart(b + 1) - this.bucketStart(b);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires this.num_buckets == classifier.num_buckets;
+      @ requires \invariant_for(classifier);
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ // the sum over the first k buckets is bounded by the start of bucket k, hence never overflows
+      @ model boolean elementsToReadCountClassEqBounded(Classifier classifier, int[] values, int begin, int end, int cls) {
+      @     return (\forall int k; 0 <= k <= this.num_buckets;
+      @         0 <= (\sum int b; 0 <= b < k; (\bigint) this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls)) &&
+      @         (\sum int b; 0 <= b < k; (\bigint) this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls)) <= this.bucketStart(k));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires 0 <= begin <= end <= values.length;
+      @ requires this.num_buckets == classifier.num_buckets;
+      @ requires \invariant_for(classifier);
+      @ // the sum of the per-bucket counts must not overflow: it is bounded by bucketStart(num_buckets)
+      @ // (elementsToReadCountClassEqBounded), which needs this bound on begin
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @ ensures \result >= 0;
       @ model int elementsToReadCountClassEq(Classifier classifier, int[] values, int begin, int end, int bucket) {
       @     return (\sum int b; 0 <= b < this.num_buckets;
       @         this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, bucket)
       @     );
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires begin <= mid <= end;
+      @ ensures \result;
+      @ // splitting a slice splits its class count (like Functions.countElementSplit)
+      @ model boolean countClassOfSliceEqSplit(Classifier classifier, int[] values, int begin, int mid, int end, int cls) {
+      @     return (\bigint) classifier.countClassOfSliceEq(values, begin, end, cls) ==
+      @         (\bigint) classifier.countClassOfSliceEq(values, begin, mid, cls) + (\bigint) classifier.countClassOfSliceEq(values, mid, end, cls);
       @ }
       @*/
 
