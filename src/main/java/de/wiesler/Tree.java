@@ -474,6 +474,138 @@ public final class Tree {
     }
 
     /*@ normal_behaviour
+      @ requires this.binarySearchInvariant(b_bin, d, value);
+      @ requires this.treeSearchInvariant(b, l, b_bin, d);
+      @ requires 0 <= l < this.log_buckets;
+      @ requires d == \dl_pow(2, this.log_buckets - l);
+      @ requires 0 <= b_bin <= 255;
+      @ requires c == (this.tree[b] < value ? 1 : 0);
+      @ requires nbb == (this.sorted_splitters[b_bin - d / 2] < value ? b_bin : b_bin - d / 2);
+      @ ensures this.treeSearchInvariant(2 * b + c, l + 1, nbb, d / 2);
+      @ ensures 1 <= b <= 255 && d <= 256;
+      @ ensures 2 <= d <= this.num_buckets && d % 2 == 0 && this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyStepT(int b, int l, int b_bin, int d, int value, int c, int nbb) {
+        this.classifyStepPre(b, l, b_bin, d, value);
+        this.treeSearchInvariantLemmaImpl(b, l, b_bin, d, value);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.treeSearchInvariant(b, l, b_bin, d);
+      @ requires 0 <= l < this.log_buckets;
+      @ requires d == \dl_pow(2, this.log_buckets - l);
+      @ requires 0 <= b_bin <= 255;
+      @ ensures 1 <= b < this.num_buckets && 2 <= d <= this.num_buckets && d % 2 == 0;
+      @ ensures 0 <= b_bin - d / 2 < this.num_buckets - 1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyIdx(int b, int l, int b_bin, int d) {
+        Tree.powMono(l + 1, this.log_buckets);
+        Tree.powMono(this.log_buckets, this.log_buckets);
+        Tree.powDouble(l);
+        Tree.powDouble(this.log_buckets - l - 1);
+        Tree.powMono(this.log_buckets - l, this.log_buckets);
+        Tree.shiftPow(this.log_buckets);
+        //@ assert this.num_buckets == \dl_pow(2, this.log_buckets);
+        //@ assert this.treeSplitterLemma(b);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.binarySearchInvariant(b_bin, d, value);
+      @ requires 0 <= l < this.log_buckets;
+      @ requires d == \dl_pow(2, this.log_buckets - l);
+      @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ requires 2 <= d <= this.num_buckets && d % 2 == 0;
+      @ requires nbb == (this.sorted_splitters[b_bin - d / 2] < value ? b_bin : b_bin - d / 2);
+      @ ensures this.binarySearchInvariant(nbb, d / 2, value);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyBsi(int b_bin, int d, int value, int l, int nbb) {
+        //@ assert this.binarySearchInvariantLemma(b_bin, d, value, l);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.binarySearchInvariant(b_bin, d, value);
+      @ requires this.treeSearchInvariant(b, l, b_bin, d);
+      @ requires 0 <= l < this.log_buckets;
+      @ requires d == \dl_pow(2, this.log_buckets - l);
+      @ requires 0 <= b_bin <= 255;
+      @ requires c == (this.tree[b] < value ? 1 : 0);
+      @ requires nbb == (this.sorted_splitters[b_bin - d / 2] < value ? b_bin : b_bin - d / 2);
+      @ ensures this.treeSearchInvariant(2 * b + c, l + 1, nbb, d / 2);
+      @ ensures this.binarySearchInvariant(nbb, d / 2, value);
+      @ ensures d / 2 == \dl_pow(2, this.log_buckets - (l + 1));
+      @ ensures 0 <= nbb <= 255;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyStep(int b, int l, int b_bin, int d, int value, int c, int nbb) {
+        this.classifyStepT(b, l, b_bin, d, value, c, nbb);
+        Tree.powDouble(this.log_buckets - l - 1);
+        this.classifyBsi(b_bin, d, value, l, nbb);
+        Tree.powMono(this.log_buckets, this.log_buckets);
+        //@ assert \dl_pow(2, this.log_buckets) <= 256 && 1 <= d / 2;
+        this.bsiRange(nbb, d / 2, value);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires \dl_inInt(value);
+      @ ensures this.num_buckets == \dl_pow(2, this.log_buckets) && 2 <= this.num_buckets <= 256;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyInit(int value) {
+        Tree.powMono(1, this.log_buckets);
+        Tree.powMono(this.log_buckets, Constants.LOG_MAX_BUCKETS);
+        Tree.shiftPow(this.log_buckets);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.num_buckets == \dl_pow(2, this.log_buckets) && 2 <= this.num_buckets <= 256;
+      @ ensures this.binarySearchInvariant(this.num_buckets - 1, this.num_buckets, value);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyInitB(int value) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.num_buckets == \dl_pow(2, this.log_buckets) && 2 <= this.num_buckets <= 256;
+      @ ensures this.treeSearchInvariant(1, 0, this.num_buckets - 1, this.num_buckets);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyInitT(int value) {
+        //@ assert Tree.piOf1(this.log_buckets);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.binarySearchInvariant(b_bin, 1, value);
+      @ requires this.treeSearchInvariant(b, this.log_buckets, b_bin, 1);
+      @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ ensures this.num_buckets <= b < 2 * this.num_buckets;
+      @ ensures this.isClassifiedAs(value, b - this.num_buckets);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyExit(int b, int b_bin, int value) {
+        Tree.powDouble(this.log_buckets);
+        Tree.powMono(this.log_buckets, Constants.LOG_MAX_BUCKETS);
+        return true;
+    }
+
+    /*@ normal_behaviour
       @ requires \dl_inInt(value);
       @ ensures this.num_buckets <= \result < 2 * this.num_buckets;
       @
@@ -487,16 +619,16 @@ public final class Tree {
       @ accessible this.tree[*], this.sorted_splitters[*];
       @*/
     int classify(int value) {
-        //@ assert \dl_pow(2, 1) <= \dl_pow(2, this.log_buckets) <= \dl_pow(2, Constants.LOG_MAX_BUCKETS);
-        //@ assert \dl_pow(2, this.log_buckets) == this.num_buckets;
+        //@ ghost boolean r1 = this.classifyInit(value);
+        //@ ghost boolean r2 = this.classifyInitB(value);
+        //@ ghost boolean r3 = this.classifyInitT(value);
         //@ ghost int b_bin = this.num_buckets - 1;
         //@ ghost int d_bin = this.num_buckets;
         int b = 1;
 
-        //@ assert Tree.piOf1(this.log_buckets);
-
         /*@ loop_invariant 0 <= l && l <= this.log_buckets;
           @ loop_invariant d_bin == \dl_pow(2, this.log_buckets - l);
+          @ loop_invariant 0 <= b_bin <= 255;
           @
           @ // Ghost binary search
           @ loop_invariant this.binarySearchInvariant(b_bin, d_bin, value);
@@ -506,23 +638,15 @@ public final class Tree {
           @ assignable \strictly_nothing;
           @*/
         for (int l = 0; l < this.log_buckets; ++l) {
-            //@ assert treeSearchInvariantLemma(b, l, b_bin, d_bin, value);
-            //@ assert this.binarySearchInvariantLemma(b_bin, d_bin, value, l);
-            //@ assert treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2, d_bin / 2);
-            //@ assert this.binarySearchInvariant(this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2, d_bin / 2, value);
-
-            //@ assert (d_bin / 2) * 2 == d_bin;
+            //@ ghost boolean r4 = this.classifyIdx(b, l, b_bin, d_bin);
+            //@ ghost int c = this.tree[b] < value ? 1 : 0;
+            //@ ghost int nb_bin = this.sorted_splitters[b_bin - d_bin / 2] < value ? b_bin : b_bin - d_bin / 2;
+            //@ ghost boolean r5 = this.classifyStep(b, l, b_bin, d_bin, value, c, nb_bin);
             //@ set d_bin = d_bin / 2;
-            //@ assert 0 <= \dl_pow(2, this.log_buckets - l) <= \dl_pow(2, this.log_buckets);
-            //@ assert 0 <= b_bin - d_bin < this.num_buckets;
-            //@ assert \dl_pow(2, l + 1) <= \dl_pow(2, this.log_buckets);
-            //@ assert 0 <= b < this.num_buckets;
-            //@ assert d_bin == \dl_pow(2, this.log_buckets - l - 1);
-            //@ assert \dl_inInt(l + 1);
-            //@ assert \dl_inInt(2 * b + (this.tree[b] < value ? 1 : 0));
-            //@ set b_bin = this.sorted_splitters[b_bin - d_bin] < value ? b_bin : b_bin - d_bin;
+            //@ set b_bin = nb_bin;
             b = 2 * b + (this.tree[b] < value ? 1 : 0);
         }
+        //@ ghost boolean r6 = this.classifyExit(b, b_bin, value);
         return b;
     }
 

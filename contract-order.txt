@@ -62,6 +62,16 @@ de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariantLemma(int,int,int,int)].JM
 
 de.wiesler.Tree[de.wiesler.Tree::bsiRange(int,int,int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::classifyStepPre(int,int,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyIdx(int,int,int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyBsi(int,int,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyStepT(int,int,int,int,int,int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyStep(int,int,int,int,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyInit(int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyInitB(int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyInitT(int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyExit(int,int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::classOfFirstSplitters()].JML model_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::isClassifiedAs(int,int)].JML model_behavior operation contract.0
