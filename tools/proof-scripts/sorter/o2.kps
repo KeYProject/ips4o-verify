@@ -1,0 +1,5 @@
+rule allRight;
+rule orRight;
+rule notRight;
+rule allRight;
+rule impRight;

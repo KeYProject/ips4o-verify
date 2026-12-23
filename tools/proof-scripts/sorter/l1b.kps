@@ -1,0 +1,2 @@
+rule applyEq formula="seqPerm(de.wiesler.Sorter::seqUpd(s, h, value), orig)" on="de.wiesler.Sorter::seqUpd(s, h, value)";
+rule close;

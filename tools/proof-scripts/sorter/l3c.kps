@@ -1,0 +1,5 @@
+rule impLeft;
+auto steps=200 classAxioms=false;
+rule Contract_axiom_for_seqUpd_in_de_wiesler_Sorter on="de.wiesler.Sorter::seqUpd(s, h, value)" occ=1;
+rule impLeft;
+auto steps=200 classAxioms=false;

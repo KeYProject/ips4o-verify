@@ -1,0 +1,10 @@
+rule applyEq formula="seqPerm(de.wiesler.Sorter::seqUpd(s, h, value), orig)" on="de.wiesler.Sorter::seqUpd(s, h, value)";
+rule close;
+rule equalityToSeqGetAndSeqLenRight formula="de.wiesler.Sorter::seqUpd(s, h, value) = s2";
+rule Contract_axiom_for_seqUpd_in_de_wiesler_Sorter occ=0;
+rule impLeft;
+auto steps=200 classAxioms=false;
+rule andLeft;
+rule andRight;
+auto steps=100 classAxioms=false;
+rule allRight;

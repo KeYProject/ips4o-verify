@@ -1,0 +1,8 @@
+rule andRight;
+rule andRight;
+auto steps=2000 classAxioms=false;
+rule allRight;
+rule impRight;
+rule Definition_axiom_for_countElement_in_de_wiesler_Functions occ=0;
+rule Definition_axiom_for_countElement_in_de_wiesler_Functions occ=0;
+rule seqPermCountsInt;

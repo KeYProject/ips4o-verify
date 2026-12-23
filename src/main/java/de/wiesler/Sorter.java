@@ -568,8 +568,25 @@ public final class Sorter {
       @ assignable values[begin..end - 1];
       @*/
     public static void fallback_sort(int[] values, int begin, int end) {
+        //@ assert countElementSeqLemma(values, begin, end);
         insertion_sort(values, begin, end);
+        //@ assert countElementSeqLemma(values, begin, end);
     }
+
+    /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @
+      @ ensures \result;
+      @
+      @ accessible values[begin..end - 1];
+      @
+      @ static model boolean countElementSeqLemma(int[] values, int begin, int end) {
+      @     return (\forall int element; true;
+      @         Functions.countElement(values, begin, end, element) ==
+      @         (\num_of int i; 0 <= i < \dl_seq_def_workaround(begin, end, values).length;
+      @             \dl_seq_def_workaround(begin, end, values)[i] == element));
+      @ }
+      @*/
 
     /*@ model_behaviour
       @   requires 0 <= idx < seq.length && seq.length <= 2147483647;
@@ -581,6 +598,44 @@ public final class Sorter {
       @     \seq_sub(seq, 0, idx),
       @     \seq_singleton(value)),
       @     \seq_sub(seq, idx+1, seq.length));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= h < s.length && s.length <= 2147483647;
+      @ requires s[h] == value;
+      @ requires \dl_seqPerm(s, orig);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean seqUpdSamePermLemma(\seq s, \seq orig, int h, int value) {
+      @     return \dl_seqPerm(seqUpd(s, h, value), orig);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= h < s.length && s.length <= 2147483647;
+      @ requires s2.length == s.length && s2[h] == value;
+      @ requires (\forall int x; 0 <= x < s.length && x != h; s2[x] == s[x]);
+      @ requires \dl_seqPerm(seqUpd(s, h, value), orig);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean seqUpdPermLemma(\seq s, \seq s2, \seq orig, int h, int value) {
+      @     return \dl_seqPerm(s2, orig);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= i < h < s.length && s.length <= 2147483647;
+      @ requires s2.length == s.length && s2[h] == s[i];
+      @ requires (\forall int x; 0 <= x < s.length && x != h; s2[x] == s[x]);
+      @ requires \dl_seqPerm(seqUpd(s, h, value), orig);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean shiftStepLemma(\seq s, \seq s2, \seq orig, int i, int h, int value) {
+      @     return \dl_seqPerm(seqUpd(s2, i, value), orig);
       @ }
       @*/
 
@@ -601,31 +656,36 @@ public final class Sorter {
           @                       \old(\dl_seq_def_workaround(begin, end, values)));
           @ loop_invariant begin < k <= end;
           @ loop_invariant (\forall int x; k <= x < end; values[x] == \old(values[x]));
-          @ loop_invariant Functions.isSortedSlice(values, begin, k);
+          @ loop_invariant Functions.isSortedSliceTransitive(values, begin, k);
           @ assignable values[begin..end - 1];
           @ decreases end - k;
           @*/
         for (; k < end; ++k) {
             int value = values[k];
             int hole = k;
+            //@ assert seqUpdSamePermLemma(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)), k - begin, value);
 
             /*@ loop_invariant hole == i + 1;
               @ loop_invariant begin-1 <= i < k;
-              @ loop_invariant i == k - 1 || Functions.isSortedSlice(values, begin, k+1);
-              @ loop_invariant Functions.isSortedSlice(values, begin, k);
+              @ loop_invariant (\forall int p, q; begin <= p && p <= q && q <= k && p != hole && q != hole;
+              @     values[p] <= values[q]);
+              @ loop_invariant (\forall int q; hole < q <= k; value < values[q]);
               @ loop_invariant \dl_seqPerm(
               @    seqUpd(\dl_seq_def_workaround(begin, end, values), hole - begin, value), 
               @    \old(\dl_seq_def_workaround(begin, end, values)));
-              @ loop_invariant value <= values[hole];
               @ assignable values[begin..k];
               @ decreases i + 1;
              */
             for(int i = k - 1; i >= begin && value < values[i]; i--) {
+                //@ ghost \seq before = \dl_seq_def_workaround(begin, end, values);
                 values[hole] = values[i];
+                //@ assert shiftStepLemma(before, \dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)), i - begin, hole - begin, value);
                 hole = i;
             }
 
+            //@ ghost \seq beforeIns = \dl_seq_def_workaround(begin, end, values);
             values[hole] = value;
+            //@ assert seqUpdPermLemma(beforeIns, \dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)), hole - begin, value);
         }
     }
 

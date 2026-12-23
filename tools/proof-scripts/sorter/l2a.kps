@@ -1,0 +1,3 @@
+rule Definition_axiom_for_seqUpdPermLemma_in_de_wiesler_Sorter;
+auto steps=40 classAxioms=false;
+cut "de.wiesler.Sorter::seqUpd(s, h, value) = s2";

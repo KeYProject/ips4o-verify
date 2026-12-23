@@ -1,0 +1,3 @@
+instantiate var="iv" with="i" hide;
+instantiate var="jv" with="h" hide;
+rule Contract_axiom_for_seqUpd_in_de_wiesler_Sorter on="de.wiesler.Sorter::seqUpd(s2, i, value)" occ=1;

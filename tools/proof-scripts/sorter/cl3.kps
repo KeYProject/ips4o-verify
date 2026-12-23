@@ -1,0 +1,3 @@
+rule allRight;
+rule impRight;
+auto steps=2000 classAxioms=false;
