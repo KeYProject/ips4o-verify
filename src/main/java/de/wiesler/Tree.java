@@ -132,14 +132,30 @@ public final class Tree {
       @ }
       @*/
 
-    /*@ public model_behaviour
+    /*@ normal_behaviour
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires this.num_buckets <= r0 < 2 * this.num_buckets;
+      @ requires this.num_buckets <= r1 < 2 * this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], r0 - this.num_buckets);
+      @ requires this.isClassifiedAs(this.sorted_splitters[1], r1 - this.num_buckets);
+      @ ensures r0 != r1;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyFirstLemma(int r0, int r1) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
       @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
       @ ensures \result;
-      @
-      @ model boolean classOfFirstSplitters() {
-      @     return this.classify(this.sorted_splitters[0]) != this.classify(this.sorted_splitters[1]);
-      @ }
+      @ assignable \strictly_nothing;
       @*/
+    /*@ pure @*/ boolean classOfFirstSplitters() {
+        //@ ghost int a = this.classify(this.sorted_splitters[0]);
+        //@ ghost int b = this.classify(this.sorted_splitters[1]);
+        //@ ghost boolean r = this.classifyFirstLemma(a, b);
+        return true;
+    }
 
     /*@ model_behaviour
       @ requires b >= 1;
@@ -608,14 +624,13 @@ public final class Tree {
     /*@ normal_behaviour
       @ requires \dl_inInt(value);
       @ ensures this.num_buckets <= \result < 2 * this.num_buckets;
-      @
       @ ensures this.isClassifiedAs(value, \result - this.num_buckets);
-      @
-      @ // Needed to bring this method to logic
-      @ ensures_free \result == this.classify(value);
-      @
       @ assignable \strictly_nothing;
-      @
+      @ accessible this.tree[*], this.sorted_splitters[*];
+      @ also normal_behaviour
+      @ requires \dl_inInt(value);
+      @ ensures \result == this.classify(value);
+      @ assignable \strictly_nothing;
       @ accessible this.tree[*], this.sorted_splitters[*];
       @*/
     int classify(int value) {
