@@ -37,6 +37,8 @@ public final class Tree {
         //@ set this.sorted_splitters = sorted_splitters;
         final int num_buckets = 1 << log_buckets;
         final int num_splitters = num_buckets - 1;
+        //@ ghost boolean g0 = Tree.shiftEq(log_buckets, num_buckets);
+        //@ ghost boolean g1 = Tree.powMono(1, log_buckets);
 
         //@ assert 2 <= num_buckets <= tree.length;
 
@@ -54,16 +56,15 @@ public final class Tree {
       @ requires 1 <= this.log_buckets <= Constants.LOG_MAX_BUCKETS;
       @ requires 2 <= this.num_buckets <= tree.length;
       @ requires this.num_buckets == (1 << this.log_buckets);
-      @ requires Functions.isSortedSliceTransitive(sorted_splitters, 0, (1 << this.log_buckets) - 1);
       @
       @ ensures (\forall int i; 1 <= i < this.num_buckets; this.tree[i] == sorted_splitters[Tree.pi(i, this.log_buckets) - 1]);
       @
       @ assignable this.tree[*];
       @*/
     /*@ helper */ void build(int[] sorted_splitters) {
-        //@ assert 1 <= \dl_pow(2, this.log_buckets) <= \dl_pow(2, 6);
-        //@ assert (1 << this.log_buckets) == \dl_pow(2, this.log_buckets);
+        //@ ghost boolean g1 = Tree.powMono(this.log_buckets, 8);
         int num_buckets = 1 << this.log_buckets;
+        //@ ghost boolean g0 = Tree.shiftEq(this.log_buckets, num_buckets);
         //@ assert this.num_buckets == num_buckets;
 
         int tree_offset = 1;
@@ -79,6 +80,8 @@ public final class Tree {
           @ assignable this.tree[*];
           @*/
         for (int l = 0; l < this.log_buckets; ++l) {
+            //@ ghost int lbk = this.log_buckets;
+            //@ ghost boolean g2 = Tree.buildLevel(lbk, l);
             final int step = offset;
             offset /= 2;
 
@@ -98,6 +101,7 @@ public final class Tree {
             /*@ loop_invariant offset - 1 <= o < step + num_buckets;
               @ loop_invariant o == offset - 1 + step * (tree_offset - tree_start_offset);
               @ loop_invariant \dl_pow(2, l) <= tree_offset <= \dl_pow(2, l + 1);
+              @ loop_invariant o >= num_buckets ==> tree_offset == \dl_pow(2, l + 1);
               @ loop_invariant (\forall int i; 1 <= i < tree_offset;
               @     this.tree[i] == sorted_splitters[Tree.pi(i, this.log_buckets) - 1]
               @ );
@@ -106,10 +110,16 @@ public final class Tree {
               @ assignable this.tree[*];
               @*/
             for (int o = offset - 1; o < num_buckets; o += step) {
+                //@ assert 1 <= tree_offset <= 256 && 0 <= o <= 1023;
+                //@ assert 0 <= tree_offset - tree_start_offset <= tree_start_offset && 1 <= tree_start_offset <= 128 && 1 <= offset <= 128;
+                //@ ghost boolean g3 = Tree.buildInner(lbk, l, tree_offset, tree_offset - tree_start_offset, tree_start_offset, o, offset, num_buckets, 2 * tree_start_offset, 2 * (tree_offset - tree_start_offset) + 1);
                 //@ assert \dl_log(2, tree_offset) == l;
                 //@ assert Tree.pi(tree_offset, this.log_buckets) - 1 == o;
                 this.tree[tree_offset] = sorted_splitters[o];
                 tree_offset += 1;
+                //@ assert 1 <= tree_offset <= 256 && 0 <= o + step <= 1023;
+                //@ assert 0 <= tree_offset - tree_start_offset <= tree_start_offset;
+                //@ ghost boolean g4 = Tree.buildInner(lbk, l, tree_offset, tree_offset - tree_start_offset, tree_start_offset, o + step, offset, num_buckets, 2 * tree_start_offset, 2 * (tree_offset - tree_start_offset) + 1);
             }
 
             //@ assert tree_offset == \dl_pow(2, l + 1);
@@ -333,6 +343,262 @@ public final class Tree {
       @ assignable \strictly_nothing;
       @*/
     static boolean powMono(int x, int y) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= lb <= 8;
+      @ requires nb == (1 << lb);
+      @ ensures nb == \dl_pow(2, lb);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean shiftEq(int lb, int nb) {
+        //@ ghost boolean g = Tree.powMono(lb, 8);
+        //@ ghost boolean g1 = Tree.powDouble(lb);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= a <= 8 && 0 <= b <= 8 && a + b <= 8;
+      @ ensures \dl_pow(2, a + b) == \dl_pow(2, a) * \dl_pow(2, b);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean powSum(int a, int b) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= l < lb <= 8;
+      @ ensures \dl_pow(2, l + 1) == 2 * \dl_pow(2, l);
+      @ ensures 1 <= \dl_pow(2, l);
+      @ ensures \dl_pow(2, lb - l) == 2 * \dl_pow(2, lb - l - 1);
+      @ ensures 2 <= \dl_pow(2, lb - l);
+      @ ensures \dl_pow(2, lb - l) * \dl_pow(2, l) == \dl_pow(2, lb);
+      @ ensures \dl_pow(2, l + 1) <= \dl_pow(2, lb);
+      @ ensures \dl_pow(2, lb) <= 256;
+      @ ensures \dl_pow(2, l) <= 128 && \dl_pow(2, lb - l - 1) <= 128;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean buildLevel(int lb, int l) {
+        //@ ghost boolean g = Tree.powSum(lb - l, l);
+        //@ ghost boolean g2 = Tree.powMono(l + 1, lb);
+        //@ ghost boolean g3 = Tree.powDouble(lb - l - 1);
+        //@ ghost boolean g4 = Tree.powDouble(l);
+        //@ ghost boolean g5 = Tree.powMono(lb, 8);
+        //@ ghost boolean g6 = Tree.powMono(l, 7);
+        //@ ghost boolean g7 = Tree.powMono(lb - l - 1, 7);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= k <= 7;
+      @ ensures \dl_pow(2, k) == 1 || \dl_pow(2, k) == 2 || \dl_pow(2, k) == 4 || \dl_pow(2, k) == 8
+      @      || \dl_pow(2, k) == 16 || \dl_pow(2, k) == 32 || \dl_pow(2, k) == 64 || \dl_pow(2, k) == 128;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean powCases(int k) {
+        if (k == 0) { return true; }
+        if (k == 1) { return true; }
+        if (k == 2) { return true; }
+        if (k == 3) { return true; }
+        if (k == 4) { return true; }
+        if (k == 5) { return true; }
+        if (k == 6) { return true; }
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 1 * m;
+      @ requires o + 1 == 1 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase1(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 2 * m;
+      @ requires o + 1 == 2 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase2(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 4 * m;
+      @ requires o + 1 == 4 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase4(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 8 * m;
+      @ requires o + 1 == 8 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase8(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 16 * m;
+      @ requires o + 1 == 16 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase16(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 32 * m;
+      @ requires o + 1 == 32 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase32(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 64 * m;
+      @ requires o + 1 == 64 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase64(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == 128 * m;
+      @ requires o + 1 == 128 * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linCase128(int ts, int d, int o, int nb, int m, int e) {
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires c == 1 || c == 2 || c == 4 || c == 8 || c == 16 || c == 32 || c == 64 || c == 128;
+      @ requires 1 <= ts <= 128 && 0 <= d <= ts && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == c * m;
+      @ requires o + 1 == c * e;
+      @ ensures o < nb ==> d < ts;
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean linDispatch(int c, int ts, int d, int o, int nb, int m, int e) {
+        if(c == 1) {
+            Tree.linCase1(ts, d, o, nb, m, e);
+            return true;
+        }
+        if(c == 2) {
+            Tree.linCase2(ts, d, o, nb, m, e);
+            return true;
+        }
+        if(c == 4) {
+            Tree.linCase4(ts, d, o, nb, m, e);
+            return true;
+        }
+        if(c == 8) {
+            Tree.linCase8(ts, d, o, nb, m, e);
+            return true;
+        }
+        if(c == 16) {
+            Tree.linCase16(ts, d, o, nb, m, e);
+            return true;
+        }
+        if(c == 32) {
+            Tree.linCase32(ts, d, o, nb, m, e);
+            return true;
+        }
+        if(c == 64) {
+            Tree.linCase64(ts, d, o, nb, m, e);
+            return true;
+        }
+        if(c == 128) {
+            Tree.linCase128(ts, d, o, nb, m, e);
+            return true;
+        }
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= l < lb <= 8;
+      @ requires ts == \dl_pow(2, l) && offset == \dl_pow(2, lb - l - 1);
+      @ requires 1 <= offset <= 128 && 1 <= ts <= 128 && 2 <= nb <= 256 && 0 <= o <= 1024;
+      @ requires 0 <= d <= ts && 1 <= t <= 256 && t == ts + d && m == 2 * ts && e == 2 * d + 1;
+      @ requires nb == offset * m;
+      @ requires o + 1 == offset * e;
+      @ ensures o < nb ==> (d < ts && \dl_log(2, t) == l && Tree.pi(t, lb) - 1 == o);
+      @ ensures o >= nb ==> d == ts;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean buildInner(int lb, int l, int t, int d, int ts, int o, int offset, int nb, int m, int e) {
+        //@ ghost boolean g0 = Tree.buildLevel(lb, l);
+        //@ ghost boolean g00 = Tree.powCases(lb - l - 1);
+        //@ ghost boolean g01 = Tree.linDispatch(offset, ts, d, o, nb, m, e);
+        //@ ghost boolean g2 = d < ts ? Tree.buildIdx(lb, l, t) : true;
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= l < lb <= 8;
+      @ requires \dl_pow(2, l) <= t < \dl_pow(2, l + 1);
+      @ ensures \dl_log(2, t) == l;
+      @ ensures Tree.pi(t, lb) == (2 * (t - \dl_pow(2, l)) + 1) * \dl_pow(2, lb - 1 - l);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean buildIdx(int lb, int l, int t) {
         return true;
     }
 
