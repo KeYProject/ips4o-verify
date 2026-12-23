@@ -1,191 +1,82 @@
-# Hand-over: unified int variant and overflow-aware verification
+# Hand-over: unified source, javaSemantics re-verification
 
-Date: 2026-12-21  
-Branch: `unify-src`  
-Local HEAD: `26cd510` (`origin/unify-src` is at `571f334`; 3 local commits are unpushed)
+Date: 2026-12-24 (for continuation after the token reset on Sat 2026-12-26)
 
-## Goal
+## Branches
 
-The project counts as proven **iff every contract generated from the unified
-source has a closed proof using overflow-aware settings and semantics**:
+| branch | what | trust |
+|---|---|---|
+| `unify-src` | verified state: every commit was full-replayed in a clean worktree with no regressions | PR #4 (draft) |
+| `unify-src-wip` | `unify-src` + the Permute work: `values.length <= Buffers.MAX_LEN` added along the Sorter → Partition → Permute chain. Partition::partition and Sorter::partition are NOT yet re-proved for it (they fail replay there) | **not** merged; finish the re-proofs, full-replay, then merge |
 
-- `intRules:intRules:javaSemantics` for all proofs,
-- `finalFields:finalFields:onHeap` additionally for constructor load files
-  (`project-constr.key` / `key-overflow/project-constr.key`).
+Status table (per contract, regenerated from a full replay): wiki page
+[Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status).
+Summary and spec changes: PR #4 description and `docs/unification-report.md` §6.
 
-No proof using `arithmeticSemanticsIgnoringOF` / `arithmeticSemanticsCheckingOF`
-or the removed legacy compatibility taclets satisfies the goal.
+## Goal / acceptance
 
-## Repository state
+The project counts as proven iff every contract generated from `src/main/java/de/wiesler/` has a closed
+KeY proof under `intRules:intRules:javaSemantics` (constructors also `finalFields:onHeap`). Proofs under
+IgnoringOF/CheckingOF or legacy compat taclets do not count.
 
-- Single source tree: `src/main/java/de/wiesler/` (the old
-  `src/main/java-overflow` directory has been removed).
-- Proof archives:
-  - `src/main/key` — functional and constructor proofs,
-  - `src/main/key-overflow` — overflow proofs and additional functional/tree
-    lemmas.
-- KeY tools:
-  - `tools/key-cli-3.1.0-dev.jar` — built from
-    `/home/local/weigl/oc-trees/key-combine-4132-4038/key.cli/build/libs/key-cli-3.1.0-dev.jar`
-    (the combined 4132/4038 build; important because it supports
-    `\dl_heap()` / embedded-DL program variables),
-  - `tools/key-citool-1.7.0-mini.jar` — used by `make check` and CI.
-- Obsolete files removed during this work: `src/main/java/de/wiesler/notes.tmp`,
-  `src/main/java/de/wiesler/BMC.java`.
-- Custom rule files removed: `tools/compat_legacy_check.key` and
-  `tools/compat_legacy_ignore.key`, including all 61 `\include` lines that
-  referenced them in proofs.
+User rules (from the session):
+- (0) Only prove what `main` proved (`tools/proof-hints/TODO.md` = in-scope open list). New helper lemmas are fine.
+- (1) No-overflow preconditions (`(\bigint)` bounds, `values.length <= Buffers.MAX_LEN`) are allowed. They are preferred over hassle.
+- (2) Mine `main`'s user interactions: `tools/proof-hints/<tree>/<proof>.txt` (cuts, instantiations, contract applications in branch order).
+- No `assume`, no `_free`. The executable Java must stay identical (ghost/JML only; check with `javap` when adding helper methods).
+- One project axiom is approved: `intSelectInInt` (int heap reads are in int range), inline in all four load files.
+- Don't ask for confirmation; spawn parallel agents; commit/push only verified work.
 
-## Completed work
+## How to verify and commit (the procedure that has worked)
 
-1. **Unified source trees**
-   - Merged `src/main/java` and `src/main/java-overflow` into `src/main/java`.
-   - Kept stronger non-free clauses where both trees had clauses
-     (`requires` / `ensures` / `invariant` / `loop_invariant` beat `_free`).
-   - Kept overflow-specific additions: `\dl_inInt` conditions,
-     `SampleParameters.isInInt()`, iterative `Tree.build` + `pi`/search lemmas,
-     updated `Tree.classify`/`classify_all`.
-   - Restored the real `Sorter.fallback_sort`/`insertion_sort` implementation
-     and the fallback-sort call in `Cleanup`.
-   - In `Tree.classify_all`, converted proof-only ghost bookkeeping locals into
-     real Java locals so the unified source compiles with Gradle.
+1. `git worktree add --detach <scratch>/wtNN HEAD`, apply the agent's diff, and copy its proof files (fix `\javaSource`:
+   `../../java` in `src/main/key/<Class>/`, `../java` for files directly in `src/main/key/`, `../../../java` in
+   `key-overflow/{functional,overflow}/<Class>/`, `../../java` directly in `key-overflow/functional/`; constructor
+   proofs use `java-constr[-overflow]`).
+2. `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew compileJava`, `make unpack-proofs`, then create the
+   `java-constr` and `java-constr-overflow` copies (Makefile recipe: `cp -r src/main/java ...` plus a `sed` that removes `no_state` from
+   `bucketStart`/`bucketSize`).
+3. Full replay, parallel (128 cores, use `-P24..32`):
+   `java -Djava.io.tmpdir=<scratch>/jtmp -Dkey.contractOrder=$PWD/contract-order.txt -jar tools/key-cli-3.1.0-dev.jar replay <proof>`.
+   Pass `-Djava.io.tmpdir`, because the `/tmp` quota caused failures.
+4. Compare the replay against the previous replay log (nothing that closed before may fail). Commit and push only then.
+5. Regenerate the wiki table with the generator script (`gen_wiki2.py`, kept in the scratchpad), clone the wiki with
+   `git -c credential.helper= -c "credential.helper=!$GH auth git-credential" clone https://github.com/KeYProject/ips4o-verify.wiki.git`.
+   `GH=/home/local/weigl/gh_2.107.0_linux_386/bin/gh`.
 
-2. **Proof source paths**
-   - Updated all `src/main/key-overflow` proof headers from `java-overflow` to
-     the unified `java` source, or to `java-constr-overflow` for constructor
-     proofs.
-   - Updated stale Tree `build(int,[I,int,int)` contract references to
-     `build([I)` in `contracts/` and `contract-order.txt`.
+## KeY facts learned (important)
 
-3. **Build / verification tooling**
-   - `Makefile` has a single `check` target that drives `keycitool.CheckerKt`
-     (methods, constructors, overflow methods, overflow constructors); it
-     prepares `src/main/java-constr` / `src/main/java-constr-overflow` copies
-     with `no_state` removed from `BucketPointers::bucketStart`/`bucketSize`.
-   - `.github/workflows/tests.yml` runs the same four verification shards
-     directly via `keycitool.CheckerKt`.
-   - `make run` / `make overflow-run` use `key-cli prove`.
-   - README has a **Verification Overview** section with per-class contract
-     coverage and proof-settings status.
+- **Query in a postcondition makes KeY expand the body.** A contract whose postcondition contains `this.m(x)` (the method's own query) fires `Query_axiom` and expands the body instead of using the contract.
+  Fix (used for `Tree::classify` and `Classifier::classify`): contract.0 = behaviour; an `also` contract.1 = `ensures \result == this.m(x)`,
+  proved separately; then prove callers with `QUERYAXIOM_OFF` (the setting is saved in the proof header, and replay accepts it).
+- **Contract order.** `contract-order.txt` groups are blank-line separated; a proof may only use contracts from earlier groups.
+  Same-group helpers are inlined/forbidden. Replay does **not** enforce the order, proving does.
+- **`$inv` naming.** The invariant accessible clauses are named `java.lang.Object::$inv()`, not `<inv>`. Both are now listed.
+- **Script commands.** `dependency on="..." heap="..."` needs `heap=`, and it silently does nothing if the rule is not applicable.
+  The script parser rejects `addJint` and Skolem heap constants in `on=`. `auto steps=N` is a global cap, so use per-goal budgets.
+  The agents' drivers handle this: `tools/proof-scripts/sorter/partition/P.java` (HIDE/KEEP, AUTOSUB, RULEIN), `tools/proof-scripts/classifier/Repl3.java`, `tools/proof-scripts/bucketpointers/*.py`.
+- **Arithmetic.** `1 << lb` on heap fields leaves `lb % 32` terms; pass `lb` as a parameter and use `\dl_pow`. KeY has no `binaryAnd` theory,
+  so `Buffers.blockAligned`'s `ensures_free` can't be proved (only its int range, `BucketPointers.blockAlignedInRange`).
+- **Large proofs.** Proofs over 100 MB are stored as `.proof.gz` (`Sorter::partition`, `SampleParameters` constructor). `make unpack-proofs` restores them. `key-cli` can't read `.gz`.
 
-4. **Removed custom KeY rules and attempted regeneration**
-   - Deleted `tools/compat_legacy_check.key` and
-     `tools/compat_legacy_ignore.key`; removed all proof `\include` lines.
-   - Retried proving the 54 contracts / 63 proofs that depended on the legacy
-     rules or old settings with `key-cli prove` under `javaSemantics`.
-   - 3 proofs closed and were replaced:
-     `BucketPointers::<inv>`, `Buffers::<inv>`, `Storage::<inv>`.
-   - 51 contracts (60 proof files) still need new proofs.
+## Open work (in scope), suggested order
 
-## Current verification snapshot
+1. **Permute** (`swap_block`, `place_block`, `permute`). It needs `requires values.length <= Buffers.MAX_LEN` along the chain
+   `Sorter.sort(values,begin,end,storage)` → `sample_sort` → `sample_sort_recurse_on` → `Sorter.partition` → `Partition.partition` → Permute
+   (on `unify-src-wip`, partly re-proved; `Sorter::partition` must be re-proved with `tools/proof-scripts/sorter/partition/partition.cmds`).
+   `disjointBucketsAreaLemma` requires `0 <= begin && (\bigint) begin + bucketStart(num_buckets) <= MAX_INT`; that follows from it.
+   `main` needed 740 interactions for `swap_block`. Go goal by goal: name the lemma contracts and dependency contracts explicitly, and cap auto per goal.
+2. **Tree::build** (on `unify-src-wip`: helpers `powSum`, `shiftEq`, `buildLevel`, `buildIdx`, `powCases`, `linCase1..128`, `linDispatch`, `buildInner`).
+   The last state: auto does not converge on the inner loop (4 goals). Then the **Tree constructor** (java-constr, `project-constr.key`).
+3. **Classifier:** `from_sorted_samples`, `finish_batch` (227 interactions on `main`; split it with ghost helpers as in `classify_all`), the constructor,
+   and the legacy-rule lemma proofs `classOfClassifiedBlockFromFirst`, `countClassOfSliceEqLemma`, `isClassOfSliceCopy`, `isClassifiedBlocksRangeSplit`, `allElementsCounted` (accessible clause).
+4. **BucketPointers:** `elementsToReadCountClassEq` and the SplitBucket lemmas (partly on `unify-src-wip`), `bucketStart`/`bucketSize` (java-constr), `initialReadAreas*` (induction), the constructor, and several accessible clauses.
+5. **Accessible clauses** in Sorter (6), Buffers (`isClassifiedWith`), Cleanup (`cleanedUpSlice`). Also `Buffers.push`, `Functions.copy_unique`, `Functions.copy_nonoverlapping`.
+6. **Remaining `ensures_free`:** `Tree::classify_all` (link via `classify` contract.1), `Constants.log2`, and `Buffers.blockAligned` (unprovable here, see above).
 
-From `key-cli list src/main/key/project.key` and checked-in proof files:
+Unproved dependency to keep in mind: the `Tree::classify` accessible clause (out of scope; `main` never proved it) is used by the Classifier proofs.
 
-- **230 contracts** across 14 classes:
-  - 54 `normal_behavior` operation contracts,
-  - 106 `model_behavior` operation contracts,
-  - 41 accessible clauses,
-  - 29 `normal_behavior` block contracts.
-- **311 `.proof` files** covering **168 distinct contracts**.
-  - 136 contracts have proofs in both proof directories (duplicates).
-  - **62 contracts have no proof file**: 29 are block contracts checked inline
-    in their enclosing contracts; 33 non-block contracts still need explicit
-    proofs.
-- Proof settings currently:
-  - 251 proofs use `intRules:javaSemantics`,
-  - 55 use legacy `arithmeticSemanticsIgnoringOF`,
-  - 5 use `arithmeticSemanticsCheckingOF`.
-- Before removing the legacy rules, a full `key-cli replay` closed 170/311
-  proofs. That replay has not been re-run after the removal; the 60 remaining
-  legacy proof files are expected to fail until reproved.
+## Scratch locations (may be wiped on reboot)
 
-### Known missing non-block proof obligations (33)
-
-Major gaps include:
-
-- `Tree::{build, classify, classify_all}`, `Tree::<inv>`, and several Tree
-  model lemmas (`piLemmaLeft/Right`, `piLemmaUpperBound`, `piOf1`,
-  `piInRangeUpper`, `binarySearchInvariantLemma`,
-  `treeSearchInvariantLemmaImpl`).
-- `Classifier::{classify_all, from_sorted_samples}` and accessible clauses
-  (`classify`, `isClassifiedBlock`, `isClassifiedBlocksRange`,
-  `isClassOfSlice`).
-- `Sorter::{partition, sample_sort, insertion_sort}`, `Sorter::seqUpd`, and
-  several `Sorter` model methods.
-- `Permute::{permute, place_block, swap_block}` and `Permute` block contracts.
-- `BucketPointers::{BucketPointers, increment_write, disjointBucketsAreaLemma,
-  writtenElementsOfBucketCountElement}`.
-- `Cleanup` block contracts, `Functions::{copy_nonoverlapping, copy_unique}`,
-  `SampleParameters::{isInInt, ...}`, etc.
-
-See the class table in `README.md` for counts per class.
-
-## Why automatic re-proving currently fails
-
-The removed legacy rules translated `addJint`/`modJint`/etc. directly to
-mathematical operations, matching the old `arithmeticSemanticsIgnoringOF`
-settings. Under `javaSemantics` the proof obligations now contain overflow
-bounds/modulo reasoning.
-
-Typical issue: `Functions::isValidBucketStarts` does not bound `num_buckets`
-convincingly under Java int semantics; automatic proof of
-`Functions::bucketStartsOrdering` produces an open goal with
-`num_buckets = 2147483647` and unresolved `bucket + 1` overflow/modulo terms.
-Similar missing `\dl_inInt`/range bounds likely affect many remaining proofs.
-One auto-proof (`Sorter::fallback_sort`) ended in a KeY exception
-(`IndexOutOfBoundsException`).
-
-## Useful commands
-
-Run from the repository root.
-
-```bash
-# Compile implementation
-./gradlew compileJava
-
-# List all contracts in the unified source
-java -Dkey.contractOrder="contract-order.txt" \
-  -jar tools/key-cli-3.1.0-dev.jar list src/main/key/project.key
-
-# Replay one proof (proof paths are resolved relative to the proof file)
-java -Dkey.contractOrder="$PWD/contract-order.txt" \
-  -jar tools/key-cli-3.1.0-dev.jar replay \
-  "src/main/key/de.wiesler.Constants(de.wiesler.Constants__log2(int)).JML normal_behavior operation contract.0.proof"
-
-# Prove one contract with overflow-aware settings and save a proof
-java -Dlogback.configurationFile=./gradle/disablelogging.xml \
-  -Dkey.contractOrder="$PWD/contract-order.txt" \
-  -jar tools/key-cli-3.1.0-dev.jar prove \
-  --choose-contract "de.wiesler.Constants[de.wiesler.Constants::log2(int)].JML normal_behavior operation contract.0" \
-  --timeout 60000 --proof /tmp/new-proof.proof \
-  src/main/key/project.key
-
-# Full keycitool check (slow; prepares java-constr / java-constr-overflow copies)
-make check
-```
-
-Constructor proofs need the generated `src/main/java-constr` and
-`src/main/java-constr-overflow` source copies with `no_state` removed (the
-`check` target does this automatically). Use `-Dkey.contractOrder=...` when
-calling `key-cli` / `CheckerKt` directly.
-
-## Suggested next steps
-
-1. **Fix specifications for overflow-aware arithmetic** (first priority):
-   add explicit `\dl_inInt` / size bounds where old proofs relied on
-   overflow-ignoring arithmetic; check `Functions::isValidBucketStarts` and
-   other model-method contracts.
-2. **Redo the 51 remaining legacy contracts** (60 proof files) under
-   `intRules:javaSemantics`; either by repairing/new proofs or proof scripts.
-   Do not reintroduce `compat_legacy_*.key`.
-3. **Add proofs for the 33 missing non-block contracts**; verify block
-   contracts inline through their enclosing proofs.
-4. **Clean up duplicate/old proof files** (136 contracts currently have
-   multiple proof copies; legacy proofs with non-javaSemantics settings should
-   be replaced or removed).
-5. **Re-run the full verification**:
-   - `key-cli replay` over every proof file,
-   - `make check` (all four `keycitool` groups / CI shards),
-   - update README overview counts and only claim success once all 230
-     contracts have closed overflow-aware proofs.
-6. Push the local commits on `unify-src` / open the PR when ready.
+`/home/tmp/claude-5720/s/220923667373/scratchpad`: `rp.sh` (replay helper), `*_replay.log` (latest: `wip_replay.log`, `wt30_replay.log` = `bd85ce5`),
+`gen_wiki2.py`, and the agents' old worktrees `wt`, `wtSP`, `wtBP2`, `wtCL2` (all of their content is now on `unify-src-wip`).
