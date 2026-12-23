@@ -1,0 +1,23 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__allElementsCounted((I,int,int,(I)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=15  term=1  b_0=b_0  b=b
+Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=15  term=0  b_0=b_0  b=b
+equiv_right  formula=15
+  andLeft  formula=1
+  andRight  formula=17
+    allRight  formula=17  sk=b_0_0
+    instAll  formula=17  term=1,0,0  ifseqformula=1
+    Use Dependency Contract  formula=18  term=1,1  formula=2  term=1,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
+    impLeft  formula=15
+                        notLeft  formula=1
+                        equal_bsum1  formula=14
+                        allRight  formula=14  sk=b_0
+                        andLeft  formula=1
+                        andRight  formula=17
+                        allRight  formula=17  sk=b_0_0
+                        instAll  formula=17  term=1,0,0  ifseqformula=1
+                        Use Dependency Contract  formula=1  term=1,1  formula=18  term=1,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=15
+                        notLeft  formula=1
+                        equal_bsum1  formula=14
+                        allRight  formula=14  sk=b_0

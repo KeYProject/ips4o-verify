@@ -1,0 +1,29 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasBlockClassified(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+true_left  formula=6
+allRight  formula=17  sk=b_0
+impRight  formula=17
+andLeft  formula=1
+Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=14  term=0  block=block
+Definition_axiom_for_elementsToReadOfBucketBlockClassified_in_de_wiesler_BucketPointers  formula=19  term=0
+impRight  formula=19
+Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=20  term=0  block=block
+allRight  formula=20  sk=block_0
+pullOut  formula=1  term=0  sk=de_wiesler_BucketPointersnextWriteOf_0
+impLeft  formula=16
+  Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=1  term=0
+  impLeft  formula=1
+      Contract_axiom_for_lastReadOf_in_BucketPointers  formula=9  term=1
+      impLeft  formula=9
+          orLeft  formula=11
+            andRight  formula=29
+                    impRight  formula=21
+                        notLeft  formula=1
+                        translateJavaAddInt  formula=19  term=0
+                        translateJavaAddInt  formula=19  term=0,0
+                        translateJavaAddInt  formula=19  term=1
+                        translateJavaMulInt  formula=19  term=1,1
+                        translateJavaMulInt  formula=19  term=1,0
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=2  term=0
+                        impLeft  formula=2
+                        hide_left  formula=19

@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemmaUpperBound(int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+powAdd  formula=4  term=1
+impLeft  formula=1
+    powLogMore2  formula=5  term=1,1,0,0

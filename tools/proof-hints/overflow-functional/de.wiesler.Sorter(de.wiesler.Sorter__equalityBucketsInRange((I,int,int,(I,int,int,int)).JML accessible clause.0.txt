@@ -1,0 +1,19 @@
+# User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsInRange((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=21  term=0  b=b
+Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=21  term=1,1  b=b
+equivAllRight  formula=21
+allRight  formula=21  sk=b_0
+    applyEq  formula=23  term=2,0,1,1  ifseqformula=2
+    applyEq  formula=23  term=3,0,1,1  ifseqformula=1
+    Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  formula=23  term=0,1,1  i=i
+    Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  formula=23  term=0,1,0  i=i
+    Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=19  term=0
+    Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=21  term=0  j=j  i=i
+    allLeft  formula=21  t=Z(0(#))
+    impLeft  formula=21
+        allLeft  formula=22  t=add(b_0, Z(1(#)))
+        impLeft  formula=22
+                        allLeft  formula=21  t=b_0
+                        impLeft  formula=21
+                        allLeft  formula=22  t=num_buckets

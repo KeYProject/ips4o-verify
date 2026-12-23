@@ -1,0 +1,15 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlocksRange((I,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=13  term=0  block=block
+Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=13  term=1,1  block=block
+equiv_right  formula=12
+  allRight  formula=13  sk=block_0
+  instAll  formula=13  term=1,0,0  ifseqformula=1
+  Use Dependency Contract  formula=14  term=0,1  formula=1  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlock([I,int,int)].JML accessible clause.0
+  impLeft  formula=12
+    andRight  formula=12
+                        allRight  formula=13  sk=block_0
+                        impRight  formula=13
+                        instAll  formula=1  term=1,0  ifseqformula=2
+                        Use Dependency Contract  formula=1  term=0,1  formula=15  term=0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlock([I,int,int)].JML accessible clause.0
+                        impLeft  formula=13

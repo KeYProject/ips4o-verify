@@ -1,0 +1,4 @@
+# User interactions in main:src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSliceTransitive((I,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+impRight  formula=7
+Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=8  term=0  i=i

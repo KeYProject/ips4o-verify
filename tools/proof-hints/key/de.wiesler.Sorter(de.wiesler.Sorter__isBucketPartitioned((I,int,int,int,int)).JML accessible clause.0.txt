@@ -1,0 +1,4 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isBucketPartitioned((I,int,int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=18  term=1,1  i=i  j=j
+Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=18  term=0  i=i  j=j

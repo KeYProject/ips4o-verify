@@ -1,0 +1,31 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitionedLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_classOfTrans_in_de_wiesler_Classifier  formula=9  term=0  i=i  j=j  classI=classI  classJ=classJ
+Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=10  term=0
+Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=12  term=0  j=j  i=i
+Definition_axiom_for_nonEmptyBucketsLemma_in_de_wiesler_Sorter  formula=8  term=0  i=i
+Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=19  term=0  b=b
+Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=21  term=0  j=j  i=i
+instAll  formula=25  term=0,2,1  ifseqformula=14
+impLeft  formula=1
+  allLeft  formula=18  t=Z(0(#))
+  impLeft  formula=18
+      instAll  formula=1  term=0,2,1,0  ifseqformula=18
+        andLeft  formula=1
+        Definition_axiom_for_allBucketsClassified_in_de_wiesler_Partition  formula=23  term=0  b=b
+        instAll  formula=5  term=0,2,1,0  ifseqformula=23
+        impLeft  formula=5
+            Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=5  term=0  i=i
+            instAll  formula=7  term=0  ifseqformula=5
+            impLeft  formula=7
+                pullOut  formula=1  term=0,2,0  sk=de_wiesler_ClassifierclassOf_0
+                allLeftHide  formula=20  t=de_wiesler_ClassifierclassOf_0
+                allLeftHide  formula=20  t=b_0
+                allLeftHide  formula=20  t=int::select(heap, values, arr(j_0))
+                allLeftHide  formula=20  t=int::select(heap, values, arr(i_0))
+                doubleImpLeft  formula=20
+                  instAll  formula=3  term=0,2,1  ifseqformula=22
+                  impLeft  formula=3
+                      instAll  formula=5  term=0,0,2,1,0  ifseqformula=3
+                        Contract_axiom_for_classOf_in_Classifier  formula=8  term=0
+                        Contract_axiom_for_classOf_in_Classifier  formula=1  term=0

@@ -1,0 +1,39 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__increment_write(int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=21  term=0,1
+                        Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=21  term=1,1,1
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=21  term=1,1,1,1
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=21  term=1,0,1
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=21  term=1,0,1
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=21  term=1,1
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=21  term=0,1,0,1
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=21  term=0,1,1
+                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=21  term=0,1
+                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=21  term=1,1
+                        ifthenelse_split_for  formula=21
+                        Class_invariant_axiom_for_de_wiesler_BucketPointers  formula=21  b=b
+                        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=21  term=0,1,0
+                        allRight  formula=21  sk=b_0
+                        Partial_inv_axiom_for_JML_class_invariant_nr_9_in_BucketPointers  formula=9  b=b
+                        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=9  term=0,1,0
+                        instAll  formula=22  term=0,1,0,0  ifseqformula=9
+                        impLeft  formula=1
+                        eqTermCut  formula=23  term=0,1,0,0  s=bucket
+                        impRight  formula=24
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=3  term=0
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=33  term=0
+                        pullOutSelect  formula=33  term=0,1,0,0,0,0  selectSK=arr_1
+                        pullOutSelect  formula=34  term=0,1,1,0,0,0  selectSK=arr_2
+                        selectOfAnonEQ  formula=1  term=0  ifseqformula=25
+                        selectOfAnonEQ  formula=2  term=0  ifseqformula=25
+                        ifthenelse_split  formula=1  term=0
+                        ifthenelse_split  formula=2  term=0
+                        impRight  formula=24
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=25  term=0
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=3  term=0
+                        pullOutSelect  formula=33  term=1,0,0,0,0,0  selectSK=arr_1
+                        selectOfAnonEQ  formula=1  term=0  ifseqformula=23
+                        pullOutSelect  formula=34  term=0,1,1,0,0,0  selectSK=arr_2
+                        selectOfAnonEQ  formula=1  term=0  ifseqformula=24
+                        ifthenelse_split  formula=1  term=0
+                        ifthenelse_split  formula=2  term=0

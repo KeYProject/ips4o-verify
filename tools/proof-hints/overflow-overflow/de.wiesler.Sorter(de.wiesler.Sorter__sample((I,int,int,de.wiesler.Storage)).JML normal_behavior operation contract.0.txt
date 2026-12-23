@@ -1,0 +1,4 @@
+# User interactions in main:src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        expand_inInt  formula=45
+                        andRight  formula=45

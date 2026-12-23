@@ -1,0 +1,7 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        pullOut  formula=34  term=1,3,0  sk=intfinal_0
+                        seqPermConcatFW  formula=34  ifseqformula=1
+                        seqDef_split  formula=44  term=0  idx=add(begin, intfinal_0)  uSub1=uSub1
+                        seqDef_split  formula=44  term=1  idx=add(begin, intfinal_0)  uSub1=uSub1
+                        Use Dependency Contract  formula=34  formula=11  formula=24  formula=14  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0

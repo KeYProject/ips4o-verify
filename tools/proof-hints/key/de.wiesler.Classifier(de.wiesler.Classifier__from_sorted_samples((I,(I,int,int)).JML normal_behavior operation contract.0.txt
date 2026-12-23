@@ -1,0 +1,12 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__from_sorted_samples((I,(I,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+        Definition_axiom_for_isLog2Of_in_de_wiesler_Constants  formula=15  term=0
+        impLeft  formula=18
+            shiftLeftLowerBoundGe  formula=17  term=0  ifseqformula=1
+                        shiftLeftUpperBoundLe  formula=22  term=1  ifseqformula=17
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=36  term=0  i=i_1
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=9  term=0  i=i_1
+                        ifthenelse_split  formula=41  term=0
+                        shiftLeftSplitTwo  formula=41  term=0
+                        Contract_axiom_for_isSortedSlice_in_Functions  formula=8  term=0
+                        doubleImpLeft  formula=8

@@ -1,0 +1,18 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountBucketElements(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+allRight  formula=13  sk=bucket_0
+Definition_axiom_for_initialReadAreasCountBucketElementsLemma_in_de_wiesler_BucketPointers  formula=8  term=0  iv=iv  bucket=bucket  b=b
+pullOut  formula=8  term=1,1,0,0  sk=intfinal_0
+instAll  formula=8  term=1  ifseqformula=9
+impLeft  formula=8
+    instAll  formula=15  term=1,0,0  ifseqformula=8
+    ifthenelse_split  formula=1  term=1,4,0,1
+      true_left  formula=8
+      Partial_inv_axiom_for_JML_class_invariant_nr_3_in_BucketPointers  formula=12
+      Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=3  term=0
+      Contract_axiom_for_blockAligned_in_Buffers  formula=3  term=0
+      hide_left  formula=14
+      hide_left  formula=12
+      hide_left  formula=17
+      hide_left  formula=5
+      impLeft  formula=3

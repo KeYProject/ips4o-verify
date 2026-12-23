@@ -1,0 +1,13 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__bucketSize(int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  formula=7  term=0,0
+Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  formula=7  term=0,0,1
+Contract_axiom_for_bucketStart_in_BucketPointers  formula=7  term=0,0,0
+Contract_axiom_for_bucketStart_in_BucketPointers  formula=8  term=1,0,0
+impLeft  formula=1
+                impLeft  formula=2
+                    andRight  formula=19
+                        translateJavaSubInt  formula=19  term=0,0
+                        translateJavaAddInt  formula=19  term=1,0,0,0
+                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=19  term=0,0,0
+                        impLeft  formula=1

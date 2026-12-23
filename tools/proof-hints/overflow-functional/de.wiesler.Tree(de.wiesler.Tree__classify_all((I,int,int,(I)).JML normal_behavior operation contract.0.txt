@@ -1,0 +1,134 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__classify_all((I,int,int,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                cut  cutFormula=(pow(Z(2(#)), Z(1(#))) = Z(2(#)))
+                  applyEqReverse  formula=32  term=1  ifseqformula=1
+                  powMonoConcreteRev  formula=32
+                      pullOut  formula=31  term=1,0  sk=intfinal_0
+                      cut  cutFormula=leq(pow(Z(2(#)), intfinal_0), pow(Z(2(#)), Z(8(#))))
+                        powMonoConcrete  formula=23
+                        Class_invariant_axiom_for_de_wiesler_Tree  formula=11  i_0=i_0  i=i
+                        Contract_axiom_for_piOf1_in_Tree  formula=50  term=0
+                        powSplitFactor  formula=48  term=0
+                        powSplitFactor  formula=72  term=0
+                        powSplitFactor  formula=72  term=0
+                        allLeftHide  formula=65  t=j_0
+                        Contract_axiom_for_treeSearchInvariantLemma_in_Tree  formula=94  term=0,1
+                        impLeft  formula=1
+                        andRight  formula=76
+                        andRight  formula=76
+                        andRight  formula=76
+                        Use Dependency Contract  formula=76  formula=17  formula=30  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+                        Contract_axiom_for_binarySearchInvariantLemma_in_Tree  formula=98  term=0,1
+                        Contract_axiom_for_treeSearchInvariantLemma_in_Tree  formula=77  term=0
+                        Definition_axiom_for_binarySearchInvariantLemma_in_de_wiesler_Tree  formula=81  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=75  term=0
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=74  term=0
+                        powPositive  formula=49  term=0
+                        powSplitFactor  formula=49  term=0
+                        hide_left  formula=59
+                        hide_left  formula=59
+                        hide_left  formula=49
+                        hide_left  formula=100
+                        hide_left  formula=104
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=96  term=0
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=134  term=0,1
+                        applyEqReverse  formula=135  term=0  ifseqformula=1
+                        hide_left  formula=1
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=116  term=1
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=116  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=116  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=116  term=1
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=134  term=0,1
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=95  term=0
+                        applyEqReverse  formula=135  term=0  ifseqformula=1
+                        hide_left  formula=1
+                        applyEq  formula=94  term=0  ifseqformula=1
+                        hide_left  formula=1
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=115  term=1
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=115  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=115  term=1
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=115  term=0
+                        andLeft  formula=1
+                        orLeft  formula=2
+                        allRight  formula=92  sk=i_0
+                        impRight  formula=92
+                        andRight  formula=93
+                        eqTermCut  formula=93  term=0,2,2,0  s=j_0
+                        allLeft  formula=66  t=i_0
+                        impLeft  formula=66
+                        andLeft  formula=66
+                        hide_left  formula=69
+                        hide_left  formula=74
+                        hide_left  formula=68
+                        applyEqReverse  formula=94  term=2,0  ifseqformula=67
+                        applyEq  formula=95  term=4,0  ifseqformula=1
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=95  term=0
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=69  term=0
+                        andRight  formula=95
+                        andRight  formula=95
+                        andRight  formula=95
+                        orRight  formula=95
+                        selectOfAnon  formula=96  term=0
+                        ifthenelse_split  formula=96  term=0
+                        selectOfAnon  formula=95  term=1,1
+                        ifthenelse_split  formula=95  term=1,1
+                        eqTermCut  formula=93  term=0,2,2,0  s=j_0
+                        notLeft  formula=1
+                        allLeft  formula=65  t=i_0
+                        impLeft  formula=65
+                        andLeft  formula=65
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=96  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=65  term=0
+                        allRight  formula=92  sk=i_0
+                        impRight  formula=92
+                        andRight  formula=93
+                        eqTermCut  formula=93  term=0,2,2,0  s=j_0
+                        selectOfAnon  formula=94  term=2,0
+                        elementOfUnion  formula=94  term=0,0,0,2,0
+                        elementOfSingleton  formula=94  term=0,0,0,0,2,0
+                        replace_known_right  formula=94  term=0,0,0,0,0,2,0  ifseqformula=78
+                        elementOfSingleton  formula=94  term=1,0,0,0,2,0
+                        notLeft  formula=1
+                        replace_known_right  formula=94  term=0,0,2,0  ifseqformula=75
+                        dismissNonSelectedField  formula=94  term=0,0,0,0,0,0,2,0
+                        cut_direct  formula=94  term=0,0,0,0,0,2,0
+                        ifthenelse_split  formula=95  term=4,0
+                        cut_direct  formula=95  term=0
+                        replace_known_right  formula=97  term=0,0,4,0  ifseqformula=95
+                        selectOfAnon  formula=97  term=2,0
+                        ifthenelse_split  formula=97  term=2,0
+                        replaceKnownSelect_taclet21212000112012010212010121200_5  formula=98  term=0,0,0,0,0,4,0
+                        replaceKnownAuxiliaryConstant_taclet21212000112012010212010121200_11  formula=98  term=0,0,0,0,0,4,0
+                        ifthenelse_split  formula=98  term=4,0
+                        ifthenelse_split  formula=99  term=4,0
+                        ifthenelse_split  formula=100  term=4,0
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=101  term=0
+                        translateJavaSubInt  formula=101  term=0,0,1,0
+                        eqTermCut  formula=101  term=1,0,1,1,0  s=x_arr_2
+                        eqTermCut  formula=102  term=1,0,1,1,0  s=indices
+                        selectOfAnon  formula=103  term=0,1,1,0
+                        ifthenelse_split  formula=103  term=0,1,1,0
+                        elementOfUnion  formula=103  term=0,0
+                        elementOfSingleton  formula=103  term=0,0,0
+                        replace_known_right  formula=103  term=0,0,0,0  ifseqformula=93
+                        elementOfSingleton  formula=103  term=1,0,0
+                        replace_known_right  formula=103  term=0,1,0,0  ifseqformula=81
+                        allLeft  formula=70  t=i_0
+                        impLeft  formula=70
+                        andLeft  formula=70
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=71  term=0
+                        cut_direct  formula=93  term=0,4,0
+                        replace_known_right  formula=94  term=0,0,2,0  ifseqformula=93
+                        allLeft  formula=66  t=i_0
+                        notLeft  formula=66
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=76  term=1
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=76  term=0
+                        Class_invariant_axiom_for_de_wiesler_Tree  formula=16  i_0=i_0  i=i
+                        expand_inInt  formula=82
+                        andRight  formula=82
+                        cut  cutFormula=lt(l_0, Z(8(#)))
+                        eqTermCut  formula=64  term=1,0,0,0,0,0,0,0,1,0  s=add(Z(neglit(1(#))), mul(begin, Z(neglit(1(#)))))
+                        powSplitFactor  formula=48  term=0
+                        powSplitFactor  formula=48  term=0
+                        Use Dependency Contract  formula=68  formula=15  formula=28  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+                        impLeft  formula=53

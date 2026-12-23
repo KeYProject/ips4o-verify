@@ -1,0 +1,19 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSlice((I,int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=13  term=0  i=i
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=13  term=1,1  i=i
+equiv_right  formula=13
+  allRight  formula=14  sk=i_0
+  impRight  formula=14
+  instAll  formula=1  term=1,0  ifseqformula=2
+  replace_known_left  formula=1  term=0  ifseqformula=2
+  eqTermCut  formula=16  term=2,0  s=int::select(heap, values_0, arr(i_0))
+    applyEq  formula=17  term=2,0  ifseqformula=1
+    Use Dependency Contract  formula=17  term=0  formula=2  term=0  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+    impLeft  formula=15
+                    allRight  formula=14  sk=i_0
+                    instAll  formula=14  term=1,0,0  ifseqformula=1
+                    eqTermCut  formula=1  term=2,0,1  s=int::select(heap, values_0, arr(i_0))
+                      applyEq  formula=2  term=2,0,1  ifseqformula=1
+                      Use Dependency Contract  formula=2  term=0,1  formula=16  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+                      impLeft  formula=14

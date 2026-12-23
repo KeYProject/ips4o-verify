@@ -1,0 +1,19 @@
+# User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isClassifiedWith(de.wiesler.Classifier)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassifiedWith_in_de_wiesler_Buffers  formula=12  term=1  b=b
+Definition_axiom_for_isClassifiedWith_in_de_wiesler_Buffers  formula=12  term=0  b=b
+equiv_right  formula=12
+  allRight  formula=13  sk=b_0
+  instAll  formula=13  term=1,0,0  ifseqformula=1
+  Use Dependency Contract  formula=14  term=1,4,0,1  formula=2  term=1,4,0,1,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+  impLeft  formula=12
+      applyEq  formula=15  term=1,4,0,1  ifseqformula=12
+      Use Dependency Contract  formula=15  term=0,1  formula=1  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+      impLeft  formula=13
+                        allRight  formula=13  sk=b_0
+                        instAll  formula=13  term=1,0,0  ifseqformula=1
+                        Use Dependency Contract  formula=1  term=1,4,0,1  formula=14  term=1,4,0,1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        impLeft  formula=12
+                        applyEq  formula=1  term=1,4,0,1  ifseqformula=12
+                        Use Dependency Contract  formula=1  term=0,1  formula=15  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=13

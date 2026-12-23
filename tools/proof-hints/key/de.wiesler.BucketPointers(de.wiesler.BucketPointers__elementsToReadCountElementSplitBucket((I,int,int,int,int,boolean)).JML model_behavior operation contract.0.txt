@@ -1,0 +1,16 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountElementSplitBucket((I,int,int,int,int,boolean)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+allRight  formula=17  sk=element_0
+translateJavaAddInt  formula=17  term=1
+Definition_axiom_for_elementsToReadCountElement_in_de_wiesler_BucketPointers  formula=17  term=0  b=b
+translateJavaCastInt  formula=17  term=0
+translateJavaCastInt  formula=17  term=0,1
+bsum_equal_except_one_index  formula=17  index=split_bucket
+    hide_right  formula=18
+    Definition_axiom_for_elementsToReadOfBucketCountElement_in_de_wiesler_BucketPointers  formula=17  term=0,1
+    Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=17  term=0,1  i=i
+    Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=17  term=1,1,1  i=i
+    Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=17  term=2,1,1  i=i
+    Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=17  term=2,0  i=i
+    Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=17  term=1,0  i=i
+    bsum_split  formula=17  term=0,1  middle=mid

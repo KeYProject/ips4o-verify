@@ -1,0 +1,4 @@
+# User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferElement(int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  formula=8  term=0
+Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  formula=8  term=1

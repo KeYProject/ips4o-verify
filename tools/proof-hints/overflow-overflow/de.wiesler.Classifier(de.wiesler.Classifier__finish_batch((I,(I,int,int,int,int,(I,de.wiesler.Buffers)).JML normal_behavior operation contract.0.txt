@@ -1,0 +1,25 @@
+# User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__finish_batch((I,(I,int,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+              expand_inInt  formula=81
+              andRight  formula=81
+                        applyEqReverse  formula=109  term=0,0  ifseqformula=81
+                        ifthenelse_split  formula=109  term=0,0
+                        Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=14  term=0  b=b
+                        Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=14  term=0  b_0=b_0  b=b
+                        translateJavaCastInt  formula=15  term=0
+          expand_inInt  formula=116
+          andRight  formula=116
+              instAll  formula=1  term=0,2,0  ifseqformula=15
+              impLeft  formula=1
+                  Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=1  term=1  i=i_1
+                  bsum_positive1  formula=1  term=1
+                    applyEqReverse  formula=89  term=1  ifseqformula=15
+                    bsum_positive_element_upper_bound  formula=89  term=1  index=int::select(heap, indices, arr(j_0))
+                        allRight  formula=89  sk=b_0
+                        allLeftHide  formula=14  t=b_0
+                        impLeft  formula=14
+                        Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=14  term=1  i=i_1
+                        bsum_positive1  formula=14  term=1
+                        Class_invariant_axiom_for_de_wiesler_Buffers  formula=109
+                        Class_invariant_axiom_for_de_wiesler_Buffers  formula=15
+                        orLeft  formula=1

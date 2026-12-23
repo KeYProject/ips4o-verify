@@ -1,0 +1,11 @@
+# User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitioned((I,int,int,(I,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=16  term=1  b=b
+Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=16  term=0  b=b
+equivAllRight  formula=16
+allRight  formula=16  sk=b_0
+eqTermCut  formula=16  term=4,0,1,1  s=int::select(heap, bucket_starts, arr(b_0))
+    applyEq  formula=18  term=4,0,1,1  ifseqformula=2
+    applyEq  formula=18  term=5,0,1,1  ifseqformula=1
+    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=18  term=0,1,1  i=i  j=j
+    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=18  term=0,1,0  i=i  j=j

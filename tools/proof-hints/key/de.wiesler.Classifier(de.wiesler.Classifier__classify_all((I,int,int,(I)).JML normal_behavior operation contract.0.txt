@@ -1,0 +1,74 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_all((I,int,int,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Use Dependency Contract  formula=29  formula=13  formula=15  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        allRight  formula=43  sk=j_0
+                        eqTermCut  formula=43  term=1,1,1,0  s=j_0
+                        impRight  formula=44
+                        applyEqReverse  formula=45  term=1,0,2,2,0  ifseqformula=2
+                        applyEqReverse  formula=45  term=0,2,1  ifseqformula=2
+                        instAll  formula=45  term=1,0,2,2,0  ifseqformula=32
+                        impLeft  formula=1
+                        applyEq  formula=47  term=2,0  ifseqformula=1
+                        Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=47  term=0  classify_sk=classify_sk_0  #p0=x_1  #self=c  #res=x  ifseqformula=20
+                        notRight  formula=47
+                        applyEqReverse  formula=57  term=1  ifseqformula=4
+                        notLeft  formula=42
+                        allLeftHide  formula=15  t=i_0
+                        eqTermCut  formula=15  term=2,0,1  s=int::select(heap, values, arr(add(begin, i_0)))
+                        applyEqReverse  formula=49  term=2,0  ifseqformula=15
+                        allLeftHide  formula=17  t=i_0
+                        Use Dependency Contract  formula=49  term=0  formula=17  term=0,1  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+                        impLeft  formula=49
+                        Use Dependency Contract  formula=38  term=0  formula=15  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+                        impRight  formula=44
+                        instAll  formula=1  term=0,1  ifseqformula=10
+                        applyEqReverse  formula=47  term=2,0  ifseqformula=1
+                        Use Dependency Contract  formula=47  term=0  formula=2  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::classify(int)].JML accessible clause.0
+                        allRight  formula=43  sk=j_0
+                        impRight  formula=43
+                        allLeftHide  formula=10  t=j_0
+                        applyEq  formula=45  term=2,0  ifseqformula=1
+                        Use Dependency Contract  formula=45  term=0  formula=11  term=0,1  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+                        Use Dependency Contract  formula=43  formula=10  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=43  formula=11  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+                        andLeft  formula=1
+                        Partial_inv_axiom_for_JML_class_invariant_nr_27_in_Classifier  formula=26
+                        ifthenelse_split  formula=26  term=1
+                        instAll  formula=2  term=0,2,1,0,1  ifseqformula=8
+                        Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=2  term=0,1  classify_sk=classify_sk_0  #p0=x_1  #self=c  #res=x  ifseqformula=17
+                        allRight  formula=41  sk=i_1
+                        true_left  formula=1
+                        instAll  formula=40  term=0,0,0  ifseqformula=5
+                        impLeft  formula=1
+                        impRight  formula=41
+                        Use Dependency Contract  formula=29  formula=12  formula=14  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        allRight  formula=40  sk=j_0
+                        impRight  formula=40
+                        allLeftHide  formula=7  t=j_0
+                        eqTermCut  formula=1  term=1,1,1  s=j_0
+                        Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=42  term=0  classify_sk=classify_sk_0  #p0=x_1  #self=c  #res=x  ifseqformula=15
+                        notRight  formula=38
+                        instAll  formula=33  term=0,2,0,0  ifseqformula=10
+                        impLeft  formula=33
+                        eqTermCut  formula=33  term=2,0  s=int::select(heap, values, arr(add(begin, i_0)))
+                        applyEq  formula=34  term=2,0  ifseqformula=33
+                        Use Dependency Contract  formula=35  term=0  formula=34  term=0  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+                        impLeft  formula=41
+                        Use Dependency Contract  formula=42  term=0  formula=14  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isSortedSliceTransitive([I,int,int)].JML accessible clause.0
+                        impLeft  formula=8
+                        applyEq  formula=43  term=2,0  ifseqformula=1
+                        Use Dependency Contract  formula=43  term=0  formula=9  term=0  contract=de.wiesler.Classifier[de.wiesler.Classifier::classify(int)].JML accessible clause.0
+                        impLeft  formula=33
+                        allRight  formula=40  sk=j_0
+                        impRight  formula=40
+                        instAll  formula=41  term=1,0,2,2,0  ifseqformula=8
+                        impLeft  formula=1
+                        applyEq  formula=43  term=2,0  ifseqformula=1
+                        Use Dependency Contract  formula=43  term=0  formula=2  term=0  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+                        Use Dependency Contract  formula=40  formula=8  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=40  formula=9  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+                        allRight  formula=41  sk=i_1
+                        impRight  formula=41
+                        instAll  formula=42  term=0,2,1  ifseqformula=28
+                        impLeft  formula=1
+                        instAll  formula=1  term=0,2,1  ifseqformula=8

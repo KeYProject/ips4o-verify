@@ -1,0 +1,36 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__calculate_bucket_starts((I,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        allRight  formula=39  sk=b_0
+                        Use Dependency Contract  formula=52  formula=19  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=54  term=1  formula=54  term=0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=63  term=1,0  i=i
+                        bsum_positive1  formula=63  term=1,0
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=43  term=0
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=64  term=0  i=i
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=12  term=0  i=i
+                        allRight  formula=64  sk=i_0
+                        eqTermCut  formula=64  term=0,1,0  s=sub(j_0, Z(1(#)))
+                        allLeftHide  formula=13  t=i_0
+                        allRight  formula=64  sk=b_0
+                        impRight  formula=64
+                        eqTermCut  formula=1  term=1,1,1  s=b_0
+                        allLeftHide  formula=16  t=b_0
+                        Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=26  term=0  b=b
+                        Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=26  term=0  b_0=b_0  b=b
+                        andLeft  formula=26
+                        bsum_commutative_associative  formula=6  term=0  uSub1=uSub1
+                        translateJavaCastInt  formula=27  term=0
+                        Definition_axiom_for_count_in_de_wiesler_Buffers  formula=31  term=0  b=b
+                        notLeft  formula=27
+                        eqTermCut  formula=38  term=1,1  s=int::final(self, de.wiesler.Classifier::$num_buckets)
+                        applyEq  formula=39  term=1,1  ifseqformula=1
+                        equal_bsum1  formula=39
+                        allRight  formula=39  sk=b_0
+                        allLeftHide  formula=9  t=b_0
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=52  term=0  i=i
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=7  term=0  i=i
+                        allRight  formula=52  sk=i_0
+                        allLeftHide  formula=7  t=i_0
+                        Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=59  term=0,0
+                        Contract_axiom_for_isSortedSlice_in_Functions  formula=38  term=0
+                        Use Dependency Contract  formula=59  formula=35  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0

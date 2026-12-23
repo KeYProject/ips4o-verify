@@ -1,0 +1,22 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=15  term=0  b=b
+allRight  formula=15  sk=b_0
+impRight  formula=15
+Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  formula=16  term=0  i=i
+allRight  formula=16  sk=i_0
+impRight  formula=16
+Definition_axiom_for_allBucketsClassified_in_de_wiesler_Partition  formula=18  term=0  b=b
+instAll  formula=1  term=0,2,1,0  ifseqformula=18
+impLeft  formula=1
+    Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=1  term=0  i=i
+    instAll  formula=23  term=0,2,0  ifseqformula=1
+    instAll  formula=24  term=0,2,1  ifseqformula=2
+    impLeft  formula=1
+        impLeft  formula=2
+            Contract_axiom_for_classOf_in_Classifier  formula=2  term=0
+            Contract_axiom_for_classOf_in_Classifier  formula=1  term=0
+            impLeft  formula=1
+                impLeft  formula=3
+                    Definition_axiom_for_isClassifiedAs_in_de_wiesler_Classifier  formula=3  term=0
+                    Definition_axiom_for_isClassifiedAs_in_de_wiesler_Classifier  formula=7  term=0

@@ -1,0 +1,4 @@
+# User interactions in main:src/main/key-overflow/overflow/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanup((I,int,int,de.wiesler.Buffers,(I,de.wiesler.BucketPointers,de.wiesler.Classifier,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                      Contract_axiom_for_bucketStartsOrdering_in_Functions  formula=87  term=0
+                        andRight  formula=99

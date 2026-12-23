@@ -1,0 +1,10 @@
+# User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__Classifier((I,(I,int,boolean)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+    mod_lessDenom  formula=26  term=1,1,0
+    ifthenelse_split  formula=1  term=1,1
+      impLeft  formula=2
+          eqTermCut  formula=28  term=0,1,1,0  s=mod(log_buckets, Z(2(3(#))))
+            applyEqReverse  formula=29  term=1,1,0  ifseqformula=1
+            cut  cutFormula=leq(pow(Z(2(#)), log_buckets), pow(Z(2(#)), Z(8(#))))
+              powPositive  formula=1  term=0
+                powMonoConcrete  formula=24

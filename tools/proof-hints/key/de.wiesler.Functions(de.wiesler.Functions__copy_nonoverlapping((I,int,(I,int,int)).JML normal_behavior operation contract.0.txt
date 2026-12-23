@@ -1,0 +1,10 @@
+# User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__copy_nonoverlapping((I,int,(I,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        allRight  formula=21  sk=j_0
+                        instAll  formula=21  term=0,0,0  ifseqformula=5
+                        allRight  formula=21  sk=element_0
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=0  i=i_1
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=1  i=i_1
+                        equal_bsum5  formula=21
+                        allRight  formula=21  sk=i_1_0
+                        allLeft  formula=4  t=sub(i_1_0, srcPos)

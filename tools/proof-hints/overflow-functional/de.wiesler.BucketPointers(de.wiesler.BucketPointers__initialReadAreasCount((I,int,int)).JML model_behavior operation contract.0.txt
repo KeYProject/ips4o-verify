@@ -1,0 +1,8 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCount((I,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_initialReadAreasCountLemma_in_de_wiesler_BucketPointers  formula=8  term=0  iv=iv  b=b  element=element
+pullOut  formula=8  term=1,1,0,0  sk=intfinal_0
+allLeftHide  formula=9  t=intfinal_0
+impLeft  formula=9
+    allRight  formula=13  sk=element_0
+    allLeftHide  formula=9  t=element_0

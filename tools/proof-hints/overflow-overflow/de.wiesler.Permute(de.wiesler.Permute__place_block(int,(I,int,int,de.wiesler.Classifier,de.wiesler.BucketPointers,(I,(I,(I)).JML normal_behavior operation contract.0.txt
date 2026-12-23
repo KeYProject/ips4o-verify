@@ -1,0 +1,26 @@
+# User interactions in main:src/main/key-overflow/overflow/de.wiesler.Permute(de.wiesler.Permute__place_block(int,(I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+              precOfInt  formula=91
+              andRight  formula=91
+                leq_to_geq  formula=91
+                bsum_positive  formula=91
+                allRight  formula=91  sk=b_0
+                Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=91  term=0,1
+                Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=91  term=1,0,1
+                  applyEqReverse  formula=91  term=1,1  ifseqformula=31
+                  bsum_less_same_index  formula=91
+                  andRight  formula=91
+                    allRight  formula=91  sk=b0_0
+                    impRight  formula=91
+                    allLeftHide  formula=54  t=b0_0
+                    impLeft  formula=54
+                        eqTermCut  formula=96  term=2,1  s=_target_bucket_0
+                        Use Dependency Contract  formula=97  term=0  formula=98  term=2,1  formula=52  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0
+                        impLeft  formula=69
+                        disjointDefinition  formula=69
+                        distributeIntersection_2  formula=69  term=0
+                        distributeIntersection_2  formula=69  term=0,0
+                        unionEqualsEmpty  formula=69
+                        unionEqualsEmpty  formula=69  term=0
+                        instEx  formula=54  term=2,1  ifseqformula=91
+                        ifthenelse_split  formula=75  term=0,0

@@ -1,0 +1,12 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify(int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=9  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_0  ifseqformula=4
+        Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=18  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_1  ifseqformula=7
+                Use Dependency Contract  formula=18  term=0  formula=12  term=0  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+                impLeft  formula=25
+                        Partial_inv_axiom_for_JML_class_invariant_nr_29_in_Classifier  formula=11
+                        applyEq  formula=26  term=0,1,1  ifseqformula=11
+                        Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=16  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_1  ifseqformula=4
+                        Use Dependency Contract  formula=15  term=0  formula=8  term=0  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+                        Use Dependency Contract  formula=14  term=0  formula=12  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+                        impLeft  formula=14

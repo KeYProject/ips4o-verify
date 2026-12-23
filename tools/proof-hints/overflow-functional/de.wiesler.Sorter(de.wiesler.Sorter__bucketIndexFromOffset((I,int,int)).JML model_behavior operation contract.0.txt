@@ -1,0 +1,6 @@
+# User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__bucketIndexFromOffset((I,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=6  term=0
+Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=8  term=0  i=i  j=j
+allRight  formula=12  sk=i_0
+impRight  formula=12
