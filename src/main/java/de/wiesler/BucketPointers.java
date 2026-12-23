@@ -9,7 +9,7 @@ public final class BucketPointers {
     //@ ghost final \seq bucket_starts;
     //@ ghost final int first_empty_position;
 
-    //@ public instance invariant 0 <= 2 * this.num_buckets <= this.buffer.length;
+    //@ public instance invariant 0 <= this.num_buckets <= Constants.MAX_BUCKETS && 0 <= 2 * this.num_buckets <= this.buffer.length;
     //@ public instance invariant 0 <= this.first_empty_position <= (int) this.bucket_starts[num_buckets] <= Buffers.MAX_LEN && Buffers.isBlockAligned(this.first_empty_position);
     //@ public instance invariant this.bucket_starts.length == this.num_buckets + 1;
     //@ public instance invariant (int) this.bucket_starts[0] == 0 && Functions.isSortedSeqTransitive(this.bucket_starts);
@@ -19,7 +19,8 @@ public final class BucketPointers {
     /*@ model_behaviour
       @     requires true;
       @ model boolean isValidBucketPointer(int bucket) {
-      @     return this.bucketStart(bucket) <= this.buffer[2 * bucket] <= this.bucketStart(bucket + 1) &&
+      @     return 0 <= this.bucketStart(bucket) && this.bucketStart(bucket + 1) <= Buffers.MAX_LEN &&
+      @         this.bucketStart(bucket) <= this.buffer[2 * bucket] <= this.bucketStart(bucket + 1) &&
       @         this.bucketStart(bucket) <= this.buffer[2 * bucket + 1] <= this.bucketStart(bucket + 1) &&
       @         (this.bucketStart(bucket) == this.buffer[2 * bucket] || this.buffer[2 * bucket] <= this.first_empty_position) &&
       @         Buffers.isBlockAligned(this.buffer[2 * bucket]) &&
@@ -35,6 +36,7 @@ public final class BucketPointers {
       @ ensures Buffers.isBlockAligned(\result);
       @ ensures bucket < this.num_buckets ==> \result <= this.bucketStart(bucket + 1);
       @ ensures 0 < bucket <= this.num_buckets ==> this.bucketStart(bucket - 1) <= \result;
+      @ ensures bucket == this.num_buckets ==> this.first_empty_position <= \result;
       @
       @ // final only no_state
       @ model no_state int bucketStart(int bucket) {
@@ -441,7 +443,7 @@ public final class BucketPointers {
       @ requires num_buckets + 1 <= bucket_starts.length;
       @ requires bucket_starts[num_buckets] <= Buffers.MAX_LEN;
       @ requires bucket_starts[0] == 0;
-      @ requires 0 <= 2 * num_buckets <= buffer.length;
+      @ requires 0 <= num_buckets <= Constants.MAX_BUCKETS && 0 <= 2 * num_buckets <= buffer.length;
       @ requires 0 <= first_empty_position <= bucket_starts[num_buckets];
       @ requires Buffers.isBlockAligned(first_empty_position);
       @ requires \disjoint(bucket_starts[*], buffer[*]);
@@ -520,6 +522,7 @@ public final class BucketPointers {
       @ assignable \strictly_nothing;
       @*/
     public int write(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
         final int write_pos = 2 * bucket + 1;
         return this.buffer[write_pos];
     }
@@ -543,6 +546,7 @@ public final class BucketPointers {
       @ assignable this.buffer[2 * bucket + 1];
       @*/
     public Increment increment_write(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
         final int read_pos = 2 * bucket;
         final int write_pos = 2 * bucket + 1;
         final int write = this.buffer[write_pos];
@@ -558,6 +562,10 @@ public final class BucketPointers {
       @ assignable \strictly_nothing;
       @*/
     public boolean hasRemainingRead(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
         final int read_pos = 2 * bucket;
         final int write_pos = 2 * bucket + 1;
         int read = this.buffer[read_pos];
@@ -579,10 +587,17 @@ public final class BucketPointers {
       @ assignable this.buffer[2 * bucket];
       @*/
     public int decrement_read(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
         final int read_pos = 2 * bucket;
         int read = this.buffer[read_pos];
         read -= Buffers.BUFFER_SIZE;
         this.buffer[read_pos] = read;
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
         return read;
     }
 }
