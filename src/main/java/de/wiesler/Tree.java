@@ -651,6 +651,59 @@ public final class Tree {
     }
 
     /*@ normal_behaviour
+      @ requires 0 <= len <= b_bins.length && len <= indices.length;
+      @ requires 0 <= begin <= values.length && len <= values.length - begin;
+      @ requires this.num_buckets == \dl_pow(2, this.log_buckets) && 2 <= this.num_buckets <= 256;
+      @ requires (\forall int j; 0 <= j < len; b_bins[j] == this.num_buckets - 1 && indices[j] == 1);
+      @ ensures (\forall int i; 0 <= i < len;
+      @     this.binarySearchInvariant(b_bins[i], this.num_buckets, values[begin + i]) &&
+      @         this.treeSearchInvariant(indices[i], 0, b_bins[i], this.num_buckets) &&
+      @         0 <= b_bins[i] <= 255);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyInitAll(int[] values, int begin, int len, int[] indices, int[] b_bins) {
+        /*@ loop_invariant 0 <= k <= len;
+          @ loop_invariant (\forall int i; 0 <= i < k;
+          @     this.binarySearchInvariant(b_bins[i], this.num_buckets, values[begin + i]) &&
+          @         this.treeSearchInvariant(indices[i], 0, b_bins[i], this.num_buckets) &&
+          @         0 <= b_bins[i] <= 255);
+          @ decreases len - k;
+          @ assignable \strictly_nothing;
+          @*/
+        for (int k = 0; k < len; ++k) {
+            final int v = values[begin + k];
+            this.classifyInitB(v);
+            this.classifyInitT(v);
+        }
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 0 <= len <= b_bins.length && len <= indices.length;
+      @ requires 0 <= begin <= values.length && len <= values.length - begin;
+      @ requires this.num_buckets == \dl_pow(2, this.log_buckets);
+      @ requires (\forall int i; 0 <= i < len;
+      @     this.binarySearchInvariant(b_bins[i], 1, values[begin + i]) &&
+      @         this.treeSearchInvariant(indices[i], this.log_buckets, b_bins[i], 1));
+      @ ensures (\forall int i; 0 <= i < len; this.num_buckets <= indices[i] < 2 * this.num_buckets);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyExitAll(int[] values, int begin, int len, int[] indices, int[] b_bins) {
+        /*@ loop_invariant 0 <= k <= len;
+          @ loop_invariant (\forall int i; 0 <= i < k; this.num_buckets <= indices[i] < 2 * this.num_buckets);
+          @ decreases len - k;
+          @ assignable \strictly_nothing;
+          @*/
+        for (int k = 0; k < len; ++k) {
+            final int v = values[begin + k];
+            this.classifyExit(indices[k], b_bins[k], v);
+        }
+        return true;
+    }
+
+    /*@ normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires indices.length == end - begin;
       @ requires \disjoint(values[*], indices[*], this.tree[*], this.sorted_splitters[*]);

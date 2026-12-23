@@ -73,6 +73,9 @@ de.wiesler.Tree[de.wiesler.Tree::classifyInitB(int)].JML normal_behavior operati
 de.wiesler.Tree[de.wiesler.Tree::classifyInitT(int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::classifyExit(int,int,int)].JML normal_behavior operation contract.0
 
+de.wiesler.Tree[de.wiesler.Tree::classifyInitAll([I,int,int,[I,[I)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyExitAll([I,int,int,[I,[I)].JML normal_behavior operation contract.0
+
 de.wiesler.Tree[de.wiesler.Tree::classOfFirstSplitters()].JML model_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::isClassifiedAs(int,int)].JML model_behavior operation contract.0
 
