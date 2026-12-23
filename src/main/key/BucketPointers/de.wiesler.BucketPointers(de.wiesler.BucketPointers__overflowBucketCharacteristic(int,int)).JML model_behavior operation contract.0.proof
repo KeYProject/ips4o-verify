@@ -106,9 +106,8 @@
 
 \proof {
 (keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
-(keyLog "1" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "21165")
+(autoModeTime "21793")
 
 (branch "dummy ID"
 (rule "impRight" (formula "1") (newnames "heapAtPre,heapBefore,o,f") (proofscript))

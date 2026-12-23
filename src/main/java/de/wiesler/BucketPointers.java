@@ -276,9 +276,16 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= value <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ // blockAligned is an int-typed bitwise and, so its value is in int range (its free contract does not say so)
+      @ static model no_state boolean blockAlignedInRange(int value) {
+      @     return \dl_inInt(Buffers.blockAligned(value));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires 0 <= x <= y <= Buffers.MAX_LEN;
-      @ // see alignedBoundariesKeepEnoughSpace for why the range of blockAligned is required
-      @ requires Buffers.blockAligned(x) <= Buffers.MAX_LEN && Buffers.blockAligned(y) <= Buffers.MAX_LEN;
       @ ensures \result;
       @ static model no_state boolean blockAlignedMonotone(int x, int y) {
       @     return Buffers.blockAligned(x) <= Buffers.blockAligned(y);
@@ -337,9 +344,27 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= b < this.num_buckets;
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ // the offsets of bucket b, shifted by begin, do not overflow
+      @ model boolean bucketAreaNoOverflow(int begin, int b) {
+      @     return 0 <= this.bucketStart(b) && this.bucketStart(b) <= this.nextWriteOf(b) && this.bucketStart(b) <= this.lastReadOf(b) &&
+      @         begin + this.bucketStart(b) == (\bigint) begin + this.bucketStart(b) &&
+      @         begin + this.nextWriteOf(b) == (\bigint) begin + this.nextWriteOf(b) &&
+      @         begin + this.lastReadOf(b) == (\bigint) begin + this.lastReadOf(b) &&
+      @         begin + this.bucketStart(b + 1) == (\bigint) begin + this.bucketStart(b + 1);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires begin + this.bucketStart(bucket) <= subBegin <= subEnd <= begin + this.bucketStart(bucket + 1);
       @ requires this.disjointBucketsLemma(bucket);
+      @ // No overflow of begin + bucket offsets under Java int semantics (with begin < 0 or a wrapping sum the
+      @ // ranges below can wrap around and the lemma fails). Callers (Permute) must establish this bound,
+      @ // e.g. from 0 <= begin and begin + bucketStart(num_buckets) <= values.length.
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @ ensures \result;
       @ model boolean disjointBucketsAreaLemma(int[] values, int begin, int end, int bucket, int subBegin, int subEnd) {
       @     return (\forall int b; 0 <= b < this.num_buckets && b != bucket;
@@ -451,9 +476,6 @@ public final class BucketPointers {
 
     /*@ model_behaviour
       @ requires 0 <= start <= stop <= Buffers.MAX_LEN;
-      @ // Under Java int semantics the (free) contract of blockAligned does not bound its result to int range
-      @ // (KeY has no theory of binaryAnd); callers get these bounds from Buffers.align_to_next_block or bucketStart.
-      @ requires Buffers.blockAligned(start) <= Buffers.MAX_LEN && Buffers.blockAligned(stop) <= Buffers.MAX_LEN;
       @ ensures \result;
       @ static model no_state boolean alignedBoundariesKeepEnoughSpace(int start, int stop) {
       @     return stop - start - Buffers.bufferSizeForBucketLen(stop - start) <= Buffers.blockAligned(stop) - Buffers.blockAligned(start);

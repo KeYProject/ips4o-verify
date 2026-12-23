@@ -107,6 +107,7 @@ de.wiesler.Buffers[de.wiesler.Buffers::isBlockAlignedAdd(int,int)].JML model_beh
 de.wiesler.Buffers[de.wiesler.Buffers::isBlockAlignedSub(int,int)].JML model_behavior operation contract.0
 de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML model_behavior operation contract.0
 de.wiesler.Buffers[de.wiesler.Buffers::isEmpty()].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedInRange(int)].JML model_behavior operation contract.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStart(int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedMonotone(int,int)].JML model_behavior operation contract.0
@@ -115,6 +116,8 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketSize(int)].JML model_
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartMonotone(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketAreaNoOverflow(int,int)].JML model_behavior operation contract.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::alignedBoundariesKeepEnoughSpace(int,int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::countElement([I,int,int,[I,int)].JML model_behavior operation contract.0
