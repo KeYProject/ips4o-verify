@@ -116,7 +116,7 @@ public final class Permute {
         while (true) {
             //@ ghost \dl_Heap heapAtLoopBodyBegin = \dl_heap();
 
-            //@ assert bucket_pointers.writtenCountOfBucket(target_bucket) + Buffers.BUFFER_SIZE <= bucket_pointers.bucketSize(target_bucket);
+            //@ assert bucket_pointers.bucketSize(target_bucket) - bucket_pointers.writtenCountOfBucket(target_bucket) >= Buffers.BUFFER_SIZE;
             Increment increment = bucket_pointers.increment_write(target_bucket);
             boolean occupied = increment.occupied;
             int write = begin + increment.position;

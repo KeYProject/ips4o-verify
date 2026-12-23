@@ -169,3 +169,4 @@ $RECYCLE.BIN/
 
 # Unpacked copies of gzipped proofs (see Makefile target unpack-proofs)
 src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__partition((I,int,int,(I,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__SampleParameters(int)).JML normal_behavior operation contract.0.proof

@@ -82,9 +82,10 @@ public class P {
       if (line.startsWith("NAME ")) { String[] q = line.split(" "); Goal g = findRef(q[2]); names.put(q[1], g); System.out.println(g == null ? "NO GOAL" : "NAMED " + g.node().serialNr()); tr.println(line); }
       else if (line.startsWith("AUTOSUB ")) { String[] q = line.split(" ", 3); Goal g0 = findRef(q[1]);
           if (g0 == null) System.out.println("NO GOAL");
-          else { Node root = g0.node(); Path tmp = Files.createTempFile(Paths.get(System.getProperty("java.io.tmpdir")), "r", ".kps"); Files.writeString(tmp, "auto " + q[2] + ";\n");
+          else { Node root = g0.node(); Path tmp = Files.createTempFile(Paths.get(System.getProperty("java.io.tmpdir")), "r", ".kps"); String autoArgs = q[2]; int maxit = 500; java.util.regex.Matcher mm = java.util.regex.Pattern.compile("\\s*maxit=(\\d+)").matcher(autoArgs); if (mm.find()) { maxit = Integer.parseInt(mm.group(1)); autoArgs = mm.replaceAll(""); }
+            Files.writeString(tmp, "auto " + autoArgs + ";\n");
             Set<Integer> stuck = new HashSet<>(); int iters = 0;
-            while (iters++ < 500) { Goal t = null;
+            while (iters++ < maxit) { Goal t = null;
               for (Goal g : p.openGoals()) { if (stuck.contains(g.node().serialNr())) continue; for (Node x = g.node(); x != null; x = x.parent()) if (x == root) { t = g; break; } if (t != null) break; }
               if (t == null) break; int sn = t.node().serialNr(); Set<Integer> bef = snap();
               ProofScriptEngineWrap.run(p, env, t, tmp);
