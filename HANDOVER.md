@@ -78,5 +78,5 @@ Unproved dependency to keep in mind: the `Tree::classify` accessible clause (out
 
 ## Scratch locations (may be wiped on reboot)
 
-`/home/tmp/claude-5720/s/220923667373/scratchpad`: `rp.sh` (replay helper), `*_replay.log` (latest: `wip_replay.log`, `wt30_replay.log` = `bd85ce5`),
+`/home/tmp/claude-5720/s/220923667373/scratchpad`: `rp.sh` (replay helper), `*_replay.log` (latest: `sub_replay.log` = `unify-src` 657d97e, `wip_replay.log` = the WIP branch),
 `gen_wiki2.py`, and the agents' old worktrees `wt`, `wtSP`, `wtBP2`, `wtCL2` (all of their content is now on `unify-src-wip`).
