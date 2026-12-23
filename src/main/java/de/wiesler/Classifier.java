@@ -64,6 +64,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
+      @ ensures (0 <= begin && begin <= end) ==> (0 <= \result && \result <= end - begin);
       @ accessible values[begin..end - 1], this.sorted_splitters[*], this.tree.tree[*];
       @ model int countClassOfSliceEq(int[] values, int begin, int end, int bucket) {
       @     return (\num_of
