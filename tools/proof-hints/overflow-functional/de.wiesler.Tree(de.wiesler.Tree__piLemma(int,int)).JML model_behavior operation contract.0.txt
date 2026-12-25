@@ -1,8 +1,9 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemma(int,int)).JML model_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.Tree[de.wiesler.Tree::piLemma(int,int)].JML model_behavior operation contract.0
 # class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 3  branches: 3
-# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-andRight  step=1  kind=rule  category=logic  order=7  line=71  branch=1  formula=6
-  Contract_axiom_for_piLemmaLeft_in_Tree  step=2  kind=rule  category=contract-axiom  order=8  line=73  branch=1.2  formula=6  term=0  target=Tree::piLemmaLeft
-  Contract_axiom_for_piLemmaRight_in_Tree  step=3  kind=rule  category=contract-axiom  order=14  line=81  branch=1.3  formula=6  term=0  target=Tree::piLemmaRight
+# replay: ok  replay_closed: True  replay_open_goals: 0
+# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+andRight  step=1  kind=rule  category=logic  order=7  line=71  branch=1  formula=6  polarity=succedent  printed_formula="(  de.wiesler.Tree.piLemmaLeft(b, log_buckets) = TRUE\n & de.wiesler.Tree.piLemmaRight(b, log_buckets) = TRUE)<<SC>>"  printed_term="(  de.wiesler.Tree.piLemmaLeft(b, log_buckets) = TRUE\n & de.wiesler.Tree.piLemmaRight(b, log_buckets) = TRUE)<<SC>>"
+  Contract_axiom_for_piLemmaLeft_in_Tree  step=2  kind=rule  category=contract-axiom  order=8  line=73  branch=1.2  formula=6  term=0  polarity=succedent  target=Tree::piLemmaLeft  printed_formula="de.wiesler.Tree.piLemmaLeft(b, log_buckets) = TRUE"  printed_term="de.wiesler.Tree.piLemmaLeft(b, log_buckets)"
+  Contract_axiom_for_piLemmaRight_in_Tree  step=3  kind=rule  category=contract-axiom  order=14  line=81  branch=1.3  formula=6  term=0  polarity=succedent  target=Tree::piLemmaRight  printed_formula="de.wiesler.Tree.piLemmaRight(b, log_buckets) = TRUE"  printed_term="de.wiesler.Tree.piLemmaRight(b, log_buckets)"

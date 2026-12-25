@@ -9,6 +9,7 @@ User interactions (all nodes marked `(userinteraction)`, including rules and bui
 - Proofs with interactions: **213**; without interactions: **199**.
 - Interactive steps: **5715** (rules: 4712, builtins: 1003).
 - Parse gaps: **0**.
+- Replay (KeY 2.11): **193/213** proofs with interactions replayed successfully, **20** failed; printed formulas **5310/5715**, printed terms **5310/5715** (`null` for steps without a target formula position or in failed proofs; see `SUMMARY.md` and `coverage.tsv`).
 
 Detailed structured data: [`SUMMARY.md`](SUMMARY.md), [`interactions.jsonl`](interactions.jsonl), [`interactions.tsv`](interactions.tsv), [`coverage.tsv`](coverage.tsv), [`rule-counts.tsv`](rule-counts.tsv).
 

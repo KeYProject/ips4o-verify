@@ -11,9 +11,11 @@ branch-block path and the sequential order, and writes:
   * one human-readable text file per proof under
       <out>/key/, <out>/overflow-functional/, <out>/overflow-overflow/
     including proofs with zero interactive steps;
-  * <out>/interactions.jsonl  (one JSON object per interactive step);
+  * <out>/interactions.jsonl  (one JSON object per interactive step, including
+    replay-derived printed_formula/printed_term and polarity when available);
   * <out>/interactions.tsv    (the same rows in tab-separated form);
-  * <out>/coverage.tsv        (all scoped proof files, including zero-step ones);
+  * <out>/coverage.tsv        (all scoped proof files, including zero-step ones
+    and per-proof replay status/error/variant);
   * <out>/rule-counts.tsv     (rule/builtin usage summary across all proofs);
   * <out>/INDEX.md            (coverage summary + link table for every proof);
   * <out>/SUMMARY.md          (investigation summary and caveats).
@@ -21,6 +23,10 @@ branch-block path and the sequential order, and writes:
 Run from the repository (or pass --repo):
 
     python3 tools/proof-hints/extract_userinteractions.py --ref main
+
+To include printed target formulas/terms and parsed polarity, pass
+``--replay-results-dir DIR`` with the manifest/per-proof JSON produced by
+``replay_userinteractions.py`` (which invokes this script at the end).
 
 By default the proof files are read from git (``git ls-tree``/``git cat-file``),
 not from the working tree, so the ``main`` branch is never checked out or
@@ -475,6 +481,13 @@ def extract_proof(proof_rel: str, text: str, ref_label: str) -> dict:
         "branch_count": 0,
         "parse_ok": True,
         "parse_error": None,
+        "replay_status": "not-replayed",
+        "replay_error": None,
+        "replay_closed": None,
+        "replay_open_goals": None,
+        "replay_seconds": None,
+        "replay_steps_returned": None,
+        "replay_variant": None,
     }
 
     try:
@@ -539,6 +552,8 @@ def extract_proof(proof_rel: str, text: str, ref_label: str) -> dict:
                     "category": category,
                     "target": target,
                     "polarity": None,
+                    "printed_formula": None,
+                    "printed_term": None,
                 })
                 steps.append(d)
         else:
@@ -627,6 +642,183 @@ def iter_dir_contents(proofs_dir: str, proof_rels: list[str]):
 
 
 # ---------------------------------------------------------------------------
+# Replay results (printed target formulas / terms from KeY 2.11)
+# ---------------------------------------------------------------------------
+
+def load_replay_results(results_dir: str | None) -> dict | None:
+    """Load the manifest and per-proof JSON produced by replay_userinteractions.py."""
+    if not results_dir:
+        return None
+    manifest = None
+    for name in ("manifest.json", "manifest.tsv"):
+        mpath = os.path.join(results_dir, name)
+        if not os.path.isfile(mpath):
+            continue
+        if name.endswith(".json"):
+            with open(mpath, encoding="utf-8") as f:
+                manifest = json.load(f)
+        else:
+            manifest = []
+            with open(mpath, encoding="utf-8") as f:
+                header = f.readline().rstrip("\n").split("\t")
+                for line in f:
+                    if not line.strip():
+                        continue
+                    vals = line.rstrip("\n").split("\t")
+                    row = dict(zip(header, vals))
+                    if "result_file" not in row and "idx" in row:
+                        row["result_file"] = f"{int(row['idx']):04d}.json"
+                    manifest.append(row)
+        break
+    if manifest is None:
+        return None
+    out = {}
+    for entry in manifest:
+        proof = entry.get("proof")
+        if not proof:
+            continue
+        status = entry.get("status", "unknown")
+        result_file = entry.get("result_file")
+        data = None
+        if result_file:
+            rpath = result_file
+            if not os.path.isabs(rpath):
+                rpath = os.path.join(results_dir, rpath)
+            if os.path.isfile(rpath):
+                try:
+                    with open(rpath, encoding="utf-8") as f:
+                        data = json.load(f)
+                except Exception as e:
+                    status = "bad-result-json"
+                    entry = dict(entry)
+                    entry["error"] = f"{e}"
+        out[proof] = {
+            "status": status,
+            "error": entry.get("error"),
+            "seconds": entry.get("seconds"),
+            "variant": entry.get("variant"),
+            "jar": entry.get("jar"),
+            "source": entry.get("source"),
+            "data": data,
+        }
+    return out
+
+
+def _short_error(s, limit=600):
+    if s is None:
+        return None
+    s = str(s)
+    return s if len(s) <= limit else s[:limit] + "..."
+
+
+def apply_replay_results(proofs: list[dict], results: dict | None) -> None:
+    """Merge replay-derived printed formulas/terms/polarity into proof steps.
+
+    Never invents text: if a proof result is missing/failed or a step does not
+    line up with the proof-file step, the printed fields stay None and the
+    coverage records the failure reason.
+    """
+    results = results or {}
+    for proof in proofs:
+        steps = proof["steps"]
+        if not steps:
+            proof["replay_status"] = "not-needed"
+            proof["replay_error"] = None
+            proof["replay_closed"] = None
+            proof["replay_open_goals"] = None
+            proof["replay_seconds"] = None
+            proof["replay_steps_returned"] = 0
+            continue
+
+        rec = results.get(proof["proof"])
+        if rec is None:
+            proof["replay_status"] = "missing-replay-result"
+            proof["replay_error"] = "no replay result for this proof"
+            continue
+        proof["replay_variant"] = rec.get("variant")
+
+        data = rec.get("data")
+        manifest_status = rec.get("status")
+        if manifest_status != "ok" or not data or not data.get("ok"):
+            raw_err = rec.get("error")
+            if not raw_err and data:
+                raw_err = data.get("error")
+            proof["replay_status"] = (
+                "error" if manifest_status in ("ok", "error", None) else str(manifest_status)
+            )
+            proof["replay_error"] = _short_error(raw_err or "replay failed")
+            if data:
+                # In case a driver wrote partial metadata even on failure.
+                proof["replay_closed"] = data.get("closed")
+                proof["replay_open_goals"] = data.get("open_goals")
+                proof["replay_steps_returned"] = data.get("interactive")
+            if rec.get("seconds") is not None:
+                proof["replay_seconds"] = rec.get("seconds")
+            continue
+
+        rsteps = data.get("steps") or []
+        errors = []
+        if len(rsteps) != len(steps):
+            errors.append(
+                f"step count mismatch: proof file {len(steps)}, replay {len(rsteps)}"
+            )
+        else:
+            for st, rs in zip(steps, rsteps):
+                if rs.get("rule") != st.get("name"):
+                    errors.append(
+                        f"step {st['step']}: rule {rs.get('rule')!r} != {st.get('name')!r}"
+                    )
+                    continue
+                rnum = rs.get("formula_number")
+                if st.get("formula") is None:
+                    if rnum is not None:
+                        errors.append(
+                            f"step {st['step']}: proof has no formula index but replay found {rnum}"
+                        )
+                    if rs.get("printed_formula") is not None or rs.get("printed_term") is not None:
+                        errors.append(
+                            f"step {st['step']}: proof has no formula index but replay printed text"
+                        )
+                else:
+                    if rnum is None or str(rnum) != str(st.get("formula")):
+                        errors.append(
+                            f"step {st['step']}: formula index {rnum!r} != proof {st.get('formula')!r}"
+                        )
+                    if rs.get("formula_match_sequent") is False:
+                        errors.append(f"step {st['step']}: formula not matched in replayed sequent")
+                    if not rs.get("printed_formula"):
+                        errors.append(f"step {st['step']}: missing printed formula")
+                    if not rs.get("printed_term"):
+                        errors.append(f"step {st['step']}: missing printed term")
+                    if rs.get("polarity") not in ("antecedent", "succedent"):
+                        errors.append(f"step {st['step']}: missing polarity")
+
+        if errors:
+            proof["replay_status"] = "mismatch"
+            proof["replay_error"] = _short_error("; ".join(errors[:10]))
+            proof["replay_closed"] = data.get("closed")
+            proof["replay_open_goals"] = data.get("open_goals")
+            proof["replay_steps_returned"] = len(rsteps)
+            if rec.get("seconds") is not None:
+                proof["replay_seconds"] = rec.get("seconds")
+            continue
+
+        # Aligned successfully: attach all printed fields.
+        for st, rs in zip(steps, rsteps):
+            st["printed_formula"] = rs.get("printed_formula")
+            st["printed_term"] = rs.get("printed_term")
+            if rs.get("polarity") is not None:
+                st["polarity"] = rs.get("polarity")
+        proof["replay_status"] = "ok"
+        proof["replay_error"] = None
+        proof["replay_closed"] = data.get("closed")
+        proof["replay_open_goals"] = data.get("open_goals")
+        proof["replay_steps_returned"] = len(rsteps)
+        if rec.get("seconds") is not None:
+            proof["replay_seconds"] = rec.get("seconds")
+
+
+# ---------------------------------------------------------------------------
 # Output serialisation
 # ---------------------------------------------------------------------------
 
@@ -690,6 +882,8 @@ def format_step_line(step: dict) -> str:
         parts.append(f"formula={escape_line_value(step['formula'])}")
     if step.get("term") is not None:
         parts.append(f"term={escape_line_value(step['term'])}")
+    if step.get("polarity") is not None:
+        parts.append(f"polarity={escape_line_value(step['polarity'])}")
     for x in step.get("inst", []):
         parts.append(
             f"inst.{escape_line_value(x['key'])}={escape_line_value(x['value'])}"
@@ -710,6 +904,22 @@ def format_step_line(step: dict) -> str:
         )
     if step.get("target") is not None:
         parts.append(f"target={escape_line_value(step['target'])}")
+    parts.append(
+        "printed_formula="
+        + (
+            json.dumps(step["printed_formula"], ensure_ascii=False)
+            if step.get("printed_formula") is not None
+            else "null"
+        )
+    )
+    parts.append(
+        "printed_term="
+        + (
+            json.dumps(step["printed_term"], ensure_ascii=False)
+            if step.get("printed_term") is not None
+            else "null"
+        )
+    )
     return indent + "  ".join(parts)
 
 
@@ -719,7 +929,7 @@ def write_text_proof(out_dir: str, ref_label: str, proof: dict) -> None:
     out_path = os.path.join(tree_dir, proof["basename"] + ".txt")
     lines = [
         f"# User interactions in {ref_label}:{proof['proof']}",
-        "# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order",
+        "# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order",
         f"# contract: {proof['contract']}",
         (
             f"# class: {proof['class']}  tree: {proof['tree']}  "
@@ -727,15 +937,23 @@ def write_text_proof(out_dir: str, ref_label: str, proof: dict) -> None:
             f"parse: {'ok' if proof['parse_ok'] else 'ERROR'}  "
             f"steps: {len(proof['steps'])}  branches: {proof['branch_count']}"
         ),
+        (
+            f"# replay: {proof.get('replay_status', 'not-replayed')}  "
+            f"replay_closed: {proof.get('replay_closed')}  "
+            f"replay_open_goals: {proof.get('replay_open_goals')}"
+        ),
     ]
+    if proof.get("replay_error"):
+        lines.append(f"# replay_error: {proof['replay_error']}")
     if proof.get("parse_error"):
         lines.append(f"# parse_error: {proof['parse_error']}")
     if not proof["steps"]:
         lines.append("# (no userinteraction nodes found)")
     else:
         lines.append(
-            "# Attributes: formula/term are the primary position; "
-            "inst.<name>=<value> preserves each (inst \"name=value\") pair "
+            "# Attributes: formula/term are proof-file positions; polarity is replay-derived "
+            "(antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from "
+            "KeY 2.11 replay; inst.<name>=<value> preserves each (inst \"name=value\") pair "
             "(including cutFormula); ifInst is JSON; branch=pre-order branch-block id path."
         )
         for step in proof["steps"]:
@@ -750,6 +968,7 @@ STEP_FIELDS = [
     "formula", "term", "polarity", "inst", "ifseqformula", "ifinst",
     "contract_attr", "newnames", "extra_attrs", "attrs",
     "branch_ids", "branch_depth", "branch_labels",
+    "printed_formula", "printed_term",
 ]
 
 
@@ -777,6 +996,7 @@ def write_reports(out_dir: str, ref_label: str, proofs: list[dict], elapsed: flo
         "formula", "term", "polarity", "inst", "ifseqformula", "ifinst",
         "contract_attr", "newnames", "extra_attrs",
         "branch_ids", "branch_depth", "branch_labels",
+        "printed_formula", "printed_term",
     ]
     with open(os.path.join(out_dir, "interactions.tsv"), "w", encoding="utf-8") as f:
         f.write("\t".join(tsv_header) + "\n")
@@ -806,6 +1026,8 @@ def write_reports(out_dir: str, ref_label: str, proofs: list[dict], elapsed: flo
                 escape_tsv(".".join(str(x) for x in st["branch_ids"])),
                 escape_tsv(st["branch_depth"]),
                 escape_tsv(" > ".join(st["branch_labels"])),
+                escape_tsv(st.get("printed_formula")),
+                escape_tsv(st.get("printed_term")),
             ]
             f.write("\t".join(row) + "\n")
 
@@ -817,6 +1039,9 @@ def write_reports(out_dir: str, ref_label: str, proofs: list[dict], elapsed: flo
         "operation_contract_steps", "definition_axiom_steps",
         "cut_steps", "quantifier_steps", "branches",
         "parse_status", "parse_error",
+        "replay_status", "replay_closed", "replay_open_goals",
+        "replay_seconds", "steps_with_printed_formula", "steps_with_printed_term",
+        "replay_error", "replay_variant",
     ]
     category_cols = {
         "contract-axiom": "contract_axiom_steps",
@@ -849,6 +1074,14 @@ def write_reports(out_dir: str, ref_label: str, proofs: list[dict], elapsed: flo
                 escape_tsv(p["branch_count"]),
                 escape_tsv("ok" if p["parse_ok"] else "error"),
                 escape_tsv(p.get("parse_error")),
+                escape_tsv(p.get("replay_status")),
+                escape_tsv(p.get("replay_closed")),
+                escape_tsv(p.get("replay_open_goals")),
+                escape_tsv(p.get("replay_seconds")),
+                escape_tsv(sum(1 for s in p["steps"] if s.get("printed_formula") is not None)),
+                escape_tsv(sum(1 for s in p["steps"] if s.get("printed_term") is not None)),
+                escape_tsv(p.get("replay_error")),
+                escape_tsv(p.get("replay_variant")),
             ]
             f.write("\t".join(row) + "\n")
 
@@ -896,17 +1129,30 @@ def compute_stats(proofs: list[dict], all_steps: list[dict], elapsed: float) -> 
     steps_by_tree = collections.Counter()
     kinds = collections.Counter()
     categories = collections.Counter()
+    replay_statuses = collections.Counter()
     for p in proofs:
         by_tree[p["tree"]] += 1
         if p["steps"]:
             with_ui_by_tree[p["tree"]] += 1
         steps_by_tree[p["tree"]] += len(p["steps"])
+        if p.get("replay_status") not in (None, "not-replayed", "not-needed"):
+            replay_statuses[p.get("replay_status")] += 1
     for st in all_steps:
         kinds[st["kind"]] += 1
         categories[st["category"]] += 1
+    with_steps = [p for p in proofs if p["steps"]]
+    replay_ok = [p for p in with_steps if p.get("replay_status") == "ok"]
+    replay_failed = [p for p in with_steps if p.get("replay_status") not in ("ok", "not-replayed")]
+    replay_requested = bool(replay_statuses)
+    ok_proof_names = {p["proof"] for p in replay_ok}
+    natural_no_formula = collections.Counter(
+        st["name"] for st in all_steps
+        if st.get("printed_formula") is None and st["proof"] in ok_proof_names
+    )
+    steps_in_failed = sum(len(p["steps"]) for p in replay_failed)
     return {
         "total_proofs": len(proofs),
-        "proofs_with_steps": sum(1 for p in proofs if p["steps"]),
+        "proofs_with_steps": len(with_steps),
         "proofs_without_steps": sum(1 for p in proofs if not p["steps"]),
         "parse_errors": [p for p in proofs if not p["parse_ok"]],
         "total_steps": len(all_steps),
@@ -917,6 +1163,32 @@ def compute_stats(proofs: list[dict], all_steps: list[dict], elapsed: float) -> 
         "steps_by_tree": dict(steps_by_tree),
         "categories": dict(categories),
         "elapsed": elapsed,
+        "replay_requested": replay_requested,
+        "replay_statuses": dict(replay_statuses),
+        "replay_ok": len(replay_ok),
+        "replay_failed": [
+            (p["proof"], p.get("replay_status"), p.get("replay_error"))
+            for p in replay_failed
+        ],
+        "replay_variants": dict(collections.Counter(
+            p.get("replay_variant") for p in with_steps
+            if p.get("replay_variant") is not None and p.get("replay_status") == "ok"
+        )),
+        "replay_closed": sum(1 for p in replay_ok if p.get("replay_closed") is True),
+        "replay_open": [
+            (p["proof"], p.get("replay_open_goals"))
+            for p in replay_ok if p.get("replay_closed") is not True
+        ],
+        "steps_with_printed_formula": sum(
+            1 for st in all_steps if st.get("printed_formula") is not None
+        ),
+        "steps_with_printed_term": sum(
+            1 for st in all_steps if st.get("printed_term") is not None
+        ),
+        "steps_with_polarity": sum(1 for st in all_steps if st.get("polarity") is not None),
+        "steps_without_target_formula_by_rule": dict(natural_no_formula),
+        "steps_without_target_formula_total": sum(natural_no_formula.values()),
+        "steps_in_failed_proofs": steps_in_failed,
     }
 
 
@@ -949,6 +1221,18 @@ def write_index_md(out_dir: str, ref_label: str, proofs: list[dict], stats: dict
         f"- Interactive steps: **{stats['total_steps']}** "
         f"(rules: {stats['rule_steps']}, builtins: {stats['builtin_steps']}).",
         f"- Parse gaps: **{len(stats['parse_errors'])}**.",
+    ]
+    if stats.get("replay_requested"):
+        replay_fail = len(stats["replay_failed"])
+        lines.append(
+            f"- Replay (KeY 2.11): **{stats['replay_ok']}/{stats['proofs_with_steps']}** "
+            f"proofs with interactions replayed successfully, **{replay_fail}** failed; "
+            f"printed formulas **{stats['steps_with_printed_formula']}/{stats['total_steps']}**, "
+            f"printed terms **{stats['steps_with_printed_term']}/{stats['total_steps']}** "
+            "(`null` for steps without a target formula position or in failed proofs; see "
+            "`SUMMARY.md` and `coverage.tsv`)."
+        )
+    lines += [
         "",
         "Detailed structured data: [`SUMMARY.md`](SUMMARY.md), "
         "[`interactions.jsonl`](interactions.jsonl), [`interactions.tsv`](interactions.tsv), "
@@ -1026,7 +1310,13 @@ def write_summary_md(
         f"# Interaction extraction summary (`{ref_label}`)",
         "",
         "Generated by `tools/proof-hints/extract_userinteractions.py` "
-        f"(runtime {stats['elapsed']:.1f}s).",
+        f"(runtime {stats['elapsed']:.1f}s)."
+        + (
+            " Printed target formulas/terms and polarity were merged from the "
+            "KeY 2.11 replay results produced by `tools/proof-hints/ProofReplayDump.java` "
+            "via `tools/proof-hints/replay_userinteractions.py`."
+            if stats.get("replay_requested") else ""
+        ),
         "",
         "## Scope and coverage",
         "",
@@ -1093,6 +1383,149 @@ def write_summary_md(
         "id paths, source line numbers, rule order and full `attrs` in JSONL/TSV.  The old "
         "per-proof text files are regenerated as a strict superset; `TODO.md` was left unchanged.",
         "",
+    ]
+    if stats.get("replay_requested"):
+        replay_failed = stats.get("replay_failed") or []
+        replay_open = stats.get("replay_open") or []
+        no_formula_rules = stats.get("steps_without_target_formula_by_rule") or {}
+        lines += [
+            "## Printed target formulas and terms (KeY 2.11 replay)",
+            "",
+            "The main proof files were produced by **KeY 2.11.0 (internal `e1a85b31e7`)**, "
+            "which is the version bundled in `main` as `tools/key-2.11.0-exe.jar`.  The "
+            "KeY 3.1.0-dev CLI jar in this worktree cannot load main's sources/specifications "
+            "(for example it rejects `Buffers.bufferSizeForBucketLen` in main's JML and uses "
+            "different proof-settings/parser behaviour), so replay is done with KeY 2.11.0 "
+            "against a detached checkout of `main`.",
+            "",
+            "Method: `tools/proof-hints/ProofReplayDump.java` loads a main proof with "
+            "`KeYEnvironment.load`, which runs KeY's normal proof replay.  KeY 2.11 preserves "
+            "the `(userinteraction)` marker in `NodeInfo.getInteractiveRuleApplication()`. "
+            "The proof tree is walked in pre-order (matching the proof-file serialisation and "
+            "the existing `step` numbering).  For each interactive node, its "
+            "`appliedRuleApp.posInOccurrence()` gives the target formula and subterm; "
+            "`LogicPrinter.quickPrintTerm` renders the full formula and the subterm at the "
+            "applied position (top-level positions print the whole formula).  The formula is "
+            "also located in the node's pre-state sequent to recover the exact 1-based formula "
+            "number and polarity (`antecedent`/`succedent`), which is validated against the "
+            "proof-file `formula` index.  Rule names are validated against the proof file.  "
+            "The script `tools/proof-hints/replay_userinteractions.py` compiles/runs the Java "
+            "driver for all proofs with interactions and then re-runs "
+            "`extract_userinteractions.py --replay-results-dir ...` to merge the results into "
+            "all reports.",
+            "",
+            "Source/jar selection (see `replay_variant` in `coverage.tsv`): "
+            "`src/main/key` proofs replay against `src/main/java` (or generated `java-constr*` "
+            "for constructor proofs) with `key-2.11.0-exe.jar`.  The 154 proof files under "
+            "`src/main/key-overflow/functional` that are byte-identical (modulo `\\javaSource`) "
+            "to a `src/main/key` proof are replayed against `src/main/java` with the normal jar "
+            "(the proof files are copies; main's `java-overflow` has since drifted with "
+            "`invariant_free` annotations that no longer match those proofs).  Unique "
+            "functional lemmas under `functional/` and all `key-overflow/overflow` proofs "
+            "replay unchanged against `src/main/java-overflow` with `key-2.11.0-o-exe.jar`.",
+            "",
+            f"- Proofs with interactions attempted: **{stats['proofs_with_steps']}**; "
+            f"replayed and aligned successfully: **{stats['replay_ok']}**; "
+            f"failed/mismatched: **{len(replay_failed)}**.",
+            f"- Successful replays by variant: "
+            + (", ".join(f"`{k}`: {v}" for k, v in sorted((stats.get('replay_variants') or {}).items())) or "none")
+            + ".",
+            f"- Among successful replays: closed: **{stats.get('replay_closed', 0)}**, "
+            f"leaving open goals: **{len(replay_open)}** "
+            f"(open goals are recorded in `coverage.tsv`: `replay_closed`, `replay_open_goals`).",
+            f"- Interactive steps with printed target formula: "
+            f"**{stats['steps_with_printed_formula']}/{stats['total_steps']}**; "
+            f"with printed target term: **{stats['steps_with_printed_term']}/{stats['total_steps']}**; "
+            f"with derived polarity: **{stats['steps_with_polarity']}/{stats['total_steps']}**.",
+            f"- Steps in successfully replayed proofs that have no target formula position "
+            f"(rules without a find/position such as `cut`; printed fields legitimately `null`): "
+            f"**{stats.get('steps_without_target_formula_total', 0)}**"
+            + (
+                " ("
+                + ", ".join(f"`{k}`: {v}" for k, v in sorted(no_formula_rules.items()))
+                + ")."
+                if no_formula_rules else "."
+            ),
+            f"- Steps in failed proofs whose printed fields remain `null`: "
+            f"**{stats.get('steps_in_failed_proofs', 0)}** across {len(replay_failed)} proofs.",
+            "",
+        ]
+        if replay_failed:
+            lines += [
+                "Failed/mismatched proofs are recorded explicitly in `coverage.tsv` "
+                "(`replay_status`, `replay_error`); their `printed_formula`/`printed_term` "
+                "remain `null` (nothing is fabricated).",
+                "",
+                "| proof | status | error |",
+                "|---|---|---|",
+            ]
+            for proof, status, err in replay_failed[:50]:
+                safe_proof = proof.replace("|", "\\|")
+                safe_err = (err or "").replace("|", "\\|").replace("\n", " ")
+                lines.append(f"| `{safe_proof}` | `{status}` | {safe_err} |")
+            if len(replay_failed) > 50:
+                lines.append(f"| ... | | ({len(replay_failed) - 50} more in `coverage.tsv`) |")
+            lines += [""]
+            stale_contract = [
+                x for x in replay_failed
+                if "Contract not found" in str(x[2] or "")
+            ]
+            if stale_contract:
+                lines += [
+                    f"{len(stale_contract)} of the failed proofs have proof obligations whose "
+                    "contract cannot be resolved against `main`'s current sources/model methods "
+                    "(for example `Buffers::isBucketClassifiedWith` no longer exists and the "
+                    "`Sorter` accessible clauses are commented out in current `main`); these are "
+                    "stale proof files on `main` and no printed formulas were fabricated for "
+                    "them.",
+                    "",
+                ]
+            inapplicable = [
+                x for x in replay_failed
+                if "not available or not applicable" in str(x[2] or "")
+            ]
+            if inapplicable:
+                lines += [
+                    f"{len(inapplicable)} other failed proofs load their source/proof obligation "
+                    "but some (non-interactive) replay step becomes inapplicable against `main`'s "
+                    "current source/proof settings (proof/source drift on `main`); their errors "
+                    "are recorded in `coverage.tsv` and no printed formulas were fabricated for "
+                    "them.",
+                    "",
+                ]
+        if replay_open:
+            lines += [
+                "Successful replays that leave open goals (step capture still matched all "
+                "proof-file interactions): "
+                + ", ".join(f"`{p}` ({n})" for p, n in replay_open[:20])
+                + (" ..." if len(replay_open) > 20 else "")
+                + ".",
+                "",
+            ]
+        lines += [
+            "### Replaying / regenerating",
+            "",
+            "Create a detached worktree of `main` (once) and run the replay driver/merger:",
+            "",
+            "```",
+            "git -C /home/local/weigl/ips4o-verify worktree add --detach \\",
+            "  /home/local/weigl/oc-trees/main-replay main",
+            "python3 tools/proof-hints/replay_userinteractions.py \\",
+            "  --main-worktree /home/local/weigl/oc-trees/main-replay --workers 48",
+            "```",
+            "",
+            "The script compiles `ProofReplayDump.java` into scratch against main's "
+            "`tools/key-2.11.0-exe.jar`, prepares `java-constr`/`java-constr-overflow` via the "
+            "main Makefile if needed, runs all proofs with interactions (choosing normal or "
+            "overflow jar/source per proof as described above), writes raw replay JSON + "
+            "`manifest.json` under scratch, and then runs "
+            "`extract_userinteractions.py --ref main --replay-results-dir <scratch-results>` "
+            "to regenerate every file in `tools/proof-hints/`.  A base-only regeneration "
+            "without replay is `python3 tools/proof-hints/extract_userinteractions.py --ref main` "
+            "(this resets `printed_formula`/`printed_term`/`polarity` to `null`).",
+            "",
+        ]
+    lines += [
         "## Interaction categories",
         "",
         "| category | steps | share | meaning |",
@@ -1173,8 +1606,9 @@ def write_summary_md(
         "- Shared `ifInst` arguments (especially on `One Step Simplification`) refer to formula "
         "indices in the same proof state; they are preserved as `ifinst` objects.",
         "- KeY proof files record no polarity attribute for interactive rule applications; "
-        "formula/term positions are recorded exactly as in the file and `polarity` is `null` "
-        "in the structured outputs.",
+        "`polarity` is derived by replaying the proof and locating the target formula in the "
+        "pre-state sequent (`antecedent`/`succedent`), and is `null` only for unpositioned "
+        "rules (e.g. `cut`) or failed replays.",
         "",
         "### Top rule/builtin names (all interactive nodes)",
         "",
@@ -1199,10 +1633,17 @@ def write_summary_md(
         "`rule`/`builtin` nodes (interactive or automatic), so non-interactive steps can be "
         "located too. `line` is the 1-based line in `git show main:<proof>`.",
         "- `kind` is `rule` or `builtin`; `name` is the rule/builtin name exactly as recorded.",
-        "- `formula` and `term` are the primary position attributes (`term` is a comma-separated "
-        "path from the root of the formula, e.g. `0,1,2`; absent for rules such as `cut` that do "
-        "not take a position). KeY proof files in this repository record **no polarity attribute** "
-        "on interactive nodes, so `polarity` is always `null`.",
+        "- `formula` and `term` are the proof-file primary position attributes (`term` is a "
+        "comma-separated path from the root of the formula as encoded in the proof file, e.g. "
+        "`0,1,2`; absent for rules such as `cut` that do not take a position). `polarity` is "
+        "now derived by replay (`antecedent`/`succedent`, or `null` when there is no formula "
+        "position / replay failed).",
+        "- `printed_formula` is the full pretty-printed target formula at the step's pre-state "
+        "sequent; `printed_term` is the pretty-printed subterm at the applied `term` position "
+        "(the whole formula for top-level applications). Both are KeY `LogicPrinter.quickPrintTerm` "
+        "outputs (outer whitespace trimmed) from replaying the proof with KeY 2.11.0; they are "
+        "`null` only for rules without a formula position or if that proof failed to replay. "
+        "In text files they are rendered as JSON strings; in JSONL they are normal JSON strings.",
         "- `inst` is the ordered list of all `(inst \"name=value\")` pairs.  For `cut` this is "
         "`[{name: \"cutFormula\", value: ...}]`; for quantifier rules it contains `sk`, `s`, `i`, "
         "`j`, etc. `ifseqformula` is a list (rules can have multiple), `newnames` is a list, and "
@@ -1218,11 +1659,16 @@ def write_summary_md(
         "`Use Dependency Contract`, rule `Contract_axiom_for_*`, and `Definition_axiom_for_*` "
         "unfoldings (the latter are not contracts themselves but definition axioms).",
         "",
-        "Re-run with:",
+        "Re-run with (base extraction, then KeY 2.11 replay to add printed formulas/terms):",
         "",
         "```",
         "python3 tools/proof-hints/extract_userinteractions.py --ref main",
+        "python3 tools/proof-hints/replay_userinteractions.py \\",
+        "  --main-worktree /home/local/weigl/oc-trees/main-replay --workers 48",
         "```",
+        "",
+        "Or run the replay script directly; it re-runs the extractor at the end with its "
+        "`--replay-results-dir`.",
         "",
         "Inspect e.g. all contract/dependency steps with:",
         "",
@@ -1249,6 +1695,9 @@ def main() -> int:
                     help="output directory (default: tools/proof-hints)")
     ap.add_argument("--ref-label", default=None,
                     help="label used in output headers (default: --ref for git, 'main' for --proofs-dir)")
+    ap.add_argument("--replay-results-dir", default=None,
+                    help="directory with replay results (manifest.json/tsv + per-proof JSON from "
+                         "replay_userinteractions.py); merges printed formula/term and polarity")
     args = ap.parse_args()
 
     t0 = time.time()
@@ -1265,12 +1714,21 @@ def main() -> int:
     for proof_rel, text in contents:
         proofs.append(extract_proof(proof_rel, text, ref_label))
     proofs.sort(key=lambda p: (TREE_ORDER[p["tree"]], p["class"], p["proof"]))
+    replay_results = load_replay_results(args.replay_results_dir)
+    apply_replay_results(proofs, replay_results)
     stats = write_reports(args.out, ref_label, proofs, time.time() - t0)
+    replay_msg = ""
+    if stats.get("replay_requested"):
+        replay_msg = (
+            f"; replay ok {stats['replay_ok']}/{stats['proofs_with_steps']} "
+            f"({len(stats['replay_failed'])} failed), printed formulas "
+            f"{stats['steps_with_printed_formula']}/{stats['total_steps']}"
+        )
     print(
         f"extracted {stats['total_steps']} interactive steps from "
         f"{stats['total_proofs']} proofs ({stats['proofs_with_steps']} with steps, "
         f"{stats['proofs_without_steps']} without, "
-        f"{len(stats['parse_errors'])} parse errors) in {stats['elapsed']:.1f}s",
+        f"{len(stats['parse_errors'])} parse errors{replay_msg}) in {stats['elapsed']:.1f}s",
         file=sys.stderr,
     )
     return 0 if not stats["parse_errors"] else 1

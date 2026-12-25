@@ -1,5 +1,6 @@
 # User interactions in main:src/main/key-overflow/overflow/de.wiesler.Partition(de.wiesler.Partition__partition((I,int,int,(I,de.wiesler.Classifier,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.Partition[de.wiesler.Partition::partition([I,int,int,[I,de.wiesler.Classifier,de.wiesler.Storage)].JML normal_behavior operation contract.0
 # class: Partition  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 149
+# replay: not-needed  replay_closed: None  replay_open_goals: None
 # (no userinteraction nodes found)

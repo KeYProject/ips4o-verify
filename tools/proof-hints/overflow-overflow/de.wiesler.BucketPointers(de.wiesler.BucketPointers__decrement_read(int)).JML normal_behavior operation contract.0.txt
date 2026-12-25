@@ -1,5 +1,6 @@
 # User interactions in main:src/main/key-overflow/overflow/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__decrement_read(int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::decrement_read(int)].JML normal_behavior operation contract.0
 # class: BucketPointers  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 13
+# replay: not-needed  replay_closed: None  replay_open_goals: None
 # (no userinteraction nodes found)

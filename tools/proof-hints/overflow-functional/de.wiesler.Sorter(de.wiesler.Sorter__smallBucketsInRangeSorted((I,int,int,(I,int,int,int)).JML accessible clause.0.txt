@@ -1,33 +1,35 @@
 # User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.Sorter[de.wiesler.Sorter::smallBucketsInRangeSorted([I,int,int,[I,int,int,int)].JML accessible clause.0
 # class: Sorter  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 28  branches: 27
-# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  step=1  kind=rule  category=definition-axiom  order=29  line=95  branch=1  formula=17  term=0  inst.b=b  target=de.wiesler.Sorter::smallBucketsInRangeSorted
-Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  step=2  kind=rule  category=definition-axiom  order=30  line=96  branch=1  formula=17  term=1  inst.b=b  target=de.wiesler.Sorter::smallBucketsInRangeSorted
-One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=31  line=97  branch=1  formula=17
-equivAllRight  step=4  kind=rule  category=logic  order=32  line=98  branch=1  formula=17
-allRight  step=5  kind=rule  category=quantifier  order=33  line=99  branch=1  formula=17  inst.sk=b_0
-cut_direct  step=6  kind=rule  category=cut  order=34  line=100  branch=1  formula=17  term=0,1
-  replace_known_left  step=7  kind=rule  category=logic  order=35  line=102  branch=1.2  formula=18  term=0,0  ifseqformula=1
-  One Step Simplification  step=8  kind=builtin  category=builtin-simplification  order=36  line=103  branch=1.2  formula=18
-  eqTermCut  step=9  kind=rule  category=cut  order=37  line=104  branch=1.2  formula=18  term=4,1  inst.s=int::select(heap, bucket_starts, arr(b_0))
-    eqTermCut  step=10  kind=rule  category=cut  order=38  line=106  branch=1.2.3  formula=19  term=5,1  inst.s=int::select(heap,\n            bucket_starts,\n            arr(javaAddInt(b_0, Z(1(#)))))
-      applyEq  step=11  kind=rule  category=equality  order=39  line=110  branch=1.2.3.4  formula=20  term=4,1  ifseqformula=2
-      applyEq  step=12  kind=rule  category=equality  order=40  line=111  branch=1.2.3.4  formula=20  term=5,1  ifseqformula=1
-      Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  step=13  kind=rule  category=definition-axiom  order=41  line=112  branch=1.2.3.4  formula=20  term=1  target=de.wiesler.Sorter::smallBucketIsSorted
-      Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  step=14  kind=rule  category=definition-axiom  order=42  line=113  branch=1.2.3.4  formula=20  term=0  target=de.wiesler.Sorter::smallBucketIsSorted
-      One Step Simplification  step=15  kind=builtin  category=builtin-simplification  order=43  line=114  branch=1.2.3.4  formula=20
-      Use Dependency Contract  step=16  kind=builtin  category=dependency-contract  order=44  line=115  branch=1.2.3.4  formula=20  term=0,1,1  ifInst={"label":"","formula":"20","term":"0,1,0"}  contract=de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML accessible clause.0
-      impLeft  step=17  kind=rule  category=logic  order=45  line=116  branch=1.2.3.4  formula=18
-          Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  step=18  kind=rule  category=definition-axiom  order=123  line=229  branch=1.2.3.4.5.17  formula=16  term=0  target=de.wiesler.Functions::isValidBucketStarts
-          One Step Simplification  step=19  kind=builtin  category=builtin-simplification  order=124  line=230  branch=1.2.3.4.5.17  formula=16
-          Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=20  kind=rule  category=definition-axiom  order=130  line=236  branch=1.2.3.4.5.17  formula=18  term=0  inst.i=i  inst.j=j  target=de.wiesler.Functions::isSortedSliceTransitive
-          One Step Simplification  step=21  kind=builtin  category=builtin-simplification  order=131  line=237  branch=1.2.3.4.5.17  formula=18
-          instAll  step=22  kind=rule  category=quantifier  order=132  line=238  branch=1.2.3.4.5.17  formula=19  term=0,2,0  ifseqformula=18
-          impLeft  step=23  kind=rule  category=logic  order=133  line=239  branch=1.2.3.4.5.17  formula=19
-            instAll  step=24  kind=rule  category=quantifier  order=295  line=404  branch=1.2.3.4.5.17.19  formula=22  term=0,2,1,1,1  ifseqformula=19
-            impLeft  step=25  kind=rule  category=logic  order=296  line=405  branch=1.2.3.4.5.17.19  formula=1
-              instAll  step=26  kind=rule  category=quantifier  order=583  line=695  branch=1.2.3.4.5.17.19.21  formula=23  term=0,2,1,0,2,1  ifseqformula=19
-              impLeft  step=27  kind=rule  category=logic  order=584  line=696  branch=1.2.3.4.5.17.19.21  formula=1
-                instAll  step=28  kind=rule  category=quantifier  order=877  line=992  branch=1.2.3.4.5.17.19.21.23  formula=17  term=1  ifseqformula=1
+# replay: error  replay_closed: None  replay_open_goals: None
+# replay_error: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO". (file: /home/tmp/opencode/proof-interactions/replay-final/patched-proofs/0180/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML accessible clause.0.proof; caused by: java.io.IOException: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO".)
+# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  step=1  kind=rule  category=definition-axiom  order=29  line=95  branch=1  formula=17  term=0  inst.b=b  target=de.wiesler.Sorter::smallBucketsInRangeSorted  printed_formula=null  printed_term=null
+Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  step=2  kind=rule  category=definition-axiom  order=30  line=96  branch=1  formula=17  term=1  inst.b=b  target=de.wiesler.Sorter::smallBucketsInRangeSorted  printed_formula=null  printed_term=null
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=31  line=97  branch=1  formula=17  printed_formula=null  printed_term=null
+equivAllRight  step=4  kind=rule  category=logic  order=32  line=98  branch=1  formula=17  printed_formula=null  printed_term=null
+allRight  step=5  kind=rule  category=quantifier  order=33  line=99  branch=1  formula=17  inst.sk=b_0  printed_formula=null  printed_term=null
+cut_direct  step=6  kind=rule  category=cut  order=34  line=100  branch=1  formula=17  term=0,1  printed_formula=null  printed_term=null
+  replace_known_left  step=7  kind=rule  category=logic  order=35  line=102  branch=1.2  formula=18  term=0,0  ifseqformula=1  printed_formula=null  printed_term=null
+  One Step Simplification  step=8  kind=builtin  category=builtin-simplification  order=36  line=103  branch=1.2  formula=18  printed_formula=null  printed_term=null
+  eqTermCut  step=9  kind=rule  category=cut  order=37  line=104  branch=1.2  formula=18  term=4,1  inst.s=int::select(heap, bucket_starts, arr(b_0))  printed_formula=null  printed_term=null
+    eqTermCut  step=10  kind=rule  category=cut  order=38  line=106  branch=1.2.3  formula=19  term=5,1  inst.s=int::select(heap,\n            bucket_starts,\n            arr(javaAddInt(b_0, Z(1(#)))))  printed_formula=null  printed_term=null
+      applyEq  step=11  kind=rule  category=equality  order=39  line=110  branch=1.2.3.4  formula=20  term=4,1  ifseqformula=2  printed_formula=null  printed_term=null
+      applyEq  step=12  kind=rule  category=equality  order=40  line=111  branch=1.2.3.4  formula=20  term=5,1  ifseqformula=1  printed_formula=null  printed_term=null
+      Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  step=13  kind=rule  category=definition-axiom  order=41  line=112  branch=1.2.3.4  formula=20  term=1  target=de.wiesler.Sorter::smallBucketIsSorted  printed_formula=null  printed_term=null
+      Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  step=14  kind=rule  category=definition-axiom  order=42  line=113  branch=1.2.3.4  formula=20  term=0  target=de.wiesler.Sorter::smallBucketIsSorted  printed_formula=null  printed_term=null
+      One Step Simplification  step=15  kind=builtin  category=builtin-simplification  order=43  line=114  branch=1.2.3.4  formula=20  printed_formula=null  printed_term=null
+      Use Dependency Contract  step=16  kind=builtin  category=dependency-contract  order=44  line=115  branch=1.2.3.4  formula=20  term=0,1,1  ifInst={"label":"","formula":"20","term":"0,1,0"}  contract=de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML accessible clause.0  printed_formula=null  printed_term=null
+      impLeft  step=17  kind=rule  category=logic  order=45  line=116  branch=1.2.3.4  formula=18  printed_formula=null  printed_term=null
+          Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  step=18  kind=rule  category=definition-axiom  order=123  line=229  branch=1.2.3.4.5.17  formula=16  term=0  target=de.wiesler.Functions::isValidBucketStarts  printed_formula=null  printed_term=null
+          One Step Simplification  step=19  kind=builtin  category=builtin-simplification  order=124  line=230  branch=1.2.3.4.5.17  formula=16  printed_formula=null  printed_term=null
+          Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=20  kind=rule  category=definition-axiom  order=130  line=236  branch=1.2.3.4.5.17  formula=18  term=0  inst.i=i  inst.j=j  target=de.wiesler.Functions::isSortedSliceTransitive  printed_formula=null  printed_term=null
+          One Step Simplification  step=21  kind=builtin  category=builtin-simplification  order=131  line=237  branch=1.2.3.4.5.17  formula=18  printed_formula=null  printed_term=null
+          instAll  step=22  kind=rule  category=quantifier  order=132  line=238  branch=1.2.3.4.5.17  formula=19  term=0,2,0  ifseqformula=18  printed_formula=null  printed_term=null
+          impLeft  step=23  kind=rule  category=logic  order=133  line=239  branch=1.2.3.4.5.17  formula=19  printed_formula=null  printed_term=null
+            instAll  step=24  kind=rule  category=quantifier  order=295  line=404  branch=1.2.3.4.5.17.19  formula=22  term=0,2,1,1,1  ifseqformula=19  printed_formula=null  printed_term=null
+            impLeft  step=25  kind=rule  category=logic  order=296  line=405  branch=1.2.3.4.5.17.19  formula=1  printed_formula=null  printed_term=null
+              instAll  step=26  kind=rule  category=quantifier  order=583  line=695  branch=1.2.3.4.5.17.19.21  formula=23  term=0,2,1,0,2,1  ifseqformula=19  printed_formula=null  printed_term=null
+              impLeft  step=27  kind=rule  category=logic  order=584  line=696  branch=1.2.3.4.5.17.19.21  formula=1  printed_formula=null  printed_term=null
+                instAll  step=28  kind=rule  category=quantifier  order=877  line=992  branch=1.2.3.4.5.17.19.21.23  formula=17  term=1  ifseqformula=1  printed_formula=null  printed_term=null

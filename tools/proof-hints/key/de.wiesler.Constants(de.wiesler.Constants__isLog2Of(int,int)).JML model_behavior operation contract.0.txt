@@ -1,5 +1,6 @@
 # User interactions in main:src/main/key/de.wiesler.Constants(de.wiesler.Constants__isLog2Of(int,int)).JML model_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.Constants[de.wiesler.Constants::isLog2Of(int,int)].JML model_behavior operation contract.0
 # class: Constants  tree: key  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
+# replay: not-needed  replay_closed: None  replay_open_goals: None
 # (no userinteraction nodes found)

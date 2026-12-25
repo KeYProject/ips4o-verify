@@ -1,7 +1,8 @@
 # User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenCountOfBucket(int)).JML model_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML model_behavior operation contract.0
 # class: BucketPointers  tree: key  proof_kind: model operation contract  parse: ok  steps: 2  branches: 1
-# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=11  line=77  branch=1  formula=10  ifInst={"label":"","formula":"8"}
-closeTrue  step=2  kind=rule  category=logic  order=12  line=78  branch=1  formula=10
+# replay: ok  replay_closed: True  replay_open_goals: 0
+# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=11  line=77  branch=1  formula=10  polarity=succedent  ifInst={"label":"","formula":"8"}  printed_formula="{heapBefore:=heap}\n  {result:=javaSubInt(self.nextWriteOf(bucket),\n                      de.wiesler.BucketPointers::bucketStart(self,\n                                                             bucket))}\n    (  self.<inv><<impl>>\n     & \\forall Field f;\n         \\forall java.lang.Object o;\n           o.f = o.f@heapBefore)"  printed_term="{heapBefore:=heap}\n  {result:=javaSubInt(self.nextWriteOf(bucket),\n                      de.wiesler.BucketPointers::bucketStart(self,\n                                                             bucket))}\n    (  self.<inv><<impl>>\n     & \\forall Field f;\n         \\forall java.lang.Object o;\n           o.f = o.f@heapBefore)"
+closeTrue  step=2  kind=rule  category=logic  order=12  line=78  branch=1  formula=10  polarity=succedent  printed_formula="true"  printed_term="true"

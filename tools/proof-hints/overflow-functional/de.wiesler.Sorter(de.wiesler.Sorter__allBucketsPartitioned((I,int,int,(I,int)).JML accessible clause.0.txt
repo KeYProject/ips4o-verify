@@ -1,18 +1,20 @@
 # User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitioned((I,int,int,(I,int)).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.Sorter[de.wiesler.Sorter::allBucketsPartitioned([I,int,int,[I,int)].JML accessible clause.0
 # class: Sorter  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 13  branches: 19
-# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=18  line=82  branch=1  formula=16
-Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  step=2  kind=rule  category=definition-axiom  order=19  line=83  branch=1  formula=16  term=1  inst.b=b  target=de.wiesler.Sorter::allBucketsPartitioned
-Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  step=3  kind=rule  category=definition-axiom  order=20  line=84  branch=1  formula=16  term=0  inst.b=b  target=de.wiesler.Sorter::allBucketsPartitioned
-One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=21  line=85  branch=1  formula=16
-equivAllRight  step=5  kind=rule  category=logic  order=22  line=86  branch=1  formula=16
-allRight  step=6  kind=rule  category=quantifier  order=23  line=87  branch=1  formula=16  inst.sk=b_0
-eqTermCut  step=7  kind=rule  category=cut  order=24  line=88  branch=1  formula=16  term=4,0,1,1  inst.s=int::select(heap, bucket_starts, arr(b_0))
-  eqTermCut  step=8  kind=rule  category=cut  order=25  line=90  branch=1.2  formula=17  term=5,0,1,1  inst.s=int::select(heap,\n            bucket_starts,\n            arr(javaAddInt(b_0, Z(1(#)))))
-    applyEq  step=9  kind=rule  category=equality  order=26  line=94  branch=1.2.3  formula=18  term=4,0,1,1  ifseqformula=2
-    applyEq  step=10  kind=rule  category=equality  order=27  line=95  branch=1.2.3  formula=18  term=5,0,1,1  ifseqformula=1
-    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=11  kind=rule  category=definition-axiom  order=28  line=96  branch=1.2.3  formula=18  term=0,1,1  inst.i=i  inst.j=j  target=de.wiesler.Sorter::isBucketPartitioned
-    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=12  kind=rule  category=definition-axiom  order=29  line=97  branch=1.2.3  formula=18  term=0,1,0  inst.i=i  inst.j=j  target=de.wiesler.Sorter::isBucketPartitioned
-    One Step Simplification  step=13  kind=builtin  category=builtin-simplification  order=30  line=98  branch=1.2.3  formula=18
+# replay: error  replay_closed: None  replay_open_goals: None
+# replay_error: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO". (file: /home/tmp/opencode/proof-interactions/replay-final/patched-proofs/0172/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitioned((I,int,int,(I,int)).JML accessible clause.0.proof; caused by: java.io.IOException: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO".)
+# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=18  line=82  branch=1  formula=16  printed_formula=null  printed_term=null
+Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  step=2  kind=rule  category=definition-axiom  order=19  line=83  branch=1  formula=16  term=1  inst.b=b  target=de.wiesler.Sorter::allBucketsPartitioned  printed_formula=null  printed_term=null
+Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  step=3  kind=rule  category=definition-axiom  order=20  line=84  branch=1  formula=16  term=0  inst.b=b  target=de.wiesler.Sorter::allBucketsPartitioned  printed_formula=null  printed_term=null
+One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=21  line=85  branch=1  formula=16  printed_formula=null  printed_term=null
+equivAllRight  step=5  kind=rule  category=logic  order=22  line=86  branch=1  formula=16  printed_formula=null  printed_term=null
+allRight  step=6  kind=rule  category=quantifier  order=23  line=87  branch=1  formula=16  inst.sk=b_0  printed_formula=null  printed_term=null
+eqTermCut  step=7  kind=rule  category=cut  order=24  line=88  branch=1  formula=16  term=4,0,1,1  inst.s=int::select(heap, bucket_starts, arr(b_0))  printed_formula=null  printed_term=null
+  eqTermCut  step=8  kind=rule  category=cut  order=25  line=90  branch=1.2  formula=17  term=5,0,1,1  inst.s=int::select(heap,\n            bucket_starts,\n            arr(javaAddInt(b_0, Z(1(#)))))  printed_formula=null  printed_term=null
+    applyEq  step=9  kind=rule  category=equality  order=26  line=94  branch=1.2.3  formula=18  term=4,0,1,1  ifseqformula=2  printed_formula=null  printed_term=null
+    applyEq  step=10  kind=rule  category=equality  order=27  line=95  branch=1.2.3  formula=18  term=5,0,1,1  ifseqformula=1  printed_formula=null  printed_term=null
+    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=11  kind=rule  category=definition-axiom  order=28  line=96  branch=1.2.3  formula=18  term=0,1,1  inst.i=i  inst.j=j  target=de.wiesler.Sorter::isBucketPartitioned  printed_formula=null  printed_term=null
+    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=12  kind=rule  category=definition-axiom  order=29  line=97  branch=1.2.3  formula=18  term=0,1,0  inst.i=i  inst.j=j  target=de.wiesler.Sorter::isBucketPartitioned  printed_formula=null  printed_term=null
+    One Step Simplification  step=13  kind=builtin  category=builtin-simplification  order=30  line=98  branch=1.2.3  formula=18  printed_formula=null  printed_term=null

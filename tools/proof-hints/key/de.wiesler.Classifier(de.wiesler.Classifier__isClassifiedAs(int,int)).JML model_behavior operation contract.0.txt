@@ -1,5 +1,6 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedAs(int,int)).JML model_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedAs(int,int)].JML model_behavior operation contract.0
 # class: Classifier  tree: key  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
+# replay: not-needed  replay_closed: None  replay_open_goals: None
 # (no userinteraction nodes found)

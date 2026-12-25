@@ -1,5 +1,6 @@
 # User interactions in main:src/main/key-overflow/functional/de.wiesler.SampleParameters(de.wiesler.SampleParameters__log_buckets(int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
 # contract: de.wiesler.SampleParameters[de.wiesler.SampleParameters::log_buckets(int)].JML normal_behavior operation contract.0
 # class: SampleParameters  tree: overflow-functional  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 23
+# replay: not-needed  replay_closed: None  replay_open_goals: None
 # (no userinteraction nodes found)
