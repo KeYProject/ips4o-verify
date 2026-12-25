@@ -1,25 +1,31 @@
 # User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__finish_batch((I,(I,int,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-              expand_inInt  formula=81
-              andRight  formula=81
-                        applyEqReverse  formula=109  term=0,0  ifseqformula=81
-                        ifthenelse_split  formula=109  term=0,0
-                        Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=14  term=0  b=b
-                        Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=14  term=0  b_0=b_0  b=b
-                        translateJavaCastInt  formula=15  term=0
-          expand_inInt  formula=116
-          andRight  formula=116
-              instAll  formula=1  term=0,2,0  ifseqformula=15
-              impLeft  formula=1
-                  Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=1  term=1  i=i_1
-                  bsum_positive1  formula=1  term=1
-                    applyEqReverse  formula=89  term=1  ifseqformula=15
-                    bsum_positive_element_upper_bound  formula=89  term=1  index=int::select(heap, indices, arr(j_0))
-                        allRight  formula=89  sk=b_0
-                        allLeftHide  formula=14  t=b_0
-                        impLeft  formula=14
-                        Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=14  term=1  i=i_1
-                        bsum_positive1  formula=14  term=1
-                        Class_invariant_axiom_for_de_wiesler_Buffers  formula=109
-                        Class_invariant_axiom_for_de_wiesler_Buffers  formula=15
-                        orLeft  formula=1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::finish_batch([I,[I,int,int,int,int,[I,de.wiesler.Buffers)].JML normal_behavior operation contract.0
+# class: Classifier  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 26  branches: 277
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+          expand_inInt  step=1  kind=rule  category=other  order=453  line=525  branch=1.3.4.5.6.7  formula=81
+          andRight  step=2  kind=rule  category=logic  order=454  line=526  branch=1.3.4.5.6.7  formula=81
+                                  applyEqReverse  step=3  kind=rule  category=equality  order=1395  line=1563  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61  formula=109  term=0,0  ifseqformula=81
+                                  ifthenelse_split  step=4  kind=rule  category=logic  order=1396  line=1564  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61  formula=109  term=0,0
+                                    Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  step=5  kind=rule  category=definition-axiom  order=1397  line=1566  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62  formula=14  term=0  inst.b=b  target=de.wiesler.Classifier::isClassifiedUntil
+                                    One Step Simplification  step=6  kind=builtin  category=builtin-simplification  order=1398  line=1567  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62  formula=14
+                                    Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  step=7  kind=rule  category=definition-axiom  order=1403  line=1572  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62  formula=14  term=0  inst.b_0=b_0  inst.b=b  target=de.wiesler.Classifier::allElementsCounted
+                                    One Step Simplification  step=8  kind=builtin  category=builtin-simplification  order=1404  line=1573  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62  formula=14
+                                    translateJavaCastInt  step=9  kind=rule  category=java-translation  order=1406  line=1575  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62  formula=15  term=0
+                                    cut  step=10  kind=rule  category=cut  order=1407  line=1576  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62  inst.cutFormula=leq(int::select(anon_heap_LOOP_0<<anonHeapFunction>>,\n                bucket_starts,\n                arr(int::select(heap,\n                                indices,\n                                arr(j_0)))),\n    javaSubInt(_write_0, begin))<<origin("User_Interaction @ node 20710 (cut)","[]")>>
+                                      expand_inInt  step=11  kind=rule  category=other  order=1408  line=1583  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.63  formula=116
+                                      andRight  step=12  kind=rule  category=logic  order=1409  line=1584  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.63  formula=116
+                                        instAll  step=13  kind=rule  category=quantifier  order=1881  line=2059  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.63.65  formula=1  term=0,2,0  ifseqformula=15
+                                        impLeft  step=14  kind=rule  category=logic  order=1882  line=2060  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.63.65  formula=1
+                                          Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  step=15  kind=rule  category=definition-axiom  order=2028  line=2209  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.63.65.67  formula=1  term=1  inst.i=i_1  target=de.wiesler.Classifier::countClassOfSliceEq
+                                          bsum_positive1  step=16  kind=rule  category=arithmetic  order=2029  line=2210  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.63.65.67  formula=1  term=1
+                                      applyEqReverse  step=17  kind=rule  category=equality  order=2159  line=2344  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.68  formula=89  term=1  ifseqformula=15
+                                      bsum_positive_element_upper_bound  step=18  kind=rule  category=arithmetic  order=2160  line=2345  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.68  formula=89  term=1  inst.index=int::select(heap, indices, arr(j_0))
+                                            allRight  step=19  kind=rule  category=quantifier  order=2163  line=2351  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.68.69.70.71  formula=89  inst.sk=b_0
+                                            allLeftHide  step=20  kind=rule  category=quantifier  order=2164  line=2352  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.68.69.70.71  formula=14  inst.t=b_0
+                                            impLeft  step=21  kind=rule  category=logic  order=2165  line=2353  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.68.69.70.71  formula=14
+                                              Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  step=22  kind=rule  category=definition-axiom  order=2791  line=2982  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.68.69.70.71.73  formula=14  term=1  inst.i=i_1  target=de.wiesler.Classifier::countClassOfSliceEq
+                                              bsum_positive1  step=23  kind=rule  category=arithmetic  order=2792  line=2983  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.61.62.68.69.70.71.73  formula=14  term=1
+                                        Class_invariant_axiom_for_de_wiesler_Buffers  step=24  kind=rule  category=class-invariant-axiom  order=4790  line=5196  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.78.79.178.179  formula=109  target=de_wiesler_Buffers
+                                        Class_invariant_axiom_for_de_wiesler_Buffers  step=25  kind=rule  category=class-invariant-axiom  order=4791  line=5197  branch=1.3.4.5.6.10.11.24.26.39.41.42.43.44.57.59.60.78.79.178.179  formula=15  target=de_wiesler_Buffers
+            orLeft  step=26  kind=rule  category=logic  order=8437  line=9029  branch=1.3.4.5.6.10.265  formula=1

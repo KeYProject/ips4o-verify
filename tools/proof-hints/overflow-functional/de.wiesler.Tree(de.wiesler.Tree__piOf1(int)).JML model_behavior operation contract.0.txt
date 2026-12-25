@@ -1,8 +1,11 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piOf1(int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_pi_in_de_wiesler_Tree  formula=5  term=0
-log1Concrete  formula=5  term=1,1,1,0,0,0
-ifthenelse_split  formula=5  term=1,1,1,0,0,0
-  eqTermCut  formula=6  term=0  s=pow(Z(2(#)), sub(log_buckets, Z(1(#))))
-    applyEq  formula=7  term=0  ifseqformula=1
-    powSplitFactor  formula=7  term=0,1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::piOf1(int)].JML model_behavior operation contract.0
+# class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 6  branches: 5
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_pi_in_de_wiesler_Tree  step=1  kind=rule  category=definition-axiom  order=6  line=65  branch=1  formula=5  term=0  target=de.wiesler.Tree::pi
+log1Concrete  step=2  kind=rule  category=arithmetic  order=7  line=66  branch=1  formula=5  term=1,1,1,0,0,0
+ifthenelse_split  step=3  kind=rule  category=logic  order=8  line=67  branch=1  formula=5  term=1,1,1,0,0,0
+  eqTermCut  step=4  kind=rule  category=cut  order=9  line=69  branch=1.2  formula=6  term=0  inst.s=pow(Z(2(#)), sub(log_buckets, Z(1(#))))
+    applyEq  step=5  kind=rule  category=equality  order=10  line=71  branch=1.2.3  formula=7  term=0  ifseqformula=1
+    powSplitFactor  step=6  kind=rule  category=arithmetic  order=11  line=72  branch=1.2.3  formula=7  term=0,1

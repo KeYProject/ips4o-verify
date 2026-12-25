@@ -1,7 +1,11 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__remainingWriteCountOfBucket(int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=11  term=0
-Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=11  term=1
-hide_left  formula=9
-Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=10  term=1,0
-Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=10  term=1,1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 6  branches: 3
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=12  line=77  branch=1  formula=11
+Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=13  line=78  branch=1  formula=11  term=0  target=de.wiesler.BucketPointers::remainingWriteCountOfBucket
+Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  step=3  kind=rule  category=definition-axiom  order=14  line=79  branch=1  formula=11  term=1  target=de.wiesler.BucketPointers::remainingWriteCountOfBucket
+hide_left  step=4  kind=rule  category=logic  order=15  line=80  branch=1  formula=9
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=5  kind=rule  category=definition-axiom  order=16  line=81  branch=1  formula=10  term=1,0  target=de.wiesler.BucketPointers::nextWriteOf
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=6  kind=rule  category=definition-axiom  order=17  line=82  branch=1  formula=10  term=1,1  target=de.wiesler.BucketPointers::nextWriteOf

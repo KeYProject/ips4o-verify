@@ -1,25 +1,32 @@
 # User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedUntil((I,int,int,int,(I,de.wiesler.Buffers)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=21  term=1,1  b=b
-Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=21  term=0  b=b
-Use Dependency Contract  formula=21  term=0,0,0,0,0,1  formula=21  term=0,0,0,0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].JML accessible clause.0
-Use Dependency Contract  formula=22  term=0,1,0,0,0,1  formula=22  term=0,1,0,0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
-Use Dependency Contract  formula=23  term=0,1,0,0,1  formula=23  term=0,1,0,0,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
-Use Dependency Contract  formula=24  term=0,1,1  formula=24  term=0,1,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::count()].JML accessible clause.0
-impLeft  formula=20
-                        impLeft  formula=19
-                        impLeft  formula=18
-                        andRight  formula=20
-                        impLeft  formula=17
-                        applyEqReverse  formula=25  term=0,0,0,0,0,0  ifseqformula=17
-                        applyEqReverse  formula=25  term=0,1,0,0,0,0  ifseqformula=18
-                        applyEqReverse  formula=25  term=0,1,0,0,0  ifseqformula=19
-                        applyEqReverse  formula=25  term=0,1,0  ifseqformula=20
-                        equiv_right  formula=25
-                        allRight  formula=30  sk=b_0
-                        instAll  formula=30  term=1,0,0  ifseqformula=4
-                        Use Dependency Contract  formula=31  term=0,0,1  formula=5  term=0,0,1,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
-                        replace_known_left  formula=30  term=0,0,0,0  ifseqformula=1
-                        allRight  formula=30  sk=b_0
-                        instAll  formula=30  term=1,0,0  ifseqformula=4
-                        Use Dependency Contract  formula=1  term=0,0,1  formula=31  term=0,0,1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedUntil([I,int,int,int,[I,de.wiesler.Buffers)].JML accessible clause.0
+# class: Classifier  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 27  branches: 113
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  step=1  kind=rule  category=definition-axiom  order=25  line=95  branch=1  formula=21  term=1,1  inst.b=b  target=de.wiesler.Classifier::isClassifiedUntil
+Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  step=2  kind=rule  category=definition-axiom  order=26  line=96  branch=1  formula=21  term=0  inst.b=b  target=de.wiesler.Classifier::isClassifiedUntil
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=27  line=97  branch=1  formula=21
+Use Dependency Contract  step=4  kind=builtin  category=dependency-contract  order=28  line=98  branch=1  formula=21  term=0,0,0,0,0,1  ifInst={"label":"","formula":"21","term":"0,0,0,0,0,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].JML accessible clause.0
+Use Dependency Contract  step=5  kind=builtin  category=dependency-contract  order=29  line=99  branch=1  formula=22  term=0,1,0,0,0,1  ifInst={"label":"","formula":"22","term":"0,1,0,0,0,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
+Use Dependency Contract  step=6  kind=builtin  category=dependency-contract  order=30  line=100  branch=1  formula=23  term=0,1,0,0,1  ifInst={"label":"","formula":"23","term":"0,1,0,0,0"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
+Use Dependency Contract  step=7  kind=builtin  category=dependency-contract  order=31  line=101  branch=1  formula=24  term=0,1,1  ifInst={"label":"","formula":"24","term":"0,1,0"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::count()].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::count()].JML accessible clause.0
+impLeft  step=8  kind=rule  category=logic  order=32  line=102  branch=1  formula=20
+  One Step Simplification  step=9  kind=builtin  category=builtin-simplification  order=2578  line=2695  branch=1.25  formula=19  ifInst={"label":"","formula":"21"}  ifInst={"label":"","formula":"1"}  ifInst={"label":"","formula":"24"}  ifInst={"label":"","formula":"3"}  ifInst={"label":"","formula":"16"}  ifInst={"label":"","formula":"12"}  ifInst={"label":"","formula":"24"}
+  impLeft  step=10  kind=rule  category=logic  order=2579  line=2696  branch=1.25  formula=19
+    One Step Simplification  step=11  kind=builtin  category=builtin-simplification  order=8567  line=8767  branch=1.25.67  formula=18  ifInst={"label":"","formula":"24"}  ifInst={"label":"","formula":"3"}  ifInst={"label":"","formula":"1"}  ifInst={"label":"","formula":"5"}  ifInst={"label":"","formula":"6"}  ifInst={"label":"","formula":"7"}  ifInst={"label":"","formula":"15"}  ifInst={"label":"","formula":"16"}  ifInst={"label":"","formula":"23"}
+    impLeft  step=12  kind=rule  category=logic  order=8568  line=8768  branch=1.25.67  formula=18
+      andRight  step=13  kind=rule  category=logic  order=8569  line=8770  branch=1.25.67.68  formula=20
+      One Step Simplification  step=14  kind=builtin  category=builtin-simplification  order=8806  line=9021  branch=1.25.67.75  formula=17  ifInst={"label":"","formula":"24"}  ifInst={"label":"","formula":"3"}  ifInst={"label":"","formula":"1"}  ifInst={"label":"","formula":"5"}  ifInst={"label":"","formula":"6"}  ifInst={"label":"","formula":"7"}  ifInst={"label":"","formula":"9"}  ifInst={"label":"","formula":"13"}  ifInst={"label":"","formula":"16"}  ifInst={"label":"","formula":"23"}  ifInst={"label":"","formula":"22"}
+      impLeft  step=15  kind=rule  category=logic  order=8807  line=9022  branch=1.25.67.75  formula=17
+        applyEqReverse  step=16  kind=rule  category=equality  order=9641  line=9895  branch=1.25.67.75.95  formula=25  term=0,0,0,0,0,0  ifseqformula=17
+        applyEqReverse  step=17  kind=rule  category=equality  order=9642  line=9896  branch=1.25.67.75.95  formula=25  term=0,1,0,0,0,0  ifseqformula=18
+        applyEqReverse  step=18  kind=rule  category=equality  order=9643  line=9897  branch=1.25.67.75.95  formula=25  term=0,1,0,0,0  ifseqformula=19
+        applyEqReverse  step=19  kind=rule  category=equality  order=9644  line=9898  branch=1.25.67.75.95  formula=25  term=0,1,0  ifseqformula=20
+        equiv_right  step=20  kind=rule  category=logic  order=9645  line=9899  branch=1.25.67.75.95  formula=25
+              allRight  step=21  kind=rule  category=quantifier  order=9794  line=10061  branch=1.25.67.75.95.96.97.103  formula=30  inst.sk=b_0
+              instAll  step=22  kind=rule  category=quantifier  order=9795  line=10062  branch=1.25.67.75.95.96.97.103  formula=30  term=1,0,0  ifseqformula=4
+              Use Dependency Contract  step=23  kind=builtin  category=dependency-contract  order=9796  line=10063  branch=1.25.67.75.95.96.97.103  formula=31  term=0,0,1  ifInst={"label":"","formula":"5","term":"0,0,1,0"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+          replace_known_left  step=24  kind=rule  category=logic  order=10185  line=10458  branch=1.25.67.75.95.105  formula=30  term=0,0,0,0  ifseqformula=1
+              allRight  step=25  kind=rule  category=quantifier  order=10193  line=10478  branch=1.25.67.75.95.105.106.112  formula=30  inst.sk=b_0
+              instAll  step=26  kind=rule  category=quantifier  order=10194  line=10479  branch=1.25.67.75.95.105.106.112  formula=30  term=1,0,0  ifseqformula=4
+              Use Dependency Contract  step=27  kind=builtin  category=dependency-contract  order=10195  line=10480  branch=1.25.67.75.95.105.106.112  formula=1  term=0,0,1  ifInst={"label":"","formula":"31","term":"0,0,1"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0

@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__equal_buckets()).JML normal_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::equal_buckets()].JML normal_behavior operation contract.0
+# class: Classifier  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 3
+# (no userinteraction nodes found)

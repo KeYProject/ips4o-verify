@@ -1,20 +1,34 @@
 # User interactions in main:src/main/key-overflow/overflow/de.wiesler.Tree(de.wiesler.Tree__Tree((I,(I,int)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-    powPositive  formula=25  term=1,0
-        powMonoConcrete  formula=21
-              powPositive  formula=26  term=1,0
-                powMonoConcrete  formula=20
-                        ifthenelse_split  formula=27  term=1,0,1,0
-                    applyEq  formula=29  term=1,0  ifseqformula=1
-                    pow_literals  formula=1  term=1
-                      powMonoConcreteRev  formula=23
-                        notLeft  formula=1
-                      andRight  formula=22
-                        powMonoConcrete  formula=22
-                        ifthenelse_split  formula=33  term=1,0,1,0,1
-                        powPositive  formula=34  term=1,0,1,0,1
-                        replaceKnownSelect_taclet0012111_4  formula=35  term=0,1,1,0,1,0
-                        replaceKnownAuxiliaryConstant_taclet0012111_9  formula=35  term=0,1,1,0,1,0
-                      notLeft  formula=1
-                      andRight  formula=30
-                        powMonoConcrete  formula=29
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::Tree([I,[I,int)].JML normal_behavior operation contract.0
+# class: Tree  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 29  branches: 137
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+  powPositive  step=1  kind=rule  category=arithmetic  order=129  line=196  branch=1.2  formula=25  term=1,0
+  cut  step=2  kind=rule  category=cut  order=130  line=197  branch=1.2  inst.cutFormula=leq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n    pow(Z(2(#)), Z(8(#))))<<origin("User_Interaction @ node 4788 (cut)","[]")>>
+    powMonoConcrete  step=3  kind=rule  category=arithmetic  order=496  line=567  branch=1.2.4  formula=21
+    cut  step=4  kind=rule  category=cut  order=1168  line=1243  branch=1.5.6  inst.cutFormula=leq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n    pow(Z(2(#)), de.wiesler.Constants.LOG_MAX_BUCKETS))<<origin("User_Interaction @ node 20500 (cut)","[]")>>
+      powPositive  step=5  kind=rule  category=arithmetic  order=1169  line=1246  branch=1.5.6.7  formula=26  term=1,0
+      powMonoConcrete  step=6  kind=rule  category=arithmetic  order=1537  line=1616  branch=1.5.6.8  formula=20
+              One Step Simplification  step=7  kind=builtin  category=builtin-simplification  order=2354  line=2445  branch=1.5.9.11.12.13.15.16  formula=27
+              ifthenelse_split  step=8  kind=rule  category=logic  order=2355  line=2446  branch=1.5.9.11.12.13.15.16  formula=27  term=1,0,1,0
+                eqTermCut  step=9  kind=rule  category=cut  order=2625  line=2719  branch=1.5.9.11.12.13.15.16.18  formula=28  term=1,0  inst.s=add(Z(8(4(6(3(8(4(7(4(1(2(#))))))))))),\n    pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))))
+                  applyEq  step=10  kind=rule  category=equality  order=2626  line=2722  branch=1.5.9.11.12.13.15.16.18.19  formula=29  term=1,0  ifseqformula=1
+                  cut  step=11  kind=rule  category=cut  order=2627  line=2723  branch=1.5.9.11.12.13.15.16.18.19  inst.cutFormula=geq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n    pow(Z(2(#)), Z(1(#))))<<origin("User_Interaction @ node 32388 (cut)","[]")>>
+                    pow_literals  step=12  kind=rule  category=arithmetic  order=2628  line=2726  branch=1.5.9.11.12.13.15.16.18.19.20  formula=1  term=1
+                    powMonoConcreteRev  step=13  kind=rule  category=arithmetic  order=2643  line=2743  branch=1.5.9.11.12.13.15.16.18.19.21  formula=23
+                  notLeft  step=14  kind=rule  category=logic  order=2870  line=2973  branch=1.5.9.11.12.13.15.16.18.22  formula=1
+                  cut  step=15  kind=rule  category=cut  order=2871  line=2974  branch=1.5.9.11.12.13.15.16.18.22  inst.cutFormula=(  leq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n       pow(Z(2(#)), Z(8(#))))<<origin("User_Interaction @ node 32633 (cut)","[]")>>\n & geq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n       Z(1(#)))<<origin("User_Interaction @ node 32633 (cut)","[]")>>)<<origin("User_Interaction @ node 32633 (cut)","[]")>>
+                    andRight  step=16  kind=rule  category=logic  order=3646  line=3759  branch=1.5.9.11.12.13.15.16.18.22.24  formula=22
+                      powMonoConcrete  step=17  kind=rule  category=arithmetic  order=3647  line=3761  branch=1.5.9.11.12.13.15.16.18.22.24.25  formula=22
+                  ifthenelse_split  step=18  kind=rule  category=logic  order=4644  line=4804  branch=1.5.9.11.38.40.41.42.43.45  formula=33  term=1,0,1,0,1
+                    powPositive  step=19  kind=rule  category=arithmetic  order=5016  line=5179  branch=1.5.9.11.38.40.41.42.43.45.47  formula=34  term=1,0,1,0,1
+                    One Step Simplification  step=20  kind=builtin  category=builtin-simplification  order=5017  line=5180  branch=1.5.9.11.38.40.41.42.43.45.47  formula=35
+                    replaceKnownSelect_taclet0012111_4  step=21  kind=rule  category=other  order=5018  line=5181  branch=1.5.9.11.38.40.41.42.43.45.47  formula=35  term=0,1,1,0,1,0
+                    replaceKnownAuxiliaryConstant_taclet0012111_9  step=22  kind=rule  category=other  order=5019  line=5182  branch=1.5.9.11.38.40.41.42.43.45.47  formula=35  term=0,1,1,0,1,0
+                    cut  step=23  kind=rule  category=cut  order=5020  line=5183  branch=1.5.9.11.38.40.41.42.43.45.47  inst.cutFormula=leq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n    pow(Z(2(#)), de.wiesler.Constants.LOG_MAX_BUCKETS))<<origin("User_Interaction @ node 22488 (cut)","[]")>>
+                      eqTermCut  step=24  kind=rule  category=cut  order=5021  line=5186  branch=1.5.9.11.38.40.41.42.43.45.47.48  formula=36  term=1,0  inst.s=add(Z(8(4(6(3(8(4(7(4(1(2(#))))))))))),\n    pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))))
+                        notLeft  step=25  kind=rule  category=logic  order=5514  line=5687  branch=1.5.9.11.38.40.41.42.43.45.47.48.50  formula=1
+                        cut  step=26  kind=rule  category=cut  order=5515  line=5688  branch=1.5.9.11.38.40.41.42.43.45.47.48.50  inst.cutFormula=(  leq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n       pow(Z(2(#)), Z(8(#))))<<origin("User_Interaction @ node 26836 (cut)","[]")>>\n & geq(pow(Z(2(#)), mod(log_buckets, Z(2(3(#))))),\n       Z(1(#)))<<origin("User_Interaction @ node 26836 (cut)","[]")>>)<<origin("User_Interaction @ node 26836 (cut)","[]")>>
+                          andRight  step=27  kind=rule  category=logic  order=6376  line=6561  branch=1.5.9.11.38.40.41.42.43.45.47.48.50.52  formula=30
+                      powMonoConcrete  step=28  kind=rule  category=arithmetic  order=6415  line=6608  branch=1.5.9.11.38.40.41.42.43.45.47.55  formula=29
+            One Step Simplification  step=29  kind=builtin  category=builtin-simplification  order=12204  line=12534  branch=1.5.9.11.38.40.115  formula=27  ifInst={"label":"","formula":"26"}  ifInst={"label":"","formula":"26"}  ifInst={"label":"","formula":"26"}

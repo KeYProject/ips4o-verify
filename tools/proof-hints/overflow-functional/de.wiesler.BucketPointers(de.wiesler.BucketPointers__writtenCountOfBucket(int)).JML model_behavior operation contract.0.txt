@@ -1,3 +1,7 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenCountOfBucket(int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-closeTrue  formula=10
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 2  branches: 1
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=11  line=77  branch=1  formula=10  ifInst={"label":"","formula":"8"}
+closeTrue  step=2  kind=rule  category=logic  order=12  line=78  branch=1  formula=10

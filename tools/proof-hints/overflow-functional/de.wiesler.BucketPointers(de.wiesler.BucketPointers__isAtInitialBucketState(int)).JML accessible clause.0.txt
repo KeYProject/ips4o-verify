@@ -1,7 +1,10 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialBucketState(int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=11  term=1
-Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=11  term=0
-Use Dependency Contract  formula=11  term=0,0,0,1  formula=11  term=0,0,0,0  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML accessible clause.0
-impLeft  formula=10
-    Use Dependency Contract  formula=12  term=1,0,1,0,1  formula=12  term=1,0,1,0,0  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::isAtInitialBucketState(int)].JML accessible clause.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 5  branches: 3
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  step=1  kind=rule  category=definition-axiom  order=14  line=78  branch=1  formula=11  term=1  target=de.wiesler.BucketPointers::isAtInitialBucketState
+Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=15  line=79  branch=1  formula=11  term=0  target=de.wiesler.BucketPointers::isAtInitialBucketState
+Use Dependency Contract  step=3  kind=builtin  category=dependency-contract  order=16  line=80  branch=1  formula=11  term=0,0,0,1  ifInst={"label":"","formula":"11","term":"0,0,0,0"}  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML accessible clause.0  target=de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML accessible clause.0
+impLeft  step=4  kind=rule  category=logic  order=17  line=81  branch=1  formula=10
+  Use Dependency Contract  step=5  kind=builtin  category=dependency-contract  order=83  line=150  branch=1.3  formula=12  term=1,0,1,0,1  ifInst={"label":"","formula":"12","term":"1,0,1,0,0"}  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0  target=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0

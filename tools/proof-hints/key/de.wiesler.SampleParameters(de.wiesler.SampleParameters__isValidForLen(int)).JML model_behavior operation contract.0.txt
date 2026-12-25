@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__isValidForLen(int)).JML model_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.SampleParameters[de.wiesler.SampleParameters::isValidForLen(int)].JML model_behavior operation contract.0
+# class: SampleParameters  tree: key  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
+# (no userinteraction nodes found)

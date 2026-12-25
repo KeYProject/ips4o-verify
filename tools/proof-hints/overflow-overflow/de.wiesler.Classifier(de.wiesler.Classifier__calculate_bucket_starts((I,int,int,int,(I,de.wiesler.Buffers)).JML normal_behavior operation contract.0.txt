@@ -1,6 +1,9 @@
 # User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__calculate_bucket_starts((I,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        expand_inInt  formula=76
-                        andRight  formula=76
-                        expand_inInt  formula=76
-                        andRight  formula=76
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::calculate_bucket_starts([I,int,int,int,[I,de.wiesler.Buffers)].JML normal_behavior operation contract.0
+# class: Classifier  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 4  branches: 100
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+                  expand_inInt  step=1  kind=rule  category=other  order=437  line=565  branch=1.3.4.17.19.32.34.35.36.37  formula=76
+                  andRight  step=2  kind=rule  category=logic  order=438  line=566  branch=1.3.4.17.19.32.34.35.36.37  formula=76
+                      expand_inInt  step=3  kind=rule  category=other  order=5410  line=5554  branch=1.3.4.17.19.32.34.35.36.44.45.46  formula=76
+                      andRight  step=4  kind=rule  category=logic  order=5411  line=5555  branch=1.3.4.17.19.32.34.35.36.44.45.46  formula=76

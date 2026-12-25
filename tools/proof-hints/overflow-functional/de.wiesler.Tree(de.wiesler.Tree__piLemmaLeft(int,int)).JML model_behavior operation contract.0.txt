@@ -1,24 +1,29 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemmaLeft(int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_pi_in_de_wiesler_Tree  formula=5  term=0,0
-Definition_axiom_for_pi_in_de_wiesler_Tree  formula=5  term=0,1,0
-pullOut  formula=5  term=1,1,1,0,1,0  sk=log_0
-applyEq  formula=6  term=1,1,1,0,0,0,1,0  ifseqformula=1
-logDefinition  formula=1  term=0
-ifthenelse_split  formula=1  term=0
-  ifthenelse_split  formula=2  term=0
-      eqTermCut  formula=2  term=1,0  s=log(Z(2(#)), b)
-        pullOut  formula=9  term=1,1,1,0,0  sk=log_1
-        applyEq  formula=4  term=1,0  ifseqformula=3
-          applyEq  formula=13  term=1,0,0  ifseqformula=1
-          polySimp_mulAssoc  formula=13  term=0,0
-          applyEqReverse  formula=13  term=1,1,1,0,0,0,1,0  ifseqformula=6
-          powSplitFactor  formula=13  term=1,1,0,0,0,1,0
-          impLeft  formula=1
-            logPositive  formula=12  term=1,0,0
-        applyEq  formula=11  term=1,0  ifseqformula=1
-        powSplitFactor  formula=11  term=0
-        impLeft  formula=1
-          andRight  formula=11
-            cut  cutFormula=lt(log(Z(2(#)), b), sub(log_buckets, Z(1(#))))
-                logLessThanPow  formula=11
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::piLemmaLeft(int,int)].JML model_behavior operation contract.0
+# class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 24  branches: 21
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_pi_in_de_wiesler_Tree  step=1  kind=rule  category=definition-axiom  order=13  line=79  branch=1  formula=5  term=0,0  target=de.wiesler.Tree::pi
+Definition_axiom_for_pi_in_de_wiesler_Tree  step=2  kind=rule  category=definition-axiom  order=14  line=80  branch=1  formula=5  term=0,1,0  target=de.wiesler.Tree::pi
+pullOut  step=3  kind=rule  category=other  order=15  line=81  branch=1  formula=5  term=1,1,1,0,1,0  inst.sk=log_0
+applyEq  step=4  kind=rule  category=equality  order=16  line=82  branch=1  formula=6  term=1,1,1,0,0,0,1,0  ifseqformula=1
+logDefinition  step=5  kind=rule  category=arithmetic  order=17  line=83  branch=1  formula=1  term=0
+ifthenelse_split  step=6  kind=rule  category=logic  order=18  line=84  branch=1  formula=1  term=0
+  ifthenelse_split  step=7  kind=rule  category=logic  order=19  line=86  branch=1.2  formula=2  term=0
+    eqTermCut  step=8  kind=rule  category=cut  order=160  line=230  branch=1.2.4  formula=2  term=1,0  inst.s=log(Z(2(#)), b)
+      pullOut  step=9  kind=rule  category=other  order=161  line=232  branch=1.2.4.5  formula=9  term=1,1,1,0,0  inst.sk=log_1
+      applyEq  step=10  kind=rule  category=equality  order=162  line=233  branch=1.2.4.5  formula=4  term=1,0  ifseqformula=3
+      eqTermCut  step=11  kind=rule  category=cut  order=163  line=234  branch=1.2.4.5  formula=10  term=1,0,0  inst.s=mul(Z(2(#)),\n    pow(Z(2(#)),\n        sub(javaSubInt(log_buckets, Z(1(#))), log_0)))
+        applyEq  step=12  kind=rule  category=equality  order=166  line=240  branch=1.2.4.5.6  formula=13  term=1,0,0  ifseqformula=1
+        polySimp_mulAssoc  step=13  kind=rule  category=arithmetic  order=167  line=241  branch=1.2.4.5.6  formula=13  term=0,0
+        applyEqReverse  step=14  kind=rule  category=equality  order=168  line=242  branch=1.2.4.5.6  formula=13  term=1,1,1,0,0,0,1,0  ifseqformula=6
+        powSplitFactor  step=15  kind=rule  category=arithmetic  order=169  line=243  branch=1.2.4.5.6  formula=13  term=1,1,0,0,0,1,0
+        impLeft  step=16  kind=rule  category=logic  order=170  line=244  branch=1.2.4.5.6  formula=1
+          logPositive  step=17  kind=rule  category=arithmetic  order=171  line=246  branch=1.2.4.5.6.7  formula=12  term=1,0,0
+        eqTermCut  step=18  kind=rule  category=cut  order=552  line=632  branch=1.2.4.5.9  formula=10  term=1,0  inst.s=add(sub(javaSubInt(log_buckets, Z(1(#))), log_0),\n    Z(1(#)))
+          applyEq  step=19  kind=rule  category=equality  order=553  line=635  branch=1.2.4.5.9.10  formula=11  term=1,0  ifseqformula=1
+          powSplitFactor  step=20  kind=rule  category=arithmetic  order=554  line=636  branch=1.2.4.5.9.10  formula=11  term=0
+          impLeft  step=21  kind=rule  category=logic  order=555  line=637  branch=1.2.4.5.9.10  formula=1
+            andRight  step=22  kind=rule  category=logic  order=556  line=639  branch=1.2.4.5.9.10.11  formula=11
+              cut  step=23  kind=rule  category=cut  order=557  line=641  branch=1.2.4.5.9.10.11.12  inst.cutFormula=lt(log(Z(2(#)), b), sub(log_buckets, Z(1(#))))<<origin("User_Interaction @ node 95 (cut)","[]")>>
+                logLessThanPow  step=24  kind=rule  category=arithmetic  order=821  line=908  branch=1.2.4.5.9.10.11.12.14  formula=11

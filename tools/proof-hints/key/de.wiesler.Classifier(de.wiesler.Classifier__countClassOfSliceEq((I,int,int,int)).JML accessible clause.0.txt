@@ -1,12 +1,16 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEq((I,int,int,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=11  term=1  i=i
-Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=11  term=0  i=i
-equal_bsum1  formula=11
-allRight  formula=11  sk=i_0
-eqTermCut  formula=11  term=2,0,0,1,1  s=int::select(heap, values_0, arr(i_0))
-  impRight  formula=12
-  applyEq  formula=13  term=2,0,0,1  ifseqformula=2
-  Use Dependency Contract  formula=13  term=0,0,1  formula=13  term=0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
-  impLeft  formula=11
-    andRight  formula=11
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
+# class: Classifier  tree: key  proof_kind: accessible clause  parse: ok  steps: 11  branches: 9
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  step=1  kind=rule  category=definition-axiom  order=19  line=83  branch=1  formula=11  term=1  inst.i=i  target=de.wiesler.Classifier::countClassOfSliceEq
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  step=2  kind=rule  category=definition-axiom  order=20  line=84  branch=1  formula=11  term=0  inst.i=i  target=de.wiesler.Classifier::countClassOfSliceEq
+equal_bsum1  step=3  kind=rule  category=other  order=21  line=85  branch=1  formula=11
+allRight  step=4  kind=rule  category=quantifier  order=22  line=86  branch=1  formula=11  inst.sk=i_0
+eqTermCut  step=5  kind=rule  category=cut  order=23  line=87  branch=1  formula=11  term=2,0,0,1,1  inst.s=int::select(heap, values_0, arr(i_0))
+  impRight  step=6  kind=rule  category=logic  order=24  line=89  branch=1.2  formula=12
+  applyEq  step=7  kind=rule  category=equality  order=25  line=90  branch=1.2  formula=13  term=2,0,0,1  ifseqformula=2
+  Use Dependency Contract  step=8  kind=builtin  category=dependency-contract  order=26  line=91  branch=1.2  formula=13  term=0,0,1  ifInst={"label":"","formula":"13","term":"0,0,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+  One Step Simplification  step=9  kind=builtin  category=builtin-simplification  order=27  line=92  branch=1.2  formula=11  ifInst={"label":"","formula":"12"}  ifInst={"label":"","formula":"5"}  ifInst={"label":"","formula":"3"}  ifInst={"label":"","formula":"10"}
+  impLeft  step=10  kind=rule  category=logic  order=28  line=93  branch=1.2  formula=11
+    andRight  step=11  kind=rule  category=logic  order=29  line=95  branch=1.2.3  formula=11

@@ -1,5 +1,9 @@
 # User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__countElementSplit((I,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-allRight  formula=10  sk=element_0
-Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=10  term=0  i=i
-bsum_split  formula=10  term=0  middle=mid
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Functions[de.wiesler.Functions::countElementSplit([I,int,int,int)].JML model_behavior operation contract.0
+# class: Functions  tree: key  proof_kind: model operation contract  parse: ok  steps: 4  branches: 1
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=11  line=75  branch=1  formula=10
+allRight  step=2  kind=rule  category=quantifier  order=12  line=76  branch=1  formula=10  inst.sk=element_0
+Definition_axiom_for_countElement_in_de_wiesler_Functions  step=3  kind=rule  category=definition-axiom  order=13  line=77  branch=1  formula=10  term=0  inst.i=i  target=de.wiesler.Functions::countElement
+bsum_split  step=4  kind=rule  category=arithmetic  order=14  line=78  branch=1  formula=10  term=0  inst.middle=mid<<origin("User_Interaction @ node 45 (bsum_split)","[]")>>

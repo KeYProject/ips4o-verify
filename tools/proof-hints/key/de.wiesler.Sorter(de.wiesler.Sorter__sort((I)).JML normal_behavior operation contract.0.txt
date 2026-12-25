@@ -1,0 +1,9 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I)).JML normal_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::sort([I)].JML normal_behavior operation contract.0
+# class: Sorter  tree: key  proof_kind: normal operation contract  parse: ok  steps: 4  branches: 46
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+                One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=119  line=210  branch=1.2.9.11.12.13.14.15.16  formula=22
+                eqTermCut  step=2  kind=rule  category=cut  order=120  line=211  branch=1.2.9.11.12.13.14.15.16  formula=22  term=1  inst.s=seqDef{int j;}(Z(0(#)),\n               length(values),\n               any::select(heapAfter_Storage,\n                           values,\n                           arr(j)))
+            One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=200  line=309  branch=1.2.9.11.12.13.21  formula=22
+          One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=251  line=373  branch=1.2.9.11.12.27  formula=16  ifInst={"label":"","formula":"10"}  ifInst={"label":"","formula":"15"}  ifInst={"label":"","formula":"14"}  ifInst={"label":"","formula":"15"}  ifInst={"label":"","formula":"14"}

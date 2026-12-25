@@ -1,23 +1,32 @@
 # User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__allElementsCounted((I,int,int,(I)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=15  term=1  b_0=b_0  b=b
-Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=15  term=0  b_0=b_0  b=b
-equiv_right  formula=15
-  andLeft  formula=1
-  andRight  formula=17
-    allRight  formula=17  sk=b_0_0
-    instAll  formula=17  term=1,0,0  ifseqformula=1
-    Use Dependency Contract  formula=18  term=1,1  formula=2  term=1,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
-    impLeft  formula=15
-                        notLeft  formula=1
-                        equal_bsum1  formula=14
-                        allRight  formula=14  sk=b_0
-                        andLeft  formula=1
-                        andRight  formula=17
-                        allRight  formula=17  sk=b_0_0
-                        instAll  formula=17  term=1,0,0  ifseqformula=1
-                        Use Dependency Contract  formula=1  term=1,1  formula=18  term=1,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
-                        impLeft  formula=15
-                        notLeft  formula=1
-                        equal_bsum1  formula=14
-                        allRight  formula=14  sk=b_0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].JML accessible clause.0
+# class: Classifier  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 27  branches: 27
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=18  line=85  branch=1  formula=15
+Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  step=2  kind=rule  category=definition-axiom  order=19  line=86  branch=1  formula=15  term=1  inst.b_0=b_0  inst.b=b  target=de.wiesler.Classifier::allElementsCounted
+Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  step=3  kind=rule  category=definition-axiom  order=20  line=87  branch=1  formula=15  term=0  inst.b_0=b_0  inst.b=b  target=de.wiesler.Classifier::allElementsCounted
+One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=21  line=88  branch=1  formula=15
+equiv_right  step=5  kind=rule  category=logic  order=22  line=89  branch=1  formula=15
+  andLeft  step=6  kind=rule  category=logic  order=23  line=91  branch=1.2  formula=1
+  andRight  step=7  kind=rule  category=logic  order=24  line=92  branch=1.2  formula=17
+    allRight  step=8  kind=rule  category=quantifier  order=25  line=94  branch=1.2.3  formula=17  inst.sk=b_0_0
+    instAll  step=9  kind=rule  category=quantifier  order=26  line=95  branch=1.2.3  formula=17  term=1,0,0  ifseqformula=1
+    Use Dependency Contract  step=10  kind=builtin  category=dependency-contract  order=27  line=96  branch=1.2.3  formula=18  term=1,1  ifInst={"label":"","formula":"2","term":"1,1,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
+    impLeft  step=11  kind=rule  category=logic  order=28  line=97  branch=1.2.3  formula=15
+      One Step Simplification  step=12  kind=builtin  category=builtin-simplification  order=29  line=99  branch=1.2.3.4  formula=15  ifInst={"label":"","formula":"16"}  ifInst={"label":"","formula":"6"}  ifInst={"label":"","formula":"4"}  ifInst={"label":"","formula":"8"}  ifInst={"label":"","formula":"9"}  ifInst={"label":"","formula":"10"}  ifInst={"label":"","formula":"14"}  ifInst={"label":"","formula":"17"}
+    eqTermCut  step=13  kind=rule  category=cut  order=244  line=331  branch=1.2.12  formula=17  term=0,0  inst.s=bsum{int b;}(Z(0(#)),\n             int::final(self,\n                        de.wiesler.Classifier::$num_buckets),\n             int::select(heap, bucket_starts, arr(b)))
+      notLeft  step=14  kind=rule  category=logic  order=274  line=367  branch=1.2.12.14  formula=1
+      equal_bsum1  step=15  kind=rule  category=other  order=275  line=368  branch=1.2.12.14  formula=14
+      allRight  step=16  kind=rule  category=quantifier  order=276  line=369  branch=1.2.12.14  formula=14  inst.sk=b_0
+  andLeft  step=17  kind=rule  category=logic  order=346  line=443  branch=1.15  formula=1
+  andRight  step=18  kind=rule  category=logic  order=347  line=444  branch=1.15  formula=17
+    allRight  step=19  kind=rule  category=quantifier  order=348  line=446  branch=1.15.16  formula=17  inst.sk=b_0_0
+    instAll  step=20  kind=rule  category=quantifier  order=349  line=447  branch=1.15.16  formula=17  term=1,0,0  ifseqformula=1
+    Use Dependency Contract  step=21  kind=builtin  category=dependency-contract  order=350  line=448  branch=1.15.16  formula=1  term=1,1  ifInst={"label":"","formula":"18","term":"1,1"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
+    One Step Simplification  step=22  kind=builtin  category=builtin-simplification  order=351  line=449  branch=1.15.16  formula=15  ifInst={"label":"","formula":"16"}  ifInst={"label":"","formula":"6"}  ifInst={"label":"","formula":"4"}  ifInst={"label":"","formula":"8"}  ifInst={"label":"","formula":"9"}  ifInst={"label":"","formula":"10"}  ifInst={"label":"","formula":"14"}  ifInst={"label":"","formula":"17"}
+    impLeft  step=23  kind=rule  category=logic  order=352  line=450  branch=1.15.16  formula=15
+    eqTermCut  step=24  kind=rule  category=cut  order=574  line=686  branch=1.15.23  formula=17  term=0,0  inst.s=bsum{int b;}(Z(0(#)),\n             int::final(self,\n                        de.wiesler.Classifier::$num_buckets),\n             int::select(anon(heap,\n                              setMinus(allLocs,\n                                       union(union(union(allFields(int[]::final(self,\n                                                                                de.wiesler.Classifier::$sorted_splitters)),\n                                                         allFields(int[]::final(de.wiesler.Tree::final(self,\n                                                                                                       de.wiesler.Classifier::$tree),\n                                                                                de.wiesler.Tree::$tree))),\n                                                   arrayRange(values_0,\n                                                              begin,\n                                                              javaSubInt(write,\n                                                                         Z(1(#))))),\n                                             arrayRange(bucket_starts,\n                                                        Z(0(#)),\n                                                        int::final(self,\n                                                                   de.wiesler.Classifier::$num_buckets)))),\n                              anon_heap<<anonHeapFunction>>),\n                         bucket_starts,\n                         arr(b)))
+      notLeft  step=25  kind=rule  category=logic  order=1030  line=1171  branch=1.15.23.27  formula=1
+      equal_bsum1  step=26  kind=rule  category=other  order=1031  line=1172  branch=1.15.23.27  formula=14
+      allRight  step=27  kind=rule  category=quantifier  order=1032  line=1173  branch=1.15.23.27  formula=14  inst.sk=b_0

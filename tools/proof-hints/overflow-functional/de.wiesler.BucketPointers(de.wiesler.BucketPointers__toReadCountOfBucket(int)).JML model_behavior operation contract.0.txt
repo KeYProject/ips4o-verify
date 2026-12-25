@@ -1,7 +1,10 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__toReadCountOfBucket(int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-    Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=10  term=0,0,0
-    Contract_axiom_for_lastReadOf_in_BucketPointers  formula=11  term=1,0,0
-          ifthenelse_split  formula=10  term=0,0
-            Contract_axiom_for_lastReadOf_in_BucketPointers  formula=11  term=0,0,0
-            Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=12  term=1,0,0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::toReadCountOfBucket(int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 5  branches: 9
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+  Contract_axiom_for_nextWriteOf_in_BucketPointers  step=1  kind=rule  category=contract-axiom  order=14  line=79  branch=1.2  formula=10  term=0,0,0  target=BucketPointers::nextWriteOf
+  Contract_axiom_for_lastReadOf_in_BucketPointers  step=2  kind=rule  category=contract-axiom  order=15  line=80  branch=1.2  formula=11  term=1,0,0  target=BucketPointers::lastReadOf
+  ifthenelse_split  step=3  kind=rule  category=logic  order=1547  line=1627  branch=1.5  formula=10  term=0,0
+    Contract_axiom_for_lastReadOf_in_BucketPointers  step=4  kind=rule  category=contract-axiom  order=1548  line=1629  branch=1.5.6  formula=11  term=0,0,0  target=BucketPointers::lastReadOf
+    Contract_axiom_for_nextWriteOf_in_BucketPointers  step=5  kind=rule  category=contract-axiom  order=1549  line=1630  branch=1.5.6  formula=12  term=1,0,0  target=BucketPointers::nextWriteOf

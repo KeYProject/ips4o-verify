@@ -1,3 +1,7 @@
 # User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOf(int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-  Evaluate Query  formula=8  term=1,0,0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML model_behavior operation contract.0
+# class: Classifier  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 2  branches: 5
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=9  line=73  branch=1  formula=8  ifInst={"label":"","formula":"6"}
+Evaluate Query  step=2  kind=builtin  category=query-evaluation  order=10  line=74  branch=1  formula=8  term=1,0,0  newnames=value_0,callee,queryResult,res_classify

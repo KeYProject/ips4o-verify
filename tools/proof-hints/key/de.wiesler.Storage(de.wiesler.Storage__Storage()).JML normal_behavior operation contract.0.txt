@@ -1,3 +1,6 @@
 # User interactions in main:src/main/key/de.wiesler.Storage(de.wiesler.Storage__Storage()).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        Class_invariant_axiom_for_de_wiesler_Storage  formula=98
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Storage[de.wiesler.Storage::Storage()].JML normal_behavior operation contract.0
+# class: Storage  tree: key  proof_kind: normal operation contract  parse: ok  steps: 1  branches: 143
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+                            Class_invariant_axiom_for_de_wiesler_Storage  step=1  kind=rule  category=class-invariant-axiom  order=1757  line=1868  branch=1.2.3.4.5.6.7.8.9.10.11.12.13.14.30  formula=98  target=de_wiesler_Storage

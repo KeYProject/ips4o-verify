@@ -1,23 +1,28 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketCountElement((I,int,int,(I,int,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=19  term=0
-Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=19  term=1,1
-Use Dependency Contract  formula=19  term=1,0,0,1  formula=19  term=1,0,2,0,0,1,1,0,1,3,2,1  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
-impLeft  formula=16
-    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=20  term=1,1,0,1
-    applyEq  formula=20  term=0,1,1,0,1  ifseqformula=16
-    applyEq  formula=20  term=1,0,0,1  ifseqformula=16
-    applyEq  formula=20  term=1,0,3,0,1,1  ifseqformula=16
-    applyEq  formula=20  term=1,3,2,1  ifseqformula=16
-    Use Dependency Contract  formula=20  term=2,1  formula=20  term=2,0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-    Use Dependency Contract  formula=21  term=0,1,1  formula=21  term=0,1,0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-    impLeft  formula=18
-      impLeft  formula=17
-                        andRight  formula=18
-                        impLeft  formula=17
-                        Use Dependency Contract  formula=22  term=1,1,1  formula=22  term=1,1,0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-                        impLeft  formula=19
-                        applyEq  formula=23  term=0,1,1  ifseqformula=18
-                        applyEq  formula=23  term=1,1,1  ifseqformula=19
-                        applyEq  formula=23  term=2,1  ifseqformula=17
-                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=23  term=1,1,0,0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsOfBucketCountElement([I,int,int,[I,int,int)].JML accessible clause.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 23  branches: 57
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  step=1  kind=rule  category=definition-axiom  order=22  line=87  branch=1  formula=19  term=0  target=de.wiesler.BucketPointers::writtenElementsOfBucketCountElement
+Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=23  line=88  branch=1  formula=19  term=1,1  target=de.wiesler.BucketPointers::writtenElementsOfBucketCountElement
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=24  line=89  branch=1  formula=19
+Use Dependency Contract  step=4  kind=builtin  category=dependency-contract  order=25  line=90  branch=1  formula=19  term=1,0,0,1  ifInst={"label":"","formula":"19","term":"1,0,2,0,0,1,1,0,1,3,2,1"}  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0  target=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+impLeft  step=5  kind=rule  category=logic  order=26  line=91  branch=1  formula=16
+  Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=6  kind=rule  category=definition-axiom  order=196  line=264  branch=1.3  formula=20  term=1,1,0,1  target=de.wiesler.BucketPointers::writtenCountOfBucket
+  applyEq  step=7  kind=rule  category=equality  order=197  line=265  branch=1.3  formula=20  term=0,1,1,0,1  ifseqformula=16
+  applyEq  step=8  kind=rule  category=equality  order=198  line=266  branch=1.3  formula=20  term=1,0,0,1  ifseqformula=16
+  applyEq  step=9  kind=rule  category=equality  order=199  line=267  branch=1.3  formula=20  term=1,0,3,0,1,1  ifseqformula=16
+  applyEq  step=10  kind=rule  category=equality  order=200  line=268  branch=1.3  formula=20  term=1,3,2,1  ifseqformula=16
+  Use Dependency Contract  step=11  kind=builtin  category=dependency-contract  order=201  line=269  branch=1.3  formula=20  term=2,1  ifInst={"label":"","formula":"20","term":"2,0"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+  Use Dependency Contract  step=12  kind=builtin  category=dependency-contract  order=202  line=270  branch=1.3  formula=21  term=0,1,1  ifInst={"label":"","formula":"21","term":"0,1,0"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+  impLeft  step=13  kind=rule  category=logic  order=203  line=271  branch=1.3  formula=18
+    impLeft  step=14  kind=rule  category=logic  order=204  line=273  branch=1.3.4  formula=17
+      One Step Simplification  step=15  kind=builtin  category=builtin-simplification  order=2135  line=2242  branch=1.3.4.20  formula=18  ifInst={"label":"","formula":"1"}  ifInst={"label":"","formula":"5"}  ifInst={"label":"","formula":"10"}  ifInst={"label":"","formula":"20"}
+      andRight  step=16  kind=rule  category=logic  order=2136  line=2243  branch=1.3.4.20  formula=18
+    impLeft  step=17  kind=rule  category=logic  order=3661  line=3786  branch=1.3.25  formula=17
+      Use Dependency Contract  step=18  kind=builtin  category=dependency-contract  order=5007  line=5166  branch=1.3.25.41  formula=22  term=1,1,1  ifInst={"label":"","formula":"22","term":"1,1,0"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+      impLeft  step=19  kind=rule  category=logic  order=5008  line=5167  branch=1.3.25.41  formula=19
+        applyEq  step=20  kind=rule  category=equality  order=6356  line=6549  branch=1.3.25.41.57  formula=23  term=0,1,1  ifseqformula=18
+        applyEq  step=21  kind=rule  category=equality  order=6357  line=6550  branch=1.3.25.41.57  formula=23  term=1,1,1  ifseqformula=19
+        applyEq  step=22  kind=rule  category=equality  order=6358  line=6551  branch=1.3.25.41.57  formula=23  term=2,1  ifseqformula=17
+        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=23  kind=rule  category=definition-axiom  order=6359  line=6552  branch=1.3.25.41.57  formula=23  term=1,1,0,0  target=de.wiesler.BucketPointers::writtenCountOfBucket

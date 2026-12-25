@@ -1,20 +1,23 @@
 # User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__overflowBucketCharacteristic(int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-allRight  formula=11  sk=b_0
-    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=2  term=1
-    Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=1  term=1
-    impLeft  formula=1
-        Contract_axiom_for_bucketStart_in_BucketPointers  formula=19  term=0
-        impLeft  formula=1
-                  Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=14  term=0
-                  impLeft  formula=1
-                      Contract_axiom_for_bucketStart_in_BucketPointers  formula=19  term=1
-                      impLeft  formula=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=9  term=1
-                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=1  term=1
-                        impLeft  formula=1
-                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=15  term=0
-                        impLeft  formula=1
-                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=24  term=1
-                        impLeft  formula=1
-                        hide_left  formula=23
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::overflowBucketCharacteristic(int,int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: key  proof_kind: model operation contract  parse: ok  steps: 18  branches: 25
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+allRight  step=1  kind=rule  category=quantifier  order=16  line=80  branch=1  formula=11  inst.sk=b_0
+    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=24  line=90  branch=1.2.3  formula=2  term=1  target=de.wiesler.BucketPointers::writtenCountOfBucket
+    Contract_axiom_for_nextWriteOf_in_BucketPointers  step=3  kind=rule  category=contract-axiom  order=25  line=91  branch=1.2.3  formula=1  term=1  target=BucketPointers::nextWriteOf
+    impLeft  step=4  kind=rule  category=logic  order=26  line=92  branch=1.2.3  formula=1
+      Contract_axiom_for_bucketStart_in_BucketPointers  step=5  kind=rule  category=contract-axiom  order=41  line=110  branch=1.2.3.5  formula=19  term=0  target=BucketPointers::bucketStart
+      impLeft  step=6  kind=rule  category=logic  order=42  line=111  branch=1.2.3.5  formula=1
+    Contract_axiom_for_nextWriteOf_in_BucketPointers  step=7  kind=rule  category=contract-axiom  order=2441  line=2527  branch=1.2.10  formula=14  term=0  target=BucketPointers::nextWriteOf
+    impLeft  step=8  kind=rule  category=logic  order=2442  line=2528  branch=1.2.10  formula=1
+      Contract_axiom_for_bucketStart_in_BucketPointers  step=9  kind=rule  category=contract-axiom  order=2456  line=2545  branch=1.2.10.12  formula=19  term=1  target=BucketPointers::bucketStart
+      impLeft  step=10  kind=rule  category=logic  order=2457  line=2546  branch=1.2.10.12  formula=1
+        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=11  kind=rule  category=definition-axiom  order=2531  line=2623  branch=1.2.10.12.14  formula=9  term=1  target=de.wiesler.BucketPointers::bucketStart
+  Contract_axiom_for_nextWriteOf_in_BucketPointers  step=12  kind=rule  category=contract-axiom  order=5772  line=5890  branch=1.17  formula=1  term=1  target=BucketPointers::nextWriteOf
+  impLeft  step=13  kind=rule  category=logic  order=5773  line=5891  branch=1.17  formula=1
+    Contract_axiom_for_bucketStart_in_BucketPointers  step=14  kind=rule  category=contract-axiom  order=5783  line=5904  branch=1.17.19  formula=15  term=0  target=BucketPointers::bucketStart
+    impLeft  step=15  kind=rule  category=logic  order=5784  line=5905  branch=1.17.19  formula=1
+      Contract_axiom_for_bucketStart_in_BucketPointers  step=16  kind=rule  category=contract-axiom  order=5869  line=5993  branch=1.17.19.21  formula=24  term=1  target=BucketPointers::bucketStart
+      impLeft  step=17  kind=rule  category=logic  order=5870  line=5994  branch=1.17.19.21  formula=1
+        hide_left  step=18  kind=rule  category=logic  order=6000  line=6127  branch=1.17.19.21.23  formula=23

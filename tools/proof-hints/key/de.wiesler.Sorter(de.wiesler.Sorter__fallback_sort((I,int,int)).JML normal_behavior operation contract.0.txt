@@ -1,16 +1,24 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__fallback_sort((I,int,int)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-          narrowSelectArrayType  formula=13  term=2,1  ifseqformula=1  ifseqformula=12
-          close  formula=13  ifseqformula=10
-              allRight  formula=13  sk=element_0
-              Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=13  term=0  i=i
-              Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=13  term=1  i=i
-              seqPermCountsInt  formula=10  element=element  iv=iv
-              lenOfSeqDef  formula=10  term=1,0,0
-              lenOfSeqDef  formula=10  term=1,1,0
-              ifthenelse_split  formula=10  term=1,1,0
-                replace_known_left  formula=11  term=0,1,0,0  ifseqformula=10
-                instAll  formula=14  term=1,0,2,0  ifseqformula=11
-                hide_left  formula=12
-                bsum_shift_index  formula=14  term=0  uSub1=uSub1
-                bsum_shift_index  formula=14  term=1  uSub1=uSub1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::fallback_sort([I,int,int)].JML normal_behavior operation contract.0
+# class: Sorter  tree: key  proof_kind: normal operation contract  parse: ok  steps: 19  branches: 18
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+        One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=45  line=113  branch=1.2.3.4.5  formula=13
+        narrowSelectArrayType  step=2  kind=rule  category=other  order=46  line=114  branch=1.2.3.4.5  formula=13  term=2,1  ifseqformula=1  ifseqformula=12
+        close  step=3  kind=rule  category=logic  order=47  line=115  branch=1.2.3.4.5  formula=13  ifseqformula=10
+          One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=49  line=120  branch=1.2.3.4.6.7  formula=13
+          allRight  step=5  kind=rule  category=quantifier  order=50  line=121  branch=1.2.3.4.6.7  formula=13  inst.sk=element_0
+          Definition_axiom_for_countElement_in_de_wiesler_Functions  step=6  kind=rule  category=definition-axiom  order=51  line=122  branch=1.2.3.4.6.7  formula=13  term=0  inst.i=i  target=de.wiesler.Functions::countElement
+          Definition_axiom_for_countElement_in_de_wiesler_Functions  step=7  kind=rule  category=definition-axiom  order=52  line=123  branch=1.2.3.4.6.7  formula=13  term=1  inst.i=i  target=de.wiesler.Functions::countElement
+          seqPermCountsInt  step=8  kind=rule  category=other  order=53  line=124  branch=1.2.3.4.6.7  formula=10  inst.element=element  inst.iv=iv
+          lenOfSeqDef  step=9  kind=rule  category=other  order=54  line=125  branch=1.2.3.4.6.7  formula=10  term=1,0,0
+          lenOfSeqDef  step=10  kind=rule  category=other  order=55  line=126  branch=1.2.3.4.6.7  formula=10  term=1,1,0
+          ifthenelse_split  step=11  kind=rule  category=logic  order=56  line=127  branch=1.2.3.4.6.7  formula=10  term=1,1,0
+            replace_known_left  step=12  kind=rule  category=logic  order=57  line=129  branch=1.2.3.4.6.7.8  formula=11  term=0,1,0,0  ifseqformula=10
+            One Step Simplification  step=13  kind=builtin  category=builtin-simplification  order=58  line=130  branch=1.2.3.4.6.7.8  formula=11
+            instAll  step=14  kind=rule  category=quantifier  order=59  line=131  branch=1.2.3.4.6.7.8  formula=14  term=1,0,2,0  ifseqformula=11
+            hide_left  step=15  kind=rule  category=logic  order=60  line=132  branch=1.2.3.4.6.7.8  formula=12
+            bsum_shift_index  step=16  kind=rule  category=arithmetic  order=61  line=133  branch=1.2.3.4.6.7.8  formula=14  term=0  inst.uSub1=uSub1
+            bsum_shift_index  step=17  kind=rule  category=arithmetic  order=62  line=134  branch=1.2.3.4.6.7.8  formula=14  term=1  inst.uSub1=uSub1
+            eqTermCut  step=18  kind=rule  category=cut  order=63  line=135  branch=1.2.3.4.6.7.8  formula=14  term=0  inst.s=bsum{int iv;}(Z(0(#)),\n              sub(end, begin),\n              \\if ((  any::seqGet(seqDef{int j;}(begin,\n                                                 end,\n                                                 int::select(heap,\n                                                             values,\n                                                             arr(j))),\n                                  iv)\n                    = element_0)<<origin("ensures @ file Sorter.java @ line 587","[]")>>)\n                  \\then (Z(1(#)))\n                  \\else (Z(0(#)))<<origin("ensures @ file Sorter.java @ line 587","[ensures @ file Sorter.java @ line 587]")>>)
+              eqTermCut  step=19  kind=rule  category=cut  order=64  line=147  branch=1.2.3.4.6.7.8.9  formula=15  term=1  inst.s=bsum{int iv;}(Z(0(#)),\n              sub(end, begin),\n              \\if ((  any::seqGet(seqDef{int j;}(begin,\n                                                 end,\n                                                 any::select(heapAfter_insertion_sort,\n                                                             values,\n                                                             arr(j))),\n                                  iv)\n                    = element_0)<<origin("ensures @ file Sorter.java @ line 587","[]")>>)\n                  \\then (Z(1(#)))\n                  \\else (Z(0(#)))<<origin("ensures @ file Sorter.java @ line 587","[ensures @ file Sorter.java @ line 587]")>>)

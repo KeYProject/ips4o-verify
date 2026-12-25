@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/de.wiesler.Constants(de.wiesler.Constants__log2(int)).JML normal_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Constants[de.wiesler.Constants::log2(int)].JML normal_behavior operation contract.0
+# class: Constants  tree: key  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 31
+# (no userinteraction nodes found)

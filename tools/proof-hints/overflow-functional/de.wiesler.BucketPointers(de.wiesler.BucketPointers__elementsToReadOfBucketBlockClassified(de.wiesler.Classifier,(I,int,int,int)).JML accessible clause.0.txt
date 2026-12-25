@@ -1,26 +1,35 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketBlockClassified(de.wiesler.Classifier,(I,int,int,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_elementsToReadOfBucketBlockClassified_in_de_wiesler_BucketPointers  formula=18  term=1
-Definition_axiom_for_elementsToReadOfBucketBlockClassified_in_de_wiesler_BucketPointers  formula=18  term=0
-Use Dependency Contract  formula=18  term=0,0,1  formula=18  term=1,1,0,0,0,1,1,0,1,4,0,1,1  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
-impLeft  formula=15
-    Use Dependency Contract  formula=19  term=1,0,1  formula=19  term=1,0,2,0,0,0,1,1,0,1,4,0,1,1  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
-    impLeft  formula=16
-        applyEq  formula=20  term=1,3,0,1,1  ifseqformula=15
-        applyEq  formula=20  term=1,4,0,1,1  ifseqformula=16
-        Use Dependency Contract  formula=20  term=0,1,1  formula=20  term=0,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
-        impLeft  formula=17
-                    translateJavaSubInt  formula=17  term=0,0
-                    Contract_axiom_for_lastReadOf_in_BucketPointers  formula=17  term=1,0,0,0
-                    Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=18  term=1,1,0,0
-                    impLeft  formula=2
-                        impLeft  formula=1
-                        Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  formula=8  term=0
-                        Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  formula=3  term=0
-                        Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  formula=27  term=0
-                        disjointDefinition  formula=17
-                        distributeIntersection  formula=17  term=0
-                        distributeIntersection  formula=17  term=0,0
-                        commuteIntersection  formula=17  term=1,0
-                        unionEqualsEmpty  formula=17
-                        unionEqualsEmpty  formula=17  term=0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketBlockClassified(de.wiesler.Classifier,[I,int,int,int)].JML accessible clause.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 30  branches: 21
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=21  line=88  branch=1  formula=18
+Definition_axiom_for_elementsToReadOfBucketBlockClassified_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=22  line=89  branch=1  formula=18  term=1  target=de.wiesler.BucketPointers::elementsToReadOfBucketBlockClassified
+Definition_axiom_for_elementsToReadOfBucketBlockClassified_in_de_wiesler_BucketPointers  step=3  kind=rule  category=definition-axiom  order=23  line=90  branch=1  formula=18  term=0  target=de.wiesler.BucketPointers::elementsToReadOfBucketBlockClassified
+One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=24  line=91  branch=1  formula=18
+Use Dependency Contract  step=5  kind=builtin  category=dependency-contract  order=25  line=92  branch=1  formula=18  term=0,0,1  ifInst={"label":"","formula":"18","term":"1,1,0,0,0,1,1,0,1,4,0,1,1"}  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0  target=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+impLeft  step=6  kind=rule  category=logic  order=26  line=93  branch=1  formula=15
+  Use Dependency Contract  step=7  kind=builtin  category=dependency-contract  order=190  line=260  branch=1.3  formula=19  term=1,0,1  ifInst={"label":"","formula":"19","term":"1,0,2,0,0,0,1,1,0,1,4,0,1,1"}  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0  target=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
+  impLeft  step=8  kind=rule  category=logic  order=191  line=261  branch=1.3  formula=16
+    applyEq  step=9  kind=rule  category=equality  order=371  line=444  branch=1.3.5  formula=20  term=1,3,0,1,1  ifseqformula=15
+    applyEq  step=10  kind=rule  category=equality  order=372  line=445  branch=1.3.5  formula=20  term=1,4,0,1,1  ifseqformula=16
+    Use Dependency Contract  step=11  kind=builtin  category=dependency-contract  order=373  line=446  branch=1.3.5  formula=20  term=0,1,1  ifInst={"label":"","formula":"20","term":"0,1,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
+    impLeft  step=12  kind=rule  category=logic  order=374  line=447  branch=1.3.5  formula=17
+      One Step Simplification  step=13  kind=builtin  category=builtin-simplification  order=375  line=449  branch=1.3.5.6  formula=17  ifInst={"label":"","formula":"19"}  ifInst={"label":"","formula":"1"}  ifInst={"label":"","formula":"6"}  ifInst={"label":"","formula":"13"}  ifInst={"label":"","formula":"20"}
+          translateJavaSubInt  step=14  kind=rule  category=java-translation  order=462  line=544  branch=1.3.5.6.7.11  formula=17  term=0,0
+          Contract_axiom_for_lastReadOf_in_BucketPointers  step=15  kind=rule  category=contract-axiom  order=463  line=545  branch=1.3.5.6.7.11  formula=17  term=1,0,0,0  target=BucketPointers::lastReadOf
+          Contract_axiom_for_nextWriteOf_in_BucketPointers  step=16  kind=rule  category=contract-axiom  order=464  line=546  branch=1.3.5.6.7.11  formula=18  term=1,1,0,0  target=BucketPointers::nextWriteOf
+          impLeft  step=17  kind=rule  category=logic  order=465  line=547  branch=1.3.5.6.7.11  formula=2
+            impLeft  step=18  kind=rule  category=logic  order=515  line=600  branch=1.3.5.6.7.11.13  formula=1
+              Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  step=19  kind=rule  category=definition-axiom  order=579  line=667  branch=1.3.5.6.7.11.13.15  formula=8  term=0  target=de.wiesler.Buffers::isBlockAligned
+              Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  step=20  kind=rule  category=definition-axiom  order=585  line=673  branch=1.3.5.6.7.11.13.15  formula=3  term=0  target=de.wiesler.Buffers::isBlockAligned
+              One Step Simplification  step=21  kind=builtin  category=builtin-simplification  order=586  line=674  branch=1.3.5.6.7.11.13.15  formula=10
+              One Step Simplification  step=22  kind=builtin  category=builtin-simplification  order=587  line=675  branch=1.3.5.6.7.11.13.15  formula=3
+              Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  step=23  kind=rule  category=definition-axiom  order=588  line=676  branch=1.3.5.6.7.11.13.15  formula=27  term=0  target=de.wiesler.Buffers::isBlockAligned
+              One Step Simplification  step=24  kind=builtin  category=builtin-simplification  order=589  line=677  branch=1.3.5.6.7.11.13.15  formula=27
+        disjointDefinition  step=25  kind=rule  category=other  order=1838  line=1942  branch=1.3.5.6.16  formula=17
+        distributeIntersection  step=26  kind=rule  category=other  order=1839  line=1943  branch=1.3.5.6.16  formula=17  term=0
+        distributeIntersection  step=27  kind=rule  category=other  order=1840  line=1944  branch=1.3.5.6.16  formula=17  term=0,0
+        commuteIntersection  step=28  kind=rule  category=other  order=1841  line=1945  branch=1.3.5.6.16  formula=17  term=1,0
+        unionEqualsEmpty  step=29  kind=rule  category=other  order=1842  line=1946  branch=1.3.5.6.16  formula=17
+        unionEqualsEmpty  step=30  kind=rule  category=other  order=1843  line=1947  branch=1.3.5.6.16  formula=17  term=0

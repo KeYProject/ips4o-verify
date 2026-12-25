@@ -1,12 +1,18 @@
 # User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_all((I,int,int,(I)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        allLeftHide  formula=7  t=i_0
-                        impLeft  formula=7
-                        Evaluate Query  formula=7  term=0
-                        expand_inInt  formula=64
-                        andRight  formula=64
-                        expand_inInt  formula=64
-                        andRight  formula=64
-                        allLeft  formula=7  t=i_0
-                        impLeft  formula=7
-                        Evaluate Query  formula=7  term=0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::classify_all([I,int,int,[I)].JML normal_behavior operation contract.0
+# class: Classifier  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 13  branches: 161
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+                          allLeftHide  step=1  kind=rule  category=quantifier  order=2003  line=2127  branch=1.2.3.5.6.7.11.12.25.27.28.29.30.32  formula=7  inst.t=i_0
+                          impLeft  step=2  kind=rule  category=logic  order=2004  line=2128  branch=1.2.3.5.6.7.11.12.25.27.28.29.30.32  formula=7
+                            Evaluate Query  step=3  kind=builtin  category=query-evaluation  order=2206  line=2333  branch=1.2.3.5.6.7.11.12.25.27.28.29.30.32.34  formula=7  term=0  newnames=value_0,callee,queryResult,res_classify
+                                      One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=7125  line=7343  branch=1.2.3.5.6.7.11.12.25.27.28.49.51.64.66.67.69.70.74.75  formula=64
+                                      expand_inInt  step=5  kind=rule  category=other  order=7126  line=7344  branch=1.2.3.5.6.7.11.12.25.27.28.49.51.64.66.67.69.70.74.75  formula=64
+                                      andRight  step=6  kind=rule  category=logic  order=7127  line=7345  branch=1.2.3.5.6.7.11.12.25.27.28.49.51.64.66.67.69.70.74.75  formula=64
+                                        One Step Simplification  step=7  kind=builtin  category=builtin-simplification  order=11517  line=11774  branch=1.2.3.5.6.7.11.12.25.27.28.49.51.64.66.67.69.70.74.82.83  formula=64
+                                        expand_inInt  step=8  kind=rule  category=other  order=11518  line=11775  branch=1.2.3.5.6.7.11.12.25.27.28.49.51.64.66.67.69.70.74.82.83  formula=64
+                                        andRight  step=9  kind=rule  category=logic  order=11519  line=11776  branch=1.2.3.5.6.7.11.12.25.27.28.49.51.64.66.67.69.70.74.82.83  formula=64
+                  One Step Simplification  step=10  kind=builtin  category=builtin-simplification  order=20042  line=20432  branch=1.2.111.113.114.115.128.130.131.132  formula=53
+                  allLeft  step=11  kind=rule  category=quantifier  order=20043  line=20433  branch=1.2.111.113.114.115.128.130.131.132  formula=7  inst.t=i_0
+                  impLeft  step=12  kind=rule  category=logic  order=20044  line=20434  branch=1.2.111.113.114.115.128.130.131.132  formula=7
+                    Evaluate Query  step=13  kind=builtin  category=query-evaluation  order=20287  line=20680  branch=1.2.111.113.114.115.128.130.131.132.134  formula=7  term=0  newnames=value,callee,queryResult,res_classify

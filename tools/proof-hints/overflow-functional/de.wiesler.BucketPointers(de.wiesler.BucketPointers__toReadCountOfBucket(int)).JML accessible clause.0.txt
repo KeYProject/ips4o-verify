@@ -1,13 +1,16 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__toReadCountOfBucket(int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-hide_left  formula=8
-Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  formula=9  term=0
-Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  formula=9  term=1
-Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=0,0,0
-Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=0,0,1
-Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=1,0,1
-Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=0,1,1
-Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=1,1,1
-Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=1,0,0
-Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=1,1,0
-Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=0,1,0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::toReadCountOfBucket(int)].JML accessible clause.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 11  branches: 9
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+hide_left  step=1  kind=rule  category=logic  order=12  line=77  branch=1  formula=8
+Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=13  line=78  branch=1  formula=9  term=0  target=de.wiesler.BucketPointers::toReadCountOfBucket
+Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  step=3  kind=rule  category=definition-axiom  order=14  line=79  branch=1  formula=9  term=1  target=de.wiesler.BucketPointers::toReadCountOfBucket
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=4  kind=rule  category=definition-axiom  order=15  line=80  branch=1  formula=9  term=0,0,0  target=de.wiesler.BucketPointers::nextWriteOf
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=5  kind=rule  category=definition-axiom  order=16  line=81  branch=1  formula=9  term=0,0,1  target=de.wiesler.BucketPointers::nextWriteOf
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=6  kind=rule  category=definition-axiom  order=17  line=82  branch=1  formula=9  term=1,0,1  target=de.wiesler.BucketPointers::lastReadOf
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=7  kind=rule  category=definition-axiom  order=18  line=83  branch=1  formula=9  term=0,1,1  target=de.wiesler.BucketPointers::lastReadOf
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=8  kind=rule  category=definition-axiom  order=19  line=84  branch=1  formula=9  term=1,1,1  target=de.wiesler.BucketPointers::nextWriteOf
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=9  kind=rule  category=definition-axiom  order=20  line=85  branch=1  formula=9  term=1,0,0  target=de.wiesler.BucketPointers::lastReadOf
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=10  kind=rule  category=definition-axiom  order=21  line=86  branch=1  formula=9  term=1,1,0  target=de.wiesler.BucketPointers::nextWriteOf
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=11  kind=rule  category=definition-axiom  order=22  line=87  branch=1  formula=9  term=0,1,0  target=de.wiesler.BucketPointers::lastReadOf

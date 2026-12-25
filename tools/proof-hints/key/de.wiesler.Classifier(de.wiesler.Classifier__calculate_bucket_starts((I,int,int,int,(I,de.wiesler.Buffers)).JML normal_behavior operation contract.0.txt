@@ -1,36 +1,49 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__calculate_bucket_starts((I,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        allRight  formula=39  sk=b_0
-                        Use Dependency Contract  formula=52  formula=19  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
-                        Use Dependency Contract  formula=54  term=1  formula=54  term=0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
-                        Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=63  term=1,0  i=i
-                        bsum_positive1  formula=63  term=1,0
-                        Contract_axiom_for_bufferLen_in_Buffers  formula=43  term=0
-                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=64  term=0  i=i
-                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=12  term=0  i=i
-                        allRight  formula=64  sk=i_0
-                        eqTermCut  formula=64  term=0,1,0  s=sub(j_0, Z(1(#)))
-                        allLeftHide  formula=13  t=i_0
-                        allRight  formula=64  sk=b_0
-                        impRight  formula=64
-                        eqTermCut  formula=1  term=1,1,1  s=b_0
-                        allLeftHide  formula=16  t=b_0
-                        Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=26  term=0  b=b
-                        Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=26  term=0  b_0=b_0  b=b
-                        andLeft  formula=26
-                        bsum_commutative_associative  formula=6  term=0  uSub1=uSub1
-                        translateJavaCastInt  formula=27  term=0
-                        Definition_axiom_for_count_in_de_wiesler_Buffers  formula=31  term=0  b=b
-                        notLeft  formula=27
-                        eqTermCut  formula=38  term=1,1  s=int::final(self, de.wiesler.Classifier::$num_buckets)
-                        applyEq  formula=39  term=1,1  ifseqformula=1
-                        equal_bsum1  formula=39
-                        allRight  formula=39  sk=b_0
-                        allLeftHide  formula=9  t=b_0
-                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=52  term=0  i=i
-                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=7  term=0  i=i
-                        allRight  formula=52  sk=i_0
-                        allLeftHide  formula=7  t=i_0
-                        Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=59  term=0,0
-                        Contract_axiom_for_isSortedSlice_in_Functions  formula=38  term=0
-                        Use Dependency Contract  formula=59  formula=35  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::calculate_bucket_starts([I,int,int,int,[I,de.wiesler.Buffers)].JML normal_behavior operation contract.0
+# class: Classifier  tree: key  proof_kind: normal operation contract  parse: ok  steps: 44  branches: 202
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+      allRight  step=1  kind=rule  category=quantifier  order=479  line=571  branch=1.2.3.15  formula=39  inst.sk=b_0
+          Use Dependency Contract  step=2  kind=builtin  category=dependency-contract  order=2420  line=2530  branch=1.19.20.21.22.24  formula=52  ifInst={"label":"","formula":"19"}  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0  target=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+                Use Dependency Contract  step=3  kind=builtin  category=dependency-contract  order=7952  line=8115  branch=1.19.20.35.37.38.39.41.49  formula=54  term=1  ifInst={"label":"","formula":"54","term":"0"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  step=4  kind=rule  category=definition-axiom  order=8185  line=8384  branch=1.19.20.35.37.60.62.63.64.65.66.67.69  formula=63  term=1,0  inst.i=i  target=de.wiesler.Classifier::countClassOfSliceEq
+                        bsum_positive1  step=5  kind=rule  category=arithmetic  order=8186  line=8385  branch=1.19.20.35.37.60.62.63.64.65.66.67.69  formula=63  term=1,0
+                        Contract_axiom_for_bufferLen_in_Buffers  step=6  kind=rule  category=contract-axiom  order=8187  line=8386  branch=1.19.20.35.37.60.62.63.64.65.66.67.69  formula=43  term=0  target=Buffers::bufferLen
+                                Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=7  kind=rule  category=definition-axiom  order=9620  line=9873  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.85.86.98  formula=64  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+                                Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=8  kind=rule  category=definition-axiom  order=9621  line=9874  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.85.86.98  formula=12  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+                                One Step Simplification  step=9  kind=builtin  category=builtin-simplification  order=9622  line=9875  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.85.86.98  formula=12
+                                One Step Simplification  step=10  kind=builtin  category=builtin-simplification  order=9623  line=9876  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.85.86.98  formula=64
+                                allRight  step=11  kind=rule  category=quantifier  order=9624  line=9877  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.85.86.98  formula=64  inst.sk=i_0
+                                eqTermCut  step=12  kind=rule  category=cut  order=9625  line=9878  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.85.86.98  formula=64  term=0,1,0  inst.s=sub(j_0, Z(1(#)))
+                                  allLeftHide  step=13  kind=rule  category=quantifier  order=9911  line=10167  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.85.86.98.100  formula=13  inst.t=i_0
+                            allRight  step=14  kind=rule  category=quantifier  order=15338  line=15621  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.108  formula=64  inst.sk=b_0
+                            impRight  step=15  kind=rule  category=logic  order=15339  line=15622  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.108  formula=64
+                            eqTermCut  step=16  kind=rule  category=cut  order=15340  line=15623  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.108  formula=1  term=1,1,1  inst.s=b_0
+                              allLeftHide  step=17  kind=rule  category=quantifier  order=15510  line=15796  branch=1.19.20.35.37.60.62.63.64.65.80.82.83.84.108.110  formula=16  inst.t=b_0
+              Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  step=18  kind=rule  category=definition-axiom  order=16272  line=16602  branch=1.19.122.123.124.125.127.128  formula=26  term=0  inst.b=b  target=de.wiesler.Classifier::isClassifiedUntil
+              One Step Simplification  step=19  kind=builtin  category=builtin-simplification  order=16273  line=16603  branch=1.19.122.123.124.125.127.128  formula=26
+              Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  step=20  kind=rule  category=definition-axiom  order=16278  line=16608  branch=1.19.122.123.124.125.127.128  formula=26  term=0  inst.b_0=b_0  inst.b=b  target=de.wiesler.Classifier::allElementsCounted
+              One Step Simplification  step=21  kind=builtin  category=builtin-simplification  order=16279  line=16609  branch=1.19.122.123.124.125.127.128  formula=26
+              andLeft  step=22  kind=rule  category=logic  order=16280  line=16610  branch=1.19.122.123.124.125.127.128  formula=26
+              bsum_commutative_associative  step=23  kind=rule  category=arithmetic  order=16281  line=16611  branch=1.19.122.123.124.125.127.128  formula=6  term=0  inst.uSub1=uSub1
+              translateJavaCastInt  step=24  kind=rule  category=java-translation  order=16282  line=16612  branch=1.19.122.123.124.125.127.128  formula=27  term=0
+              Definition_axiom_for_count_in_de_wiesler_Buffers  step=25  kind=rule  category=definition-axiom  order=16283  line=16613  branch=1.19.122.123.124.125.127.128  formula=31  term=0  inst.b=b  target=de.wiesler.Buffers::count
+              eqTermCut  step=26  kind=rule  category=cut  order=16284  line=16614  branch=1.19.122.123.124.125.127.128  formula=31  term=0,0  inst.s=bsum{int b;}(Z(0(#)),\n             j_0,\n             de.wiesler.Buffers::bufferLen(heap,\n                                           buffers,\n                                           b))
+                eqTermCut  step=27  kind=rule  category=cut  order=16285  line=16620  branch=1.19.122.123.124.125.127.128.129  formula=27  term=0  inst.s=bsum{int uSub1;}(Z(0(#)),\n                 j_0,\n                 de.wiesler.Classifier::countClassOfSliceEq(heap,\n                                                            self,\n                                                            values,\n                                                            begin,\n                                                            write,\n                                                            uSub1))
+                  notLeft  step=28  kind=rule  category=logic  order=16375  line=16720  branch=1.19.122.123.124.125.127.128.129.131  formula=27
+                  eqTermCut  step=29  kind=rule  category=cut  order=16376  line=16721  branch=1.19.122.123.124.125.127.128.129.131  formula=38  term=1,1  inst.s=int::final(self, de.wiesler.Classifier::$num_buckets)
+                    applyEq  step=30  kind=rule  category=equality  order=16377  line=16723  branch=1.19.122.123.124.125.127.128.129.131.132  formula=39  term=1,1  ifseqformula=1
+                    equal_bsum1  step=31  kind=rule  category=other  order=16378  line=16724  branch=1.19.122.123.124.125.127.128.129.131.132  formula=39
+                    allRight  step=32  kind=rule  category=quantifier  order=16379  line=16725  branch=1.19.122.123.124.125.127.128.129.131.132  formula=39  inst.sk=b_0
+                    allLeftHide  step=33  kind=rule  category=quantifier  order=16380  line=16726  branch=1.19.122.123.124.125.127.128.129.131.132  formula=9  inst.t=b_0
+              Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=34  kind=rule  category=definition-axiom  order=17739  line=18094  branch=1.19.122.123.124.125.127.135  formula=52  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+              Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=35  kind=rule  category=definition-axiom  order=17740  line=18095  branch=1.19.122.123.124.125.127.135  formula=7  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+              One Step Simplification  step=36  kind=builtin  category=builtin-simplification  order=17741  line=18096  branch=1.19.122.123.124.125.127.135  formula=7
+              One Step Simplification  step=37  kind=builtin  category=builtin-simplification  order=17742  line=18097  branch=1.19.122.123.124.125.127.135  formula=52
+              allRight  step=38  kind=rule  category=quantifier  order=17743  line=18098  branch=1.19.122.123.124.125.127.135  formula=52  inst.sk=i_0
+              allLeftHide  step=39  kind=rule  category=quantifier  order=17744  line=18099  branch=1.19.122.123.124.125.127.135  formula=7  inst.t=i_0
+                  One Step Simplification  step=40  kind=builtin  category=builtin-simplification  order=18807  line=19198  branch=1.19.122.123.148.150.151.152.153.154  formula=59
+                  Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  step=41  kind=rule  category=definition-axiom  order=18808  line=19199  branch=1.19.122.123.148.150.151.152.153.154  formula=59  term=0,0  target=de.wiesler.Functions::isValidBucketStarts
+                  One Step Simplification  step=42  kind=builtin  category=builtin-simplification  order=18809  line=19200  branch=1.19.122.123.148.150.151.152.153.154  formula=59
+                        Contract_axiom_for_isSortedSlice_in_Functions  step=43  kind=rule  category=contract-axiom  order=19316  line=19716  branch=1.19.122.123.148.150.151.152.153.154.155.156.160  formula=38  term=0  target=Functions::isSortedSlice
+                    Use Dependency Contract  step=44  kind=builtin  category=dependency-contract  order=27887  line=28329  branch=1.19.122.123.148.150.151.152.153.163.177  formula=59  ifInst={"label":"","formula":"35"}  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0  target=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0

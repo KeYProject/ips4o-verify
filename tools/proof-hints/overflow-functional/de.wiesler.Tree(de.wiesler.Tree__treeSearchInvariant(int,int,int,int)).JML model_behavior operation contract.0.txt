@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariant(int,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariant(int,int,int,int)].JML model_behavior operation contract.0
+# class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
+# (no userinteraction nodes found)

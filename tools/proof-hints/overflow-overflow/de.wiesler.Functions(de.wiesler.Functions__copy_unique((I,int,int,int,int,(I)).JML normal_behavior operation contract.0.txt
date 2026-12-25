@@ -1,6 +1,13 @@
 # User interactions in main:src/main/key-overflow/overflow/de.wiesler.Functions(de.wiesler.Functions__copy_unique((I,int,int,int,int,(I)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-    expand_inInt  formula=24
-    andRight  formula=24
-                expand_inInt  formula=24
-                andRight  formula=24
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Functions[de.wiesler.Functions::copy_unique([I,int,int,int,int,[I)].JML normal_behavior operation contract.0
+# class: Functions  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 8  branches: 109
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+  One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=72  line=137  branch=1.2  formula=24
+  expand_inInt  step=2  kind=rule  category=other  order=73  line=138  branch=1.2  formula=24
+  andRight  step=3  kind=rule  category=logic  order=74  line=139  branch=1.2  formula=24
+    cut  step=4  kind=rule  category=cut  order=75  line=141  branch=1.2.3  inst.cutFormula=leq(step<<origin("User_Interaction @ node 10148 (cut)","[]")>>,\n    mul(step, count))<<origin("User_Interaction @ node 10148 (cut)","[]")>>
+    expand_inInt  step=5  kind=rule  category=other  order=252  line=329  branch=1.7.8  formula=24
+    andRight  step=6  kind=rule  category=logic  order=253  line=330  branch=1.7.8  formula=24
+      cut  step=7  kind=rule  category=cut  order=254  line=332  branch=1.7.8.9  inst.cutFormula=lt(sub(add(begin, step), Z(1(#))),\n   end<<origin("User_Interaction @ node 10923 (cut)","[]")>>)<<origin("User_Interaction @ node 10923 (cut)","[]")>>
+        cut  step=8  kind=rule  category=cut  order=342  line=424  branch=1.7.8.9.11  inst.cutFormula=leq(step<<origin("User_Interaction @ node 14191 (cut)","[]")>>,\n    mul(step, count))<<origin("User_Interaction @ node 14191 (cut)","[]")>>

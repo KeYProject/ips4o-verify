@@ -1,3 +1,7 @@
 # User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__hasRemainingRead(int)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-            Contract_axiom_for_toReadCountOfBucket_in_BucketPointers  formula=9  term=0,0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::hasRemainingRead(int)].JML normal_behavior operation contract.0
+# class: BucketPointers  tree: key  proof_kind: normal operation contract  parse: ok  steps: 2  branches: 15
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+          One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=69  line=138  branch=1.2.3.4.5.6  formula=9
+          Contract_axiom_for_toReadCountOfBucket_in_BucketPointers  step=2  kind=rule  category=contract-axiom  order=70  line=139  branch=1.2.3.4.5.6  formula=9  term=0,0  target=BucketPointers::toReadCountOfBucket

@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucket((I,int,int)).JML accessible clause.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::notAllValuesInOneBucket([I,int,int)].JML accessible clause.0
+# class: Sorter  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 0  branches: 3
+# (no userinteraction nodes found)

@@ -1,10 +1,14 @@
 # User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__copy_nonoverlapping((I,int,(I,int,int)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        allRight  formula=21  sk=j_0
-                        instAll  formula=21  term=0,0,0  ifseqformula=5
-                        allRight  formula=21  sk=element_0
-                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=0  i=i_1
-                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=1  i=i_1
-                        equal_bsum5  formula=21
-                        allRight  formula=21  sk=i_1_0
-                        allLeft  formula=4  t=sub(i_1_0, srcPos)
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Functions[de.wiesler.Functions::copy_nonoverlapping([I,int,[I,int,int)].JML normal_behavior operation contract.0
+# class: Functions  tree: key  proof_kind: normal operation contract  parse: ok  steps: 9  branches: 91
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+              allRight  step=1  kind=rule  category=quantifier  order=484  line=574  branch=1.7.8.9.10.11.12.16  formula=21  inst.sk=j_0
+              instAll  step=2  kind=rule  category=quantifier  order=485  line=575  branch=1.7.8.9.10.11.12.16  formula=21  term=0,0,0  ifseqformula=5
+            One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=4088  line=4305  branch=1.7.71.72.73.74.78  formula=21
+            allRight  step=4  kind=rule  category=quantifier  order=4089  line=4306  branch=1.7.71.72.73.74.78  formula=21  inst.sk=element_0
+            Definition_axiom_for_countElement_in_de_wiesler_Functions  step=5  kind=rule  category=definition-axiom  order=4090  line=4307  branch=1.7.71.72.73.74.78  formula=21  term=0  inst.i=i_1  target=de.wiesler.Functions::countElement
+            Definition_axiom_for_countElement_in_de_wiesler_Functions  step=6  kind=rule  category=definition-axiom  order=4091  line=4308  branch=1.7.71.72.73.74.78  formula=21  term=1  inst.i=i_1  target=de.wiesler.Functions::countElement
+            equal_bsum5  step=7  kind=rule  category=other  order=4092  line=4309  branch=1.7.71.72.73.74.78  formula=21
+              allRight  step=8  kind=rule  category=quantifier  order=4115  line=4335  branch=1.7.71.72.73.74.78.80  formula=21  inst.sk=i_1_0
+              allLeft  step=9  kind=rule  category=quantifier  order=4116  line=4336  branch=1.7.71.72.73.74.78.80  formula=4  inst.t=sub(i_1_0, srcPos)

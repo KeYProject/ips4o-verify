@@ -1,9 +1,14 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfFirstSplitters()).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_classOfFirstSplitters_in_de_wiesler_Tree  formula=5  term=0
-notLeft  formula=5
-notRight  formula=8
-Definition_axiom_for_classOf_in_de_wiesler_Classifier  formula=1  term=0
-Definition_axiom_for_classOf_in_de_wiesler_Classifier  formula=1  term=1
-Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=1  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_0  ifseqformula=4
-Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=2  term=1  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_1  ifseqformula=5
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstSplitters()].JML model_behavior operation contract.0
+# class: Classifier  tree: key  proof_kind: model operation contract  parse: ok  steps: 9  branches: 109
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=9  line=76  branch=1  formula=8  ifInst={"label":"","formula":"6"}
+Definition_axiom_for_classOfFirstSplitters_in_de_wiesler_Tree  step=2  kind=rule  category=definition-axiom  order=10  line=77  branch=1  formula=5  term=0  target=de.wiesler.Tree::classOfFirstSplitters
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=11  line=78  branch=1  formula=5
+notLeft  step=4  kind=rule  category=logic  order=12  line=79  branch=1  formula=5
+notRight  step=5  kind=rule  category=logic  order=13  line=80  branch=1  formula=8
+Definition_axiom_for_classOf_in_de_wiesler_Classifier  step=6  kind=rule  category=definition-axiom  order=14  line=81  branch=1  formula=1  term=0  target=de.wiesler.Classifier::classOf
+Definition_axiom_for_classOf_in_de_wiesler_Classifier  step=7  kind=rule  category=definition-axiom  order=15  line=82  branch=1  formula=1  term=1  target=de.wiesler.Classifier::classOf
+Query_axiom_for_classify_int__in_de_wiesler_Classifier  step=8  kind=rule  category=query-axiom  order=16  line=83  branch=1  formula=1  term=0  inst.#res=x  inst.#self=c  inst.#p0=x_1  inst.classify_sk=classify_sk_0  ifseqformula=4  target=de.wiesler.Classifier::classify_int_
+Query_axiom_for_classify_int__in_de_wiesler_Classifier  step=9  kind=rule  category=query-axiom  order=17  line=84  branch=1  formula=2  term=1  inst.#res=x  inst.#self=c  inst.#p0=x_1  inst.classify_sk=classify_sk_1  ifseqformula=5  target=de.wiesler.Classifier::classify_int_

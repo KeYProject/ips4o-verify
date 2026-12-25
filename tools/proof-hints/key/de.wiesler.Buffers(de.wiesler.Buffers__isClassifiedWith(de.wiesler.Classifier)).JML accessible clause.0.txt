@@ -1,19 +1,26 @@
 # User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isClassifiedWith(de.wiesler.Classifier)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_isClassifiedWith_in_de_wiesler_Buffers  formula=12  term=1  b=b
-Definition_axiom_for_isClassifiedWith_in_de_wiesler_Buffers  formula=12  term=0  b=b
-equiv_right  formula=12
-  allRight  formula=13  sk=b_0
-  instAll  formula=13  term=1,0,0  ifseqformula=1
-  Use Dependency Contract  formula=14  term=1,4,0,1  formula=2  term=1,4,0,1,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
-  impLeft  formula=12
-      applyEq  formula=15  term=1,4,0,1  ifseqformula=12
-      Use Dependency Contract  formula=15  term=0,1  formula=1  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
-      impLeft  formula=13
-                        allRight  formula=13  sk=b_0
-                        instAll  formula=13  term=1,0,0  ifseqformula=1
-                        Use Dependency Contract  formula=1  term=1,4,0,1  formula=14  term=1,4,0,1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
-                        impLeft  formula=12
-                        applyEq  formula=1  term=1,4,0,1  ifseqformula=12
-                        Use Dependency Contract  formula=1  term=0,1  formula=15  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
-                        impLeft  formula=13
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
+# class: Buffers  tree: key  proof_kind: accessible clause  parse: ok  steps: 21  branches: 205
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=14  line=82  branch=1  formula=12
+Definition_axiom_for_isClassifiedWith_in_de_wiesler_Buffers  step=2  kind=rule  category=definition-axiom  order=15  line=83  branch=1  formula=12  term=1  inst.b=b  target=de.wiesler.Buffers::isClassifiedWith
+Definition_axiom_for_isClassifiedWith_in_de_wiesler_Buffers  step=3  kind=rule  category=definition-axiom  order=16  line=84  branch=1  formula=12  term=0  inst.b=b  target=de.wiesler.Buffers::isClassifiedWith
+One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=17  line=85  branch=1  formula=12
+equiv_right  step=5  kind=rule  category=logic  order=18  line=86  branch=1  formula=12
+  allRight  step=6  kind=rule  category=quantifier  order=19  line=88  branch=1.2  formula=13  inst.sk=b_0
+  instAll  step=7  kind=rule  category=quantifier  order=20  line=89  branch=1.2  formula=13  term=1,0,0  ifseqformula=1
+  Use Dependency Contract  step=8  kind=builtin  category=dependency-contract  order=21  line=90  branch=1.2  formula=14  term=1,4,0,1  ifInst={"label":"","formula":"2","term":"1,4,0,1,0"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+  impLeft  step=9  kind=rule  category=logic  order=22  line=91  branch=1.2  formula=12
+    applyEq  step=10  kind=rule  category=equality  order=140  line=212  branch=1.2.4  formula=15  term=1,4,0,1  ifseqformula=12
+    Use Dependency Contract  step=11  kind=builtin  category=dependency-contract  order=141  line=213  branch=1.2.4  formula=15  term=0,1  ifInst={"label":"","formula":"1","term":"0,1"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+    One Step Simplification  step=12  kind=builtin  category=builtin-simplification  order=142  line=214  branch=1.2.4  formula=13  ifInst={"label":"","formula":"15"}  ifInst={"label":"","formula":"3"}  ifInst={"label":"","formula":"9"}
+    impLeft  step=13  kind=rule  category=logic  order=143  line=215  branch=1.2.4  formula=13
+  allRight  step=14  kind=rule  category=quantifier  order=8924  line=9129  branch=1.67  formula=13  inst.sk=b_0
+  instAll  step=15  kind=rule  category=quantifier  order=8925  line=9130  branch=1.67  formula=13  term=1,0,0  ifseqformula=1
+  Use Dependency Contract  step=16  kind=builtin  category=dependency-contract  order=8926  line=9131  branch=1.67  formula=1  term=1,4,0,1  ifInst={"label":"","formula":"14","term":"1,4,0,1"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+  impLeft  step=17  kind=rule  category=logic  order=8927  line=9132  branch=1.67  formula=12
+    applyEq  step=18  kind=rule  category=equality  order=9065  line=9273  branch=1.67.69  formula=1  term=1,4,0,1  ifseqformula=12
+    Use Dependency Contract  step=19  kind=builtin  category=dependency-contract  order=9066  line=9274  branch=1.67.69  formula=1  term=0,1  ifInst={"label":"","formula":"15","term":"0,1"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+    One Step Simplification  step=20  kind=builtin  category=builtin-simplification  order=9067  line=9275  branch=1.67.69  formula=13  ifInst={"label":"","formula":"15"}  ifInst={"label":"","formula":"3"}  ifInst={"label":"","formula":"9"}
+    impLeft  step=21  kind=rule  category=logic  order=9068  line=9276  branch=1.67.69  formula=13

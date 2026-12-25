@@ -1,8 +1,13 @@
 # User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceCopy((I,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=14  term=0  i=i
-allRight  formula=14  sk=i_0
-impRight  formula=14
-allLeftHide  formula=10  t=sub(i_0, destPos)
-Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=9  term=0  i=i
-instAll  formula=10  term=0,2,1,1  ifseqformula=9
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSliceCopy([I,int,[I,int,int,int)].JML model_behavior operation contract.0
+# class: Classifier  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 8  branches: 1
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=1  kind=rule  category=definition-axiom  order=26  line=90  branch=1  formula=14  term=0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+One Step Simplification  step=2  kind=builtin  category=builtin-simplification  order=27  line=91  branch=1  formula=14
+allRight  step=3  kind=rule  category=quantifier  order=28  line=92  branch=1  formula=14  inst.sk=i_0
+impRight  step=4  kind=rule  category=logic  order=29  line=93  branch=1  formula=14
+allLeftHide  step=5  kind=rule  category=quantifier  order=30  line=94  branch=1  formula=10  inst.t=sub(i_0, destPos)
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=6  kind=rule  category=definition-axiom  order=31  line=95  branch=1  formula=9  term=0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+One Step Simplification  step=7  kind=builtin  category=builtin-simplification  order=32  line=96  branch=1  formula=9
+instAll  step=8  kind=rule  category=quantifier  order=33  line=97  branch=1  formula=10  term=0,2,1,1  ifseqformula=9

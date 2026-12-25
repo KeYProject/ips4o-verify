@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__min(int,int)).JML normal_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Functions[de.wiesler.Functions::min(int,int)].JML normal_behavior operation contract.0
+# class: Functions  tree: key  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 1
+# (no userinteraction nodes found)

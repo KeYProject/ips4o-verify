@@ -1,34 +1,38 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketClassified(de.wiesler.Classifier,(I,int,int,(I,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=19  term=1
-Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=19  term=0
-Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=19  term=1,1,0,1
-Use Dependency Contract  formula=19  term=1,0,0,1  formula=19  term=1,0,2,0,0,0,0,1,1,0,1,4,0,2,1  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
-impLeft  formula=15
-    applyEq  formula=20  term=1,0,0,1  ifseqformula=15
-    applyEq  formula=20  term=0,1,1,0,1  ifseqformula=15
-    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=20  term=1,1,0,0
-    applyEq  formula=20  term=1,0,4,0,0,1,1  ifseqformula=15
-    Use Dependency Contract  formula=20  term=0,1,1,1  formula=20  term=0,1,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
-    impLeft  formula=16
-                        disjointDefinition  formula=16
-                        distributeIntersection  formula=16  term=0
-                        distributeIntersection  formula=16  term=0,0
-                        unionEqualsEmpty  formula=16
-                        unionEqualsEmpty  formula=16  term=0
-                        applyEq  formula=21  term=1,4,0,2,1  ifseqformula=15
-                        Use Dependency Contract  formula=21  term=0,2,1  formula=21  term=0,2,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
-                        impLeft  formula=17
-                        disjointDefinition  formula=17
-                        distributeIntersection  formula=17  term=0
-                        distributeIntersection  formula=17  term=0,0
-                        unionEqualsEmpty  formula=17
-                        unionEqualsEmpty  formula=17  term=0
-                        Use Dependency Contract  formula=22  term=0,0,1,1  formula=22  term=0,0,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
-                        impLeft  formula=18
-                        disjointDefinition  formula=18
-                        distributeIntersection  formula=18  term=0
-                        distributeIntersection  formula=18  term=0,0
-                        unionEqualsEmpty  formula=18
-                        unionEqualsEmpty  formula=18  term=0
-                        equalityToElementOfRight  formula=18  fv=fv  ov=ov
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsOfBucketClassified(de.wiesler.Classifier,[I,int,int,[I,int)].JML accessible clause.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 33  branches: 89
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  step=1  kind=rule  category=definition-axiom  order=30  line=96  branch=1  formula=19  term=1  target=de.wiesler.BucketPointers::writtenElementsOfBucketClassified
+Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=31  line=97  branch=1  formula=19  term=0  target=de.wiesler.BucketPointers::writtenElementsOfBucketClassified
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=32  line=98  branch=1  formula=19
+Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=4  kind=rule  category=definition-axiom  order=33  line=99  branch=1  formula=19  term=1,1,0,1  target=de.wiesler.BucketPointers::writtenCountOfBucket
+Use Dependency Contract  step=5  kind=builtin  category=dependency-contract  order=34  line=100  branch=1  formula=19  term=1,0,0,1  ifInst={"label":"","formula":"19","term":"1,0,2,0,0,0,0,1,1,0,1,4,0,2,1"}  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0  target=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+impLeft  step=6  kind=rule  category=logic  order=35  line=101  branch=1  formula=15
+  applyEq  step=7  kind=rule  category=equality  order=217  line=286  branch=1.3  formula=20  term=1,0,0,1  ifseqformula=15
+  applyEq  step=8  kind=rule  category=equality  order=218  line=287  branch=1.3  formula=20  term=0,1,1,0,1  ifseqformula=15
+  Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=9  kind=rule  category=definition-axiom  order=219  line=288  branch=1.3  formula=20  term=1,1,0,0  target=de.wiesler.BucketPointers::writtenCountOfBucket
+  applyEq  step=10  kind=rule  category=equality  order=220  line=289  branch=1.3  formula=20  term=1,0,4,0,0,1,1  ifseqformula=15
+  Use Dependency Contract  step=11  kind=builtin  category=dependency-contract  order=221  line=290  branch=1.3  formula=20  term=0,1,1,1  ifInst={"label":"","formula":"20","term":"0,1,1,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+  impLeft  step=12  kind=rule  category=logic  order=222  line=291  branch=1.3  formula=16
+      disjointDefinition  step=13  kind=rule  category=other  order=462  line=571  branch=1.3.4.24  formula=16
+      distributeIntersection  step=14  kind=rule  category=other  order=463  line=572  branch=1.3.4.24  formula=16  term=0
+      distributeIntersection  step=15  kind=rule  category=other  order=464  line=573  branch=1.3.4.24  formula=16  term=0,0
+      unionEqualsEmpty  step=16  kind=rule  category=other  order=465  line=574  branch=1.3.4.24  formula=16
+      unionEqualsEmpty  step=17  kind=rule  category=other  order=466  line=575  branch=1.3.4.24  formula=16  term=0
+    applyEq  step=18  kind=rule  category=equality  order=2610  line=2741  branch=1.3.29  formula=21  term=1,4,0,2,1  ifseqformula=15
+    Use Dependency Contract  step=19  kind=builtin  category=dependency-contract  order=2611  line=2742  branch=1.3.29  formula=21  term=0,2,1  ifInst={"label":"","formula":"21","term":"0,2,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+    impLeft  step=20  kind=rule  category=logic  order=2612  line=2743  branch=1.3.29  formula=17
+        disjointDefinition  step=21  kind=rule  category=other  order=2856  line=3027  branch=1.3.29.30.50  formula=17
+        distributeIntersection  step=22  kind=rule  category=other  order=2857  line=3028  branch=1.3.29.30.50  formula=17  term=0
+        distributeIntersection  step=23  kind=rule  category=other  order=2858  line=3029  branch=1.3.29.30.50  formula=17  term=0,0
+        unionEqualsEmpty  step=24  kind=rule  category=other  order=2859  line=3030  branch=1.3.29.30.50  formula=17
+        unionEqualsEmpty  step=25  kind=rule  category=other  order=2860  line=3031  branch=1.3.29.30.50  formula=17  term=0
+      Use Dependency Contract  step=26  kind=builtin  category=dependency-contract  order=7709  line=7926  branch=1.3.29.63  formula=22  term=0,0,1,1  ifInst={"label":"","formula":"22","term":"0,0,1,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+      impLeft  step=27  kind=rule  category=logic  order=7710  line=7927  branch=1.3.29.63  formula=18
+          disjointDefinition  step=28  kind=rule  category=other  order=7989  line=8246  branch=1.3.29.63.64.84  formula=18
+          distributeIntersection  step=29  kind=rule  category=other  order=7990  line=8247  branch=1.3.29.63.64.84  formula=18  term=0
+          distributeIntersection  step=30  kind=rule  category=other  order=7991  line=8248  branch=1.3.29.63.64.84  formula=18  term=0,0
+          unionEqualsEmpty  step=31  kind=rule  category=other  order=7992  line=8249  branch=1.3.29.63.64.84  formula=18
+          unionEqualsEmpty  step=32  kind=rule  category=other  order=7993  line=8250  branch=1.3.29.63.64.84  formula=18  term=0
+            equalityToElementOfRight  step=33  kind=rule  category=other  order=8536  line=8800  branch=1.3.29.63.64.84.88  formula=18  inst.fv=fv  inst.ov=ov

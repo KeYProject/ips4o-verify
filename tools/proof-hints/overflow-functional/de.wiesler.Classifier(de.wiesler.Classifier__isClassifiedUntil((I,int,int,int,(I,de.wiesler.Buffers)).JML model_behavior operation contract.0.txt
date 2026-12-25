@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedUntil((I,int,int,int,(I,de.wiesler.Buffers)).JML model_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedUntil([I,int,int,int,[I,de.wiesler.Buffers)].JML model_behavior operation contract.0
+# class: Classifier  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
+# (no userinteraction nodes found)

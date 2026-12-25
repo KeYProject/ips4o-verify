@@ -1,31 +1,40 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitionedLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_classOfTrans_in_de_wiesler_Classifier  formula=9  term=0  i=i  j=j  classI=classI  classJ=classJ
-Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=10  term=0
-Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=12  term=0  j=j  i=i
-Definition_axiom_for_nonEmptyBucketsLemma_in_de_wiesler_Sorter  formula=8  term=0  i=i
-Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=19  term=0  b=b
-Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=21  term=0  j=j  i=i
-instAll  formula=25  term=0,2,1  ifseqformula=14
-impLeft  formula=1
-  allLeft  formula=18  t=Z(0(#))
-  impLeft  formula=18
-      instAll  formula=1  term=0,2,1,0  ifseqformula=18
-        andLeft  formula=1
-        Definition_axiom_for_allBucketsClassified_in_de_wiesler_Partition  formula=23  term=0  b=b
-        instAll  formula=5  term=0,2,1,0  ifseqformula=23
-        impLeft  formula=5
-            Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=5  term=0  i=i
-            instAll  formula=7  term=0  ifseqformula=5
-            impLeft  formula=7
-                pullOut  formula=1  term=0,2,0  sk=de_wiesler_ClassifierclassOf_0
-                allLeftHide  formula=20  t=de_wiesler_ClassifierclassOf_0
-                allLeftHide  formula=20  t=b_0
-                allLeftHide  formula=20  t=int::select(heap, values, arr(j_0))
-                allLeftHide  formula=20  t=int::select(heap, values, arr(i_0))
-                doubleImpLeft  formula=20
-                  instAll  formula=3  term=0,2,1  ifseqformula=22
-                  impLeft  formula=3
-                      instAll  formula=5  term=0,0,2,1,0  ifseqformula=3
-                        Contract_axiom_for_classOf_in_Classifier  formula=8  term=0
-                        Contract_axiom_for_classOf_in_Classifier  formula=1  term=0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::allBucketsPartitionedLemma(de.wiesler.Classifier,[I,int,int,[I)].JML model_behavior operation contract.0
+# class: Sorter  tree: key  proof_kind: model operation contract  parse: ok  steps: 35  branches: 16
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_classOfTrans_in_de_wiesler_Classifier  step=1  kind=rule  category=definition-axiom  order=21  line=87  branch=1  formula=9  term=0  inst.i=i  inst.j=j  inst.classI=classI  inst.classJ=classJ  target=de.wiesler.Classifier::classOfTrans
+One Step Simplification  step=2  kind=builtin  category=builtin-simplification  order=22  line=88  branch=1  formula=9
+Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  step=3  kind=rule  category=definition-axiom  order=23  line=89  branch=1  formula=10  term=0  target=de.wiesler.Functions::isValidBucketStarts
+One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=24  line=90  branch=1  formula=10
+Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=5  kind=rule  category=definition-axiom  order=28  line=94  branch=1  formula=12  term=0  inst.j=j  inst.i=i  target=de.wiesler.Functions::isSortedSliceTransitive
+One Step Simplification  step=6  kind=builtin  category=builtin-simplification  order=29  line=95  branch=1  formula=12
+Definition_axiom_for_nonEmptyBucketsLemma_in_de_wiesler_Sorter  step=7  kind=rule  category=definition-axiom  order=30  line=96  branch=1  formula=8  term=0  inst.i=i  target=de.wiesler.Sorter::nonEmptyBucketsLemma
+One Step Simplification  step=8  kind=builtin  category=builtin-simplification  order=31  line=97  branch=1  formula=8
+Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  step=9  kind=rule  category=definition-axiom  order=32  line=98  branch=1  formula=19  term=0  inst.b=b  target=de.wiesler.Sorter::allBucketsPartitioned
+Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=10  kind=rule  category=definition-axiom  order=37  line=103  branch=1  formula=21  term=0  inst.j=j  inst.i=i  target=de.wiesler.Sorter::isBucketPartitioned
+instAll  step=11  kind=rule  category=quantifier  order=45  line=111  branch=1  formula=25  term=0,2,1  ifseqformula=14
+impLeft  step=12  kind=rule  category=logic  order=46  line=112  branch=1  formula=1
+  allLeft  step=13  kind=rule  category=quantifier  order=47  line=114  branch=1.2  formula=18  inst.t=Z(0(#))
+  impLeft  step=14  kind=rule  category=logic  order=48  line=115  branch=1.2  formula=18
+    instAll  step=15  kind=rule  category=quantifier  order=223  line=293  branch=1.2.4  formula=1  term=0,2,1,0  ifseqformula=18
+  andLeft  step=16  kind=rule  category=logic  order=480  line=553  branch=1.5  formula=1
+  Definition_axiom_for_allBucketsClassified_in_de_wiesler_Partition  step=17  kind=rule  category=definition-axiom  order=481  line=554  branch=1.5  formula=23  term=0  inst.b=b  target=de.wiesler.Partition::allBucketsClassified
+  One Step Simplification  step=18  kind=builtin  category=builtin-simplification  order=482  line=555  branch=1.5  formula=23
+  instAll  step=19  kind=rule  category=quantifier  order=483  line=556  branch=1.5  formula=5  term=0,2,1,0  ifseqformula=23
+  impLeft  step=20  kind=rule  category=logic  order=484  line=557  branch=1.5  formula=5
+    Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=21  kind=rule  category=definition-axiom  order=513  line=589  branch=1.5.7  formula=5  term=0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+    One Step Simplification  step=22  kind=builtin  category=builtin-simplification  order=514  line=590  branch=1.5.7  formula=5
+    instAll  step=23  kind=rule  category=quantifier  order=515  line=591  branch=1.5.7  formula=7  term=0  ifseqformula=5
+    impLeft  step=24  kind=rule  category=logic  order=516  line=592  branch=1.5.7  formula=7
+      pullOut  step=25  kind=rule  category=other  order=551  line=630  branch=1.5.7.9  formula=1  term=0,2,0  inst.sk=de_wiesler_ClassifierclassOf_0
+      allLeftHide  step=26  kind=rule  category=quantifier  order=552  line=631  branch=1.5.7.9  formula=20  inst.t=de_wiesler_ClassifierclassOf_0
+      allLeftHide  step=27  kind=rule  category=quantifier  order=553  line=632  branch=1.5.7.9  formula=20  inst.t=b_0
+      allLeftHide  step=28  kind=rule  category=quantifier  order=554  line=633  branch=1.5.7.9  formula=20  inst.t=int::select(heap, values, arr(j_0))
+      allLeftHide  step=29  kind=rule  category=quantifier  order=555  line=634  branch=1.5.7.9  formula=20  inst.t=int::select(heap, values, arr(i_0))
+      doubleImpLeft  step=30  kind=rule  category=other  order=556  line=635  branch=1.5.7.9  formula=20
+        instAll  step=31  kind=rule  category=quantifier  order=557  line=637  branch=1.5.7.9.10  formula=3  term=0,2,1  ifseqformula=22
+        impLeft  step=32  kind=rule  category=logic  order=558  line=638  branch=1.5.7.9.10  formula=3
+          instAll  step=33  kind=rule  category=quantifier  order=862  line=945  branch=1.5.7.9.10.12  formula=5  term=0,0,2,1,0  ifseqformula=3
+        Contract_axiom_for_classOf_in_Classifier  step=34  kind=rule  category=contract-axiom  order=1846  line=1936  branch=1.5.7.9.15  formula=8  term=0  target=Classifier::classOf
+        Contract_axiom_for_classOf_in_Classifier  step=35  kind=rule  category=contract-axiom  order=1847  line=1937  branch=1.5.7.9.15  formula=1  term=0  target=Classifier::classOf

@@ -1,15 +1,20 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__overflowBucketUniqueLemma(int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-allRight  formula=17  sk=b_0
-true_left  formula=4
-impRight  formula=16
-Definition_axiom_for_overflowBucketCharacteristic_in_de_wiesler_BucketPointers  formula=17  term=0  b=b
-allLeft  formula=17  t=bucket
-doubleImpLeft  formula=17
-      allLeftHide  formula=20  t=b_0
-      doubleImpLeft  formula=20
-            Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=15  term=1
-            Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=2  term=1
-            Definition_axiom_for_disjointBucketsLemma_in_de_wiesler_BucketPointers  formula=16  term=0  b=b
-            allLeftHide  formula=16  t=b_0
-            impLeft  formula=16
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::overflowBucketUniqueLemma(int,int,int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 15  branches: 9
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+allRight  step=1  kind=rule  category=quantifier  order=25  line=90  branch=1  formula=17  inst.sk=b_0
+true_left  step=2  kind=rule  category=logic  order=26  line=91  branch=1  formula=4
+impRight  step=3  kind=rule  category=logic  order=27  line=92  branch=1  formula=16
+Definition_axiom_for_overflowBucketCharacteristic_in_de_wiesler_BucketPointers  step=4  kind=rule  category=definition-axiom  order=33  line=98  branch=1  formula=17  term=0  inst.b=b  target=de.wiesler.BucketPointers::overflowBucketCharacteristic
+One Step Simplification  step=5  kind=builtin  category=builtin-simplification  order=34  line=99  branch=1  formula=17
+allLeft  step=6  kind=rule  category=quantifier  order=35  line=100  branch=1  formula=17  inst.t=bucket<<origin("User_Interaction @ node 34 (allLeft)","[]")>>
+doubleImpLeft  step=7  kind=rule  category=other  order=36  line=101  branch=1  formula=17
+  allLeftHide  step=8  kind=rule  category=quantifier  order=66  line=136  branch=1.4  formula=20  inst.t=b_0
+  doubleImpLeft  step=9  kind=rule  category=other  order=67  line=137  branch=1.4  formula=20
+    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=10  kind=rule  category=definition-axiom  order=97  line=172  branch=1.4.7  formula=15  term=1  target=de.wiesler.BucketPointers::writtenCountOfBucket
+    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=11  kind=rule  category=definition-axiom  order=98  line=173  branch=1.4.7  formula=2  term=1  target=de.wiesler.BucketPointers::writtenCountOfBucket
+    Definition_axiom_for_disjointBucketsLemma_in_de_wiesler_BucketPointers  step=12  kind=rule  category=definition-axiom  order=99  line=174  branch=1.4.7  formula=16  term=0  inst.b=b  target=de.wiesler.BucketPointers::disjointBucketsLemma
+    One Step Simplification  step=13  kind=builtin  category=builtin-simplification  order=100  line=175  branch=1.4.7  formula=16
+    allLeftHide  step=14  kind=rule  category=quantifier  order=101  line=176  branch=1.4.7  formula=16  inst.t=b_0
+    impLeft  step=15  kind=rule  category=logic  order=102  line=177  branch=1.4.7  formula=16

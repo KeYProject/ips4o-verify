@@ -1,24 +1,33 @@
 # User interactions in main:src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classOfFirstSplitters()).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-notRight  formula=8
-Evaluate Query  formula=1  term=0
-notLeft  formula=1
-variableDeclaration  formula=8  term=1
-Use Operation Contract  formula=8  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0
-  hide_right  formula=9
-  Evaluate Query  formula=1  term=1
-  notLeft  formula=1
-  variableDeclaration  formula=9  term=1
-  Use Operation Contract  formula=9  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0
-    hide_right  formula=10
-    eqTermCut  formula=11  term=0,3,0  s=Z(0(#))
-        Definition_axiom_for_isClassifiedAs_in_de_wiesler_Tree  formula=17  term=0
-        Definition_axiom_for_isClassifiedAs_in_de_wiesler_Tree  formula=12  term=0
-        impLeft  formula=12
-          Partial_inv_axiom_for_JML_class_invariant_nr_61_in_Tree  formula=7
-          Partial_inv_axiom_for_JML_class_invariant_nr_59_in_Tree  formula=8
-          Partial_inv_axiom_for_JML_class_invariant_nr_57_in_Tree  formula=9
-          hide_left  formula=10
-            Partial_inv_axiom_for_JML_class_invariant_nr_61_in_Tree  formula=7
-            impLeft  formula=14
-                impLeft  formula=20
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::classOfFirstSplitters()].JML model_behavior operation contract.0
+# class: Tree  tree: key  proof_kind: model operation contract  parse: ok  steps: 28  branches: 17
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=9  line=75  branch=1  formula=8  ifInst={"label":"","formula":"6"}
+notRight  step=2  kind=rule  category=logic  order=10  line=76  branch=1  formula=8
+Evaluate Query  step=3  kind=builtin  category=query-evaluation  order=11  line=77  branch=1  formula=1  term=0  newnames=value,callee,queryResult,res_classify
+notLeft  step=4  kind=rule  category=logic  order=12  line=78  branch=1  formula=1
+variableDeclaration  step=5  kind=rule  category=other  order=13  line=79  branch=1  formula=8  term=1  newnames=queryResult
+Use Operation Contract  step=6  kind=builtin  category=operation-contract  order=14  line=80  branch=1  formula=8  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0  newnames=heapBefore_classify,result_21,exc_25  target=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0
+  hide_right  step=7  kind=rule  category=logic  order=15  line=82  branch=1.2  formula=9
+  Evaluate Query  step=8  kind=builtin  category=query-evaluation  order=16  line=83  branch=1.2  formula=1  term=1  newnames=value_0,callee,queryResult_0,res_classify_0
+  notLeft  step=9  kind=rule  category=logic  order=17  line=84  branch=1.2  formula=1
+  variableDeclaration  step=10  kind=rule  category=other  order=18  line=85  branch=1.2  formula=9  term=1  newnames=queryResult_0
+  Use Operation Contract  step=11  kind=builtin  category=operation-contract  order=19  line=86  branch=1.2  formula=9  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0  newnames=heapBefore_classify_0,result_22,exc_26  target=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0
+    One Step Simplification  step=12  kind=builtin  category=builtin-simplification  order=20  line=88  branch=1.2.3  formula=10
+    hide_right  step=13  kind=rule  category=logic  order=21  line=89  branch=1.2.3  formula=10
+    One Step Simplification  step=14  kind=builtin  category=builtin-simplification  order=22  line=90  branch=1.2.3  formula=9  ifInst={"label":"","formula":"7"}
+    One Step Simplification  step=15  kind=builtin  category=builtin-simplification  order=23  line=91  branch=1.2.3  formula=8  ifInst={"label":"","formula":"7"}
+    eqTermCut  step=16  kind=rule  category=cut  order=34  line=102  branch=1.2.3  formula=11  term=0,3,0  inst.s=Z(0(#))
+      Definition_axiom_for_isClassifiedAs_in_de_wiesler_Tree  step=17  kind=rule  category=definition-axiom  order=93  line=164  branch=1.2.3.5  formula=17  term=0  target=de.wiesler.Tree::isClassifiedAs
+      One Step Simplification  step=18  kind=builtin  category=builtin-simplification  order=94  line=165  branch=1.2.3.5  formula=17
+      Definition_axiom_for_isClassifiedAs_in_de_wiesler_Tree  step=19  kind=rule  category=definition-axiom  order=96  line=167  branch=1.2.3.5  formula=12  term=0  target=de.wiesler.Tree::isClassifiedAs
+      One Step Simplification  step=20  kind=builtin  category=builtin-simplification  order=97  line=168  branch=1.2.3.5  formula=12
+      impLeft  step=21  kind=rule  category=logic  order=99  line=170  branch=1.2.3.5  formula=12
+        Partial_inv_axiom_for_JML_class_invariant_nr_61_in_Tree  step=22  kind=rule  category=class-invariant-axiom  order=100  line=172  branch=1.2.3.5.6  formula=7  target=Tree::JML_class_invariant_nr_61
+        Partial_inv_axiom_for_JML_class_invariant_nr_59_in_Tree  step=23  kind=rule  category=class-invariant-axiom  order=101  line=173  branch=1.2.3.5.6  formula=8  target=Tree::JML_class_invariant_nr_59
+        Partial_inv_axiom_for_JML_class_invariant_nr_57_in_Tree  step=24  kind=rule  category=class-invariant-axiom  order=102  line=174  branch=1.2.3.5.6  formula=9  target=Tree::JML_class_invariant_nr_57
+        hide_left  step=25  kind=rule  category=logic  order=103  line=175  branch=1.2.3.5.6  formula=10
+        Partial_inv_axiom_for_JML_class_invariant_nr_61_in_Tree  step=26  kind=rule  category=class-invariant-axiom  order=325  line=399  branch=1.2.3.5.7  formula=7  target=Tree::JML_class_invariant_nr_61
+        impLeft  step=27  kind=rule  category=logic  order=326  line=400  branch=1.2.3.5.7  formula=14
+          impLeft  step=28  kind=rule  category=logic  order=774  line=851  branch=1.2.3.5.7.9  formula=20

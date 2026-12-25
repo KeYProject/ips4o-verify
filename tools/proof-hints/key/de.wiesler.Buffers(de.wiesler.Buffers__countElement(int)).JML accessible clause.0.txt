@@ -1,15 +1,20 @@
 # User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__countElement(int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_countElement_in_de_wiesler_Buffers  formula=9  term=0  b=b
-Definition_axiom_for_countElement_in_de_wiesler_Buffers  formula=9  term=1  b=b
-translateJavaCastInt  formula=9  term=0
-translateJavaCastInt  formula=9  term=1
-equal_bsum1  formula=9
-allRight  formula=9  sk=b_0
-Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  formula=9  term=1,1
-Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  formula=9  term=0,1
-Use Dependency Contract  formula=9  term=1,3,1,1  formula=9  term=1,3,0,1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
-impLeft  formula=8
-    applyEq  formula=10  term=1,3,1,1  ifseqformula=8
-    Use Dependency Contract  formula=10  term=1,1  formula=10  term=0,1  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-    impLeft  formula=9
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Buffers[de.wiesler.Buffers::countElement(int)].JML accessible clause.0
+# class: Buffers  tree: key  proof_kind: accessible clause  parse: ok  steps: 15  branches: 19
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=10  line=76  branch=1  formula=9
+Definition_axiom_for_countElement_in_de_wiesler_Buffers  step=2  kind=rule  category=definition-axiom  order=11  line=77  branch=1  formula=9  term=0  inst.b=b  target=de.wiesler.Buffers::countElement
+Definition_axiom_for_countElement_in_de_wiesler_Buffers  step=3  kind=rule  category=definition-axiom  order=12  line=78  branch=1  formula=9  term=1  inst.b=b  target=de.wiesler.Buffers::countElement
+translateJavaCastInt  step=4  kind=rule  category=java-translation  order=13  line=79  branch=1  formula=9  term=0
+translateJavaCastInt  step=5  kind=rule  category=java-translation  order=14  line=80  branch=1  formula=9  term=1
+equal_bsum1  step=6  kind=rule  category=other  order=15  line=81  branch=1  formula=9
+allRight  step=7  kind=rule  category=quantifier  order=16  line=82  branch=1  formula=9  inst.sk=b_0
+Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  step=8  kind=rule  category=definition-axiom  order=17  line=83  branch=1  formula=9  term=1,1  target=de.wiesler.Buffers::countElementInBucket
+Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  step=9  kind=rule  category=definition-axiom  order=18  line=84  branch=1  formula=9  term=0,1  target=de.wiesler.Buffers::countElementInBucket
+Use Dependency Contract  step=10  kind=builtin  category=dependency-contract  order=19  line=85  branch=1  formula=9  term=1,3,1,1  ifInst={"label":"","formula":"9","term":"1,3,0,1"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+impLeft  step=11  kind=rule  category=logic  order=20  line=86  branch=1  formula=8
+  applyEq  step=12  kind=rule  category=equality  order=131  line=200  branch=1.3  formula=10  term=1,3,1,1  ifseqformula=8
+  Use Dependency Contract  step=13  kind=builtin  category=dependency-contract  order=132  line=201  branch=1.3  formula=10  term=1,1  ifInst={"label":"","formula":"10","term":"0,1"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+  impLeft  step=14  kind=rule  category=logic  order=133  line=202  branch=1.3  formula=9
+    One Step Simplification  step=15  kind=builtin  category=builtin-simplification  order=134  line=204  branch=1.3.4  formula=9  ifInst={"label":"","formula":"1"}  ifInst={"label":"","formula":"5"}

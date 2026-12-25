@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/de.wiesler.Increment(de.wiesler.Increment__Increment(boolean,int)).JML normal_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Increment[de.wiesler.Increment::Increment(boolean,int)].JML normal_behavior operation contract.0
+# class: Increment  tree: key  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 19
+# (no userinteraction nodes found)

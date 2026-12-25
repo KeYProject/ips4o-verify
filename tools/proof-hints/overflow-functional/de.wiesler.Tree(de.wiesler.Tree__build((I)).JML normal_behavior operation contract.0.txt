@@ -1,35 +1,44 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__build((I)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-              eqTermCut  formula=17  term=1  s=pow(Z(2(#)), Z(6(#)))
-                applyEqRigid  formula=18  term=1  ifseqformula=1
-                powMonoConcrete  formula=18
-                        powSplitFactor  formula=5  term=0
-                        powSplitFactor  formula=5  term=0
-                        powSplitFactor  formula=36  term=0
-                        powPositive  formula=37  term=0
-                        applyEq  formula=45  term=1  ifseqformula=25
-                        applyEq  formula=45  term=1  ifseqformula=31
-                        pullOut  formula=45  term=1,1  sk=intfinal_0
-                        powSplitFactor  formula=47  term=1
-                        applyEq  formula=48  term=1  ifseqformula=25
-                        applyEq  formula=48  term=1  ifseqformula=31
-                        powSplitFactor  formula=50  term=1,0
-                        applyEqReverse  formula=52  term=0,1,0  ifseqformula=36
-                        pullOut  formula=52  term=1,1,0,1,0  sk=intfinal_0
-                        applyEq  formula=53  term=1,1  ifseqformula=1
-                        applyEq  formula=54  term=1,0  ifseqformula=1
-                        powAdd  formula=1  term=1,0
-                        powSplitFactor  formula=1  term=1,0
-                        powSplitFactor  formula=46  term=1,0
-                        logSqueeze  formula=66
-                        impLeft  formula=1
-                        cut  cutFormula=lt(pow(Z(2(#)), add(Z(1(#)), l_0)), tree_offset_1)
-                        cut  cutFormula=lt(tree_offset_1, pow(Z(2(#)), add(Z(1(#)), l_0)))
-                        applyEq  formula=36  term=1  ifseqformula=42
-                        applyEq  formula=44  term=0  ifseqformula=42
-                        hide_left  formula=42
-                        powPositive  formula=46  term=0
-                        impLeft  formula=46
-                        hide_left  formula=43
-                        hide_left  formula=41
-                        hide_left  formula=35
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::build([I)].JML normal_behavior operation contract.0
+# class: Tree  tree: overflow-functional  proof_kind: normal operation contract  parse: ok  steps: 39  branches: 376
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+        eqTermCut  step=1  kind=rule  category=cut  order=159  line=261  branch=1.2.3.5.7  formula=17  term=1  inst.s=pow(Z(2(#)), Z(6(#)))
+          applyEqRigid  step=2  kind=rule  category=equality  order=160  line=263  branch=1.2.3.5.7.8  formula=18  term=1  ifseqformula=1
+          powMonoConcrete  step=3  kind=rule  category=arithmetic  order=161  line=264  branch=1.2.3.5.7.8  formula=18
+                              powSplitFactor  step=4  kind=rule  category=arithmetic  order=2196  line=2467  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.88.89.91  formula=5  term=0
+                                  powSplitFactor  step=5  kind=rule  category=arithmetic  order=2859  line=3170  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.105.106.108  formula=5  term=0
+                                        powSplitFactor  step=6  kind=rule  category=arithmetic  order=2988  line=3332  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.122.123.125.126  formula=36  term=0
+                                        powPositive  step=7  kind=rule  category=arithmetic  order=2989  line=3333  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.122.123.125.126  formula=37  term=0
+                                        applyEq  step=8  kind=rule  category=equality  order=3133  line=3479  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.122.123.125.127  formula=45  term=1  ifseqformula=25
+                                        applyEq  step=9  kind=rule  category=equality  order=3134  line=3480  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.122.123.125.127  formula=45  term=1  ifseqformula=31
+                                        pullOut  step=10  kind=rule  category=other  order=3135  line=3481  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.122.123.125.127  formula=45  term=1,1  inst.sk=intfinal_0
+                                        cut  step=11  kind=rule  category=cut  order=3136  line=3482  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.122.123.125.127  inst.cutFormula=leq(pow(Z(2(#)),\n        add(add(Z(neglit(1(#))),\n                mul(l_0, Z(neglit(1(#))))),\n            intfinal_0)),\n    pow(Z(2(#)), sub(intfinal_0, Z(1(#)))))<<origin("User_Interaction @ node 29703 (cut)","[]")>>
+                                          powSplitFactor  step=12  kind=rule  category=arithmetic  order=3137  line=3488  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.122.123.125.127.128  formula=47  term=1
+                                          applyEq  step=13  kind=rule  category=equality  order=3673  line=4060  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.143.144.146  formula=48  term=1  ifseqformula=25
+                                          applyEq  step=14  kind=rule  category=equality  order=3674  line=4061  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.143.144.146  formula=48  term=1  ifseqformula=31
+                                              powSplitFactor  step=15  kind=rule  category=arithmetic  order=3870  line=4289  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.160.161.163  formula=50  term=1,0
+                                                  applyEqReverse  step=16  kind=rule  category=equality  order=4100  line=4551  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180  formula=52  term=0,1,0  ifseqformula=36
+                                                  pullOut  step=17  kind=rule  category=other  order=4101  line=4552  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180  formula=52  term=1,1,0,1,0  inst.sk=intfinal_0
+                                                  applyEq  step=18  kind=rule  category=equality  order=4102  line=4553  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180  formula=53  term=1,1  ifseqformula=1
+                                                  eqTermCut  step=19  kind=rule  category=cut  order=4103  line=4554  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180  formula=53  term=1,0  inst.s=pow(Z(2(#)),\n    add(add(add(Z(neglit(1(#))),\n                mul(l_0, Z(neglit(1(#))))),\n            Z(1(#))),\n        intfinal_0))
+                                                    applyEq  step=20  kind=rule  category=equality  order=4104  line=4560  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180.181  formula=54  term=1,0  ifseqformula=1
+                                                    eqTermCut  step=21  kind=rule  category=cut  order=4105  line=4561  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180.181  formula=54  term=0  inst.s=pow(Z(2(#)),\n    add(add(add(add(Z(neglit(1(#))),\n                    mul(l_0, Z(neglit(1(#))))),\n                Z(1(#))),\n            intfinal_0),\n        l_0))
+                                                      powAdd  step=22  kind=rule  category=arithmetic  order=4136  line=4600  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180.181.183  formula=1  term=1,0
+                                                    powSplitFactor  step=23  kind=rule  category=arithmetic  order=4371  line=4838  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.177.178.180.184  formula=1  term=1,0
+                                                                powSplitFactor  step=24  kind=rule  category=arithmetic  order=5640  line=6215  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.234.235.241  formula=46  term=1,0
+                                                                    logSqueeze  step=25  kind=rule  category=arithmetic  order=7512  line=8115  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.244.245.246.248  formula=66
+                                                                    impLeft  step=26  kind=rule  category=logic  order=7513  line=8116  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.244.245.246.248  formula=1
+                                                                    cut  step=27  kind=rule  category=cut  order=16337  line=17126  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325  inst.cutFormula=lt(pow(Z(2(#)), add(Z(1(#)), l_0)), tree_offset_1)<<origin("User_Interaction @ node 9700 (cut)","[]")>>
+                                                                      cut  step=28  kind=rule  category=cut  order=16563  line=17355  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327  inst.cutFormula=lt(tree_offset_1, pow(Z(2(#)), add(Z(1(#)), l_0)))<<origin("User_Interaction @ node 9702 (cut)","[]")>>
+                                                                        cut  step=29  kind=rule  category=cut  order=16564  line=17357  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328  inst.cutFormula=leq(tree_offset_1,\n    sub(pow(Z(2(#)), add(Z(1(#)), l_0)), Z(1(#))))<<origin("User_Interaction @ node 63616 (cut)","[]")>>
+                                                                          cut  step=30  kind=rule  category=cut  order=16565  line=17360  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329  inst.cutFormula=leq(mul(tree_offset_1, Z(2(#))),\n    mul(sub(pow(Z(2(#)), add(Z(1(#)), l_0)), Z(1(#))),\n        Z(2(#))))<<origin("User_Interaction @ node 72319 (cut)","[]")>>
+                                                                            cut  step=31  kind=rule  category=cut  order=16566  line=17364  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330  inst.cutFormula=leq(mul(mul(tree_offset_1, Z(2(#))), l_1),\n    mul(mul(sub(pow(Z(2(#)), add(Z(1(#)), l_0)),\n                Z(1(#))),\n            Z(2(#))),\n        l_1))<<origin("User_Interaction @ node 72609 (cut)","[]")>>
+                                                                              applyEq  step=32  kind=rule  category=equality  order=16567  line=17370  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.331  formula=36  term=1  ifseqformula=42
+                                                                              applyEq  step=33  kind=rule  category=equality  order=16568  line=17371  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.331  formula=44  term=0  ifseqformula=42
+                                                                              hide_left  step=34  kind=rule  category=logic  order=16569  line=17372  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.331  formula=42
+                                                                              powPositive  step=35  kind=rule  category=arithmetic  order=16932  line=17737  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.332  formula=46  term=0
+                                                                              impLeft  step=36  kind=rule  category=logic  order=16933  line=17738  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.332  formula=46
+                                                                                hide_left  step=37  kind=rule  category=logic  order=17266  line=18074  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.332.334  formula=43
+                                                                                hide_left  step=38  kind=rule  category=logic  order=17267  line=18075  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.332.334  formula=41
+                                                                                hide_left  step=39  kind=rule  category=logic  order=17268  line=18076  branch=1.20.22.37.39.41.56.58.68.69.70.85.87.102.104.119.121.140.142.157.159.174.176.195.197.212.214.229.231.233.243.321.322.323.325.327.328.329.330.332.334  formula=35

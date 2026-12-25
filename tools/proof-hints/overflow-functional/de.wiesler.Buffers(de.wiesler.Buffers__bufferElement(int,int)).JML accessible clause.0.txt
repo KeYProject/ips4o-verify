@@ -1,4 +1,7 @@
 # User interactions in main:src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferElement(int,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  formula=8  term=0
-Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  formula=8  term=1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Buffers[de.wiesler.Buffers::bufferElement(int,int)].JML accessible clause.0
+# class: Buffers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 2  branches: 3
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  step=1  kind=rule  category=definition-axiom  order=16  line=81  branch=1  formula=8  term=0  target=de.wiesler.Buffers::bufferElement
+Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  step=2  kind=rule  category=definition-axiom  order=17  line=82  branch=1  formula=8  term=1  target=de.wiesler.Buffers::bufferElement

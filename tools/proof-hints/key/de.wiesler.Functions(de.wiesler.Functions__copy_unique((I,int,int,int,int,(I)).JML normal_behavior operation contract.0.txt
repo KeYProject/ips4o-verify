@@ -1,23 +1,32 @@
 # User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__copy_unique((I,int,int,int,int,(I)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-      hide_left  formula=8
-                        hide_left  formula=8
-                        multiply_inEq0  formula=1  multFac=step
-                        hide_left  formula=23
-                        hide_left  formula=13
-                        hide_left  formula=2
-                        hide_left  formula=2
-                        hide_left  formula=23
-                        hide_left  formula=13
-                        hide_left  formula=2
-                        hide_left  formula=2
-                        hide_left  formula=22
-                        hide_left  formula=12
-                        hide_left  formula=1
-                        hide_left  formula=1
-                        hide_left  formula=22
-                        hide_left  formula=1
-                        hide_left  formula=1
-                        hide_left  formula=10
-                        allRight  formula=36  sk=j_0
-                        instAll  formula=36  term=0,0,0  ifseqformula=12
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Functions[de.wiesler.Functions::copy_unique([I,int,int,int,int,[I)].JML normal_behavior operation contract.0
+# class: Functions  tree: key  proof_kind: normal operation contract  parse: ok  steps: 27  branches: 263
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+    One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=91  line=161  branch=1.2.3  formula=16
+    hide_left  step=2  kind=rule  category=logic  order=92  line=162  branch=1.2.3  formula=8
+                One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=493  line=605  branch=1.8.10.11.12.13.14.15.27  formula=19
+                hide_left  step=4  kind=rule  category=logic  order=494  line=606  branch=1.8.10.11.12.13.14.15.27  formula=8
+                  One Step Simplification  step=5  kind=builtin  category=builtin-simplification  order=1190  line=1317  branch=1.8.10.11.12.30.31.32.33.35  formula=33
+                  One Step Simplification  step=6  kind=builtin  category=builtin-simplification  order=1191  line=1318  branch=1.8.10.11.12.30.31.32.33.35  formula=1
+                  multiply_inEq0  step=7  kind=rule  category=other  order=1192  line=1319  branch=1.8.10.11.12.30.31.32.33.35  formula=1  inst.multFac=step<<origin("User_Interaction @ node 13163 (multiply_inEq0)","[]")>>
+                          One Step Simplification  step=8  kind=builtin  category=builtin-simplification  order=1634  line=1781  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47  formula=36
+                                    hide_left  step=9  kind=rule  category=logic  order=4049  line=4255  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.79  formula=23
+                                    hide_left  step=10  kind=rule  category=logic  order=4050  line=4256  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.79  formula=13
+                                    hide_left  step=11  kind=rule  category=logic  order=4051  line=4257  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.79  formula=2
+                                    hide_left  step=12  kind=rule  category=logic  order=4052  line=4258  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.79  formula=2
+                                    hide_left  step=13  kind=rule  category=logic  order=5007  line=5223  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.84  formula=23
+                                    hide_left  step=14  kind=rule  category=logic  order=5008  line=5224  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.84  formula=13
+                                    hide_left  step=15  kind=rule  category=logic  order=5009  line=5225  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.84  formula=2
+                                    hide_left  step=16  kind=rule  category=logic  order=5010  line=5226  branch=1.8.10.11.12.30.31.40.42.43.44.45.46.47.48.49.50.78.84  formula=2
+                      One Step Simplification  step=17  kind=builtin  category=builtin-simplification  order=11060  line=11423  branch=1.8.10.11.12.30.31.40.42.43.44.154  formula=36  ifInst={"label":"","formula":"6"}
+                                hide_left  step=18  kind=rule  category=logic  order=13260  line=13674  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.182  formula=22
+                                hide_left  step=19  kind=rule  category=logic  order=13261  line=13675  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.182  formula=12
+                                hide_left  step=20  kind=rule  category=logic  order=13262  line=13676  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.182  formula=1
+                                hide_left  step=21  kind=rule  category=logic  order=13263  line=13677  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.182  formula=1
+                                hide_left  step=22  kind=rule  category=logic  order=14127  line=14547  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.185  formula=22
+                                hide_left  step=23  kind=rule  category=logic  order=14128  line=14548  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.185  formula=1
+                                hide_left  step=24  kind=rule  category=logic  order=14129  line=14549  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.185  formula=1
+                                hide_left  step=25  kind=rule  category=logic  order=14130  line=14550  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.157.181.185  formula=10
+                            allRight  step=26  kind=rule  category=quantifier  order=15253  line=15685  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.190  formula=36  inst.sk=j_0
+                            instAll  step=27  kind=rule  category=quantifier  order=15254  line=15686  branch=1.8.10.11.12.30.31.40.42.43.44.154.155.156.190  formula=36  term=0,0,0  ifseqformula=12

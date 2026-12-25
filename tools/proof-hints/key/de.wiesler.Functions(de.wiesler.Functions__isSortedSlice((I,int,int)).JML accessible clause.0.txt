@@ -1,5 +1,8 @@
 # User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSlice((I,int,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=6  term=1  i=i
-Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=6  term=0  i=i
-equiv_right  formula=6
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML accessible clause.0
+# class: Functions  tree: key  proof_kind: accessible clause  parse: ok  steps: 3  branches: 3
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=1  kind=rule  category=definition-axiom  order=15  line=80  branch=1  formula=6  term=1  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=2  kind=rule  category=definition-axiom  order=16  line=81  branch=1  formula=6  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+equiv_right  step=3  kind=rule  category=logic  order=18  line=83  branch=1  formula=6

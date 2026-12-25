@@ -1,24 +1,30 @@
 # User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__disjointBucketsAreaLemma((I,int,int,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-allRight  formula=16  sk=element_0
-true_left  formula=6
-translateJavaAddInt  formula=15  term=1
-translateJavaCastInt  formula=15  term=0,1
-Definition_axiom_for_writtenElementsCountElement_in_de_wiesler_BucketPointers  formula=15  term=0  b=b
-translateJavaCastInt  formula=15  term=0
-bsum_split_in_three  formula=15  term=0  i1=split_bucket  uSub1=uSub1
-    bsum_split_in_three  formula=15  term=0,1  i1=split_bucket  uSub1=uSub1
-            Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=17  term=1,0,0
-            ifthenelse_split  formula=17  term=1,0,0
-                ifthenelse_split  formula=18  term=1,1
-                    Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=19  term=1,0,0  i=i
-                    pullOut  formula=19  term=2,1,1  sk=javaSubInt_0
-                    bsum_split  formula=20  term=1,0,0  middle=javaSubInt_0
-                    ifthenelse_split  formula=20  term=1,0,0
-                      Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=1,1  i=i
-                      Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=1,0,0,1  i=i
-                        notLeft  formula=1
-                        equal_bsum1  formula=13
-                        notLeft  formula=1
-                        equal_bsum1  formula=12
-                        allRight  formula=12  sk=b_0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsCountElementSplitBucket([I,int,int,[I,int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: key  proof_kind: model operation contract  parse: ok  steps: 25  branches: 15
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+allRight  step=1  kind=rule  category=quantifier  order=27  line=91  branch=1  formula=16  inst.sk=element_0
+true_left  step=2  kind=rule  category=logic  order=28  line=92  branch=1  formula=6
+translateJavaAddInt  step=3  kind=rule  category=java-translation  order=29  line=93  branch=1  formula=15  term=1
+translateJavaCastInt  step=4  kind=rule  category=java-translation  order=30  line=94  branch=1  formula=15  term=0,1
+Definition_axiom_for_writtenElementsCountElement_in_de_wiesler_BucketPointers  step=5  kind=rule  category=definition-axiom  order=31  line=95  branch=1  formula=15  term=0  inst.b=b  target=de.wiesler.BucketPointers::writtenElementsCountElement
+translateJavaCastInt  step=6  kind=rule  category=java-translation  order=32  line=96  branch=1  formula=15  term=0
+bsum_split_in_three  step=7  kind=rule  category=arithmetic  order=33  line=97  branch=1  formula=15  term=0  inst.i1=split_bucket<<origin("User_Interaction @ node 32 (bsum_split_in_three)","[]")>>  inst.uSub1=uSub1
+  bsum_split_in_three  step=8  kind=rule  category=arithmetic  order=50  line=117  branch=1.3  formula=15  term=0,1  inst.i1=split_bucket<<origin("User_Interaction @ node 34 (bsum_split_in_three)","[]")>>  inst.uSub1=uSub1
+    eqTermCut  step=9  kind=rule  category=cut  order=67  line=137  branch=1.3.5  formula=15  term=0,0,0,1  inst.s=bsum{int b;}(Z(0(#)),\n             split_bucket<<origin("User_Interaction @ node 32 (bsum_split_in_three)","[]")>>,\n             de.wiesler.BucketPointers::writtenElementsOfBucketCountElement(heap,\n                                                                            self,\n                                                                            values,\n                                                                            begin,\n                                                                            end,\n                                                                            overflow,\n                                                                            b,\n                                                                            element_0))
+      eqTermCut  step=10  kind=rule  category=cut  order=68  line=148  branch=1.3.5.6  formula=16  term=1,0,1  inst.s=bsum{int uSub1;}(add(split_bucket<<origin("User_Interaction @ node 32 (bsum_split_in_three)","[]")>>,\n                     Z(1(#))),\n                 int::final(self,\n                            de.wiesler.BucketPointers::$num_buckets),\n                 de.wiesler.BucketPointers::writtenElementsOfBucketCountElement(heap,\n                                                                                self,\n                                                                                values,\n                                                                                begin,\n                                                                                end,\n                                                                                overflow,\n                                                                                uSub1,\n                                                                                element_0))
+        One Step Simplification  step=11  kind=builtin  category=builtin-simplification  order=69  line=161  branch=1.3.5.6.7  formula=17
+        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  step=12  kind=rule  category=definition-axiom  order=70  line=162  branch=1.3.5.6.7  formula=17  term=1,0,0  target=de.wiesler.BucketPointers::writtenElementsOfBucketCountElement
+        ifthenelse_split  step=13  kind=rule  category=logic  order=71  line=163  branch=1.3.5.6.7  formula=17  term=1,0,0
+          ifthenelse_split  step=14  kind=rule  category=logic  order=295  line=390  branch=1.3.5.6.7.9  formula=18  term=1,1
+            Definition_axiom_for_countElement_in_de_wiesler_Functions  step=15  kind=rule  category=definition-axiom  order=298  line=396  branch=1.3.5.6.7.9.11  formula=19  term=1,0,0  inst.i=i  target=de.wiesler.Functions::countElement
+            pullOut  step=16  kind=rule  category=other  order=299  line=397  branch=1.3.5.6.7.9.11  formula=19  term=2,1,1  inst.sk=javaSubInt_0
+            bsum_split  step=17  kind=rule  category=arithmetic  order=300  line=398  branch=1.3.5.6.7.9.11  formula=20  term=1,0,0  inst.middle=javaSubInt_0
+            ifthenelse_split  step=18  kind=rule  category=logic  order=301  line=399  branch=1.3.5.6.7.9.11  formula=20  term=1,0,0
+              Definition_axiom_for_countElement_in_de_wiesler_Functions  step=19  kind=rule  category=definition-axiom  order=302  line=401  branch=1.3.5.6.7.9.11.12  formula=21  term=1,1  inst.i=i  target=de.wiesler.Functions::countElement
+              Definition_axiom_for_countElement_in_de_wiesler_Functions  step=20  kind=rule  category=definition-axiom  order=303  line=402  branch=1.3.5.6.7.9.11.12  formula=21  term=1,0,0,1  inst.i=i  target=de.wiesler.Functions::countElement
+        notLeft  step=21  kind=rule  category=logic  order=939  line=1045  branch=1.3.5.6.14  formula=1
+        equal_bsum1  step=22  kind=rule  category=other  order=940  line=1046  branch=1.3.5.6.14  formula=13
+      notLeft  step=23  kind=rule  category=logic  order=1156  line=1265  branch=1.3.5.15  formula=1
+      equal_bsum1  step=24  kind=rule  category=other  order=1157  line=1266  branch=1.3.5.15  formula=12
+      allRight  step=25  kind=rule  category=quantifier  order=1158  line=1267  branch=1.3.5.15  formula=12  inst.sk=b_0

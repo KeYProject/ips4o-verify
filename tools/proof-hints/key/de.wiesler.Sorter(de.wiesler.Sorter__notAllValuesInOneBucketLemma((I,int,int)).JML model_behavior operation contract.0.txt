@@ -1,8 +1,12 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucketLemma((I,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_notAllValuesInOneBucket_in_de_wiesler_Sorter  formula=9  term=0  b=b
-allRight  formula=9  sk=b_0
-instAll  formula=9  term=1,0,0  ifseqformula=7
-impLeft  formula=1
-    impRight  formula=10
-    exLeft  formula=3  sk=c_0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::notAllValuesInOneBucketLemma([I,int,int)].JML model_behavior operation contract.0
+# class: Sorter  tree: key  proof_kind: model operation contract  parse: ok  steps: 7  branches: 3
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_notAllValuesInOneBucket_in_de_wiesler_Sorter  step=1  kind=rule  category=definition-axiom  order=15  line=80  branch=1  formula=9  term=0  inst.b=b  target=de.wiesler.Sorter::notAllValuesInOneBucket
+One Step Simplification  step=2  kind=builtin  category=builtin-simplification  order=16  line=81  branch=1  formula=9
+allRight  step=3  kind=rule  category=quantifier  order=17  line=82  branch=1  formula=9  inst.sk=b_0
+instAll  step=4  kind=rule  category=quantifier  order=18  line=83  branch=1  formula=9  term=1,0,0  ifseqformula=7
+impLeft  step=5  kind=rule  category=logic  order=19  line=84  branch=1  formula=1
+  impRight  step=6  kind=rule  category=logic  order=26  line=94  branch=1.3  formula=10
+  exLeft  step=7  kind=rule  category=quantifier  order=29  line=97  branch=1.3  formula=3  inst.sk=c_0

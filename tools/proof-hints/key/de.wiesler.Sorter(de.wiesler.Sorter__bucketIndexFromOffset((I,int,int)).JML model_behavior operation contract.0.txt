@@ -1,6 +1,13 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__bucketIndexFromOffset((I,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=6  term=0
-Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=8  term=0  i=i  j=j
-allRight  formula=12  sk=i_0
-impRight  formula=12
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::bucketIndexFromOffset([I,int,int)].JML model_behavior operation contract.0
+# class: Sorter  tree: key  proof_kind: model operation contract  parse: ok  steps: 8  branches: 6
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  step=1  kind=rule  category=definition-axiom  order=10  line=75  branch=1  formula=6  term=0  target=de.wiesler.Functions::isValidBucketStarts
+One Step Simplification  step=2  kind=builtin  category=builtin-simplification  order=11  line=76  branch=1  formula=6
+Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=3  kind=rule  category=definition-axiom  order=15  line=80  branch=1  formula=8  term=0  inst.i=i  inst.j=j  target=de.wiesler.Functions::isSortedSliceTransitive
+One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=16  line=81  branch=1  formula=8
+One Step Simplification  step=5  kind=builtin  category=builtin-simplification  order=17  line=82  branch=1  formula=12
+allRight  step=6  kind=rule  category=quantifier  order=18  line=83  branch=1  formula=12  inst.sk=i_0
+impRight  step=7  kind=rule  category=logic  order=19  line=84  branch=1  formula=12
+int_induction  step=8  kind=rule  category=other  order=20  line=85  branch=1  inst.b=(   geq(nv, Z(0(#)))<<origin("User_Interaction @ node 37 (int_induction)","[]")>>\n -> ((  leq(nv,\n            num_buckets<<origin("User_Interaction @ node 37 (int_induction)","[]")>>)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>\n      & lt(i_0,\n           int::select(heap, bucket_starts, arr(nv)))<<origin("User_Interaction @ node 37 (int_induction)","[]")>>)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>\n -> (\\exists int b;\n       ((  ((leq(Z(0(#)), b)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>\n         & lt(b, nv)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>\n         & leq(int::select(heap, bucket_starts, arr(b)),\n               i_0)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>\n         & lt(i_0,\n              int::select(heap,\n                          bucket_starts,\n                          arr(add(b, Z(1(#))))))<<origin("User_Interaction @ node 37 (int_induction)","[]")>>)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>))<<origin("User_Interaction @ node 37 (int_induction)","[]")>>)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>)<<origin("User_Interaction @ node 37 (int_induction)","[]")>>  inst.nv=nv

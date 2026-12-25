@@ -1,23 +1,33 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sortednessFromPartitionSorted((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-true_left  formula=4
-Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=11  term=0  b=b
-Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=15  term=0  i=i
-allRight  formula=15  sk=i_0
-impRight  formula=15
-Definition_axiom_for_bucketIndexFromOffset_in_de_wiesler_Sorter  formula=14  term=0  i=i  b=b
-allLeft  formula=14  t=sub(i_0, begin)
-impLeft  formula=14
-    exLeft  formula=14  sk=b_0
-      allLeftHide  formula=14  t=b_0
-      impLeft  formula=14
-          Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=14  term=0  i=i
-          instAll  formula=22  term=0,2,0  ifseqformula=14
-          impLeft  formula=1
-                Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=12  term=0  b=b
-                instAll  formula=19  term=0,0,2,1  ifseqformula=12
-                impLeft  formula=1
-                    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=1  term=0  i=i  j=j
-                    allLeftHide  formula=1  t=i_0
-                    impLeft  formula=1
-                        allLeftHide  formula=1  t=add(i_0, Z(1(#)))
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::sortednessFromPartitionSorted([I,int,int,[I,int)].JML model_behavior operation contract.0
+# class: Sorter  tree: key  proof_kind: model operation contract  parse: ok  steps: 28  branches: 13
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+true_left  step=1  kind=rule  category=logic  order=24  line=88  branch=1  formula=4
+Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  step=2  kind=rule  category=definition-axiom  order=25  line=89  branch=1  formula=11  term=0  inst.b=b  target=de.wiesler.Sorter::allBucketsInRangeSorted
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=26  line=90  branch=1  formula=11
+Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=4  kind=rule  category=definition-axiom  order=27  line=91  branch=1  formula=15  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+One Step Simplification  step=5  kind=builtin  category=builtin-simplification  order=28  line=92  branch=1  formula=15
+allRight  step=6  kind=rule  category=quantifier  order=29  line=93  branch=1  formula=15  inst.sk=i_0
+impRight  step=7  kind=rule  category=logic  order=30  line=94  branch=1  formula=15
+Definition_axiom_for_bucketIndexFromOffset_in_de_wiesler_Sorter  step=8  kind=rule  category=definition-axiom  order=32  line=96  branch=1  formula=14  term=0  inst.i=i  inst.b=b  target=de.wiesler.Sorter::bucketIndexFromOffset
+One Step Simplification  step=9  kind=builtin  category=builtin-simplification  order=33  line=97  branch=1  formula=14
+allLeft  step=10  kind=rule  category=quantifier  order=34  line=98  branch=1  formula=14  inst.t=sub(i_0, begin)
+impLeft  step=11  kind=rule  category=logic  order=35  line=99  branch=1  formula=14
+  exLeft  step=12  kind=rule  category=quantifier  order=178  line=245  branch=1.3  formula=14  inst.sk=b_0
+  cut  step=13  kind=rule  category=cut  order=182  line=249  branch=1.3  inst.cutFormula=lt(sub(javaAddInt(i_0, Z(1(#))), begin),\n   int::select(heap,\n               bucket_starts,\n               arr(add(b_0, Z(1(#))))))<<origin("User_Interaction @ node 1710 (cut)","[]")>>
+    allLeftHide  step=14  kind=rule  category=quantifier  order=183  line=254  branch=1.3.4  formula=14  inst.t=b_0
+    impLeft  step=15  kind=rule  category=logic  order=184  line=255  branch=1.3.4  formula=14
+      Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=16  kind=rule  category=definition-axiom  order=197  line=271  branch=1.3.4.6  formula=14  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+      One Step Simplification  step=17  kind=builtin  category=builtin-simplification  order=198  line=272  branch=1.3.4.6  formula=14
+      instAll  step=18  kind=rule  category=quantifier  order=199  line=273  branch=1.3.4.6  formula=22  term=0,2,0  ifseqformula=14
+      impLeft  step=19  kind=rule  category=logic  order=200  line=274  branch=1.3.4.6  formula=1
+    Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  step=20  kind=rule  category=definition-axiom  order=410  line=491  branch=1.3.9  formula=12  term=0  inst.b=b  target=de.wiesler.Sorter::allBucketsPartitioned
+    One Step Simplification  step=21  kind=builtin  category=builtin-simplification  order=411  line=492  branch=1.3.9  formula=12
+    instAll  step=22  kind=rule  category=quantifier  order=412  line=493  branch=1.3.9  formula=19  term=0,0,2,1  ifseqformula=12
+    impLeft  step=23  kind=rule  category=logic  order=413  line=494  branch=1.3.9  formula=1
+      Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=24  kind=rule  category=definition-axiom  order=432  line=516  branch=1.3.9.11  formula=1  term=0  inst.i=i  inst.j=j  target=de.wiesler.Sorter::isBucketPartitioned
+      One Step Simplification  step=25  kind=builtin  category=builtin-simplification  order=433  line=517  branch=1.3.9.11  formula=1
+      allLeftHide  step=26  kind=rule  category=quantifier  order=434  line=518  branch=1.3.9.11  formula=1  inst.t=i_0
+      impLeft  step=27  kind=rule  category=logic  order=435  line=519  branch=1.3.9.11  formula=1
+        allLeftHide  step=28  kind=rule  category=quantifier  order=606  line=693  branch=1.3.9.11.13  formula=1  inst.t=add(i_0, Z(1(#)))

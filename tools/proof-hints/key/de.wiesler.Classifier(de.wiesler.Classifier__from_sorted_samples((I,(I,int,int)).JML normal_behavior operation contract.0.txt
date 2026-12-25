@@ -1,12 +1,17 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__from_sorted_samples((I,(I,int,int)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-        Definition_axiom_for_isLog2Of_in_de_wiesler_Constants  formula=15  term=0
-        impLeft  formula=18
-            shiftLeftLowerBoundGe  formula=17  term=0  ifseqformula=1
-                        shiftLeftUpperBoundLe  formula=22  term=1  ifseqformula=17
-                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=36  term=0  i=i_1
-                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=9  term=0  i=i_1
-                        ifthenelse_split  formula=41  term=0
-                        shiftLeftSplitTwo  formula=41  term=0
-                        Contract_axiom_for_isSortedSlice_in_Functions  formula=8  term=0
-                        doubleImpLeft  formula=8
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::from_sorted_samples([I,[I,int,int)].JML normal_behavior operation contract.0
+# class: Classifier  tree: key  proof_kind: normal operation contract  parse: ok  steps: 12  branches: 241
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+        cut  step=1  kind=rule  category=cut  order=125  line=199  branch=1.2.3.4.6  inst.cutFormula=geq(result_21<<origin("User_Interaction @ node 1431 (cut)","[]")>>,\n    de.wiesler.Constants.LOG_MAX_BUCKETS)<<origin("User_Interaction @ node 1431 (cut)","[]")>>
+          Definition_axiom_for_isLog2Of_in_de_wiesler_Constants  step=2  kind=rule  category=definition-axiom  order=126  line=202  branch=1.2.3.4.6.7  formula=15  term=0  target=de.wiesler.Constants::isLog2Of
+          One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=127  line=203  branch=1.2.3.4.6.7  formula=15
+          impLeft  step=4  kind=rule  category=logic  order=131  line=207  branch=1.2.3.4.6.7  formula=18
+            shiftLeftLowerBoundGe  step=5  kind=rule  category=other  order=256  line=335  branch=1.2.3.4.6.7.9  formula=17  term=0  ifseqformula=1
+              shiftLeftUpperBoundLe  step=6  kind=rule  category=other  order=568  line=672  branch=1.2.15.17.18.19.21.22  formula=22  term=1  ifseqformula=17
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=7  kind=rule  category=definition-axiom  order=2258  line=2491  branch=1.2.15.17.28.30.50.51.52.53.54.55.89  formula=36  term=0  inst.i=i_1  target=de.wiesler.Functions::isSortedSlice
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=8  kind=rule  category=definition-axiom  order=2259  line=2492  branch=1.2.15.17.28.30.50.51.52.53.54.55.89  formula=9  term=0  inst.i=i_1  target=de.wiesler.Functions::isSortedSlice
+                                  ifthenelse_split  step=9  kind=rule  category=logic  order=6649  line=7059  branch=1.2.15.17.28.30.50.150.151.164.166.167.168.169.173.175.179.180  formula=41  term=0
+                                    shiftLeftSplitTwo  step=10  kind=rule  category=other  order=7212  line=7630  branch=1.2.15.17.28.30.50.150.151.164.166.167.168.169.173.175.179.180.182  formula=41  term=0
+                        Contract_axiom_for_isSortedSlice_in_Functions  step=11  kind=rule  category=contract-axiom  order=8641  line=9137  branch=1.2.15.17.28.30.50.150.210.211.213.217.218  formula=8  term=0  target=Functions::isSortedSlice
+                        doubleImpLeft  step=12  kind=rule  category=other  order=8642  line=9138  branch=1.2.15.17.28.30.50.150.210.211.213.217.218  formula=8

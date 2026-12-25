@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__Buffers((I,(I,int)).JML normal_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Buffers[de.wiesler.Buffers::Buffers([I,[I,int)].JML normal_behavior operation contract.0
+# class: Buffers  tree: key  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 20
+# (no userinteraction nodes found)

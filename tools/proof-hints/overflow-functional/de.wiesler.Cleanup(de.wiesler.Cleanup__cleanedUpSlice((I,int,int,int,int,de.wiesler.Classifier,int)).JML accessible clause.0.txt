@@ -1,7 +1,12 @@
 # User interactions in main:src/main/key-overflow/functional/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanedUpSlice((I,int,int,int,int,de.wiesler.Classifier,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  formula=14  term=0
-Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  formula=14  term=1,1
-Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=14  term=0,1,1
-Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=14  term=0,1,0
-Use Dependency Contract  formula=14  term=0,0,1  formula=14  term=0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Cleanup[de.wiesler.Cleanup::cleanedUpSlice([I,int,int,int,int,de.wiesler.Classifier,int)].JML accessible clause.0
+# class: Cleanup  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 7  branches: 23
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  step=1  kind=rule  category=definition-axiom  order=16  line=81  branch=1  formula=14  term=0  target=de.wiesler.Cleanup::cleanedUpSlice
+Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  step=2  kind=rule  category=definition-axiom  order=17  line=82  branch=1  formula=14  term=1,1  target=de.wiesler.Cleanup::cleanedUpSlice
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=18  line=83  branch=1  formula=14
+Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  step=4  kind=rule  category=definition-axiom  order=19  line=84  branch=1  formula=14  term=0,1,1  target=de.wiesler.Sorter::smallBucketIsSorted
+Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  step=5  kind=rule  category=definition-axiom  order=20  line=85  branch=1  formula=14  term=0,1,0  target=de.wiesler.Sorter::smallBucketIsSorted
+Use Dependency Contract  step=6  kind=builtin  category=dependency-contract  order=21  line=86  branch=1  formula=14  term=0,0,1  ifInst={"label":"","formula":"14","term":"0,0,0"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+One Step Simplification  step=7  kind=builtin  category=builtin-simplification  order=22  line=87  branch=1  formula=15

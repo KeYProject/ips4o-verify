@@ -1,19 +1,24 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariantLemma(int,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=9  term=0
-andRight  formula=16
-  Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=16  term=0
-        ifthenelse_split  formula=19  term=1
-          powPositive  formula=16  term=1
-                        powSplitFactor  formula=15  term=1
-                        powSplitFactor  formula=15  term=1
-                        impLeft  formula=15
-                        ifthenelse_split  formula=20  term=0
-                        powPositive  formula=15  term=1,1
-                        translateJavaSubInt  formula=19  term=0
-                        ifthenelse_split  formula=19  term=0,0
-                        replace_known_right  formula=21  term=0,0,0,2,0  ifseqformula=19
-                        translateJavaSubInt  formula=21  term=0,0,2,0
-                        translateJavaSubInt  formula=21  term=0,2,0
-                        translateJavaSubInt  formula=19  term=0,2,0
-              powSplitFactor  formula=15  term=1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariantLemma(int,int,int,int)].JML model_behavior operation contract.0
+# class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 19  branches: 31
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  step=1  kind=rule  category=definition-axiom  order=18  line=78  branch=1  formula=9  term=0  target=de.wiesler.Tree::binarySearchInvariant
+andRight  step=2  kind=rule  category=logic  order=19  line=79  branch=1  formula=16
+  Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  step=3  kind=rule  category=definition-axiom  order=20  line=81  branch=1.2  formula=16  term=0  target=de.wiesler.Tree::binarySearchInvariant
+        ifthenelse_split  step=4  kind=rule  category=logic  order=29  line=93  branch=1.2.3.4.5  formula=19  term=1
+          powPositive  step=5  kind=rule  category=arithmetic  order=30  line=95  branch=1.2.3.4.5.6  formula=16  term=1
+          powSplitFactor  step=6  kind=rule  category=arithmetic  order=2777  line=2866  branch=1.2.3.4.5.13  formula=15  term=1
+        powSplitFactor  step=7  kind=rule  category=arithmetic  order=3515  line=3607  branch=1.2.3.4.14  formula=15  term=1
+        impLeft  step=8  kind=rule  category=logic  order=3516  line=3608  branch=1.2.3.4.14  formula=15
+          ifthenelse_split  step=9  kind=rule  category=logic  order=3665  line=3760  branch=1.2.3.4.14.16  formula=20  term=0
+            powPositive  step=10  kind=rule  category=arithmetic  order=3667  line=3765  branch=1.2.3.4.14.16.18  formula=15  term=1,1
+      translateJavaSubInt  step=11  kind=rule  category=java-translation  order=4406  line=4509  branch=1.2.3.19  formula=19  term=0
+      ifthenelse_split  step=12  kind=rule  category=logic  order=4407  line=4510  branch=1.2.3.19  formula=19  term=0,0
+        replace_known_right  step=13  kind=rule  category=logic  order=4444  line=4550  branch=1.2.3.19.21  formula=21  term=0,0,0,2,0  ifseqformula=19
+        One Step Simplification  step=14  kind=builtin  category=builtin-simplification  order=4445  line=4551  branch=1.2.3.19.21  formula=21
+        translateJavaSubInt  step=15  kind=rule  category=java-translation  order=4446  line=4552  branch=1.2.3.19.21  formula=21  term=0,0,2,0
+        translateJavaSubInt  step=16  kind=rule  category=java-translation  order=4447  line=4553  branch=1.2.3.19.21  formula=21  term=0,2,0
+        translateJavaSubInt  step=17  kind=rule  category=java-translation  order=4448  line=4554  branch=1.2.3.19.21  formula=19  term=0,2,0
+        cut  step=18  kind=rule  category=cut  order=4449  line=4555  branch=1.2.3.19.21  inst.cutFormula=(  d<<origin("User_Interaction @ node 4525 (cut)", "[]")>>\n = javaDivInt(d, Z(2(#))))<<origin("User_Interaction @ node 4525 (cut)","[]")>>
+          powSplitFactor  step=19  kind=rule  category=arithmetic  order=7128  line=7251  branch=1.2.3.19.21.27  formula=15  term=1

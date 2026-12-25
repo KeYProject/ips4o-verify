@@ -1,18 +1,23 @@
 # User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__distribute(int,(I,int,int,int,int)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        allRight  formula=37  sk=element_0
-                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=20  term=0  element=element
-                        allLeftHide  formula=20  t=element_0
-                        allLeftHide  formula=30  t=element_0
-                        allLeftHide  formula=25  t=element_0
-                        Use Dependency Contract  formula=30  term=0  formula=20  term=1,1  formula=27  formula=22  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-                        Use Dependency Contract  formula=38  term=0,0  formula=25  term=1  formula=27  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-                        impLeft  formula=32
-                        impLeft  formula=31
-                        applyEqReverse  formula=39  term=1,0  ifseqformula=30
-                        applyEq  formula=39  term=0,0  ifseqformula=32
-                        applyEqReverse  formula=39  term=0,0  ifseqformula=25
-                        Use Dependency Contract  formula=39  term=0,0  formula=20  term=0,1  formula=22  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-                        Use Dependency Contract  formula=40  term=1,0  formula=31  term=1  formula=27  formula=22  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
-                        impLeft  formula=34
-                        impLeft  formula=33
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Buffers[de.wiesler.Buffers::distribute(int,[I,int,int,int,int)].JML normal_behavior operation contract.0
+# class: Buffers  tree: key  proof_kind: normal operation contract  parse: ok  steps: 18  branches: 113
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+                      One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=2315  line=2537  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=37
+                      allRight  step=2  kind=rule  category=quantifier  order=2316  line=2538  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=37  inst.sk=element_0
+                      Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  step=3  kind=rule  category=definition-axiom  order=2317  line=2539  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=20  term=0  inst.element=element  target=de.wiesler.Functions::countElementSplit
+                      One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=2318  line=2540  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=20
+                      allLeftHide  step=5  kind=rule  category=quantifier  order=2319  line=2541  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=20  inst.t=element_0
+                      allLeftHide  step=6  kind=rule  category=quantifier  order=2320  line=2542  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=30  inst.t=element_0
+                      allLeftHide  step=7  kind=rule  category=quantifier  order=2321  line=2543  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=25  inst.t=element_0
+                      Use Dependency Contract  step=8  kind=builtin  category=dependency-contract  order=2322  line=2544  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=30  term=0  ifInst={"label":"","formula":"20","term":"1,1"}  ifInst={"label":"","formula":"27"}  ifInst={"label":"","formula":"22"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                      Use Dependency Contract  step=9  kind=builtin  category=dependency-contract  order=2323  line=2545  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=38  term=0,0  ifInst={"label":"","formula":"25","term":"1"}  ifInst={"label":"","formula":"27"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                      impLeft  step=10  kind=rule  category=logic  order=2324  line=2546  branch=1.16.18.33.35.36.37.38.39.59.69.70  formula=32
+                        impLeft  step=11  kind=rule  category=logic  order=2673  line=2898  branch=1.16.18.33.35.36.37.38.39.59.69.70.72  formula=31
+                          applyEqReverse  step=12  kind=rule  category=equality  order=3027  line=3255  branch=1.16.18.33.35.36.37.38.39.59.69.70.72.74  formula=39  term=1,0  ifseqformula=30
+                          applyEq  step=13  kind=rule  category=equality  order=3028  line=3256  branch=1.16.18.33.35.36.37.38.39.59.69.70.72.74  formula=39  term=0,0  ifseqformula=32
+                          applyEqReverse  step=14  kind=rule  category=equality  order=3029  line=3257  branch=1.16.18.33.35.36.37.38.39.59.69.70.72.74  formula=39  term=0,0  ifseqformula=25
+                          Use Dependency Contract  step=15  kind=builtin  category=dependency-contract  order=3030  line=3258  branch=1.16.18.33.35.36.37.38.39.59.69.70.72.74  formula=39  term=0,0  ifInst={"label":"","formula":"20","term":"0,1"}  ifInst={"label":"","formula":"22"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                          Use Dependency Contract  step=16  kind=builtin  category=dependency-contract  order=3031  line=3259  branch=1.16.18.33.35.36.37.38.39.59.69.70.72.74  formula=40  term=1,0  ifInst={"label":"","formula":"31","term":"1"}  ifInst={"label":"","formula":"27"}  ifInst={"label":"","formula":"22"}  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                          impLeft  step=17  kind=rule  category=logic  order=3032  line=3260  branch=1.16.18.33.35.36.37.38.39.59.69.70.72.74  formula=34
+                            impLeft  step=18  kind=rule  category=logic  order=4531  line=4772  branch=1.16.18.33.35.36.37.38.39.59.69.70.72.74.80  formula=33

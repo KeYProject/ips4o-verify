@@ -1,8 +1,13 @@
 # User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCount((I,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_initialReadAreasCountLemma_in_de_wiesler_BucketPointers  formula=8  term=0  iv=iv  b=b  element=element
-pullOut  formula=8  term=1,1,0,0  sk=intfinal_0
-allLeftHide  formula=9  t=intfinal_0
-impLeft  formula=9
-    allRight  formula=13  sk=element_0
-    allLeftHide  formula=9  t=element_0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialReadAreasCount([I,int,int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 8  branches: 7
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=14  line=79  branch=1  formula=12  ifInst={"label":"","formula":"9"}
+Definition_axiom_for_initialReadAreasCountLemma_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=15  line=80  branch=1  formula=8  term=0  inst.iv=iv  inst.b=b  inst.element=element  target=de.wiesler.BucketPointers::initialReadAreasCountLemma
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=16  line=81  branch=1  formula=8
+pullOut  step=4  kind=rule  category=other  order=17  line=82  branch=1  formula=8  term=1,1,0,0  inst.sk=intfinal_0
+allLeftHide  step=5  kind=rule  category=quantifier  order=18  line=83  branch=1  formula=9  inst.t=intfinal_0
+impLeft  step=6  kind=rule  category=logic  order=19  line=84  branch=1  formula=9
+  allRight  step=7  kind=rule  category=quantifier  order=90  line=158  branch=1.3  formula=13  inst.sk=element_0
+  allLeftHide  step=8  kind=rule  category=quantifier  order=91  line=159  branch=1.3  formula=9  inst.t=element_0

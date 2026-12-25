@@ -1,100 +1,120 @@
 # User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__BucketPointers((I,int,int,(I)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=7  term=0  j=j  i=i
-                        allLeftHide  formula=7  t=Z(0(#))
-                        impLeft  formula=7
-                        allLeftHide  formula=7  t=bucket_0
-                        Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=7  term=0  j=j  i=i
-                        allLeftHide  formula=7  t=bucket_0
-                        impLeft  formula=7
-                        allLeftHide  formula=7  t=add(bucket_0, Z(1(#)))
-                        Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=7  term=0  j=j  i=i
-                        allLeftHide  formula=7  t=add(bucket_0, Z(1(#)))
-                        impLeft  formula=7
-                        allLeftHide  formula=7  t=num_buckets
-                        Contract_axiom_for_blockAligned_in_Buffers  formula=33  term=0
-                        Contract_axiom_for_blockAligned_in_Buffers  formula=31  term=0
-                        Definition_axiom_for_alignedBoundariesKeepEnoughSpace_in_de_wiesler_BucketPointers  formula=49  term=0
-                        Definition_axiom_for_bufferSizeForBucketLen_in_de_wiesler_Buffers  formula=49  term=1,0
-                        ifthenelse_split  formula=49  term=1,0
-                        andLeft  formula=1
-                        Contract_axiom_for_blockAligned_in_Buffers  formula=51  term=1,1
-                        Contract_axiom_for_blockAligned_in_Buffers  formula=52  term=0,1
-                        Contract_axiom_for_blockAligned_in_Buffers  formula=50  term=0,1
-                        Contract_axiom_for_blockAligned_in_Buffers  formula=51  term=1,1
-                        allRight  formula=50  sk=b_2
-                        eqTermCut  formula=50  term=0,0,0  s=bucket_0
-                        impRight  formula=51
-                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=52  term=0,0,0
-                        Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  formula=44  term=0
-                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=52  term=0
-                        Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  formula=44  term=0
-                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=52  term=0,0
-                        Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  formula=52  term=0,1
-                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=52  term=0,0,0
-                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=52  term=0
-                        impRight  formula=51
-                        allLeftHide  formula=27  t=b_2
-                        impLeft  formula=27
-                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=28  term=0
-                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=61  term=0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=31  term=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=29  term=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=31  term=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=32  term=0,0
-                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=55  term=0
-                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=27  term=0
-                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=55  term=0,0
-                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=55  term=0,0,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=1,0,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=0,0,1
-                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=55  term=1,0,1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=2,0,1
-                        andLeft  formula=27
-                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=27  term=0
-                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=27  term=0,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=27  term=1,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0,0
-                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=28  term=1,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=2,0
-                        Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  formula=55  term=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=0,1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=1,1
-                        Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  formula=29  term=1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=29  term=0,1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=29  term=1,1
-                        Definition_axiom_for_isAtInitialState_in_de_wiesler_BucketPointers  formula=31  term=0  b=b_2
-                        allRight  formula=31  sk=b_2_0
-                        impRight  formula=31
-                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=32  term=0
-                        allLeftHide  formula=25  t=b_2_0
-                        impLeft  formula=25
-                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=26  term=0
-                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=26  term=0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=27  term=0,0
-                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=27  term=1,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=27  term=2,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=26  term=1,0
-                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=26  term=0,0
-                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=36  term=0,0
-                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=36  term=0,0,0
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=36  term=1,0,0
-                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=36  term=1,0,1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=36  term=0,0,1
-                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=36  term=2,0,1
-                        allRight  formula=31  sk=b_2
-                        allLeftHide  formula=24  t=b_2
-                        impLeft  formula=24
-                        Class_invariant_axiom_for_de_wiesler_BucketPointers  formula=31  b=b_2
-                        allRight  formula=31  sk=b_2_0
-                        allLeftHide  formula=24  t=b_2_0
-                        impLeft  formula=24
-                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=36  term=0
-                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=28  term=0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::BucketPointers([I,int,int,[I)].JML normal_behavior operation contract.0
+# class: BucketPointers  tree: key  proof_kind: normal operation contract  parse: ok  steps: 115  branches: 317
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+                  Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=1  kind=rule  category=definition-axiom  order=1271  line=1399  branch=1.20.22.30.31.32.33.35.36.37  formula=7  term=0  inst.j=j  inst.i=i  target=de.wiesler.Functions::isSortedSliceTransitive
+                  One Step Simplification  step=2  kind=builtin  category=builtin-simplification  order=1272  line=1400  branch=1.20.22.30.31.32.33.35.36.37  formula=7
+                  allLeftHide  step=3  kind=rule  category=quantifier  order=1273  line=1401  branch=1.20.22.30.31.32.33.35.36.37  formula=7  inst.t=Z(0(#))
+                  impLeft  step=4  kind=rule  category=logic  order=1274  line=1402  branch=1.20.22.30.31.32.33.35.36.37  formula=7
+                    allLeftHide  step=5  kind=rule  category=quantifier  order=1329  line=1460  branch=1.20.22.30.31.32.33.35.36.37.39  formula=7  inst.t=bucket_0
+                  Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=6  kind=rule  category=definition-axiom  order=1451  line=1585  branch=1.20.22.30.31.32.33.35.36.40  formula=7  term=0  inst.j=j  inst.i=i  target=de.wiesler.Functions::isSortedSliceTransitive
+                  One Step Simplification  step=7  kind=builtin  category=builtin-simplification  order=1452  line=1586  branch=1.20.22.30.31.32.33.35.36.40  formula=7
+                  allLeftHide  step=8  kind=rule  category=quantifier  order=1453  line=1587  branch=1.20.22.30.31.32.33.35.36.40  formula=7  inst.t=bucket_0
+                  impLeft  step=9  kind=rule  category=logic  order=1454  line=1588  branch=1.20.22.30.31.32.33.35.36.40  formula=7
+                    allLeftHide  step=10  kind=rule  category=quantifier  order=1528  line=1665  branch=1.20.22.30.31.32.33.35.36.40.42  formula=7  inst.t=add(bucket_0, Z(1(#)))
+                Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=11  kind=rule  category=definition-axiom  order=1709  line=1850  branch=1.20.22.30.31.32.33.35.43  formula=7  term=0  inst.j=j  inst.i=i  target=de.wiesler.Functions::isSortedSliceTransitive
+                One Step Simplification  step=12  kind=builtin  category=builtin-simplification  order=1710  line=1851  branch=1.20.22.30.31.32.33.35.43  formula=7
+                allLeftHide  step=13  kind=rule  category=quantifier  order=1711  line=1852  branch=1.20.22.30.31.32.33.35.43  formula=7  inst.t=add(bucket_0, Z(1(#)))
+                impLeft  step=14  kind=rule  category=logic  order=1712  line=1853  branch=1.20.22.30.31.32.33.35.43  formula=7
+                  allLeftHide  step=15  kind=rule  category=quantifier  order=1787  line=1931  branch=1.20.22.30.31.32.33.35.43.45  formula=7  inst.t=num_buckets<<origin("User_Interaction @ node 3693 (allLeftHide)","[]")>>
+                            Contract_axiom_for_blockAligned_in_Buffers  step=16  kind=rule  category=contract-axiom  order=3638  line=3827  branch=1.20.22.30.31.56.58.59.60.61.62.63.64.66.70  formula=33  term=0  target=Buffers::blockAligned
+                            Contract_axiom_for_blockAligned_in_Buffers  step=17  kind=rule  category=contract-axiom  order=3639  line=3828  branch=1.20.22.30.31.56.58.59.60.61.62.63.64.66.70  formula=31  term=0  target=Buffers::blockAligned
+                                      Definition_axiom_for_alignedBoundariesKeepEnoughSpace_in_de_wiesler_BucketPointers  step=18  kind=rule  category=definition-axiom  order=8108  line=8444  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146  formula=49  term=0  target=de.wiesler.BucketPointers::alignedBoundariesKeepEnoughSpace
+                                      One Step Simplification  step=19  kind=builtin  category=builtin-simplification  order=8109  line=8445  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146  formula=49
+                                      Definition_axiom_for_bufferSizeForBucketLen_in_de_wiesler_Buffers  step=20  kind=rule  category=definition-axiom  order=8110  line=8446  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146  formula=49  term=1,0  target=de.wiesler.Buffers::bufferSizeForBucketLen
+                                      ifthenelse_split  step=21  kind=rule  category=logic  order=8111  line=8447  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146  formula=49  term=1,0
+                                        andLeft  step=22  kind=rule  category=logic  order=8112  line=8449  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146.147  formula=1
+                                        Contract_axiom_for_blockAligned_in_Buffers  step=23  kind=rule  category=contract-axiom  order=8113  line=8450  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146.147  formula=51  term=1,1  target=Buffers::blockAligned
+                                        Contract_axiom_for_blockAligned_in_Buffers  step=24  kind=rule  category=contract-axiom  order=8114  line=8451  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146.147  formula=52  term=0,1  target=Buffers::blockAligned
+                                        Contract_axiom_for_blockAligned_in_Buffers  step=25  kind=rule  category=contract-axiom  order=10927  line=11292  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146.158  formula=50  term=0,1  target=Buffers::blockAligned
+                                        Contract_axiom_for_blockAligned_in_Buffers  step=26  kind=rule  category=contract-axiom  order=10928  line=11293  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.143.144.146.158  formula=51  term=1,1  target=Buffers::blockAligned
+                                          allRight  step=27  kind=rule  category=quantifier  order=13902  line=14330  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183  formula=50  inst.sk=b_2
+                                          eqTermCut  step=28  kind=rule  category=cut  order=13903  line=14331  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183  formula=50  term=0,0,0  inst.s=bucket_0
+                                            impRight  step=29  kind=rule  category=logic  order=13904  line=14333  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184  formula=51
+                                            Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  step=30  kind=rule  category=definition-axiom  order=13905  line=14334  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184  formula=52  term=0,0,0  target=de.wiesler.BucketPointers::isValidBucketPointer
+                                            One Step Simplification  step=31  kind=builtin  category=builtin-simplification  order=13906  line=14335  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184  formula=52
+                                                      Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  step=32  kind=rule  category=definition-axiom  order=16703  line=17158  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.186.187.188.196  formula=44  term=0  target=de.wiesler.BucketPointers::readIsMaximal
+                                                Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  step=33  kind=rule  category=definition-axiom  order=19006  line=19480  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203  formula=52  term=0  target=de.wiesler.BucketPointers::isAtInitialBucketState
+                                                One Step Simplification  step=34  kind=builtin  category=builtin-simplification  order=19007  line=19481  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203  formula=52
+                                                Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  step=35  kind=rule  category=definition-axiom  order=19008  line=19482  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203  formula=44  term=0  target=de.wiesler.BucketPointers::readIsMaximal
+                                                One Step Simplification  step=36  kind=builtin  category=builtin-simplification  order=19009  line=19483  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203  formula=44
+                                                Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=37  kind=rule  category=definition-axiom  order=19010  line=19484  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203  formula=52  term=0,0  target=de.wiesler.BucketPointers::writtenCountOfBucket
+                                                Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  step=38  kind=rule  category=definition-axiom  order=19011  line=19485  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203  formula=52  term=0,1  target=de.wiesler.BucketPointers::readIsMaximal
+                                                Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=39  kind=rule  category=definition-axiom  order=19012  line=19486  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203  formula=52  term=0,0,0  target=de.wiesler.BucketPointers::nextWriteOf
+                                                  One Step Simplification  step=40  kind=builtin  category=builtin-simplification  order=19677  line=20155  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203.205  formula=52
+                                                  Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=41  kind=rule  category=definition-axiom  order=19678  line=20156  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.184.185.203.205  formula=52  term=0  target=de.wiesler.BucketPointers::lastReadOf
+                                            impRight  step=42  kind=rule  category=logic  order=24602  line=25107  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215  formula=51
+                                            allLeftHide  step=43  kind=rule  category=quantifier  order=24603  line=25108  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215  formula=27  inst.t=b_2
+                                            impLeft  step=44  kind=rule  category=logic  order=24604  line=25109  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215  formula=27
+                                                  Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  step=45  kind=rule  category=definition-axiom  order=24690  line=25200  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219  formula=28  term=0  target=de.wiesler.BucketPointers::isValidBucketPointer
+                                                  One Step Simplification  step=46  kind=builtin  category=builtin-simplification  order=24691  line=25201  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219  formula=28
+                                                  Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  step=47  kind=rule  category=definition-axiom  order=24698  line=25208  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219  formula=61  term=0  target=de.wiesler.BucketPointers::isValidBucketPointer
+                                                  One Step Simplification  step=48  kind=builtin  category=builtin-simplification  order=24699  line=25209  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219  formula=61
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=49  kind=rule  category=definition-axiom  order=24705  line=25220  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.223.224  formula=61  term=0  target=de.wiesler.BucketPointers::bucketStart
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=50  kind=rule  category=definition-axiom  order=24706  line=25221  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.223.224  formula=28  term=0  target=de.wiesler.BucketPointers::bucketStart
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=51  kind=rule  category=definition-axiom  order=25115  line=25632  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.223.225  formula=61  term=1  target=de.wiesler.BucketPointers::bucketStart
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=52  kind=rule  category=definition-axiom  order=25116  line=25633  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.223.225  formula=31  term=1  target=de.wiesler.BucketPointers::bucketStart
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=53  kind=rule  category=definition-axiom  order=25117  line=25634  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.223.225  formula=29  term=1  target=de.wiesler.BucketPointers::bucketStart
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=54  kind=rule  category=definition-axiom  order=25541  line=26062  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.226.227  formula=28  term=0  target=de.wiesler.BucketPointers::bucketStart
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=55  kind=rule  category=definition-axiom  order=26753  line=27276  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.226.228  formula=61  term=1  target=de.wiesler.BucketPointers::bucketStart
+                                                            Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=56  kind=rule  category=definition-axiom  order=26754  line=27277  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.222.226.228  formula=31  term=1  target=de.wiesler.BucketPointers::bucketStart
+                                                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=57  kind=rule  category=definition-axiom  order=27171  line=27698  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.229  formula=61  term=0  target=de.wiesler.BucketPointers::bucketStart
+                                                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=58  kind=rule  category=definition-axiom  order=27172  line=27699  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.229  formula=28  term=0  target=de.wiesler.BucketPointers::bucketStart
+                                                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=59  kind=rule  category=definition-axiom  order=27173  line=27700  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.219.220.221.229  formula=32  term=0,0  target=de.wiesler.BucketPointers::bucketStart
+                                                  Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  step=60  kind=rule  category=definition-axiom  order=28346  line=28884  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55  term=0  target=de.wiesler.BucketPointers::isAtInitialBucketState
+                                                  Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  step=61  kind=rule  category=definition-axiom  order=28347  line=28885  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=27  term=0  target=de.wiesler.BucketPointers::isAtInitialBucketState
+                                                  One Step Simplification  step=62  kind=builtin  category=builtin-simplification  order=28348  line=28886  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=27
+                                                  One Step Simplification  step=63  kind=builtin  category=builtin-simplification  order=28349  line=28887  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55
+                                                  Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=64  kind=rule  category=definition-axiom  order=28350  line=28888  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55  term=0,0  target=de.wiesler.BucketPointers::writtenCountOfBucket
+                                                  Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=65  kind=rule  category=definition-axiom  order=28351  line=28889  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55  term=0,0,0  target=de.wiesler.BucketPointers::nextWriteOf
+                                                  Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=66  kind=rule  category=definition-axiom  order=28352  line=28890  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55  term=1,0,0  target=de.wiesler.BucketPointers::bucketStart
+                                                  Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=67  kind=rule  category=definition-axiom  order=28353  line=28891  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55  term=0,0,1  target=de.wiesler.BucketPointers::bucketStart
+                                                  Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=68  kind=rule  category=definition-axiom  order=28354  line=28892  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55  term=1,0,1  target=de.wiesler.BucketPointers::lastReadOf
+                                                  Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=69  kind=rule  category=definition-axiom  order=28355  line=28893  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=55  term=2,0,1  target=de.wiesler.BucketPointers::bucketStart
+                                                  andLeft  step=70  kind=rule  category=logic  order=28356  line=28894  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=27
+                                                  Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=71  kind=rule  category=definition-axiom  order=28357  line=28895  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=27  term=0  target=de.wiesler.BucketPointers::writtenCountOfBucket
+                                                  Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=72  kind=rule  category=definition-axiom  order=28358  line=28896  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=27  term=0,0  target=de.wiesler.BucketPointers::nextWriteOf
+                                                  Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=73  kind=rule  category=definition-axiom  order=28359  line=28897  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=27  term=1,0  target=de.wiesler.BucketPointers::bucketStart
+                                                  Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=74  kind=rule  category=definition-axiom  order=28360  line=28898  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=28  term=0,0  target=de.wiesler.BucketPointers::bucketStart
+                                                  Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=75  kind=rule  category=definition-axiom  order=28361  line=28899  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=28  term=1,0  target=de.wiesler.BucketPointers::lastReadOf
+                                                  Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=76  kind=rule  category=definition-axiom  order=28362  line=28900  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.218.232  formula=28  term=2,0  target=de.wiesler.BucketPointers::bucketStart
+                                                Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  step=77  kind=rule  category=definition-axiom  order=28913  line=29454  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.233  formula=55  term=1  target=de.wiesler.BucketPointers::bucketSize
+                                                Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=78  kind=rule  category=definition-axiom  order=28914  line=29455  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.233  formula=55  term=0,1  target=de.wiesler.BucketPointers::bucketStart
+                                                Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=79  kind=rule  category=definition-axiom  order=28915  line=29456  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.233  formula=55  term=1,1  target=de.wiesler.BucketPointers::bucketStart
+                                                Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  step=80  kind=rule  category=definition-axiom  order=28916  line=29457  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.233  formula=29  term=1  target=de.wiesler.BucketPointers::bucketSize
+                                                Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=81  kind=rule  category=definition-axiom  order=28917  line=29458  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.233  formula=29  term=0,1  target=de.wiesler.BucketPointers::bucketStart
+                                                Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=82  kind=rule  category=definition-axiom  order=28918  line=29459  branch=1.20.22.30.31.56.58.59.60.61.62.83.85.138.140.141.142.175.177.178.179.183.215.217.233  formula=29  term=1,1  target=de.wiesler.BucketPointers::bucketStart
+                  Definition_axiom_for_isAtInitialState_in_de_wiesler_BucketPointers  step=83  kind=rule  category=definition-axiom  order=30860  line=31488  branch=1.20.22.257.258.259.260.266.268.269  formula=31  term=0  inst.b=b_2  target=de.wiesler.BucketPointers::isAtInitialState
+                  One Step Simplification  step=84  kind=builtin  category=builtin-simplification  order=30861  line=31489  branch=1.20.22.257.258.259.260.266.268.269  formula=31
+                  allRight  step=85  kind=rule  category=quantifier  order=30862  line=31490  branch=1.20.22.257.258.259.260.266.268.269  formula=31  inst.sk=b_2_0
+                  impRight  step=86  kind=rule  category=logic  order=30863  line=31491  branch=1.20.22.257.258.259.260.266.268.269  formula=31
+                  Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  step=87  kind=rule  category=definition-axiom  order=30864  line=31492  branch=1.20.22.257.258.259.260.266.268.269  formula=32  term=0  target=de.wiesler.BucketPointers::isAtInitialBucketState
+                  One Step Simplification  step=88  kind=builtin  category=builtin-simplification  order=30865  line=31493  branch=1.20.22.257.258.259.260.266.268.269  formula=32
+                  allLeftHide  step=89  kind=rule  category=quantifier  order=30866  line=31494  branch=1.20.22.257.258.259.260.266.268.269  formula=25  inst.t=b_2_0
+                  impLeft  step=90  kind=rule  category=logic  order=30867  line=31495  branch=1.20.22.257.258.259.260.266.268.269  formula=25
+                    Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  step=91  kind=rule  category=definition-axiom  order=31010  line=31641  branch=1.20.22.257.258.259.260.266.268.269.271  formula=26  term=0  target=de.wiesler.BucketPointers::isAtInitialBucketState
+                    One Step Simplification  step=92  kind=builtin  category=builtin-simplification  order=31011  line=31642  branch=1.20.22.257.258.259.260.266.268.269.271  formula=26
+                    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=93  kind=rule  category=definition-axiom  order=31013  line=31644  branch=1.20.22.257.258.259.260.266.268.269.271  formula=26  term=0  target=de.wiesler.BucketPointers::writtenCountOfBucket
+                    Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=94  kind=rule  category=definition-axiom  order=31014  line=31645  branch=1.20.22.257.258.259.260.266.268.269.271  formula=27  term=0,0  target=de.wiesler.BucketPointers::bucketStart
+                    Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=95  kind=rule  category=definition-axiom  order=31015  line=31646  branch=1.20.22.257.258.259.260.266.268.269.271  formula=27  term=1,0  target=de.wiesler.BucketPointers::lastReadOf
+                    Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=96  kind=rule  category=definition-axiom  order=31016  line=31647  branch=1.20.22.257.258.259.260.266.268.269.271  formula=27  term=2,0  target=de.wiesler.BucketPointers::bucketStart
+                    Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=97  kind=rule  category=definition-axiom  order=31017  line=31648  branch=1.20.22.257.258.259.260.266.268.269.271  formula=26  term=1,0  target=de.wiesler.BucketPointers::bucketStart
+                    Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=98  kind=rule  category=definition-axiom  order=31018  line=31649  branch=1.20.22.257.258.259.260.266.268.269.271  formula=26  term=0,0  target=de.wiesler.BucketPointers::nextWriteOf
+                    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=99  kind=rule  category=definition-axiom  order=31019  line=31650  branch=1.20.22.257.258.259.260.266.268.269.271  formula=36  term=0,0  target=de.wiesler.BucketPointers::writtenCountOfBucket
+                    Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  step=100  kind=rule  category=definition-axiom  order=31020  line=31651  branch=1.20.22.257.258.259.260.266.268.269.271  formula=36  term=0,0,0  target=de.wiesler.BucketPointers::nextWriteOf
+                    Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=101  kind=rule  category=definition-axiom  order=31021  line=31652  branch=1.20.22.257.258.259.260.266.268.269.271  formula=36  term=1,0,0  target=de.wiesler.BucketPointers::bucketStart
+                    Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  step=102  kind=rule  category=definition-axiom  order=31022  line=31653  branch=1.20.22.257.258.259.260.266.268.269.271  formula=36  term=1,0,1  target=de.wiesler.BucketPointers::lastReadOf
+                    Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=103  kind=rule  category=definition-axiom  order=31023  line=31654  branch=1.20.22.257.258.259.260.266.268.269.271  formula=36  term=0,0,1  target=de.wiesler.BucketPointers::bucketStart
+                    Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  step=104  kind=rule  category=definition-axiom  order=31024  line=31655  branch=1.20.22.257.258.259.260.266.268.269.271  formula=36  term=2,0,1  target=de.wiesler.BucketPointers::bucketStart
+                    allRight  step=105  kind=rule  category=quantifier  order=31076  line=31711  branch=1.20.22.257.258.259.260.266.268.272.273  formula=31  inst.sk=b_2
+                    allLeftHide  step=106  kind=rule  category=quantifier  order=31077  line=31712  branch=1.20.22.257.258.259.260.266.268.272.273  formula=24  inst.t=b_2
+                    impLeft  step=107  kind=rule  category=logic  order=31078  line=31713  branch=1.20.22.257.258.259.260.266.268.272.273  formula=24
+                      Class_invariant_axiom_for_de_wiesler_BucketPointers  step=108  kind=rule  category=class-invariant-axiom  order=34866  line=35528  branch=1.20.22.257.258.259.260.266.268.272.278.280  formula=31  inst.b=b_2  target=de_wiesler_BucketPointers
+                        allRight  step=109  kind=rule  category=quantifier  order=36400  line=37125  branch=1.20.22.257.258.259.260.266.268.272.278.280.300  formula=31  inst.sk=b_2_0
+                        allLeftHide  step=110  kind=rule  category=quantifier  order=36401  line=37126  branch=1.20.22.257.258.259.260.266.268.272.278.280.300  formula=24  inst.t=b_2_0
+                        impLeft  step=111  kind=rule  category=logic  order=36402  line=37127  branch=1.20.22.257.258.259.260.266.268.272.278.280.300  formula=24
+                          Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  step=112  kind=rule  category=definition-axiom  order=36519  line=37247  branch=1.20.22.257.258.259.260.266.268.272.278.280.300.302  formula=36  term=0  target=de.wiesler.BucketPointers::isValidBucketPointer
+                          One Step Simplification  step=113  kind=builtin  category=builtin-simplification  order=36520  line=37248  branch=1.20.22.257.258.259.260.266.268.272.278.280.300.302  formula=36
+                          Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  step=114  kind=rule  category=definition-axiom  order=36521  line=37249  branch=1.20.22.257.258.259.260.266.268.272.278.280.300.302  formula=28  term=0  target=de.wiesler.BucketPointers::isValidBucketPointer
+                          One Step Simplification  step=115  kind=builtin  category=builtin-simplification  order=36522  line=37250  branch=1.20.22.257.258.259.260.266.268.272.278.280.300.302  formula=28

@@ -1,4 +1,7 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariant(int,int,int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=8  term=1
-Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=8  term=0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariant(int,int,int)].JML accessible clause.0
+# class: Tree  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 2  branches: 3
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  step=1  kind=rule  category=definition-axiom  order=10  line=74  branch=1  formula=8  term=1  target=de.wiesler.Tree::binarySearchInvariant
+Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  step=2  kind=rule  category=definition-axiom  order=11  line=75  branch=1  formula=8  term=0  target=de.wiesler.Tree::binarySearchInvariant

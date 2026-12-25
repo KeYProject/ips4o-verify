@@ -1,4 +1,8 @@
 # User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountClassEq(de.wiesler.Classifier,(I,int,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=22  term=0  i=i
-bsum_positive1  formula=22  term=0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketCountClassEq(de.wiesler.Classifier,[I,int,int,int,int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: key  proof_kind: model operation contract  parse: ok  steps: 3  branches: 1
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=25  line=89  branch=1  formula=22  ifInst={"label":"","formula":"18"}
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  step=2  kind=rule  category=definition-axiom  order=26  line=90  branch=1  formula=22  term=0  inst.i=i  target=de.wiesler.Classifier::countClassOfSliceEq
+bsum_positive1  step=3  kind=rule  category=arithmetic  order=27  line=91  branch=1  formula=22  term=0

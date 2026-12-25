@@ -1,5 +1,10 @@
 # User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__alignedBoundariesKeepEnoughSpace(int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Definition_axiom_for_alignedBoundariesKeepEnoughSpace_in_de_wiesler_BucketPointers  formula=7  term=0
-Contract_axiom_for_blockAligned_in_Buffers  formula=6  term=0,1
-Contract_axiom_for_blockAligned_in_Buffers  formula=7  term=0,1,1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::alignedBoundariesKeepEnoughSpace(int,int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: key  proof_kind: model operation contract  parse: ok  steps: 5  branches: 5
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=7  line=71  branch=1  formula=7
+Definition_axiom_for_alignedBoundariesKeepEnoughSpace_in_de_wiesler_BucketPointers  step=2  kind=rule  category=definition-axiom  order=8  line=72  branch=1  formula=7  term=0  target=de.wiesler.BucketPointers::alignedBoundariesKeepEnoughSpace
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=9  line=73  branch=1  formula=7
+Contract_axiom_for_blockAligned_in_Buffers  step=4  kind=rule  category=contract-axiom  order=21  line=85  branch=1  formula=6  term=0,1  target=Buffers::blockAligned
+Contract_axiom_for_blockAligned_in_Buffers  step=5  kind=rule  category=contract-axiom  order=22  line=86  branch=1  formula=7  term=0,1,1  target=Buffers::blockAligned

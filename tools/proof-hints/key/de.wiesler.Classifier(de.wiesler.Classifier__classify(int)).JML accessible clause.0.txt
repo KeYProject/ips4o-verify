@@ -1,12 +1,18 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify(int)).JML accessible clause.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=9  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_0  ifseqformula=4
-        Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=18  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_1  ifseqformula=7
-                Use Dependency Contract  formula=18  term=0  formula=12  term=0  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
-                impLeft  formula=25
-                        Partial_inv_axiom_for_JML_class_invariant_nr_29_in_Classifier  formula=11
-                        applyEq  formula=26  term=0,1,1  ifseqformula=11
-                        Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=16  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_1  ifseqformula=4
-                        Use Dependency Contract  formula=15  term=0  formula=8  term=0  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
-                        Use Dependency Contract  formula=14  term=0  formula=12  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
-                        impLeft  formula=14
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::classify(int)].JML accessible clause.0
+# class: Classifier  tree: key  proof_kind: accessible clause  parse: ok  steps: 13  branches: 175
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=10  line=77  branch=1  formula=9
+Query_axiom_for_classify_int__in_de_wiesler_Classifier  step=2  kind=rule  category=query-axiom  order=11  line=78  branch=1  formula=9  term=0  inst.#res=x  inst.#self=c  inst.#p0=x_1  inst.classify_sk=classify_sk_0  ifseqformula=4  target=de.wiesler.Classifier::classify_int_
+        One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=173  line=244  branch=1.2.3.4.5  formula=16
+        Query_axiom_for_classify_int__in_de_wiesler_Classifier  step=4  kind=rule  category=query-axiom  order=174  line=245  branch=1.2.3.4.5  formula=18  term=0  inst.#res=x  inst.#self=c  inst.#p0=x_1  inst.classify_sk=classify_sk_1  ifseqformula=7  target=de.wiesler.Classifier::classify_int_
+                Use Dependency Contract  step=5  kind=builtin  category=dependency-contract  order=358  line=433  branch=1.2.3.4.5.6.7.8.9  formula=18  term=0  ifInst={"label":"","formula":"12","term":"0"}  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0  target=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+                impLeft  step=6  kind=rule  category=logic  order=359  line=434  branch=1.2.3.4.5.6.7.8.9  formula=25
+                    Partial_inv_axiom_for_JML_class_invariant_nr_29_in_Classifier  step=7  kind=rule  category=class-invariant-axiom  order=700  line=799  branch=1.2.3.4.5.6.7.8.9.10.22  formula=11  target=Classifier::JML_class_invariant_nr_29
+                    applyEq  step=8  kind=rule  category=equality  order=701  line=800  branch=1.2.3.4.5.6.7.8.9.10.22  formula=26  term=0,1,1  ifseqformula=11
+    Query_axiom_for_classify_int__in_de_wiesler_Classifier  step=9  kind=rule  category=query-axiom  order=4684  line=4842  branch=1.2.44  formula=16  term=0  inst.#res=x  inst.#self=c  inst.#p0=x_1  inst.classify_sk=classify_sk_1  ifseqformula=4  target=de.wiesler.Classifier::classify_int_
+        Use Dependency Contract  step=10  kind=builtin  category=dependency-contract  order=4749  line=4911  branch=1.2.44.45.47  formula=15  term=0  ifInst={"label":"","formula":"8","term":"0"}  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0  target=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
+      One Step Simplification  step=11  kind=builtin  category=builtin-simplification  order=13229  line=13542  branch=1.2.44.115  formula=14
+      Use Dependency Contract  step=12  kind=builtin  category=dependency-contract  order=13230  line=13543  branch=1.2.44.115  formula=14  term=0  ifInst={"label":"","formula":"12"}  contract=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0  target=de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
+      impLeft  step=13  kind=rule  category=logic  order=13231  line=13544  branch=1.2.44.115  formula=14

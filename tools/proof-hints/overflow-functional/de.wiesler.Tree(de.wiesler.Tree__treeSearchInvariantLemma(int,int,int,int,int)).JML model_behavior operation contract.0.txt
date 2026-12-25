@@ -1,7 +1,10 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariantLemma(int,int,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-andRight  formula=18
-  impRight  formula=18
-  Evaluate Query  formula=1  term=0
-            andRight  formula=18
-              Evaluate Query  formula=18  term=0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemma(int,int,int,int,int)].JML model_behavior operation contract.0
+# class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 5  branches: 25
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+andRight  step=1  kind=rule  category=logic  order=20  line=82  branch=1  formula=18
+  impRight  step=2  kind=rule  category=logic  order=21  line=84  branch=1.2  formula=18
+  Evaluate Query  step=3  kind=builtin  category=query-evaluation  order=22  line=85  branch=1.2  formula=1  term=0  newnames=b_0,l_0,b_bin_0,d_bin_0,value_0,callee,queryResult,res_treeSearchInvariantLemmaImpl
+  andRight  step=4  kind=rule  category=logic  order=173  line=246  branch=1.7  formula=18
+    Evaluate Query  step=5  kind=builtin  category=query-evaluation  order=174  line=248  branch=1.7.8  formula=18  term=0  newnames=b_0,l_0,b_bin_0,d_bin_0,value_0,callee,queryResult,res_treeSearchInvariantLemmaImpl

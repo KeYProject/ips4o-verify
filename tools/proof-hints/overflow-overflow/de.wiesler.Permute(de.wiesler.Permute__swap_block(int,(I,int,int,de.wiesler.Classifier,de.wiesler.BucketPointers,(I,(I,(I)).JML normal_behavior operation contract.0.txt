@@ -1,14 +1,21 @@
 # User interactions in main:src/main/key-overflow/overflow/de.wiesler.Permute(de.wiesler.Permute__swap_block(int,(I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        applyEqReverse  formula=98  term=1,0  ifseqformula=66
-                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=98  term=1,0
-                        impLeft  formula=1
-                        precOfInt  formula=177
-                        andRight  formula=177
-                        Contract_axiom_for_remainingWriteCountOfBucket_in_BucketPointers  formula=177  term=1
-                        Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=178  term=1
-                        applyEq  formula=178  term=1,1  ifseqformula=60
-                        translateJavaSubInt  formula=178  term=1
-                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=140  term=0
-                        false_right  formula=132
-                        orLeft  formula=1
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Permute[de.wiesler.Permute::swap_block(int,[I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,[I,[I,[I)].JML normal_behavior operation contract.0
+# class: Permute  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 16  branches: 440
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+                    One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=511  line=628  branch=1.8.10.12.13.20.22.23.24.25.26  formula=98
+                    applyEqReverse  step=2  kind=rule  category=equality  order=512  line=629  branch=1.8.10.12.13.20.22.23.24.25.26  formula=98  term=1,0  ifseqformula=66
+                    Contract_axiom_for_nextWriteOf_in_BucketPointers  step=3  kind=rule  category=contract-axiom  order=513  line=630  branch=1.8.10.12.13.20.22.23.24.25.26  formula=98  term=1,0  target=BucketPointers::nextWriteOf
+                    impLeft  step=4  kind=rule  category=logic  order=514  line=631  branch=1.8.10.12.13.20.22.23.24.25.26  formula=1
+                                                                                            One Step Simplification  step=5  kind=builtin  category=builtin-simplification  order=15576  line=16246  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257  formula=177
+                                                                                            precOfInt  step=6  kind=rule  category=other  order=15577  line=16247  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257  formula=177
+                                                                                            andRight  step=7  kind=rule  category=logic  order=15578  line=16248  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257  formula=177
+                                                                                              Contract_axiom_for_remainingWriteCountOfBucket_in_BucketPointers  step=8  kind=rule  category=contract-axiom  order=15579  line=16250  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257.258  formula=177  term=1  target=BucketPointers::remainingWriteCountOfBucket
+                                                                                              Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  step=9  kind=rule  category=definition-axiom  order=15580  line=16251  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257.258  formula=178  term=1  target=de.wiesler.BucketPointers::remainingWriteCountOfBucket
+                                                                                              applyEq  step=10  kind=rule  category=equality  order=15581  line=16252  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257.258  formula=178  term=1,1  ifseqformula=60
+                                                                                              translateJavaSubInt  step=11  kind=rule  category=java-translation  order=15582  line=16253  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257.258  formula=178  term=1
+                                                                                              Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  step=12  kind=rule  category=definition-axiom  order=15583  line=16254  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.87.88.95.97.104.106.113.115.122.124.131.133.140.142.149.151.230.237.239.246.248.255.257.258  formula=140  term=0  target=de.wiesler.Classifier::isClassOfSliceSplit
+                                                One Step Simplification  step=13  kind=builtin  category=builtin-simplification  order=18238  line=18955  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.264  formula=132
+                                                false_right  step=14  kind=rule  category=logic  order=18239  line=18956  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.264  formula=132
+                                                One Step Simplification  step=15  kind=builtin  category=builtin-simplification  order=18240  line=18957  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.264  formula=1  ifInst={"label":"","formula":"131"}
+                                                orLeft  step=16  kind=rule  category=logic  order=18241  line=18958  branch=1.8.10.12.13.20.22.23.24.25.31.38.40.47.49.50.57.59.66.68.75.77.84.86.264  formula=1

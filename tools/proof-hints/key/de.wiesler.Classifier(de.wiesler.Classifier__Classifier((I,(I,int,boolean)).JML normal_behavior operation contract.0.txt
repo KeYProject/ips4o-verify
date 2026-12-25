@@ -1,5 +1,8 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__Classifier((I,(I,int,boolean)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-          shiftLeftLowerBoundGe  formula=21  term=0  ifseqformula=6
-            shiftLeftUpperBoundLe  formula=21  term=1  ifseqformula=7
-                        Class_invariant_axiom_for_de_wiesler_Classifier  formula=40
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::Classifier([I,[I,int,boolean)].JML normal_behavior operation contract.0
+# class: Classifier  tree: key  proof_kind: normal operation contract  parse: ok  steps: 3  branches: 149
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+        shiftLeftLowerBoundGe  step=1  kind=rule  category=other  order=164  line=235  branch=1.2.3.5.6  formula=21  term=0  ifseqformula=6
+        shiftLeftUpperBoundLe  step=2  kind=rule  category=other  order=216  line=289  branch=1.2.3.5.7  formula=21  term=1  ifseqformula=7
+                                Class_invariant_axiom_for_de_wiesler_Classifier  step=3  kind=rule  category=class-invariant-axiom  order=1847  line=2185  branch=1.18.20.35.37.38.53.55.70.72.95.97.98.99.100.104.110  formula=40  target=de_wiesler_Classifier

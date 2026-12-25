@@ -1,11 +1,16 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEqLemma((I,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-allRight  formula=12  sk=b_0
-impRight  formula=12
-Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=13  term=0  i=i
-Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=8  term=0  i=i
-        notLeft  formula=1
-        equal_bsum1  formula=11
-        allRight  formula=11  sk=i_0
-        impRight  formula=11
-        instAll  formula=12  term=0,2,2,0,0,0  ifseqformula=9
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEqLemma([I,int,int,int)].JML model_behavior operation contract.0
+# class: Classifier  tree: key  proof_kind: model operation contract  parse: ok  steps: 11  branches: 5
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+allRight  step=1  kind=rule  category=quantifier  order=20  line=85  branch=1  formula=12  inst.sk=b_0
+impRight  step=2  kind=rule  category=logic  order=21  line=86  branch=1  formula=12
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  step=3  kind=rule  category=definition-axiom  order=22  line=87  branch=1  formula=13  term=0  inst.i=i  target=de.wiesler.Classifier::countClassOfSliceEq
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=4  kind=rule  category=definition-axiom  order=23  line=88  branch=1  formula=8  term=0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+One Step Simplification  step=5  kind=builtin  category=builtin-simplification  order=24  line=89  branch=1  formula=8
+eqTermCut  step=6  kind=rule  category=cut  order=25  line=90  branch=1  formula=13  term=0  inst.s=bsum{int i;}(begin,\n             end,\n             \\if (bucket = b_0)\n                 \\then (Z(1(#)))\n                 \\else (Z(0(#))))
+  notLeft  step=7  kind=rule  category=logic  order=458  line=534  branch=1.5  formula=1
+  equal_bsum1  step=8  kind=rule  category=other  order=459  line=535  branch=1.5  formula=11
+  allRight  step=9  kind=rule  category=quantifier  order=460  line=536  branch=1.5  formula=11  inst.sk=i_0
+  impRight  step=10  kind=rule  category=logic  order=461  line=537  branch=1.5  formula=11
+  instAll  step=11  kind=rule  category=quantifier  order=462  line=538  branch=1.5  formula=12  term=0,2,2,0,0,0  ifseqformula=9

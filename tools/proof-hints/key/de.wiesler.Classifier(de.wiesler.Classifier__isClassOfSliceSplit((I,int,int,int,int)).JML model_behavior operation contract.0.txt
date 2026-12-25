@@ -1,20 +1,27 @@
 # User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceSplit((I,int,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-replace_known_left  formula=11  term=1  ifseqformula=8
-Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=11  term=0  i=i
-equiv_right  formula=11
-  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=12  term=0,0  i=i
-  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=12  term=0,1  i=i
-  andRight  formula=12
-    allRight  formula=12  sk=i_0
-    instAll  formula=12  term=1,0,0  ifseqformula=1
-      allRight  formula=12  sk=i_0
-      instAll  formula=12  term=1,0,0  ifseqformula=1
-        andLeft  formula=1
-        allRight  formula=13  sk=i_0
-        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=2  term=0  i=i
-        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=1  term=0  i=i
-        impRight  formula=13
-        instAll  formula=1  term=1,0  ifseqformula=2
-        impLeft  formula=1
-          instAll  formula=12  term=1,0  ifseqformula=3
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSliceSplit([I,int,int,int,int)].JML model_behavior operation contract.0
+# class: Classifier  tree: key  proof_kind: model operation contract  parse: ok  steps: 22  branches: 7
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+replace_known_left  step=1  kind=rule  category=logic  order=14  line=78  branch=1  formula=11  term=1  ifseqformula=8
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=2  kind=rule  category=definition-axiom  order=16  line=80  branch=1  formula=11  term=0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=17  line=81  branch=1  formula=11
+equiv_right  step=4  kind=rule  category=logic  order=18  line=82  branch=1  formula=11
+  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=5  kind=rule  category=definition-axiom  order=19  line=84  branch=1.2  formula=12  term=0,0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=6  kind=rule  category=definition-axiom  order=20  line=85  branch=1.2  formula=12  term=0,1  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+  One Step Simplification  step=7  kind=builtin  category=builtin-simplification  order=21  line=86  branch=1.2  formula=12
+  andRight  step=8  kind=rule  category=logic  order=22  line=87  branch=1.2  formula=12
+    allRight  step=9  kind=rule  category=quantifier  order=23  line=89  branch=1.2.3  formula=12  inst.sk=i_0
+    instAll  step=10  kind=rule  category=quantifier  order=24  line=90  branch=1.2.3  formula=12  term=1,0,0  ifseqformula=1
+    allRight  step=11  kind=rule  category=quantifier  order=75  line=143  branch=1.2.4  formula=12  inst.sk=i_0
+    instAll  step=12  kind=rule  category=quantifier  order=76  line=144  branch=1.2.4  formula=12  term=1,0,0  ifseqformula=1
+  andLeft  step=13  kind=rule  category=logic  order=127  line=198  branch=1.5  formula=1
+  allRight  step=14  kind=rule  category=quantifier  order=128  line=199  branch=1.5  formula=13  inst.sk=i_0
+  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=15  kind=rule  category=definition-axiom  order=129  line=200  branch=1.5  formula=2  term=0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  step=16  kind=rule  category=definition-axiom  order=130  line=201  branch=1.5  formula=1  term=0  inst.i=i  target=de.wiesler.Classifier::isClassOfSlice
+  One Step Simplification  step=17  kind=builtin  category=builtin-simplification  order=131  line=202  branch=1.5  formula=1
+  One Step Simplification  step=18  kind=builtin  category=builtin-simplification  order=132  line=203  branch=1.5  formula=2
+  impRight  step=19  kind=rule  category=logic  order=133  line=204  branch=1.5  formula=13
+  instAll  step=20  kind=rule  category=quantifier  order=134  line=205  branch=1.5  formula=1  term=1,0  ifseqformula=2
+  impLeft  step=21  kind=rule  category=logic  order=135  line=206  branch=1.5  formula=1
+    instAll  step=22  kind=rule  category=quantifier  order=136  line=208  branch=1.5.6  formula=12  term=1,0  ifseqformula=3

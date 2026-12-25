@@ -1,10 +1,13 @@
 # User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__Classifier((I,(I,int,boolean)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-    mod_lessDenom  formula=26  term=1,1,0
-    ifthenelse_split  formula=1  term=1,1
-      impLeft  formula=2
-          eqTermCut  formula=28  term=0,1,1,0  s=mod(log_buckets, Z(2(3(#))))
-            applyEqReverse  formula=29  term=1,1,0  ifseqformula=1
-            cut  cutFormula=leq(pow(Z(2(#)), log_buckets), pow(Z(2(#)), Z(8(#))))
-              powPositive  formula=1  term=0
-                powMonoConcrete  formula=24
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Classifier[de.wiesler.Classifier::Classifier([I,[I,int,boolean)].JML normal_behavior operation contract.0
+# class: Classifier  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 8  branches: 47
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+  mod_lessDenom  step=1  kind=rule  category=other  order=135  line=202  branch=1.2  formula=26  term=1,1,0
+  ifthenelse_split  step=2  kind=rule  category=logic  order=136  line=203  branch=1.2  formula=1  term=1,1
+    impLeft  step=3  kind=rule  category=logic  order=137  line=205  branch=1.2.3  formula=2
+      eqTermCut  step=4  kind=rule  category=cut  order=142  line=213  branch=1.2.3.5  formula=28  term=0,1,1,0  inst.s=mod(log_buckets, Z(2(3(#))))
+        applyEqReverse  step=5  kind=rule  category=equality  order=143  line=215  branch=1.2.3.5.6  formula=29  term=1,1,0  ifseqformula=1
+        cut  step=6  kind=rule  category=cut  order=144  line=216  branch=1.2.3.5.6  inst.cutFormula=leq(pow(Z(2(#)), log_buckets), pow(Z(2(#)), Z(8(#))))<<origin("User_Interaction @ node 8516 (cut)","[]")>>
+          powPositive  step=7  kind=rule  category=arithmetic  order=145  line=218  branch=1.2.3.5.6.7  formula=1  term=0
+          powMonoConcrete  step=8  kind=rule  category=arithmetic  order=221  line=296  branch=1.2.3.5.6.8  formula=24

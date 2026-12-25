@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketClassified(de.wiesler.Classifier,(I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsOfBucketClassified(de.wiesler.Classifier,[I,int,int,[I,int)].JML model_behavior operation contract.0
+# class: BucketPointers  tree: key  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
+# (no userinteraction nodes found)

@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__blockAligned(int)).JML model_behavior operation contract.0.proof
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Buffers[de.wiesler.Buffers::blockAligned(int)].JML model_behavior operation contract.0
+# class: Buffers  tree: key  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
+# (no userinteraction nodes found)

@@ -1,53 +1,73 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
-# (rule name, position, instantiation); indentation = branch depth
-                        seqPermTrans  formula=32  ifseqformula=27
-                        seqPermTrans  formula=27  ifseqformula=21
-                        cut_direct  formula=62  term=0,1,0,0,0,7,0
-                        ifthenelse_split  formula=63  term=7,0
-                        Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=53  term=0  b=b_3
-                        Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=64  term=0  b=b_3
-                        allRight  formula=64  sk=b_3_0
-                        instAll  formula=64  term=1,0,0  ifseqformula=53
-                        impLeft  formula=3
-                        eqTermCut  formula=2  term=0,1  s=b_3_0
-                        replace_known_left  formula=59  term=0  ifseqformula=5
-                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=59  term=0  b=b_3
-                        instAll  formula=68  term=0,2,1,2,0  ifseqformula=59
-                        Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  formula=1  term=0,1  i=i
-                        impLeft  formula=1
-                        applyEqReverse  formula=61  term=0,0  ifseqformula=2
-                        replace_known_left  formula=46  term=0  ifseqformula=5
-                        translateJavaMod  formula=61  term=0
-                        jmod_axiom  formula=61  term=0
-                        jmod_axiom  formula=46  term=0
-                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=69  term=0  i=i
-                        allRight  formula=69  sk=i_0
-                        allLeftHide  formula=3  t=i_0
-                        ifthenelse_split  formula=62  term=1,1,6,0
-                        replace_known_left  formula=63  term=0,1,0,0,0,6,0  ifseqformula=1
-                        ifthenelse_split  formula=63  term=6,0
-                        Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  formula=64  term=0  b=b_3
-                        Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=64  term=0,1,0
-                        ifthenelse_split  formula=63  term=1,1,6,0
-                        replace_known_left  formula=55  term=0  ifseqformula=1
-                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=63  term=0  b=b_3
-                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=55  term=0  b=b_3
-                        allRight  formula=63  sk=b_3_0
-                        instAll  formula=63  term=1,0,0,0  ifseqformula=55
-                        Use Dependency Contract  formula=53  term=0  formula=29  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
-                        eqTermCut  formula=53  term=3,0  s=add(mul(begin, Z(neglit(1(#)))), end)
-                        applyEq  formula=54  term=3,0  ifseqformula=1
-                        Use Dependency Contract  formula=54  term=0  formula=36  term=0  contract=de.wiesler.Sorter[de.wiesler.Sorter::notAllValuesInOneBucket([I,int,int)].JML accessible clause.0
-                        Use Dependency Contract  formula=53  formula=36  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
-                        Use Dependency Contract  formula=55  term=0  formula=29  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
-                        Use Dependency Contract  formula=55  formula=36  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
-                        Contract_axiom_for_sortednessFromPartitionSorted_in_Sorter  formula=48  term=0
-                        impLeft  formula=1
-                        Use Dependency Contract  formula=42  term=0  formula=28  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
-                        Contract_axiom_for_bucketIndexFromOffset_in_Sorter  formula=42  term=0
-                        Use Dependency Contract  formula=1  term=0,0,0,0  formula=29  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
-                        Definition_axiom_for_sortednessFromPartitionSorted_in_de_wiesler_Sorter  formula=42  term=0
-                        Use Dependency Contract  formula=49  formula=35  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
-                        allRight  formula=28  sk=b_0
-                        instAll  formula=28  term=1,0,0  ifseqformula=17
-                        Use Dependency Contract  formula=28  formula=14  term=0  formula=14  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+# (rule/builtin name, full attributes, position); indentation = branch depth; step = file order
+# contract: de.wiesler.Sorter[de.wiesler.Sorter::sample_sort([I,int,int,de.wiesler.Storage)].JML normal_behavior operation contract.0
+# class: Sorter  tree: key  proof_kind: normal operation contract  parse: ok  steps: 68  branches: 400
+# Attributes: formula/term are the primary position; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
+          eqTermCut  step=1  kind=rule  category=cut  order=108  line=182  branch=1.2.3.4.6.7  formula=23  term=0  inst.s=seqDef{int j;}(begin,\n               end,\n               any::select(heap, values, arr(j)))
+                  seqPermTrans  step=2  kind=rule  category=other  order=1231  line=1375  branch=1.2.35.37.38.39.40.41.42.43  formula=32  ifseqformula=27
+                  seqPermTrans  step=3  kind=rule  category=other  order=1232  line=1376  branch=1.2.35.37.38.39.40.41.42.43  formula=27  ifseqformula=21
+                                cut_direct  step=4  kind=rule  category=cut  order=9315  line=9586  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104  formula=62  term=0,1,0,0,0,7,0
+                                  One Step Simplification  step=5  kind=builtin  category=builtin-simplification  order=9316  line=9588  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105  formula=63  ifInst={"label":"","formula":"1"}  ifInst={"label":"","formula":"1"}
+                                  ifthenelse_split  step=6  kind=rule  category=logic  order=9317  line=9589  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105  formula=63  term=7,0
+                                    Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  step=7  kind=rule  category=definition-axiom  order=9318  line=9591  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106  formula=53  term=0  inst.b=b_3  target=de.wiesler.Sorter::allBucketsInRangeSorted
+                                    One Step Simplification  step=8  kind=builtin  category=builtin-simplification  order=9319  line=9592  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106  formula=53
+                                    Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  step=9  kind=rule  category=definition-axiom  order=9320  line=9593  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106  formula=64  term=0  inst.b=b_3  target=de.wiesler.Sorter::allBucketsInRangeSorted
+                                    One Step Simplification  step=10  kind=builtin  category=builtin-simplification  order=9321  line=9594  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106  formula=64
+                                    allRight  step=11  kind=rule  category=quantifier  order=9322  line=9595  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106  formula=64  inst.sk=b_3_0
+                                    instAll  step=12  kind=rule  category=quantifier  order=9323  line=9596  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106  formula=64  term=1,0,0  ifseqformula=53
+                                    impLeft  step=13  kind=rule  category=logic  order=9326  line=9599  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106  formula=3
+                                      eqTermCut  step=14  kind=rule  category=cut  order=9327  line=9601  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107  formula=2  term=0,1  inst.s=b_3_0
+                                        replace_known_left  step=15  kind=rule  category=logic  order=9328  line=9603  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=59  term=0  ifseqformula=5
+                                        One Step Simplification  step=16  kind=builtin  category=builtin-simplification  order=9329  line=9604  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=59
+                                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  step=17  kind=rule  category=definition-axiom  order=9330  line=9605  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=59  term=0  inst.b=b_3  target=de.wiesler.Sorter::equalityBucketsInRange
+                                        One Step Simplification  step=18  kind=builtin  category=builtin-simplification  order=9331  line=9606  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=59
+                                        instAll  step=19  kind=rule  category=quantifier  order=9332  line=9607  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=68  term=0,2,1,2,0  ifseqformula=59
+                                        Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  step=20  kind=rule  category=definition-axiom  order=9333  line=9608  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=1  term=0,1  inst.i=i  target=de.wiesler.Sorter::isEqualityBucket
+                                        One Step Simplification  step=21  kind=builtin  category=builtin-simplification  order=9334  line=9609  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=1
+                                        impLeft  step=22  kind=rule  category=logic  order=9335  line=9610  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108  formula=1
+                                            applyEqReverse  step=23  kind=rule  category=equality  order=9734  line=10020  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.109.113  formula=61  term=0,0  ifseqformula=2
+                                            replace_known_left  step=24  kind=rule  category=logic  order=9735  line=10021  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.109.113  formula=46  term=0  ifseqformula=5
+                                            One Step Simplification  step=25  kind=builtin  category=builtin-simplification  order=9736  line=10022  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.109.113  formula=46
+                                            translateJavaMod  step=26  kind=rule  category=java-translation  order=9737  line=10023  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.109.113  formula=61  term=0
+                                            jmod_axiom  step=27  kind=rule  category=other  order=9738  line=10024  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.109.113  formula=61  term=0
+                                            jmod_axiom  step=28  kind=rule  category=other  order=9739  line=10025  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.109.113  formula=46  term=0
+                                          Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  step=29  kind=rule  category=definition-axiom  order=12053  line=12348  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.116  formula=69  term=0  inst.i=i  target=de.wiesler.Functions::isSortedSlice
+                                          One Step Simplification  step=30  kind=builtin  category=builtin-simplification  order=12054  line=12349  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.116  formula=69
+                                          allRight  step=31  kind=rule  category=quantifier  order=12055  line=12350  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.116  formula=69  inst.sk=i_0
+                                          allLeftHide  step=32  kind=rule  category=quantifier  order=12058  line=12353  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.90.104.105.106.107.108.116  formula=3  inst.t=i_0
+                              ifthenelse_split  step=33  kind=rule  category=logic  order=12685  line=12998  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.121  formula=62  term=1,1,6,0
+                                replace_known_left  step=34  kind=rule  category=logic  order=12686  line=13000  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.121.122  formula=63  term=0,1,0,0,0,6,0  ifseqformula=1
+                                One Step Simplification  step=35  kind=builtin  category=builtin-simplification  order=12687  line=13001  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.121.122  formula=63  ifInst={"label":"","formula":"1"}
+                                ifthenelse_split  step=36  kind=rule  category=logic  order=12688  line=13002  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.121.122  formula=63  term=6,0
+                                  Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  step=37  kind=rule  category=definition-axiom  order=12689  line=13004  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.121.122.123  formula=64  term=0  inst.b=b_3  target=de.wiesler.Sorter::smallBucketsInRangeSorted
+                                  One Step Simplification  step=38  kind=builtin  category=builtin-simplification  order=12690  line=13005  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.121.122.123  formula=64
+                                  Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  step=39  kind=rule  category=definition-axiom  order=12691  line=13006  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.89.121.122.123  formula=64  term=0,1,0  target=de.wiesler.Sorter::smallBucketIsSorted
+                              ifthenelse_split  step=40  kind=rule  category=logic  order=14644  line=14983  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132  formula=63  term=1,1,6,0
+                                replace_known_left  step=41  kind=rule  category=logic  order=14645  line=14985  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=55  term=0  ifseqformula=1
+                                One Step Simplification  step=42  kind=builtin  category=builtin-simplification  order=14646  line=14986  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=55
+                                Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  step=43  kind=rule  category=definition-axiom  order=14651  line=14991  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=63  term=0  inst.b=b_3  target=de.wiesler.Sorter::equalityBucketsInRange
+                                Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  step=44  kind=rule  category=definition-axiom  order=14652  line=14992  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=55  term=0  inst.b=b_3  target=de.wiesler.Sorter::equalityBucketsInRange
+                                One Step Simplification  step=45  kind=builtin  category=builtin-simplification  order=14653  line=14993  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=55
+                                One Step Simplification  step=46  kind=builtin  category=builtin-simplification  order=14654  line=14994  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=63
+                                allRight  step=47  kind=rule  category=quantifier  order=14655  line=14995  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=63  inst.sk=b_3_0
+                                instAll  step=48  kind=rule  category=quantifier  order=14656  line=14996  branch=1.2.35.37.38.57.58.59.60.84.85.86.87.88.126.132.133  formula=63  term=1,0,0,0  ifseqformula=55
+                                    Use Dependency Contract  step=49  kind=builtin  category=dependency-contract  order=16501  line=16920  branch=1.2.35.37.38.57.58.59.60.84.85.154.155.156.162.164.166.167.168  formula=53  term=0  ifInst={"label":"","formula":"29","term":"0"}  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                                      eqTermCut  step=50  kind=rule  category=cut  order=17229  line=17669  branch=1.2.35.37.38.57.58.59.60.84.85.154.155.156.162.164.166.170.174.175  formula=53  term=3,0  inst.s=add(mul(begin, Z(neglit(1(#)))), end)
+                                        applyEq  step=51  kind=rule  category=equality  order=17230  line=17671  branch=1.2.35.37.38.57.58.59.60.84.85.154.155.156.162.164.166.170.174.175.176  formula=54  term=3,0  ifseqformula=1
+                                        Use Dependency Contract  step=52  kind=builtin  category=dependency-contract  order=17231  line=17672  branch=1.2.35.37.38.57.58.59.60.84.85.154.155.156.162.164.166.170.174.175.176  formula=54  term=0  ifInst={"label":"","formula":"36","term":"0"}  contract=de.wiesler.Sorter[de.wiesler.Sorter::notAllValuesInOneBucket([I,int,int)].JML accessible clause.0  target=de.wiesler.Sorter[de.wiesler.Sorter::notAllValuesInOneBucket([I,int,int)].JML accessible clause.0
+                                        Use Dependency Contract  step=53  kind=builtin  category=dependency-contract  order=18090  line=18558  branch=1.2.35.37.38.57.58.59.60.84.85.154.155.156.162.164.166.170.174.178.184  formula=53  ifInst={"label":"","formula":"36"}  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0  target=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                        One Step Simplification  step=54  kind=builtin  category=builtin-simplification  order=18481  line=19007  branch=1.2.35.37.38.57.58.59.60.194.195.196.204  formula=64
+                                    Use Dependency Contract  step=55  kind=builtin  category=dependency-contract  order=19704  line=20301  branch=1.2.35.37.38.57.58.59.60.194.195.220.221.222.228.230.234.235.236  formula=55  term=0  ifInst={"label":"","formula":"29","term":"0"}  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                                      observerDependency  step=56  kind=rule  category=other  order=21714  line=22336  branch=1.2.35.37.38.57.58.59.60.194.195.220.221.222.228.230.234.238.244.245  formula=55  term=0  inst.termWithSmallHeap=de.wiesler.Sorter::notAllValuesInOneBucket(heapAfter_partition,\n                                           result_21,\n                                           int::final(result_22,\n                                                      de.wiesler.PartitionResult::$num_buckets),\n                                           add(mul(begin,\n                                                   Z(neglit(1(#)))),\n                                               end))
+                                        Use Dependency Contract  step=57  kind=builtin  category=dependency-contract  order=22366  line=23064  branch=1.2.35.37.38.57.58.59.60.194.195.220.221.222.228.230.234.238.244.262.268  formula=55  ifInst={"label":"","formula":"36"}  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0  target=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                      One Step Simplification  step=58  kind=builtin  category=builtin-simplification  order=22727  line=23480  branch=1.2.35.37.38.57.58.59.60.194.277.285  formula=51
+                        Contract_axiom_for_sortednessFromPartitionSorted_in_Sorter  step=59  kind=rule  category=contract-axiom  order=22963  line=23785  branch=1.2.35.37.38.57.58.59.313.315.316.317.319  formula=48  term=0  target=Sorter::sortednessFromPartitionSorted
+                        impLeft  step=60  kind=rule  category=logic  order=22964  line=23786  branch=1.2.35.37.38.57.58.59.313.315.316.317.319  formula=1
+                                Use Dependency Contract  step=61  kind=builtin  category=dependency-contract  order=23119  line=23955  branch=1.2.35.37.38.57.58.59.313.315.316.317.319.320.321.327.328  formula=42  term=0  ifInst={"label":"","formula":"28","term":"0"}  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                                        Contract_axiom_for_bucketIndexFromOffset_in_Sorter  step=62  kind=rule  category=contract-axiom  order=23732  line=24584  branch=1.2.35.37.38.57.58.59.313.315.316.317.319.320.321.327.329.331.333.335.336  formula=42  term=0  target=Sorter::bucketIndexFromOffset
+                                        Use Dependency Contract  step=63  kind=builtin  category=dependency-contract  order=23733  line=24585  branch=1.2.35.37.38.57.58.59.313.315.316.317.319.320.321.327.329.331.333.335.336  formula=1  term=0,0,0,0  ifInst={"label":"","formula":"29","term":"0"}  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0  target=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                              Definition_axiom_for_sortednessFromPartitionSorted_in_de_wiesler_Sorter  step=64  kind=rule  category=definition-axiom  order=24307  line=25200  branch=1.2.35.37.38.57.58.59.313.315.346.348.349.350.352.353  formula=42  term=0  target=de.wiesler.Sorter::sortednessFromPartitionSorted
+                              Use Dependency Contract  step=65  kind=builtin  category=dependency-contract  order=24310  line=25205  branch=1.2.35.37.38.57.58.59.313.315.346.348.349.350.352.354  formula=49  ifInst={"label":"","formula":"35"}  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0  target=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                  allRight  step=66  kind=rule  category=quantifier  order=24672  line=25625  branch=1.2.35.37.368.369.370.376.378.379  formula=28  inst.sk=b_0
+                  instAll  step=67  kind=rule  category=quantifier  order=24673  line=25626  branch=1.2.35.37.368.369.370.376.378.379  formula=28  term=1,0,0  ifseqformula=17
+                        Use Dependency Contract  step=68  kind=builtin  category=dependency-contract  order=24755  line=25717  branch=1.2.35.37.368.369.370.376.378.380.382.384.385  formula=28  ifInst={"label":"","formula":"14","term":"0"}  ifInst={"label":"","formula":"14"}  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0  target=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
