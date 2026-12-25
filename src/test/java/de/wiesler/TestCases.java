@@ -4,6 +4,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -21,10 +22,35 @@ public class TestCases {
         doRandomTest(r, SIZE);
     }
 
-    // @Test // Ignore as it raises Out of Memory
+    @Test
     void testSortLarge() {
         Random r = new Random(42);
-        doRandomTest(r, LARGE);
+        int[] array = new int[LARGE];
+
+        for (int i = 0; i < array.length; i++) {
+            array[i] = r.nextInt();
+        }
+
+        int[] expected = array.clone();
+        Arrays.sort(expected);
+        Sorter.sort(array);
+
+        for (int i = 0; i < array.length; i++) {
+            if (array[i] != expected[i]) {
+                fail("Mismatch at index " + i + ": expected " + expected[i] + " but was " + array[i]);
+            }
+        }
+    }
+
+    @Test
+    void testSortLargeWithDuplicates() {
+        int[] array = new int[1_000_000];
+
+        for (int i = 0; i < array.length; i++) {
+            array[i] = (i * 31) % 17;
+        }
+
+        doTest(array);
     }
 
     @Test
