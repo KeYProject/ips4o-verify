@@ -174,6 +174,10 @@ public final class Classifier {
 
     /*@ public model_behaviour
       @ requires this.tree.classOfFirstSplitters();
+      @ requires this.classifyLemma(this.sorted_splitters[0]);
+      @ requires this.classifyLemma(this.sorted_splitters[1]);
+      @ requires this.tree.classifyBoundsLemma(this.sorted_splitters[0]);
+      @ requires this.tree.classifyBoundsLemma(this.sorted_splitters[1]);
       @ ensures \result;
       @
       @ model boolean classOfFirstSplitters() {

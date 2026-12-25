@@ -185,17 +185,24 @@ public final class Tree {
         return true;
     }
 
-    /*@ public normal_behaviour
+    /*@ public model_behaviour
       @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
       @ ensures \result;
-      @ assignable \strictly_nothing;
+      @
+      @ model boolean classOfFirstSplitters() {
+      @     return this.classify(this.sorted_splitters[0]) != this.classify(this.sorted_splitters[1]);
+      @ }
       @*/
-    /*@ pure @*/ boolean classOfFirstSplitters() {
-        //@ ghost int a = this.classify(this.sorted_splitters[0]);
-        //@ ghost int b = this.classify(this.sorted_splitters[1]);
-        //@ ghost boolean r = this.classifyFirstLemma(a, b);
-        return true;
-    }
+
+    /*@ public model_behaviour
+      @ requires \dl_inInt(value);
+      @ ensures \result;
+      @
+      @ model boolean classifyBoundsLemma(int value) {
+      @     return this.num_buckets <= this.classify(value) && this.classify(value) < 2 * this.num_buckets;
+      @ }
+      @*/
+
 
     /*@ model_behaviour
       @ requires b >= 1;
