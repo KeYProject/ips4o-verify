@@ -218,10 +218,10 @@ macro "simp-upd";
 GO
 HIDE @0 result_partition|seqPerm|measuredBy|isInInt|classOf|sorted_splitters\[|i_0|i_1
 AUTOSUB @0 steps=50000 classAxioms=false dependencies=true
-AUTOSUB 2162 steps=20000 dependencies=true
-AUTOSUB 2114 steps=20000 dependencies=true
-AUTOSUB 2005 steps=20000 dependencies=true
-RUN 1978
+AUTOSUB 2163 steps=20000 dependencies=true
+AUTOSUB 2115 steps=20000 dependencies=true
+AUTOSUB 2006 steps=20000 dependencies=true
+RUN 1979
 macro "simp-upd";
 macro "nosplit-prop";
 GO
@@ -322,7 +322,7 @@ HIDE $qba result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|clas
 RUN @0
 auto steps=20000;
 GO
-RUN 1887
+RUN 1888
 macro "simp-upd";
 macro "nosplit-prop";
 GO
@@ -394,7 +394,7 @@ HIDE $reqa result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0
 RUN @0
 auto steps=20000;
 GO
-RUN 1861
+RUN 1862
 macro "simp-upd";
 macro "nosplit-prop";
 GO
@@ -426,7 +426,7 @@ auto steps=1000;
 GO
 HIDE $s2a result_partition|measuredBy|isInInt|java_lang_Objectcreated|^self|i_0|i_1|permContainsLemma|forall int i;|seqPerm|notAllValuesInOneBucketFromClassesLemma
 AUTOSUB @0 steps=20000
-RUN 1837
+RUN 1838
 macro "simp-upd";
 macro "nosplit-prop";
 GO
