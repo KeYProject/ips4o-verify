@@ -319,6 +319,30 @@ de.wiesler.Tree[de.wiesler.Tree::classify_all([I,int,int,[I)].JML normal_behavio
 de.wiesler.Classifier[de.wiesler.Classifier::num_buckets()].JML normal_behavior operation contract.0
 de.wiesler.Classifier[de.wiesler.Classifier::equal_buckets()].JML normal_behavior operation contract.0
 
+de.wiesler.Classifier[de.wiesler.Classifier::sortedTransitiveAt([I,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::divBoundEvenHelper(int,int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::sortedFillBoundaryHelper([I,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::sortedFillSortedHelper([I,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::numBucketsEvenHelper(int,int,int,boolean)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::divBoundOddHelper(int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::fromSortedSamplesBoundHelper(int,int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::classOfDistinctNeqLemma(int,int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstEqZeroForbiddenLemma(int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstEqPosEvenForbiddenLemma(int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstEqLastForbiddenLemma(int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstEqOddZeroLemma(int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstEqOddPosForbiddenLemma(int)].JML normal_behavior operation contract.0
+de.wiesler.Classifier[de.wiesler.Classifier::classOfSecondNeqOneEqLemma(int)].JML normal_behavior operation contract.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstEqOddLemma(int)].JML normal_behavior operation contract.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::classOfFirstEqLemma(int)].JML normal_behavior operation contract.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::classOfDistinctEqLemma(int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::classOfDistinctLemma(int,int)].JML normal_behavior operation contract.0
+
 de.wiesler.Classifier[de.wiesler.Classifier::from_sorted_samples([I,[I,int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Classifier[de.wiesler.Classifier::classify(int)].JML normal_behavior operation contract.0

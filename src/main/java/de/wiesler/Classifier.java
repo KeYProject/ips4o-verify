@@ -177,6 +177,303 @@ public final class Classifier {
       @*/
 
     /*@ public normal_behaviour
+      @ requires values != null;
+      @ requires 0 <= i && i <= j && j < n && n <= values.length;
+      @ requires Functions.isSortedSliceTransitive(values, 0, n);
+      @ ensures values[i] <= values[j];
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean sortedTransitiveAt(int[] values, int n, int i, int j) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires values != null;
+      @ requires 1 <= n;
+      @ requires n < i && i <= values.length;
+      @ requires (\forall int j; n <= j < i; values[j] == values[n - 1]);
+      @ ensures values[i - 2] == values[i - 1];
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean sortedFillBoundaryHelper(int[] values, int n, int i) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires values != null;
+      @ requires 2 <= n && n < end && end <= values.length;
+      @ requires (\forall int j; 0 <= j < n - 1; values[j] < values[j + 1]);
+      @ requires (\forall int j; n <= j < end; values[j] == values[n - 1]);
+      @ ensures Functions.isSortedSlice(values, 0, end);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean sortedFillSortedHelper(int[] values, int n, int end) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires 0 <= c0 && c0 < 2 * t;
+      @ requires c0 % 2 == 0 && c0 > 0;
+      @ requires 1 <= t && t <= 256;
+      @ ensures 0 <= c0 / 2 - 1;
+      @ ensures c0 / 2 - 1 < t;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean divBoundEvenHelper(int c0, int t) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires 0 <= c0 && c0 < 2 * t;
+      @ requires c0 % 2 == 1;
+      @ requires c0 / 2 > 0;
+      @ requires c0 < 2 * t - 1;
+      @ requires 1 <= t && t <= 256;
+      @ ensures 1 <= c0 / 2;
+      @ ensures c0 / 2 < t;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean divBoundOddHelper(int c0, int t) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires 1 <= log_buckets <= Constants.LOG_MAX_BUCKETS;
+      @ requires num_splitters > 0;
+      @ requires Constants.isLog2Of(num_splitters, log_buckets - 1);
+      @ ensures (1 << log_buckets) <= Classifier.STORAGE_SIZE;
+      @ ensures num_splitters < (1 << log_buckets);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean fromSortedSamplesBoundHelper(int num_splitters, int log_buckets) {
+        //@ ghost boolean g1 = Tree.shiftPow(log_buckets);
+        //@ ghost boolean g2 = Tree.powMono(log_buckets, Constants.LOG_MAX_BUCKETS);
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires 1 <= lb && lb <= Constants.LOG_MAX_BUCKETS;
+      @ requires treeNb == (1 << lb);
+      @ requires numBuckets == (equalBuckets ? 2 * treeNb : treeNb);
+      @ ensures numBuckets % 2 == 0;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean numBucketsEvenHelper(int lb, int treeNb, int numBuckets, boolean equalBuckets) {
+        //@ ghost boolean g1 = Tree.shiftEq(lb, treeNb);
+        //@ ghost boolean g2 = Tree.powDouble(lb - 1);
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires !this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets && 0 <= c1 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires this.isClassifiedAs(this.sorted_splitters[1], c1);
+      @ ensures c0 != c1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfDistinctNeqLemma(int c0, int c1) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires c0 == 0;
+      @ ensures false;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfFirstEqZeroForbiddenLemma(int c0) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires c0 % 2 == 0 && c0 > 0;
+      @ ensures this.sorted_splitters[0] < this.sorted_splitters[0];
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfFirstEqPosEvenForbiddenLemma(int c0) {
+        //@ ghost boolean b = Classifier.divBoundEvenHelper(c0, this.tree.num_buckets);
+        //@ ghost boolean h = Classifier.sortedTransitiveAt(this.sorted_splitters, this.tree.num_buckets, 0, c0 / 2 - 1);
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires c0 == this.num_buckets - 1;
+      @ ensures false;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfFirstEqLastForbiddenLemma(int c0) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires c0 % 2 == 1 && c0 < this.num_buckets - 1;
+      @ requires c0 / 2 == 0;
+      @ ensures c0 == 1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfFirstEqOddZeroLemma(int c0) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires c0 % 2 == 1 && c0 < this.num_buckets - 1;
+      @ requires c0 / 2 > 0;
+      @ ensures this.sorted_splitters[1] < this.sorted_splitters[1];
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfFirstEqOddPosForbiddenLemma(int c0) {
+        //@ ghost boolean b = Classifier.divBoundOddHelper(c0, this.tree.num_buckets);
+        //@ ghost boolean h = Classifier.sortedTransitiveAt(this.sorted_splitters, this.tree.num_buckets, 1, c0 / 2);
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires c0 % 2 == 1 && c0 < this.num_buckets - 1;
+      @ ensures c0 == 1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfFirstEqOddLemma(int c0) {
+        if (c0 / 2 == 0) {
+            //@ ghost boolean h = this.classOfFirstEqOddZeroLemma(c0);
+        } else {
+            //@ ghost boolean h = this.classOfFirstEqOddPosForbiddenLemma(c0);
+        }
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ ensures c0 == 1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfFirstEqLemma(int c0) {
+        if (c0 % 2 == 0) {
+            if (c0 == 0) {
+                //@ ghost boolean h = this.classOfFirstEqZeroForbiddenLemma(c0);
+            } else {
+                //@ ghost boolean h = this.classOfFirstEqPosEvenForbiddenLemma(c0);
+            }
+        } else if (c0 == this.num_buckets - 1) {
+            //@ ghost boolean h = this.classOfFirstEqLastForbiddenLemma(c0);
+        } else {
+            //@ ghost boolean h = this.classOfFirstEqOddLemma(c0);
+        }
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c1 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[1], c1);
+      @ ensures c1 != 1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfSecondNeqOneEqLemma(int c1) {
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.equal_buckets;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets && 0 <= c1 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires this.isClassifiedAs(this.sorted_splitters[1], c1);
+      @ ensures c0 != c1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfDistinctEqLemma(int c0, int c1) {
+        //@ ghost boolean h1 = this.classOfFirstEqLemma(c0);
+        //@ ghost boolean h2 = this.classOfSecondNeqOneEqLemma(c1);
+        return true;
+    }
+
+    /*@ public normal_behaviour
+      @ requires \invariant_for(this);
+      @ requires this.sorted_splitters.length == Classifier.STORAGE_SIZE;
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ requires 0 <= c0 < this.num_buckets && 0 <= c1 < this.num_buckets;
+      @ requires this.isClassifiedAs(this.sorted_splitters[0], c0);
+      @ requires this.isClassifiedAs(this.sorted_splitters[1], c1);
+      @ ensures c0 != c1;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classOfDistinctLemma(int c0, int c1) {
+        if (this.equal_buckets) {
+            //@ ghost boolean h = this.classOfDistinctEqLemma(c0, c1);
+        } else {
+            //@ ghost boolean h = this.classOfDistinctNeqLemma(c0, c1);
+        }
+        return true;
+    }
+
+    /*@ public normal_behaviour
       @ requires 0 <= num_splitters <= splitters.length;
       @ requires (\forall
       @     int j;
@@ -212,6 +509,9 @@ public final class Classifier {
         int log_buckets = Constants.log2(num_splitters) + 1;
         // Cut for result >= Constants.LOG_MAX_BUCKETS, lower bound
         //@ assert log_buckets <= Constants.LOG_MAX_BUCKETS;
+        //@ assert 1 <= log_buckets;
+        //@ assert Constants.isLog2Of(num_splitters, log_buckets - 1);
+        //@ ghost boolean hBounds = Classifier.fromSortedSamplesBoundHelper(num_splitters, log_buckets);
         int actual_num_buckets = 1 << log_buckets;
         //@ assert actual_num_buckets <= splitters.length && num_splitters < actual_num_buckets;
 
@@ -225,7 +525,8 @@ public final class Classifier {
           @ );
           @ loop_invariant (\forall int j; num_splitters <= j < i; splitters[j] == splitters[num_splitters - 1]);
           @ loop_invariant 0 <= i <= splitters.length;
-          @ loop_invariant Functions.isSortedSlice(splitters, 0, i);
+          @ loop_invariant (\forall int j; 0 <= j < num_splitters - 1; splitters[j] < splitters[j + 1]);
+          @ loop_invariant splitters[0] < splitters[1];
           @
           @ decreases actual_num_buckets - i;
           @ assignable splitters[num_splitters..actual_num_buckets - 1];
@@ -233,9 +534,15 @@ public final class Classifier {
         for (int i = num_splitters; i < actual_num_buckets; ++i) {
             splitters[i] = splitters[num_splitters - 1];
         }
+        //@ ghost boolean hBoundary = Classifier.sortedFillBoundaryHelper(splitters, num_splitters, actual_num_buckets);
+        //@ ghost boolean hSorted = Classifier.sortedFillSortedHelper(splitters, num_splitters, actual_num_buckets);
 
         Classifier classifier = new Classifier(splitters, tree, log_buckets, use_equal_buckets);
-        //@ assert classifier.classOfFirstSplitters();
+        //@ ghost boolean hEven = Classifier.numBucketsEvenHelper(classifier.tree.log_buckets, classifier.tree.num_buckets, classifier.num_buckets, classifier.equal_buckets);
+        //@ ghost int c0 = classifier.classOf(splitters[0]);
+        //@ ghost int c1 = classifier.classOf(splitters[1]);
+        //@ ghost boolean hClassOf = classifier.classOfDistinctLemma(c0, c1);
+        //@ assert c0 != c1;
         return classifier;
     }
 
@@ -521,7 +828,7 @@ public final class Classifier {
       @
       @ requires 0 <= begin <= end <= values.length;
       @
-      @ requires begin <= write <= i && i + indices.length <= end;
+      @ requires begin <= write <= i && (\bigint) i + indices.length <= end;
       @ requires Buffers.isBlockAligned(write - begin);
       @ requires (i - begin) % BATCH_SIZE == 0;
       @ requires indices.length <= BATCH_SIZE;
