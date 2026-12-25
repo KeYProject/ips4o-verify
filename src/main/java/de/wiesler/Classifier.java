@@ -52,6 +52,9 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= length;
+      @ requires (\bigint) srcPos + length <= Integer.MAX_VALUE;
+      @ requires (\bigint) destPos + length <= Integer.MAX_VALUE;
       @ requires this.isClassOfSlice(src, srcPos, srcPos + length, bucket);
       @ requires (\forall int i; 0 <= i && i < length; dest[destPos + i] == src[srcPos + i]);
       @
@@ -75,6 +78,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= begin;
       @ requires this.isClassOfSlice(values, begin, end, bucket);
       @ requires begin <= end;
       @
@@ -120,6 +124,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= begin;
       @ requires begin <= mid <= end;
       @ requires Buffers.isBlockAligned(end - begin);
       @ requires Buffers.isBlockAligned(mid - begin);
