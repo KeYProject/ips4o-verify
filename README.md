@@ -151,6 +151,18 @@ to java such that the contract order file is loaded.
   currently does not do anything (which is also a form of permutation
   ...), but the algorithm might be improved by adding randomness here.
 
+## Benchmarking
+
+JMH benchmarks compare `Sorter.sort` with `Arrays.sort` over random,
+duplicate-heavy, already sorted, and all-equal inputs at several sizes:
+
+```bash
+./gradlew jmh
+```
+
+The benchmarks are intentionally not part of `check` because timings depend
+on the machine and are not suitable as pass/fail tests.
+
 ## Publications
 
 1. Axtmann, M., Ferizovic, D., Sanders, P., Witt, S.: [*Engineering

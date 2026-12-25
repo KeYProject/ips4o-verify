@@ -6,7 +6,8 @@ plugins {
     jacoco
     signing
     `maven-publish`
-    id("io.github.gradle-nexus.publish-plugin") version "1.0.0"
+    id("io.github.gradle-nexus.publish-plugin") version "2.0.0"
+    id("me.champeau.jmh") version "0.7.4"
     idea
 }
 
@@ -18,8 +19,10 @@ repositories {
 }
 
 dependencies {
-    testImplementation("org.junit.jupiter:junit-jupiter-params:5.10.0")
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
+    testImplementation("org.junit.jupiter:junit-jupiter-params")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks.test {
@@ -33,6 +36,15 @@ tasks.jacocoTestReport {
         xml.required.set(true)
         html.required.set(true)
     }
+}
+
+tasks.named<me.champeau.jmh.JMHTask>("jmh") {
+    jmhVersion.set("1.37")
+    warmupIterations.set(2)
+    warmup.set("500ms")
+    iterations.set(3)
+    timeOnIteration.set("500ms")
+    fork.set(1)
 }
 
 // configure all java components to be published
