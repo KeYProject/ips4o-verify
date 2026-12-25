@@ -230,6 +230,33 @@ de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML acce
 de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
 de.wiesler.Tree[java.lang.Object::$inv()].JML accessible clause.0
 
+de.wiesler.Tree[de.wiesler.Tree::isClassifiedAs(int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariantLemma(int,int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::treeSplitterLemma(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemmaImpl(int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyInit(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyInitB(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyInitT(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyExit(int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::bsiRange(int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyBsi(int,int,int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyIdx(int,int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyStepPre(int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyStepT(int,int,int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyStep(int,int,int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::sortedSlicePair(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::sortedSlicePair(int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::binarySearchUnique(int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::binarySearchUnique(int,int,int)].JML accessible clause.0
+
 de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
 
 de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
