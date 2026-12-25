@@ -24,7 +24,7 @@
 #
 # https://docs.github.com/en/actions/creating-actions/developing-a-third-party-cli-action
 
-mkdir smt-solvers
+mkdir -p smt-solvers
 cd smt-solvers
 
 
@@ -51,8 +51,8 @@ echo "::endgroup::"
 
 #################################################
 echo "::group::{install cvc5}"
-if -f cvc5-Linux; then 
-  echo "::notice::{Z3 found. Caching works! Skip installation}"
+if [ -f cvc5-Linux ]; then
+  echo "::notice::{CVC5 found. Caching works! Skip installation}"
 else 
   echo "Install CVC5"
   gh release download --skip-existing -p 'cvc5-Linux' -R cvc5/cvc5  
