@@ -117,25 +117,26 @@ public final class Functions {
 
     /*@ public normal_behaviour
       @ requires 0 <= length;
-      @ requires 0 <= srcPos && srcPos + length <= src.length;
-      @ requires 0 <= destPos && destPos + length <= dest.length;
-      @ requires \disjoint(src[srcPos..srcPos + length - 1], dest[destPos..destPos + length - 1]);
+      @ requires 0 <= srcPos && \bigint_math(srcPos + length) <= src.length;
+      @ requires 0 <= destPos && \bigint_math(destPos + length) <= dest.length;
+      @ requires \disjoint(src[srcPos..\bigint_math(srcPos + length - 1)], dest[destPos..\bigint_math(destPos + length - 1)]);
       @
-      @ ensures (\forall int i; 0 <= i && i < length; dest[destPos + i] == src[srcPos + i]);
+      @ ensures (\forall int i; 0 <= i && i < length; dest[\bigint_math(destPos + i)] == src[\bigint_math(srcPos + i)]);
       @ // ensures \dl_seq_def_workaround(destPos, destPos + length, dest) == \dl_seq_def_workaround(srcPos, srcPos + length, src);
       @ ensures (\forall int element; true;
       @     countElement(dest, destPos, destPos + length, element) == countElement(src, srcPos, srcPos + length, element)
       @ );
       @
-      @ assignable dest[destPos..destPos + length - 1];
+      @ assignable dest[destPos..\bigint_math(destPos + length - 1)];
       @*/
     public static void copy_nonoverlapping(int[] src, int srcPos, int[] dest, int destPos, int length) {
         /*@ loop_invariant 0 <= i <= length;
-          @ loop_invariant (\forall int j; 0 <= j < i; dest[destPos + j] == src[srcPos + j]);
+          @ loop_invariant \bigint_math(destPos + length) <= dest.length && \bigint_math(srcPos + length) <= src.length;
+          @ loop_invariant (\forall int j; 0 <= j < i; dest[\bigint_math(destPos + j)] == src[\bigint_math(srcPos + j)]);
           @
           @ decreases length - i;
           @
-          @ assignable dest[destPos..destPos + length - 1];
+          @ assignable dest[destPos..\bigint_math(destPos + length - 1)];
           @*/
         for (int i = 0; i < length; ++i) {
             dest[destPos + i] = src[srcPos + i];
@@ -152,7 +153,7 @@ public final class Functions {
       @
       @ requires count > 0;
       @ requires step > 0;
-      @ requires begin + count * step - 1 < end;
+      @ requires (\bigint) begin + (\bigint) count * (\bigint) step - 1 < end;
       @
       @ ensures (\forall
       @     int i;
