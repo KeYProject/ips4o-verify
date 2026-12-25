@@ -51,7 +51,12 @@ public final class Sorter {
     }
 
     /*@ public model_behaviour
-      @ requires true;
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires bucket_begin <= bucket_end;
+      @ requires begin <= begin + bucket_begin <= end;
+      @ requires begin <= begin + bucket_end <= end;
+      @
+      @ accessible values[begin..end - 1];
       @
       @ static model boolean isBucketPartitioned(int[] values, int begin, int end, int bucket_begin, int bucket_end) {
       @     return // for all bucket elements
@@ -68,7 +73,7 @@ public final class Sorter {
       @ requires 0 <= begin <= end <= values.length;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
       @
-      @ // accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
+      @ accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
       @
       @ static model boolean allBucketsPartitioned(int[] values, int begin, int end, int[] bucket_starts, int num_buckets) {
       @     return (\forall int b; 0 <= b < num_buckets; Sorter.isBucketPartitioned(values, begin, end, bucket_starts[b], bucket_starts[b + 1]));
@@ -95,7 +100,7 @@ public final class Sorter {
       @ requires 0 <= lower && lower <= upper && upper <= num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
       @
-      @ // accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
+      @ accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
       @
       @ static model boolean allBucketsInRangeSorted(int[] values, int begin, int end, int[] bucket_starts, int num_buckets, int lower, int upper) {
       @     return (\forall int b; lower <= b < upper; Functions.isSortedSlice(values, begin + bucket_starts[b], begin + bucket_starts[b + 1]));
@@ -116,7 +121,7 @@ public final class Sorter {
       @ requires 0 <= lower && lower <= upper && upper <= num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
       @
-      @ // accessible values[begin..end - 1], bucket_starts[lower..upper];
+      @ accessible values[begin..end - 1], bucket_starts[lower..upper];
       @
       @ static model boolean equalityBucketsInRange(int[] values, int begin, int end, int[] bucket_starts, int num_buckets, int lower, int upper) {
       @     return
@@ -142,6 +147,7 @@ public final class Sorter {
 
     /*@ public model_behaviour
       @ requires true;
+      @ accessible \nothing;
       @ static model boolean smallBucketIsSorted(int[] values, int begin, int end, int bucket_begin, int bucket_end) {
       @     return true;
       @ }
@@ -151,7 +157,7 @@ public final class Sorter {
       @ requires 0 <= begin <= end <= values.length;
       @ requires 0 <= lower <= upper <= num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
-      @ // accessible values[begin..end - 1], bucket_starts[lower..upper];
+      @ accessible values[begin..end - 1], bucket_starts[lower..upper];
       @
       @ static model boolean smallBucketsInRangeSorted(int[] values, int begin, int end, int[] bucket_starts, int num_buckets, int lower, int upper) {
       @     return (\forall int b; lower <= b < upper; Sorter.smallBucketIsSorted(values, begin, end, bucket_starts[b], bucket_starts[b + 1]));
