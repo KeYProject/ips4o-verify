@@ -129,26 +129,19 @@ counterexample. Replaced by `num_buckets < bucket_starts.length`
 
 ## 6. Current proof status (honest summary)
 
-As of `657d97e` (2026-12-24): of the 188 non-block contracts in `main`'s `contracts/all.txt`,
-**149 replay closed under `intRules:javaSemantics`**, 1 closes only under legacy settings, and 38 are
-open. About 60 new helper lemmas exist only on `unify-src`; almost all of them are proved. The per-contract
-table is on the wiki page
-[Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status), and the PR #4
-description lists the spec changes and the open work.
+As of `36ece23` (2026-12-26) the project uses **`JavaCard:off`** in all load files and proof headers.
+`JavaCard:on` (the setting on `main`) enables KeY's taclet `arrayLengthIsAShort`, which assumes every array
+length is at most 32767. That contradicts the Buffers invariant `buffer.length == 131072`, so any proof that
+assumes a valid `Buffers` can close vacuously; it hid real spec bugs (`Buffers::push`'s block contract,
+`Classifier.countElement`'s `ensures \result >= 0`, false under int wrap). Only proofs under
+`intRules:javaSemantics` **and** `JavaCard:off` count.
 
-Open in-scope work:
+Of the 188 non-block contracts in `main`'s `contracts/all.txt`, **162 replay closed** under these settings,
+2 close only under `JavaCard:on` (the two `.proof.gz` proofs, `Sorter::partition` and the `SampleParameters`
+constructor) and 24 are open. Full replay: 332 of 423 proof files close. Per-contract table:
+[Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status). Open work in order: `HANDOVER.md`.
 
-* **Permute.** `swap_block`, `place_block` and `permute` need `values.length <= Buffers.MAX_LEN` along the call chain.
-* **Tree.** `build` (its helpers are proved; the inner loop is still open).
-* **Classifier.** `from_sorted_samples`, `finish_batch`, the constructor, and five legacy-rule lemma proofs.
-* **BucketPointers.** The constructor, `bucketStart`/`bucketSize`, the SplitBucket and `initialReadAreas*` lemmas.
-* **Accessible clauses** in Sorter, BucketPointers, Buffers and Cleanup.
-
-Remaining unproved `ensures_free` clauses:
-
-* `Buffers.blockAligned`. KeY has no `binaryAnd` theory.
-* `Tree::classify_all`.
-* `Constants.log2`.
+Remaining unproved `ensures_free` clauses: `Buffers.blockAligned` and `Constants.log2` (KeY has no `binaryAnd` theory).
 
 ## 7. Risks and open items
 
