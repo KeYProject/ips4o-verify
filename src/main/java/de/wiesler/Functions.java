@@ -13,6 +13,17 @@ public final class Functions {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= begin <= end;
+      @ ensures \result;
+      @ static model boolean countElementBounds(int[] values, int begin, int end, int element) {
+      @     return 0 <= Functions.countElement(values, begin, end, element) &&
+      @         Functions.countElement(values, begin, end, element) <= end - begin &&
+      @         Functions.countElement(values, begin, end, element) <= 2147483647 &&
+      @         -2147483648 <= Functions.countElement(values, begin, end, element);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires begin <= mid <= end;
       @
       @ ensures \result;
@@ -45,7 +56,6 @@ public final class Functions {
 
     /*@ public model_behaviour
       @ requires 0 <= begin <= end <= values.length;
-      @ requires (\forall int k; begin <= k < end; \dl_inInt(values[k]));
       @ ensures \result;
       @ static model boolean isSortedSeqTransitiveFromSlice(int[] values, int begin, int end) {
       @     return isSortedSliceTransitive(values, begin, end) ==> isSortedSeqTransitive(\dl_seq_def_workaround(begin, end, values));
