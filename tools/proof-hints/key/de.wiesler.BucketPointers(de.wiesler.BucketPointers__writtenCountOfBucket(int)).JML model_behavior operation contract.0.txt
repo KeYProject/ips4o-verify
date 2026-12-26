@@ -1,0 +1,3 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenCountOfBucket(int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+closeTrue  formula=10

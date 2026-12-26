@@ -1,0 +1,4 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariant(int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=8  term=1
+Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=8  term=0

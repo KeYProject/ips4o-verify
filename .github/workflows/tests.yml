@@ -1,45 +1,125 @@
 name: Proof Replay
 
-on: [ push ]
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 
 permissions:
-    checks: write
+  contents: read
+  checks: write
 
 jobs:
-    compile_and_test:
-        runs-on: ubuntu-latest
-        steps:
-            -   uses: actions/checkout@v3
-            -   name: Set up JDK 21
-                uses: actions/setup-java@v3
-                with:
-                    java-version: 21
-                    distribution: 'corretto'
-            -   name: Build with Gradle
-                uses: gradle/gradle-build-action@v2.4.2
-                with:
-                    arguments: --continue assemble check
+  compile_and_test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'corretto'
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+      - name: Build and test with Gradle
+        run: ./gradlew --continue assemble check
 
-    replay-proofs:
-        strategy:
-            fail-fast: false
-            matrix:
-                target: [ check-overflow-methods, check-overflow-constructors, check-methods, check-constructors ]
-                # target: [ check-overflow-methods, check-methods, check-constructors ]
+  replay-proofs:
+    strategy:
+      fail-fast: false
+      matrix:
+        shard:
+          - methods
+          - constructors
+          - overflow-methods
+          - overflow-constructors
 
-        runs-on: ubuntu-latest
-        env:
-            GH_TOKEN: ${{ github.token }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SHARD: ${{ matrix.shard }}
 
-        steps:
-            -   uses: actions/checkout@v3
-            -   name: Set up JDK 21
-                uses: actions/setup-java@v3
-                with:
-                    java-version: 21
-                    distribution: 'corretto'
-            -   name: Install SMT-Solvers
-                run: .github/dlsmt.sh
-                shell: bash                    
-            -   name: "Verify with KeY ${{ matrix.target }}"
-                run: make ${{ matrix.target }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'corretto'
+      - name: Install SMT solvers
+        run: bash .github/dlsmt.sh
+      - name: "Verify with keycitool: ${{ matrix.shard }}"
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          mkdir -p "$HOME/.key"
+          cp proofIndependentSettings.props "$HOME/.key/"
+          touch "$HOME/.key/proof-settings.props"
+
+          checker=(
+            java
+            -Dlogback.configurationFile=./gradle/disablelogging.xml
+            -Dkey.contractOrder="contract-order.txt"
+            -cp "tools/key-cli-3.1.0-dev.jar:tools/key-citool-1.7.0-mini.jar"
+            io.github.wadoon.keycitool.CheckerKt
+            --no-auto-mode
+          )
+
+          args=()
+          add_contract_args() {
+            local flag="$1" file="$2" line
+            while IFS= read -r line || [[ -n "$line" ]]; do
+              line="${line%$'\r'}"
+              [[ "$line" =~ ^[[:space:]]*$ || "$line" =~ ^[[:space:]]*# ]] && continue
+              args+=("$flag" "$line")
+            done < "$file"
+          }
+
+          prepare_constr_source() {
+            local target="$1"
+            rm -rf "$target"
+            cp -r src/main/java "$target"
+            sed -i 's/no_state int bucketStart/int bucketStart/' "$target/de/wiesler/BucketPointers.java"
+            sed -i 's/no_state int bucketSize/int bucketSize/' "$target/de/wiesler/BucketPointers.java"
+          }
+
+          case "$SHARD" in
+            methods)
+              proof_path=src/main/key
+              project=src/main/key/project.key
+              add_contract_args --forbid-contract contracts/ignore.txt
+              add_contract_args --forbid-contract contracts/constructors.txt
+              statistics=statistics-methods.json
+              ;;
+            constructors)
+              prepare_constr_source src/main/java-constr
+              proof_path=src/main/key
+              project=src/main/key/project-constr.key
+              add_contract_args --contract contracts/constructors.txt
+              statistics=statistics-constructors.json
+              ;;
+            overflow-methods)
+              proof_path=src/main/key-overflow
+              project=src/main/key-overflow/project.key
+              add_contract_args --contract contracts/overflow.txt
+              add_contract_args --forbid-contract contracts/constructors.txt
+              statistics=statistics-overflow-methods.json
+              ;;
+            overflow-constructors)
+              prepare_constr_source src/main/java-constr-overflow
+              proof_path=src/main/key-overflow
+              project=src/main/key-overflow/project-constr.key
+              add_contract_args --contract contracts/constructors.txt
+              statistics=statistics-overflow-constructors.json
+              ;;
+            *)
+              echo "Unknown shard: $SHARD" >&2
+              exit 1
+              ;;
+          esac
+
+          "${checker[@]}" --proof-path "$proof_path" "${args[@]}" --statistics "$statistics" "$project"

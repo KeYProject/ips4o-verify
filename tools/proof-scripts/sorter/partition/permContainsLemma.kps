@@ -1,0 +1,11 @@
+auto steps=5000 expandQueries=false classAxioms=false;
+rule Definition_axiom_for_permContainsLemma_in_de_wiesler_Sorter;
+rule seqPermSym;
+rule seqPermDefLeft;
+macro "nosplit-prop";
+rule exLeft;
+macro "nosplit-prop";
+instantiate var="iv" with="i_0";
+rule seqNPermRange;
+instantiate var="iv" with="i_0";
+auto steps=5000 expandQueries=false classAxioms=false;

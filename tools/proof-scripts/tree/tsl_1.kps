@@ -1,0 +1,8 @@
+cut "self.log_buckets <= 8";
+cut "pow(2, self.log_buckets - l) = 2 * pow(2, self.log_buckets - l - 1)";
+cut "pow(2, self.log_buckets - l) <= pow(2, 8)";
+cut "pow(2, l + 1) = 2 * pow(2, l)";
+cut "pow(2, l + 2) = 2 * pow(2, l + 1)";
+cut "pow(2, l + 1) <= pow(2, self.log_buckets)";
+cut "pow(2, self.log_buckets) = 2 * pow(2, self.log_buckets - 1)";
+auto steps=20000;

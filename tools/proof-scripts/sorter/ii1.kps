@@ -1,0 +1,9 @@
+rule andRight;
+rule andRight;
+rule andRight;
+auto steps=10000 classAxioms=false;
+rule allRight;
+rule allRight;
+rule impRight;
+rule Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions;
+oss;

@@ -1,0 +1,25 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedUntil((I,int,int,int,(I,de.wiesler.Buffers)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=21  term=1,1  b=b
+Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=21  term=0  b=b
+Use Dependency Contract  formula=21  term=0,0,0,0,0,1  formula=21  term=0,0,0,0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].JML accessible clause.0
+Use Dependency Contract  formula=22  term=0,1,0,0,0,1  formula=22  term=0,1,0,0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
+Use Dependency Contract  formula=23  term=0,1,0,0,1  formula=23  term=0,1,0,0,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
+Use Dependency Contract  formula=24  term=0,1,1  formula=24  term=0,1,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::count()].JML accessible clause.0
+impLeft  formula=20
+                        impLeft  formula=19
+                        impLeft  formula=18
+                        andRight  formula=20
+                        impLeft  formula=17
+                        applyEqReverse  formula=25  term=0,0,0,0,0,0  ifseqformula=17
+                        applyEqReverse  formula=25  term=0,1,0,0,0,0  ifseqformula=18
+                        applyEqReverse  formula=25  term=0,1,0,0,0  ifseqformula=19
+                        applyEqReverse  formula=25  term=0,1,0  ifseqformula=20
+                        equiv_right  formula=25
+                        allRight  formula=30  sk=b_0
+                        instAll  formula=30  term=1,0,0  ifseqformula=4
+                        Use Dependency Contract  formula=31  term=0,0,1  formula=5  term=0,0,1,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        replace_known_left  formula=30  term=0,0,0,0  ifseqformula=1
+                        allRight  formula=30  sk=b_0
+                        instAll  formula=30  term=1,0,0  ifseqformula=4
+                        Use Dependency Contract  formula=1  term=0,0,1  formula=31  term=0,0,1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0

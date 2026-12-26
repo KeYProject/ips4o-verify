@@ -1,0 +1,19 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariantLemma(int,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=9  term=0
+andRight  formula=16
+  Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=16  term=0
+        ifthenelse_split  formula=19  term=1
+          powPositive  formula=16  term=1
+                        powSplitFactor  formula=15  term=1
+                        powSplitFactor  formula=15  term=1
+                        impLeft  formula=15
+                        ifthenelse_split  formula=20  term=0
+                        powPositive  formula=15  term=1,1
+                        translateJavaSubInt  formula=19  term=0
+                        ifthenelse_split  formula=19  term=0,0
+                        replace_known_right  formula=21  term=0,0,0,2,0  ifseqformula=19
+                        translateJavaSubInt  formula=21  term=0,0,2,0
+                        translateJavaSubInt  formula=21  term=0,2,0
+                        translateJavaSubInt  formula=19  term=0,2,0
+              powSplitFactor  formula=15  term=1

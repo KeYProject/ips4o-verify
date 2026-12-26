@@ -1,0 +1,8 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piOf1(int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_pi_in_de_wiesler_Tree  formula=5  term=0
+log1Concrete  formula=5  term=1,1,1,0,0,0
+ifthenelse_split  formula=5  term=1,1,1,0,0,0
+  eqTermCut  formula=6  term=0  s=pow(Z(2(#)), sub(log_buckets, Z(1(#))))
+    applyEq  formula=7  term=0  ifseqformula=1
+    powSplitFactor  formula=7  term=0,1

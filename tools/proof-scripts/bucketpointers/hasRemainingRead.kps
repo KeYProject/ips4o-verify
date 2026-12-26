@@ -1,0 +1,14 @@
+auto steps=100000;
+rule Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers on="self.nextWriteOf(bucket)" occ=0;
+auto steps=20000;
+rule Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers on="self.lastReadOf(bucket)" occ=0;
+auto steps=20000;
+rule Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers on="self.toReadCountOfBucket(bucket)" occ=0;
+auto steps=20000;
+rule Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers on="self.toReadCountOfBucket(bucket)" occ=0;
+auto steps=20000;
+rule Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers on="self.isValidBucketPointer(bucket)" occ=0;
+auto steps=20000;
+rule Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers on="de.wiesler.Buffers::isBlockAligned(self.nextWriteOf(bucket))" occ=0;
+rule Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers on="de.wiesler.Buffers::isBlockAligned(self.lastReadOf(bucket))" occ=0;
+auto steps=20000;

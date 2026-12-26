@@ -1,0 +1,8 @@
+# User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucketLemma((I,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_notAllValuesInOneBucket_in_de_wiesler_Sorter  formula=9  term=0  b=b
+allRight  formula=9  sk=b_0
+instAll  formula=9  term=1,0,0  ifseqformula=7
+impLeft  formula=1
+    impRight  formula=10
+    exLeft  formula=3  sk=c_0

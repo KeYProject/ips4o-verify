@@ -1,0 +1,20 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__decrement_read(int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  formula=10  term=1,1
+                Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  formula=10  term=0
+                Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=10  term=1,0,1,1
+                Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=10  term=1,0,0
+                Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=10  term=0,0,0
+                Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=10  term=0,0,1,1
+                Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=10  term=0,1,1,1
+                Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=10  term=1,1,1,1
+                        Class_invariant_axiom_for_de_wiesler_BucketPointers  formula=10  b=b
+                        Class_invariant_axiom_for_de_wiesler_BucketPointers  formula=7  b=b
+                        allRight  formula=20  sk=b_0
+                        instAll  formula=20  term=1,0,0,0  ifseqformula=16
+                        impRight  formula=21
+                        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=2  term=0,1
+                        impLeft  formula=2
+                        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=24  term=0
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=24  term=0
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=4  term=0

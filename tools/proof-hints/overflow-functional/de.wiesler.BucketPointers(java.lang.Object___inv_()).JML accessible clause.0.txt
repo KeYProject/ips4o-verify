@@ -1,0 +1,14 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(java.lang.Object___inv_()).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Class_invariant_axiom_for_de_wiesler_BucketPointers  formula=8  b=b
+Class_invariant_axiom_for_de_wiesler_BucketPointers  formula=6  b=b
+            allRight  formula=17  sk=b_0
+            instAll  formula=17  term=1,0,0,0  ifseqformula=14
+            unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=18  term=0,1
+            unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=1  term=0,1
+            impLeft  formula=1
+                impRight  formula=18
+                Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=2  term=0
+                Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=19  term=0
+                        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=24  term=0,1,0
+                        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=23  term=0,1,0

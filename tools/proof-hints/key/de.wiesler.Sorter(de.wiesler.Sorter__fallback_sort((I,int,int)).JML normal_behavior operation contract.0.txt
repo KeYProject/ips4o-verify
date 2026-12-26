@@ -1,0 +1,16 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__fallback_sort((I,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+          narrowSelectArrayType  formula=13  term=2,1  ifseqformula=1  ifseqformula=12
+          close  formula=13  ifseqformula=10
+              allRight  formula=13  sk=element_0
+              Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=13  term=0  i=i
+              Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=13  term=1  i=i
+              seqPermCountsInt  formula=10  element=element  iv=iv
+              lenOfSeqDef  formula=10  term=1,0,0
+              lenOfSeqDef  formula=10  term=1,1,0
+              ifthenelse_split  formula=10  term=1,1,0
+                replace_known_left  formula=11  term=0,1,0,0  ifseqformula=10
+                instAll  formula=14  term=1,0,2,0  ifseqformula=11
+                hide_left  formula=12
+                bsum_shift_index  formula=14  term=0  uSub1=uSub1
+                bsum_shift_index  formula=14  term=1  uSub1=uSub1

@@ -1,0 +1,20 @@
+# User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__from_sorted_samples((I,(I,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        polySimp_elimOneLeft0  formula=28  term=0
+            applyEqReverse  formula=29  term=1,0  ifseqformula=1
+            expand_inInt  formula=29
+            andRight  formula=29
+              powSplitFactor  formula=29  term=0
+              impLeft  formula=1
+                  Definition_axiom_for_isLog2Of_in_de_wiesler_Constants  formula=22  term=0
+                  translateJavaShiftLeftInt  formula=24  term=0
+                  javaShiftLeftIntDef  formula=24  term=0
+                  eqTermCut  formula=24  term=0,1,0,0  s=mod(result_21, Z(2(3(#))))
+                    shiftLeftDef  formula=25  term=0,0
+                    ifthenelse_split  formula=25  term=0,0
+                        shiftLeftPositiveShiftDef  formula=25  term=0,0
+                        polySimp_elimOneLeft0  formula=25  term=0,0
+                        applyEqReverse  formula=25  term=1,0,0  ifseqformula=24
+                        cut  cutFormula=leq(pow(Z(2(#)), result_21), pow(Z(2(#)), Z(0(3(#)))))
+                        powMonoConcrete  formula=31
+                        powPositive  formula=29  term=1

@@ -1,0 +1,14 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__nonEmptyBucketsLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+allRight  formula=16  sk=i_0
+impRight  formula=16
+Definition_axiom_for_bucketIndexFromOffset_in_de_wiesler_Sorter  formula=12  term=0  i=i  b=b
+allLeftHide  formula=12  t=sub(i_0, begin)
+impLeft  formula=12
+    exLeft  formula=12  sk=b_0
+    Definition_axiom_for_allBucketsClassified_in_de_wiesler_Partition  formula=17  term=0  b=b
+    instAll  formula=15  term=0,2,0  ifseqformula=17
+    impLeft  formula=15
+        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=15  term=0  i=i
+        instAll  formula=22  term=0,0,1  ifseqformula=15
+        impLeft  formula=1

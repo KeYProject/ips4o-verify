@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Permute {
     // Places the block in current_swap into target_bucket
     // Might skip blocks in current_swap if they are occupied and already in the right bucket
@@ -25,6 +26,7 @@ public final class Permute {
       @
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires 0 <= target_bucket < classifier.num_buckets;
       @ requires (int) bucket_pointers.bucket_starts[classifier.num_buckets] == end - begin;
       @ requires bucket_pointers.first_empty_position <= end - begin;
@@ -115,7 +117,7 @@ public final class Permute {
         while (true) {
             //@ ghost \dl_Heap heapAtLoopBodyBegin = \dl_heap();
 
-            //@ assert bucket_pointers.writtenCountOfBucket(target_bucket) + Buffers.BUFFER_SIZE <= bucket_pointers.bucketSize(target_bucket);
+            //@ assert bucket_pointers.bucketSize(target_bucket) - bucket_pointers.writtenCountOfBucket(target_bucket) >= Buffers.BUFFER_SIZE;
             Increment increment = bucket_pointers.increment_write(target_bucket);
             boolean occupied = increment.occupied;
             int write = begin + increment.position;
@@ -155,6 +157,8 @@ public final class Permute {
                   @     Buffers.isBlockAlignedSub(bucket_pointers.lastReadOf(target_bucket), \at(bucket_pointers.nextWriteOf(target_bucket), heapAtLoopBodyBegin));
                   @*/
                 //@ assert write + Buffers.BUFFER_SIZE <= end && Buffers.isBlockAligned(bucket_pointers.lastReadOf(target_bucket) - \at(bucket_pointers.nextWriteOf(target_bucket), heapAtLoopBodyBegin));
+
+                //@ assert \dl_inInt(values[write]);
                 int new_target = classifier.classify(values[write]);
                 //@ assert classifier.isClassifiedBlocksRange(values, write, begin + bucket_pointers.lastReadOf(target_bucket));
                 //@ assert classifier.isClassifiedBlocksRangeSplit(values, write, write + Buffers.BUFFER_SIZE, begin + bucket_pointers.lastReadOf(target_bucket));
@@ -332,6 +336,7 @@ public final class Permute {
       @
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires 0 <= target_bucket < classifier.num_buckets;
       @ requires (int) bucket_pointers.bucket_starts[classifier.num_buckets] == end - begin;
       @ requires bucket_pointers.first_empty_position <= end - begin;
@@ -455,6 +460,7 @@ public final class Permute {
       @
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires (int) bucket_pointers.bucket_starts[classifier.num_buckets] == end - begin;
       @ requires bucket_pointers.first_empty_position <= end - begin;
       @ requires (\forall int b; 0 <= b < classifier.num_buckets;
@@ -571,6 +577,7 @@ public final class Permute {
                 //@ assert classifier.isClassifiedBlocksRangeSplit(values, begin + bucket_pointers.nextWriteOf(bucket), begin + read, begin + read + Buffers.BUFFER_SIZE);
                 //@ assert classifier.isClassifiedBlock(values, begin + read, begin + read + Buffers.BUFFER_SIZE);
                 int first_value = swap_1[0];
+                //@ assert \dl_inInt(first_value);
                 int target_bucket = classifier.classify(first_value);
                 //@ assert classifier.classOfClassifiedBlockFromFirst(values, begin + read, begin + read + Buffers.BUFFER_SIZE, target_bucket);
                 /*@ assert

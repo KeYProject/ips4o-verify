@@ -1,0 +1,3 @@
+rule Definition_axiom_for_countElement_in_de_wiesler_Functions;
+rule equal_bsum5;
+auto steps=2000 classAxioms=false;

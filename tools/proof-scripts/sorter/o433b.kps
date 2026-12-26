@@ -1,0 +1,6 @@
+rule Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions occ=1;
+oss;
+rule allRight;
+rule impRight;
+rule allRight;
+rule impRight;

@@ -1,0 +1,28 @@
+# User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__flush(int,(I,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+            allRight  formula=25  sk=element_0
+            instAll  formula=25  term=4,0  ifseqformula=18
+            Use Dependency Contract  formula=26  term=0  formula=19  term=1,0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+            Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  formula=27  term=1
+            translateJavaMulInt  formula=27  term=2,1
+            translateJavaMulInt  formula=27  term=0,3,1
+            applyEq  formula=27  term=1,3,1  ifseqformula=9
+            translateJavaAddInt  formula=27  term=3,1
+            polySimp_addComm0  formula=27  term=3,1
+            polySimp_mulComm0  formula=27  term=2,1
+            polySimp_mulComm0  formula=27  term=2,1
+            Use Dependency Contract  formula=1  term=0  formula=27  term=1  formula=16  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        allRight  formula=27  sk=element_0
+                        Definition_axiom_for_countElement_in_de_wiesler_Buffers  formula=27  term=0  b=b
+                        Definition_axiom_for_countElement_in_de_wiesler_Buffers  formula=27  term=0,1  b=b
+                        translateJavaCastInt  formula=27  term=0,1
+                        translateJavaCastInt  formula=27  term=0
+                        bsum_equal_except_one_index  formula=27  index=bucket
+                        instAll  formula=27  term=4,0  ifseqformula=21
+                        Definition_axiom_for_count_in_de_wiesler_Buffers  formula=27  term=1,0  b=b
+                        Definition_axiom_for_count_in_de_wiesler_Buffers  formula=27  term=1  b=b
+                        translateJavaCastInt  formula=27  term=1
+                        translateJavaCastInt  formula=27  term=1,0
+                        eqSymm  formula=27
+                        polySimp_addComm0  formula=27  term=1
+                        bsum_equal_except_one_index  formula=27  index=bucket

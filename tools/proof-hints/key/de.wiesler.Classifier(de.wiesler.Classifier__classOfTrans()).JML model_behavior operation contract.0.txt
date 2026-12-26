@@ -1,0 +1,24 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfTrans()).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassifiedAs_in_de_wiesler_Classifier  formula=2  term=0
+Definition_axiom_for_isClassifiedAs_in_de_wiesler_Classifier  formula=1  term=0
+Partial_inv_axiom_for_JML_class_invariant_nr_31_in_Classifier  formula=10
+Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=10  term=0  j=j  i=i
+Partial_inv_axiom_for_JML_class_invariant_nr_27_in_Classifier  formula=11
+ifthenelse_split_for  formula=2
+  replace_known_left  formula=1  term=0  ifseqformula=2
+  eqTermCut  formula=3  term=1,0,1,2  s=javaDivInt(classI_0, Z(2(#)))
+    cut  cutFormula=(classI_0 = add(classJ_0, Z(1(#))))
+                        notLeft  formula=3
+    hide_left  formula=14
+    instAll  formula=2  term=0,2,0,0,2  ifseqformula=12
+    impLeft  formula=2
+        instAll  formula=5  term=0,2,0,0,2  ifseqformula=2
+        impLeft  formula=5
+                        ifthenelse_split_for  formula=3
+                        hide_left  formula=13
+                        replace_known_right  formula=1  term=0  ifseqformula=13
+                        hide_left  formula=12
+                        instAll  formula=2  term=0,2,1,1  ifseqformula=12
+                        impLeft  formula=2
+                        instAll  formula=4  term=0,2,0,1  ifseqformula=2

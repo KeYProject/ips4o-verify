@@ -1,0 +1,5 @@
+rule andLeft;
+rule andRight;
+rule allRight;
+instantiate var="x" with="iv_0";
+auto steps=500 classAxioms=false;

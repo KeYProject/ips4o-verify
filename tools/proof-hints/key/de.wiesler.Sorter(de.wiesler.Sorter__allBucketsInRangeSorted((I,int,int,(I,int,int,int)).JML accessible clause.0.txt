@@ -1,0 +1,19 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=17  term=0  b=b
+Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=17  term=1  b=b
+equivAllRight  formula=17
+allRight  formula=17  sk=b_0
+    applyEq  formula=19  term=2,0,1,1  ifseqformula=2
+    applyEq  formula=19  term=3,0,1,1  ifseqformula=1
+    Use Dependency Contract  formula=19  term=0,1,1  formula=19  term=0,1,0  contract=de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML accessible clause.0
+    impLeft  formula=17
+        Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=15  term=0
+        Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=16  term=0  i=i  j=j
+        allLeft  formula=16  t=Z(0(#))
+        impLeft  formula=16
+            allLeftHide  formula=16  t=b_0
+            impLeft  formula=16
+                        instAll  formula=20  term=0,2,1,0,2,1  ifseqformula=17
+                        impLeft  formula=1
+                        instAll  formula=21  term=0,2,1,1,0  ifseqformula=1

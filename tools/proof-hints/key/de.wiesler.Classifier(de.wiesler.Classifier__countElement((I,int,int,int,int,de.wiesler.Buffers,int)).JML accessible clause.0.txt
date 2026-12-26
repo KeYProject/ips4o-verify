@@ -1,0 +1,10 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countElement((I,int,int,int,int,de.wiesler.Buffers,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_countElement_in_de_wiesler_Classifier  formula=10  term=0
+Definition_axiom_for_countElement_in_de_wiesler_Classifier  formula=10  term=1
+Use Dependency Contract  formula=10  term=0,0,1  formula=10  term=0,0,0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+Use Dependency Contract  formula=11  term=1,0,1  formula=11  term=1,0,0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+Use Dependency Contract  formula=12  term=1,1  formula=12  term=1,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::countElement(int)].JML accessible clause.0
+impLeft  formula=8
+    impLeft  formula=9
+        impLeft  formula=10

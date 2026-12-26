@@ -1,0 +1,99 @@
+# User interactions in main:src/main/key/Partition/de.wiesler.Partition(de.wiesler.Partition__partition((I,int,int,(I,de.wiesler.Classifier,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Use Dependency Contract  formula=120  formula=49  formula=53  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=120  term=0
+                        Contract_axiom_for_initialReadAreasCount_in_BucketPointers  formula=127  term=0
+                        Contract_axiom_for_initialReadAreasCountLemma_in_BucketPointers  formula=1  term=0,0,0,0,0,0
+                        Contract_axiom_for_initialReadAreasBlockClassified_in_BucketPointers  formula=127  term=0
+                        impLeft  formula=1
+                    applyEqReverse  formula=73  term=4,0  ifseqformula=45
+                    Use Dependency Contract  formula=73  term=0  formula=46  term=0  formula=58  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
+                        Contract_axiom_for_initialReadAreasCountBucketElements_in_BucketPointers  formula=127  term=0
+                        Contract_axiom_for_initialReadAreasCountBucketElementsLemma_in_BucketPointers  formula=1  term=0,0,0,0,0,0
+                        allRight  formula=131  sk=b_0
+                        impRight  formula=131
+                        Definition_axiom_for_initialReadAreasCountBucketElements_in_de_wiesler_BucketPointers  formula=75  term=0  bucket=bucket
+                        allLeftHide  formula=75  t=b_0
+                        impLeft  formula=75
+                        eqTermCut  formula=75  term=4,0  s=result_44
+                        applyEq  formula=76  term=4,0  ifseqformula=75
+                        Use Dependency Contract  formula=76  term=0  formula=133  term=1  formula=58  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
+                        applyEq  formula=146  term=2,0  ifseqformula=26
+                        Use Dependency Contract  formula=146  term=0  formula=47  term=0  formula=86  formula=79  formula=57  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                        Contract_axiom_for_bucketCountsToTotalCount_in_Partition  formula=148  term=0
+                        allRight  formula=150  sk=element_0
+                        allLeftHide  formula=89  t=element_0
+                        allLeftHide  formula=82  t=element_0
+                        allLeftHide  formula=51  t=element_0
+                        Use Dependency Contract  formula=51  term=0  formula=150  term=0  formula=28  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=95
+                        Use Dependency Contract  formula=89  term=0,0  formula=51  term=0,1  formula=79  formula=57  contract=de.wiesler.Buffers[de.wiesler.Buffers::countElement(int)].JML accessible clause.0
+                        impLeft  formula=96
+                        Definition_axiom_for_initialReadAreasCount_in_de_wiesler_BucketPointers  formula=73  term=0  element=element
+                        allLeftHide  formula=73  t=element_0
+                        eqTermCut  formula=73  term=3,0  s=result_44
+                        applyEq  formula=74  term=3,0  ifseqformula=73
+                        Use Dependency Contract  formula=74  term=0  formula=51  term=1,1  formula=57  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=98
+                        seqPermCountsInt  formula=151  element=element  iv=iv
+                        allRight  formula=151  sk=element_0
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=95  term=1,0  i=i
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=95  term=0,0  i=i
+                        allLeftHide  formula=95  t=(int)(element_0)
+                applyEq  formula=153  term=1  ifseqformula=1
+                applyEqReverse  formula=153  term=0  ifseqformula=96
+                  notLeft  formula=1
+                  equal_bsum5  formula=97
+                      allRight  formula=97  sk=iv_0
+                      impRight  formula=97
+                        notLeft  formula=95
+                        equal_bsum5  formula=96
+                        Definition_axiom_for_allBucketsClassified_in_de_wiesler_Partition  formula=151  term=0  b=b
+                        allRight  formula=151  sk=b_0
+                        allLeftHide  formula=88  t=b_0
+                        Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  formula=151  term=0  b=b
+                        allRight  formula=151  sk=b_0
+                        allLeftHide  formula=88  t=b_0
+                        Use Dependency Contract  formula=151  formula=23  formula=86  formula=79  formula=57  formula=40  formula=28  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=151  formula=84  formula=86  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        applyEq  formula=140  term=2,0  ifseqformula=26
+                        Use Dependency Contract  formula=140  term=0  formula=47  term=0  formula=79  formula=57  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                        Use Dependency Contract  formula=140  formula=52  formula=79  formula=57  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+                        allRight  formula=140  sk=b_0
+                        allLeftHide  formula=67  t=b_0
+                        allRight  formula=140  sk=b_0
+                        impRight  formula=140
+                        allLeftHide  formula=82  t=b_0
+                        impLeft  formula=82
+                        allLeftHide  formula=52  t=b_0
+                        impLeft  formula=52
+                        andLeft  formula=52
+                        Use Dependency Contract  formula=145  term=0,1,1,0  formula=53  term=1  formula=82  formula=60  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        impLeft  formula=90
+                        andRight  formula=146
+                        Definition_axiom_for_isClassifiedWith_in_de_wiesler_Buffers  formula=48  term=0  b=b
+                        allLeftHide  formula=48  t=b_0
+                        impLeft  formula=48
+                        Use Dependency Contract  formula=146  term=1,4,0  formula=90  term=1  formula=82  formula=60  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        impLeft  formula=91
+                        applyEq  formula=146  term=1,4,0  ifseqformula=90
+                        Use Dependency Contract  formula=146  term=0  formula=48  term=0  formula=82  formula=60  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        allLeftHide  formula=80  t=b_0
+                        allRight  formula=133  sk=b_0
+                        impRight  formula=133
+                        allLeftHide  formula=78  t=b_0
+                        impLeft  formula=78
+                        allLeftHide  formula=51  t=b_0
+                        impLeft  formula=51
+                        andLeft  formula=51
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=51  term=0,1
+                        impLeft  formula=51
+                        Definition_axiom_for_isAtInitialState_in_de_wiesler_BucketPointers  formula=70  term=0  b=b
+                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=70  term=0,1,0,0,0
+                        allLeftHide  formula=70  t=b_0
+                        Definition_axiom_for_initialReadAreasBlockClassified_in_de_wiesler_BucketPointers  formula=79  term=0  b=b
+                        impLeft  formula=70
+                        allLeftHide  formula=79  t=b_0
+                        applyEq  formula=138  term=0  ifseqformula=82
+                        allLeftHide  formula=71  t=b_0
+                        Use Dependency Contract  formula=79  formula=15  formula=19  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0

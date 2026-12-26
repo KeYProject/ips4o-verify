@@ -1,0 +1,23 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__classify(int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+          pullOut  formula=10  term=1,0,0  sk=intfinal_0
+          applyEq  formula=11  term=1,0,1  ifseqformula=1
+        andRight  formula=10
+          powMonoConcrete  formula=10
+            powMonoConcrete  formula=10
+                        Contract_axiom_for_treeSearchInvariantLemma_in_Tree  formula=30  term=0
+                        Contract_axiom_for_binarySearchInvariantLemma_in_Tree  formula=34  term=0
+                        Contract_axiom_for_treeSearchInvariantLemma_in_Tree  formula=30  term=0
+                        Contract_axiom_for_binarySearchInvariant_in_Tree  formula=42  term=0
+                        powSplitFactor  formula=4  term=0
+                        jdiv_axiom  formula=47  term=0,0
+                        Definition_axiom_for_binarySearchInvariant_in_de_wiesler_Tree  formula=5  term=0
+                        powPositive  formula=4  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=6  term=0
+                        powPositive  formula=6  term=0,0,0,0,0,0,0
+                        powSplitFactor  formula=4  term=0
+                        hide_left  formula=4
+                        hide_left  formula=62
+                        ifthenelse_split  formula=79  term=1,0,1
+                        ifthenelse_split  formula=81  term=1,1,1
+                        Contract_axiom_for_isClassifiedAs_in_Tree  formula=31  term=0

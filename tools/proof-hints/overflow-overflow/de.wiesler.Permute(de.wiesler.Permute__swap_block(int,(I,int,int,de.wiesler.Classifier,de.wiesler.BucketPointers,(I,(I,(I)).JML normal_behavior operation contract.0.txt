@@ -1,0 +1,14 @@
+# User interactions in main:src/main/key-overflow/overflow/de.wiesler.Permute(de.wiesler.Permute__swap_block(int,(I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        applyEqReverse  formula=98  term=1,0  ifseqformula=66
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=98  term=1,0
+                        impLeft  formula=1
+                        precOfInt  formula=177
+                        andRight  formula=177
+                        Contract_axiom_for_remainingWriteCountOfBucket_in_BucketPointers  formula=177  term=1
+                        Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=178  term=1
+                        applyEq  formula=178  term=1,1  ifseqformula=60
+                        translateJavaSubInt  formula=178  term=1
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=140  term=0
+                        false_right  formula=132
+                        orLeft  formula=1

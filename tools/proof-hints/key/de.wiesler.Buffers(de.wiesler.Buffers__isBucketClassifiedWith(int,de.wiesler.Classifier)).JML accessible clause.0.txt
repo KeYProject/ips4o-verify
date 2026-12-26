@@ -1,0 +1,15 @@
+# User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBucketClassifiedWith(int,de.wiesler.Classifier)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isBucketClassifiedWith_in_de_wiesler_Buffers  formula=14  term=0  i=i  ifseqformula=4
+Definition_axiom_for_isBucketClassifiedWith_in_de_wiesler_Buffers  formula=14  term=1  i=i  ifseqformula=4
+Use Dependency Contract  formula=14  term=0,1,1,0,0,0,1  formula=14  term=0,0,2,0,1,0,0,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferAt(int)].JML accessible clause.0
+impLeft  formula=12
+    applyEq  formula=15  term=0,1,1,0,0,0,1  ifseqformula=12
+    applyEq  formula=15  term=0,0,2,0,1,0,0,1  ifseqformula=12
+    ifthenelse_split  formula=15  term=0
+      ifthenelse_split  formula=16  term=1
+          allRight  formula=16  sk=i_0
+          allLeftHide  formula=1  t=i_0
+          Use Dependency Contract  formula=16  term=0,1  formula=1  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+          impLeft  formula=14
+                    ifthenelse_split  formula=16  term=1

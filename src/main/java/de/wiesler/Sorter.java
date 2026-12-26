@@ -1,17 +1,20 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires Constants.ACTUAL_BASE_CASE_SIZE < end - begin <= Buffers.MAX_LEN;
-      @ requires \invariant_for(storage);
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \disjoint(storage.allArrays, values[*]);
+      @ requires \invariant_for(storage);
       @
       @ ensures \dl_seqPerm(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)));
       @ ensures \result.isValidForLen(end - begin);
       @ ensures Functions.isSortedSlice(values, begin, begin + \result.num_samples);
-      @ ensures \invariant_for(storage);
       @ ensures \fresh(\result);
+      @ ensures \invariant_for(storage);
+      @ ensures \result.isInInt();
       @
       @ // Calls sort directly => +0
       @ measured_by end - begin, 0;
@@ -50,6 +53,8 @@ public final class Sorter {
     /*@ public model_behaviour
       @ requires true;
       @
+      @ accessible values[begin + bucket_begin..end - 1];
+      @
       @ static model boolean isBucketPartitioned(int[] values, int begin, int end, int bucket_begin, int bucket_end) {
       @     return // for all bucket elements
       @         (\forall
@@ -65,7 +70,7 @@ public final class Sorter {
       @ requires 0 <= begin <= end <= values.length;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
       @
-      @ // accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
+      @ accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
       @
       @ static model boolean allBucketsPartitioned(int[] values, int begin, int end, int[] bucket_starts, int num_buckets) {
       @     return (\forall int b; 0 <= b < num_buckets; Sorter.isBucketPartitioned(values, begin, end, bucket_starts[b], bucket_starts[b + 1]));
@@ -92,7 +97,7 @@ public final class Sorter {
       @ requires 0 <= lower && lower <= upper && upper <= num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
       @
-      @ // accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
+      @ accessible values[begin..end - 1], bucket_starts[0..num_buckets + 1];
       @
       @ static model boolean allBucketsInRangeSorted(int[] values, int begin, int end, int[] bucket_starts, int num_buckets, int lower, int upper) {
       @     return (\forall int b; lower <= b < upper; Functions.isSortedSlice(values, begin + bucket_starts[b], begin + bucket_starts[b + 1]));
@@ -104,7 +109,7 @@ public final class Sorter {
       @
       @ static model boolean isEqualityBucket(int[] values, int begin, int end) {
       @     return
-      @         (\forall int i; begin <= i < end - 1; values[i] == values[i + 1]);
+      @         (\forall int i; begin <= i < end && i + 1 < end; values[i] == values[i + 1]);
       @ }
       @*/
 
@@ -113,7 +118,7 @@ public final class Sorter {
       @ requires 0 <= lower && lower <= upper && upper <= num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
       @
-      @ // accessible values[begin..end - 1], bucket_starts[lower..upper];
+      @ accessible values[begin..end - 1], bucket_starts[lower..upper];
       @
       @ static model boolean equalityBucketsInRange(int[] values, int begin, int end, int[] bucket_starts, int num_buckets, int lower, int upper) {
       @     return
@@ -139,6 +144,9 @@ public final class Sorter {
 
     /*@ public model_behaviour
       @ requires true;
+      @
+      @ accessible values[begin + bucket_begin..begin + bucket_end - 1];
+      @
       @ static model boolean smallBucketIsSorted(int[] values, int begin, int end, int bucket_begin, int bucket_end) {
       @     return true;
       @ }
@@ -148,7 +156,7 @@ public final class Sorter {
       @ requires 0 <= begin <= end <= values.length;
       @ requires 0 <= lower <= upper <= num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && end - begin == bucket_starts[num_buckets];
-      @ // accessible values[begin..end - 1], bucket_starts[lower..upper];
+      @ accessible values[begin..end - 1], bucket_starts[lower..upper];
       @
       @ static model boolean smallBucketsInRangeSorted(int[] values, int begin, int end, int[] bucket_starts, int num_buckets, int lower, int upper) {
       @     return (\forall int b; lower <= b < upper; Sorter.smallBucketIsSorted(values, begin, end, bucket_starts[b], bucket_starts[b + 1]));
@@ -201,6 +209,7 @@ public final class Sorter {
 
     /*@ public model_behaviour
       @ requires \invariant_for(classifier);
+      @ requires 0 <= begin <= end <= values.length;
       @ requires Functions.isValidBucketStarts(bucket_starts, classifier.num_buckets) && end - begin == bucket_starts[classifier.num_buckets];
       @ requires bucketIndexFromOffset(bucket_starts, classifier.num_buckets, end - begin);
       @ requires Partition.allBucketsClassified(values, begin, end, classifier, bucket_starts);
@@ -227,12 +236,41 @@ public final class Sorter {
       @ }
       @*/
 
+    /*@ public model_behaviour
+      @ requires \dl_seqPerm(a, b);
+      @ requires \dl_inInt(b.length);
+      @ requires (\exists int i; 0 <= i < b.length; b[i] == x);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean permContainsLemma(\seq a, \seq b, int x) {
+      @     return (\exists int i; 0 <= i < a.length; a[i] == x);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(classifier);
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires Functions.isValidBucketStarts(bucket_starts, classifier.num_buckets) && end - begin == bucket_starts[classifier.num_buckets];
+      @ requires nonEmptyBucketsLemma(classifier, values, begin, end, bucket_starts);
+      @ requires (\exists int i; begin <= i < end; values[i] == x);
+      @ requires (\exists int i; begin <= i < end; values[i] == y);
+      @ requires classifier.classOf(x) != classifier.classOf(y);
+      @
+      @ ensures \result;
+      @
+      @ static model boolean notAllValuesInOneBucketFromClassesLemma(Classifier classifier, int[] values, int begin, int end, int[] bucket_starts, int x, int y) {
+      @     return notAllValuesInOneBucket(bucket_starts, classifier.num_buckets, end - begin);
+      @ }
+      @*/
+
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires bucket_starts.length == Constants.MAX_BUCKETS + 1;
       @ requires (\forall int b; 0 <= b < bucket_starts.length; bucket_starts[b] == 0);
       @ requires end - begin > Constants.ACTUAL_BASE_CASE_SIZE;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \invariant_for(storage);
       @
       @ requires \disjoint(values[*], bucket_starts[*], storage.allArrays);
@@ -292,6 +330,14 @@ public final class Sorter {
         final int num_buckets = sample.num_buckets;
         final int step = sample.step;
         final int[] splitters = storage.splitters;
+        /*@ normal_behaviour
+          @ ensures 3 <= num_samples && num_samples < end - begin && 1 <= step &&
+          @     2 <= num_buckets && num_buckets <= (1 << Constants.LOG_MAX_BUCKETS) && num_buckets % 2 == 0 &&
+          @     (\bigint) step * (\bigint) num_buckets - 1 <= num_samples;
+          @ assignable \strictly_nothing;
+          @ measured_by end - begin, 1;
+          @*/
+        {;;}
 
         //@ ghost \seq before_copy_unique = \dl_seq_def_workaround(begin, end, values);
 
@@ -318,6 +364,8 @@ public final class Sorter {
 
         // >= 2 unique splitters, therefore >= 3 buckets and >= 2 nonempty buckets
         final Classifier classifier = Classifier.from_sorted_samples(splitters, storage.tree, num_splitters, num_buckets);
+        //@ ghost int split0 = splitters[0];
+        //@ ghost int split1 = splitters[1];
 
         // Create this first, classifier is immutable and this removes heap mutations after partition
         final PartitionResult r = new PartitionResult(classifier.num_buckets(), classifier.equal_buckets());
@@ -332,7 +380,9 @@ public final class Sorter {
         {;;}
         /*@ normal_behaviour
           @ ensures \dl_seqPerm(valuesBeforePartition, oldValues);
-          @ ensures (\exists int i; begin <= i < end; (\exists int j; begin <= j < end; classifier.classOf(values[i]) != classifier.classOf(values[j])));
+          @ ensures classifier.classOf(split0) != classifier.classOf(split1);
+          @ ensures (\exists int i; 0 <= i < valuesBeforePartition.length; valuesBeforePartition[i] == split0);
+          @ ensures (\exists int i; 0 <= i < valuesBeforePartition.length; valuesBeforePartition[i] == split1);
           @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
@@ -342,17 +392,17 @@ public final class Sorter {
         //@ ghost \seq valuesAfterPartition = \dl_seq_def_workaround(begin, end, values);
         /*@ normal_behaviour
           @ ensures bucketIndexFromOffset(bucket_starts, classifier.num_buckets, end - begin);
-          @ ensures (\exists int i; 0 <= i < valuesAfterPartition.length;
-          @     (\exists int j; 0 <= j < valuesAfterPartition.length;
-          @         classifier.classOf((int) valuesAfterPartition[i]) != classifier.classOf((int) valuesAfterPartition[j]))
-          @ );
+          @ ensures classifier.classOf(split0) != classifier.classOf(split1);
+          @ ensures permContainsLemma(valuesAfterPartition, valuesBeforePartition, split0);
+          @ ensures permContainsLemma(valuesAfterPartition, valuesBeforePartition, split1);
           @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
           @*/
         {;;}
 
         /*@ normal_behaviour
-          @ ensures (\exists int i; begin <= i < end; (\exists int j; begin <= j < end; classifier.classOf(values[i]) != classifier.classOf(values[j])));
+          @ ensures (\exists int i; begin <= i < end; values[i] == split0);
+          @ ensures (\exists int i; begin <= i < end; values[i] == split1);
           @ ensures nonEmptyBucketsLemma(classifier, values, begin, end, bucket_starts);
           @ ensures equalityBucketsLemma(classifier, values, begin, end, bucket_starts);
           @ assignable \strictly_nothing;
@@ -361,7 +411,7 @@ public final class Sorter {
         {;;}
 
         /*@ normal_behaviour
-          @ ensures notAllValuesInOneBucketLemma(bucket_starts, classifier.num_buckets, end - begin);
+          @ ensures notAllValuesInOneBucketFromClassesLemma(classifier, values, begin, end, bucket_starts, split0, split1);
           @ ensures allBucketsPartitionedLemma(classifier, values, begin, end, bucket_starts);
           @ assignable \strictly_nothing;
           @ measured_by end - begin, 1;
@@ -376,6 +426,7 @@ public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires 0 <= bucket && bucket < num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && bucket_starts[num_buckets] == end - begin;
       @ requires Sorter.allBucketsInRangeSorted(values, begin, end, bucket_starts, num_buckets, 0, bucket);
@@ -463,6 +514,7 @@ public final class Sorter {
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin > Constants.ACTUAL_BASE_CASE_SIZE;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \invariant_for(storage);
       @ requires \disjoint(storage.allArrays, values[*]);
       @
@@ -565,11 +617,28 @@ public final class Sorter {
       @ assignable values[begin..end - 1];
       @*/
     public static void fallback_sort(int[] values, int begin, int end) {
+        //@ assert countElementSeqLemma(values, begin, end);
         insertion_sort(values, begin, end);
+        //@ assert countElementSeqLemma(values, begin, end);
     }
 
+    /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @
+      @ ensures \result;
+      @
+      @ accessible values[begin..end - 1];
+      @
+      @ static model boolean countElementSeqLemma(int[] values, int begin, int end) {
+      @     return (\forall int element; true;
+      @         Functions.countElement(values, begin, end, element) ==
+      @         (\num_of int i; 0 <= i < \dl_seq_def_workaround(begin, end, values).length;
+      @             \dl_seq_def_workaround(begin, end, values)[i] == element));
+      @ }
+      @*/
+
     /*@ model_behaviour
-      @   requires 0 <= idx < seq.length;
+      @   requires 0 <= idx < seq.length && seq.length <= 2147483647;
       @   ensures (\forall int x; 0 <= x < seq.length; 
       @              \result[x] == (x == idx ? value : seq[x]));
       @   ensures \result.length == seq.length;
@@ -578,6 +647,44 @@ public final class Sorter {
       @     \seq_sub(seq, 0, idx),
       @     \seq_singleton(value)),
       @     \seq_sub(seq, idx+1, seq.length));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= h < s.length && s.length <= 2147483647;
+      @ requires s[h] == value;
+      @ requires \dl_seqPerm(s, orig);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean seqUpdSamePermLemma(\seq s, \seq orig, int h, int value) {
+      @     return \dl_seqPerm(seqUpd(s, h, value), orig);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= h < s.length && s.length <= 2147483647;
+      @ requires s2.length == s.length && s2[h] == value;
+      @ requires (\forall int x; 0 <= x < s.length && x != h; s2[x] == s[x]);
+      @ requires \dl_seqPerm(seqUpd(s, h, value), orig);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean seqUpdPermLemma(\seq s, \seq s2, \seq orig, int h, int value) {
+      @     return \dl_seqPerm(s2, orig);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= i < h < s.length && s.length <= 2147483647;
+      @ requires s2.length == s.length && s2[h] == s[i];
+      @ requires (\forall int x; 0 <= x < s.length && x != h; s2[x] == s[x]);
+      @ requires \dl_seqPerm(seqUpd(s, h, value), orig);
+      @
+      @ ensures \result;
+      @
+      @ static no_state model boolean shiftStepLemma(\seq s, \seq s2, \seq orig, int i, int h, int value) {
+      @     return \dl_seqPerm(seqUpd(s2, i, value), orig);
       @ }
       @*/
 
@@ -598,31 +705,36 @@ public final class Sorter {
           @                       \old(\dl_seq_def_workaround(begin, end, values)));
           @ loop_invariant begin < k <= end;
           @ loop_invariant (\forall int x; k <= x < end; values[x] == \old(values[x]));
-          @ loop_invariant Functions.isSortedSlice(values, begin, k);
+          @ loop_invariant Functions.isSortedSliceTransitive(values, begin, k);
           @ assignable values[begin..end - 1];
           @ decreases end - k;
           @*/
         for (; k < end; ++k) {
             int value = values[k];
             int hole = k;
+            //@ assert seqUpdSamePermLemma(\dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)), k - begin, value);
 
             /*@ loop_invariant hole == i + 1;
               @ loop_invariant begin-1 <= i < k;
-              @ loop_invariant i == k - 1 || Functions.isSortedSlice(values, begin, k+1);
-              @ loop_invariant Functions.isSortedSlice(values, begin, k);
+              @ loop_invariant (\forall int p, q; begin <= p && p <= q && q <= k && p != hole && q != hole;
+              @     values[p] <= values[q]);
+              @ loop_invariant (\forall int q; hole < q <= k; value < values[q]);
               @ loop_invariant \dl_seqPerm(
               @    seqUpd(\dl_seq_def_workaround(begin, end, values), hole - begin, value), 
               @    \old(\dl_seq_def_workaround(begin, end, values)));
-              @ loop_invariant value <= values[hole];
               @ assignable values[begin..k];
               @ decreases i + 1;
              */
             for(int i = k - 1; i >= begin && value < values[i]; i--) {
+                //@ ghost \seq before = \dl_seq_def_workaround(begin, end, values);
                 values[hole] = values[i];
+                //@ assert shiftStepLemma(before, \dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)), i - begin, hole - begin, value);
                 hole = i;
             }
 
+            //@ ghost \seq beforeIns = \dl_seq_def_workaround(begin, end, values);
             values[hole] = value;
+            //@ assert seqUpdPermLemma(beforeIns, \dl_seq_def_workaround(begin, end, values), \old(\dl_seq_def_workaround(begin, end, values)), hole - begin, value);
         }
     }
 
@@ -641,6 +753,7 @@ public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \invariant_for(storage);
       @ requires \disjoint(storage.allArrays, values[*]);
       @

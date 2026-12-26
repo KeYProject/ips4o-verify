@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class BucketPointers {
     // 2 * n integer (read, write)
     private /*@ spec_public @*/ final int[] buffer;
@@ -8,7 +9,7 @@ public final class BucketPointers {
     //@ ghost final \seq bucket_starts;
     //@ ghost final int first_empty_position;
 
-    //@ public instance invariant 0 <= 2 * this.num_buckets <= this.buffer.length;
+    //@ public instance invariant 0 <= this.num_buckets <= Constants.MAX_BUCKETS && 0 <= 2 * this.num_buckets <= this.buffer.length;
     //@ public instance invariant 0 <= this.first_empty_position <= (int) this.bucket_starts[num_buckets] <= Buffers.MAX_LEN && Buffers.isBlockAligned(this.first_empty_position);
     //@ public instance invariant this.bucket_starts.length == this.num_buckets + 1;
     //@ public instance invariant (int) this.bucket_starts[0] == 0 && Functions.isSortedSeqTransitive(this.bucket_starts);
@@ -17,8 +18,10 @@ public final class BucketPointers {
 
     /*@ model_behaviour
       @     requires true;
+      @ accessible this.buffer[2 * bucket], this.buffer[2 * bucket + 1];
       @ model boolean isValidBucketPointer(int bucket) {
-      @     return this.bucketStart(bucket) <= this.buffer[2 * bucket] <= this.bucketStart(bucket + 1) &&
+      @     return 0 <= this.bucketStart(bucket) && this.bucketStart(bucket + 1) <= Buffers.MAX_LEN &&
+      @         this.bucketStart(bucket) <= this.buffer[2 * bucket] <= this.bucketStart(bucket + 1) &&
       @         this.bucketStart(bucket) <= this.buffer[2 * bucket + 1] <= this.bucketStart(bucket + 1) &&
       @         (this.bucketStart(bucket) == this.buffer[2 * bucket] || this.buffer[2 * bucket] <= this.first_empty_position) &&
       @         Buffers.isBlockAligned(this.buffer[2 * bucket]) &&
@@ -34,6 +37,7 @@ public final class BucketPointers {
       @ ensures Buffers.isBlockAligned(\result);
       @ ensures bucket < this.num_buckets ==> \result <= this.bucketStart(bucket + 1);
       @ ensures 0 < bucket <= this.num_buckets ==> this.bucketStart(bucket - 1) <= \result;
+      @ ensures bucket == this.num_buckets ==> this.first_empty_position <= \result;
       @
       @ // final only no_state
       @ model no_state int bucketStart(int bucket) {
@@ -114,6 +118,8 @@ public final class BucketPointers {
       @ requires 0 <= bucket < this.num_buckets;
       @ requires overflow.length == Buffers.BUFFER_SIZE;
       @ requires \invariant_for(classifier);
+      @ // no overflow of begin + nextWriteOf(bucket): otherwise the slice wraps around and reads outside the footprint
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.bucketStart(bucket) .. begin + this.nextWriteOf(bucket) - 1], overflow[*], this.buffer[2 * bucket + 1], classifier.sorted_splitters[*], classifier.tree.tree[*];
       @ model boolean writtenElementsOfBucketClassified(Classifier classifier, int[] values, int begin, int end, int[] overflow, int bucket) {
@@ -127,6 +133,8 @@ public final class BucketPointers {
     /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires \invariant_for(classifier);
+      @ // isClassifiedBlocksRange needs 0 <= begin + nextWriteOf(bucket) and no overflow of begin + lastReadOf(bucket)
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.nextWriteOf(bucket) .. begin + this.lastReadOf(bucket) - 1], this.buffer[2 * bucket..2 * bucket + 1], classifier.sorted_splitters[*], classifier.tree.tree[*];
       @ model boolean elementsToReadOfBucketBlockClassified(Classifier classifier, int[] values, int begin, int end, int bucket) {
@@ -137,6 +145,8 @@ public final class BucketPointers {
     /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires overflow.length == Buffers.BUFFER_SIZE;
+      @ // no overflow of begin + nextWriteOf(bucket): otherwise the slice wraps around and reads outside the footprint
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.bucketStart(bucket) .. begin + this.nextWriteOf(bucket) - 1], overflow[*], this.buffer[2 * bucket + 1];
       @ model int writtenElementsOfBucketCountElement(int[] values, int begin, int end, int[] overflow, int bucket, int element) {
@@ -239,13 +249,56 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= b < this.num_buckets;
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires this.num_buckets == classifier.num_buckets;
+      @ requires \invariant_for(classifier);
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ // each bucket contributes at most its size
+      @ model boolean elementsToReadOfBucketCountClassEqBounds(Classifier classifier, int[] values, int begin, int end, int b, int cls) {
+      @     return 0 <= this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls) &&
+      @         (\bigint) this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls) <= (\bigint) this.bucketStart(b + 1) - this.bucketStart(b);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires this.num_buckets == classifier.num_buckets;
+      @ requires \invariant_for(classifier);
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ // the sum over the first k buckets is bounded by the start of bucket k, hence never overflows
+      @ model boolean elementsToReadCountClassEqBounded(Classifier classifier, int[] values, int begin, int end, int cls) {
+      @     return (\forall int k; 0 <= k <= this.num_buckets;
+      @         0 <= (\sum int b; 0 <= b < k; (\bigint) this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls)) &&
+      @         (\sum int b; 0 <= b < k; (\bigint) this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, cls)) <= this.bucketStart(k));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires 0 <= begin <= end <= values.length;
+      @ requires this.num_buckets == classifier.num_buckets;
+      @ requires \invariant_for(classifier);
+      @ // the sum of the per-bucket counts must not overflow: it is bounded by bucketStart(num_buckets)
+      @ // (elementsToReadCountClassEqBounded), which needs this bound on begin
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @ ensures \result >= 0;
       @ model int elementsToReadCountClassEq(Classifier classifier, int[] values, int begin, int end, int bucket) {
       @     return (\sum int b; 0 <= b < this.num_buckets;
       @         this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, b, bucket)
       @     );
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires begin <= mid <= end;
+      @ ensures \result;
+      @ // splitting a slice splits its class count (like Functions.countElementSplit)
+      @ model boolean countClassOfSliceEqSplit(Classifier classifier, int[] values, int begin, int mid, int end, int cls) {
+      @     return (\bigint) classifier.countClassOfSliceEq(values, begin, end, cls) ==
+      @         (\bigint) classifier.countClassOfSliceEq(values, begin, mid, cls) + (\bigint) classifier.countClassOfSliceEq(values, mid, end, cls);
       @ }
       @*/
 
@@ -268,6 +321,31 @@ public final class BucketPointers {
       @                 classifier.countClassOfSliceEq(values, mid, begin + this.lastReadOf(split_bucket), bucket)
       @             )
       @     );
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= value <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ // blockAligned is an int-typed bitwise and, so its value is in int range (its free contract does not say so)
+      @ static model no_state boolean blockAlignedInRange(int value) {
+      @     return \dl_inInt(Buffers.blockAligned(value));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= x <= y <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedMonotone(int x, int y) {
+      @     return Buffers.blockAligned(x) <= Buffers.blockAligned(y);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= i <= j <= this.num_buckets;
+      @ ensures \result;
+      @ model boolean bucketStartMonotone(int i, int j) {
+      @     return this.bucketStart(i) <= this.bucketStart(j);
       @ }
       @*/
 
@@ -315,9 +393,27 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= b < this.num_buckets;
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ // the offsets of bucket b, shifted by begin, do not overflow
+      @ model boolean bucketAreaNoOverflow(int begin, int b) {
+      @     return 0 <= this.bucketStart(b) && this.bucketStart(b) <= this.nextWriteOf(b) && this.bucketStart(b) <= this.lastReadOf(b) &&
+      @         begin + this.bucketStart(b) == (\bigint) begin + this.bucketStart(b) &&
+      @         begin + this.nextWriteOf(b) == (\bigint) begin + this.nextWriteOf(b) &&
+      @         begin + this.lastReadOf(b) == (\bigint) begin + this.lastReadOf(b) &&
+      @         begin + this.bucketStart(b + 1) == (\bigint) begin + this.bucketStart(b + 1);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires begin + this.bucketStart(bucket) <= subBegin <= subEnd <= begin + this.bucketStart(bucket + 1);
       @ requires this.disjointBucketsLemma(bucket);
+      @ // No overflow of begin + bucket offsets under Java int semantics (with begin < 0 or a wrapping sum the
+      @ // ranges below can wrap around and the lemma fails). Callers (Permute) must establish this bound,
+      @ // e.g. from 0 <= begin and begin + bucketStart(num_buckets) <= values.length.
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @ ensures \result;
       @ model boolean disjointBucketsAreaLemma(int[] values, int begin, int end, int bucket, int subBegin, int subEnd) {
       @     return (\forall int b; 0 <= b < this.num_buckets && b != bucket;
@@ -440,7 +536,7 @@ public final class BucketPointers {
       @ requires num_buckets + 1 <= bucket_starts.length;
       @ requires bucket_starts[num_buckets] <= Buffers.MAX_LEN;
       @ requires bucket_starts[0] == 0;
-      @ requires 0 <= 2 * num_buckets <= buffer.length;
+      @ requires 0 <= num_buckets <= Constants.MAX_BUCKETS && 0 <= 2 * num_buckets <= buffer.length;
       @ requires 0 <= first_empty_position <= bucket_starts[num_buckets];
       @ requires Buffers.isBlockAligned(first_empty_position);
       @ requires \disjoint(bucket_starts[*], buffer[*]);
@@ -484,7 +580,8 @@ public final class BucketPointers {
             int start = Buffers.align_to_next_block(bucket_starts[bucket]);
             int stop = Buffers.align_to_next_block(bucket_starts[bucket + 1]);
             //@ assert start == this.bucketStart(bucket) && stop == this.bucketStart(bucket + 1) && start <= stop;
-            int read;
+            int read = -1;
+
             /*@ normal_behaviour
               @ ensures start <= read <= stop;
               @ ensures Buffers.isBlockAligned(read);
@@ -518,13 +615,15 @@ public final class BucketPointers {
       @ assignable \strictly_nothing;
       @*/
     public int write(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
         final int write_pos = 2 * bucket + 1;
         return this.buffer[write_pos];
     }
 
     /*@ public normal_behaviour
       @ requires 0 <= bucket < this.num_buckets;
-      @ requires this.bucketSize(bucket) >= this.writtenCountOfBucket(bucket) + Buffers.BUFFER_SIZE;
+      @ // stated without overflow: under Java int semantics, writtenCount + BUFFER_SIZE wraps for writtenCount == MAX_LEN
+      @ requires this.bucketSize(bucket) - this.writtenCountOfBucket(bucket) >= Buffers.BUFFER_SIZE;
       @
       @ ensures \old(this.nextWriteOf(bucket)) + Buffers.BUFFER_SIZE == this.nextWriteOf(bucket);
       @ ensures \old(this.remainingWriteCountOfBucket(bucket)) == this.remainingWriteCountOfBucket(bucket) + Buffers.BUFFER_SIZE;
@@ -541,10 +640,25 @@ public final class BucketPointers {
       @ assignable this.buffer[2 * bucket + 1];
       @*/
     public Increment increment_write(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert (\bigint) this.buffer[2 * bucket + 1] + Buffers.BUFFER_SIZE <= this.bucketStart(bucket + 1);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.writtenCountOfBucket(bucket) == this.buffer[2 * bucket + 1] - this.bucketStart(bucket);
+        //@ assert this.remainingWriteCountOfBucket(bucket) == this.bucketStart(bucket + 1) - this.buffer[2 * bucket + 1];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.buffer[2 * bucket + 1] < this.buffer[2 * bucket] ? this.buffer[2 * bucket] - this.buffer[2 * bucket + 1] : 0);
         final int read_pos = 2 * bucket;
         final int write_pos = 2 * bucket + 1;
         final int write = this.buffer[write_pos];
         this.buffer[write_pos] += Buffers.BUFFER_SIZE;
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.writtenCountOfBucket(bucket) == this.buffer[2 * bucket + 1] - this.bucketStart(bucket);
+        //@ assert this.remainingWriteCountOfBucket(bucket) == this.bucketStart(bucket + 1) - this.buffer[2 * bucket + 1];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.buffer[2 * bucket + 1] < this.buffer[2 * bucket] ? this.buffer[2 * bucket] - this.buffer[2 * bucket + 1] : 0);
+        //@ assert (\forall int b; 0 <= b < this.num_buckets; this.isValidBucketPointer(b));
+        //@ assert \invariant_for(this);
         return new Increment(this.buffer[read_pos] > write, write);
     }
 
@@ -556,6 +670,10 @@ public final class BucketPointers {
       @ assignable \strictly_nothing;
       @*/
     public boolean hasRemainingRead(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
         final int read_pos = 2 * bucket;
         final int write_pos = 2 * bucket + 1;
         int read = this.buffer[read_pos];
@@ -577,10 +695,21 @@ public final class BucketPointers {
       @ assignable this.buffer[2 * bucket];
       @*/
     public int decrement_read(int bucket) {
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
+        //@ assert (\bigint) this.buffer[2 * bucket + 1] + Buffers.BUFFER_SIZE <= this.buffer[2 * bucket];
+        //@ assert this.buffer[2 * bucket] <= this.first_empty_position;
         final int read_pos = 2 * bucket;
         int read = this.buffer[read_pos];
         read -= Buffers.BUFFER_SIZE;
         this.buffer[read_pos] = read;
+        //@ assert this.isValidBucketPointer(bucket);
+        //@ assert this.nextWriteOf(bucket) == this.buffer[2 * bucket + 1];
+        //@ assert this.lastReadOf(bucket) == this.buffer[2 * bucket];
+        //@ assert this.toReadCountOfBucket(bucket) == (this.nextWriteOf(bucket) < this.lastReadOf(bucket) ? this.lastReadOf(bucket) - this.nextWriteOf(bucket) : 0);
+        //@ assert (\forall int b; 0 <= b < this.num_buckets; this.isValidBucketPointer(b));
         return read;
     }
 }

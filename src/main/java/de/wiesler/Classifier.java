@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Classifier {
     public static final int STORAGE_SIZE = (1 << Constants.LOG_MAX_BUCKETS);
 
@@ -51,6 +52,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= length && srcPos <= 2147483647 - length && destPos <= 2147483647 - length;
       @ requires this.isClassOfSlice(src, srcPos, srcPos + length, bucket);
       @ requires (\forall int i; 0 <= i && i < length; dest[destPos + i] == src[srcPos + i]);
       @
@@ -63,6 +65,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
+      @ ensures (0 <= begin && begin <= end) ==> (0 <= \result && \result <= end - begin);
       @ accessible values[begin..end - 1], this.sorted_splitters[*], this.tree.tree[*];
       @ model int countClassOfSliceEq(int[] values, int begin, int end, int bucket) {
       @     return (\num_of
@@ -74,7 +77,7 @@ public final class Classifier {
 
     /*@ public model_behaviour
       @ requires this.isClassOfSlice(values, begin, end, bucket);
-      @ requires begin <= end;
+      @ requires 0 <= begin && begin <= end;
       @
       @ ensures \result;
       @
@@ -106,6 +109,7 @@ public final class Classifier {
 
     /*@ public model_behaviour
       @ requires Buffers.isBlockAligned(end - begin);
+      @ requires 0 <= begin && begin <= end;
       @ accessible this.sorted_splitters[*], this.tree.tree[*], values[begin..end - 1];
       @ model boolean isClassifiedBlocksRange(int[] values, int begin, int end) {
       @     return (\forall
@@ -117,7 +121,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
-      @ requires begin <= mid <= end;
+      @ requires 0 <= begin && begin <= mid && mid <= end;
       @ requires Buffers.isBlockAligned(end - begin);
       @ requires Buffers.isBlockAligned(mid - begin);
       @
@@ -133,6 +137,7 @@ public final class Classifier {
       @ requires tree != sorted_splitters;
       @ requires 1 <= log_buckets <= Constants.LOG_MAX_BUCKETS;
       @ requires 0 <= (1 << log_buckets) <= sorted_splitters.length;
+      @ requires 2 <= (1 << log_buckets) <= (1 << Constants.LOG_MAX_BUCKETS);
       @ requires Functions.isSortedSliceTransitive(sorted_splitters, 0, 1 << log_buckets);
       @ requires (1 << log_buckets) <= tree.length;
       @ requires sorted_splitters[(1 << log_buckets) - 1] == sorted_splitters[(1 << log_buckets) - 2];
@@ -164,13 +169,47 @@ public final class Classifier {
     }
 
     /*@ public model_behaviour
-      @ requires this.tree.classOfFirstSplitters();
+      @ requires this.tree.num_buckets <= this.tree.classify(this.sorted_splitters[0]) < 2 * this.tree.num_buckets;
+      @ requires this.tree.num_buckets <= this.tree.classify(this.sorted_splitters[1]) < 2 * this.tree.num_buckets;
+      @ requires this.tree.classify(this.sorted_splitters[0]) != this.tree.classify(this.sorted_splitters[1]);
       @ ensures \result;
       @
       @ model boolean classOfFirstSplitters() {
       @     return this.classOf(this.sorted_splitters[0]) != this.classOf(this.sorted_splitters[1]);
       @ }
       @*/
+
+    /*@ normal_behaviour
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ ensures this.classOfFirstSplitters();
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean firstSplittersLemma() {
+        //@ ghost int c0 = this.tree.classify(this.sorted_splitters[0]);
+        //@ ghost int c1 = this.tree.classify(this.sorted_splitters[1]);
+        //@ ghost boolean fl = this.tree.classifyFirstLemma(c0, c1);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 2 <= n && n <= 255;
+      @ requires 1 <= lb && lb <= 31 && Constants.isLog2Of(n, lb - 1);
+      @ ensures 2 <= lb && lb <= 8;
+      @ ensures (1 << lb) == \dl_pow(2, lb);
+      @ ensures n < \dl_pow(2, lb) && \dl_pow(2, lb) <= 256 && 4 <= \dl_pow(2, lb);
+      @ ensures \dl_pow(2, lb) % 2 == 0 && (2 * \dl_pow(2, lb)) % 2 == 0;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean fromSortedLog(int n, int lb) {
+        //@ assert 2 <= lb && lb <= 8;
+        //@ ghost boolean p0 = Tree.powMono(lb, 8);
+        //@ ghost boolean p1 = Tree.powMono(2, lb);
+        //@ ghost boolean p2 = Tree.shiftPow(lb);
+        //@ ghost boolean p3 = Tree.powDouble(lb - 1);
+        return true;
+    }
 
     /*@ public normal_behaviour
       @ requires 0 <= num_splitters <= splitters.length;
@@ -206,6 +245,7 @@ public final class Classifier {
 
         // Fill the array to the next power of two
         int log_buckets = Constants.log2(num_splitters) + 1;
+        //@ ghost boolean hl = Classifier.fromSortedLog(num_splitters, log_buckets);
         // Cut for result >= Constants.LOG_MAX_BUCKETS, lower bound
         //@ assert log_buckets <= Constants.LOG_MAX_BUCKETS;
         int actual_num_buckets = 1 << log_buckets;
@@ -230,7 +270,9 @@ public final class Classifier {
             splitters[i] = splitters[num_splitters - 1];
         }
 
+        //@ assert splitters[0] < splitters[1];
         Classifier classifier = new Classifier(splitters, tree, log_buckets, use_equal_buckets);
+        //@ ghost boolean fl = classifier.firstSplittersLemma();
         //@ assert classifier.classOfFirstSplitters();
         return classifier;
     }
@@ -279,28 +321,116 @@ public final class Classifier {
       @ }
       @*/
 
+    /*@ normal_behaviour
+      @ requires this.equal_buckets;
+      @ requires this.tree.num_buckets <= index < 2 * this.tree.num_buckets;
+      @ requires this.tree.isClassifiedAs(value, index - this.tree.num_buckets);
+      @ ensures this.num_buckets / 2 == this.tree.num_buckets;
+      @ ensures 0 <= index - this.num_buckets / 2 < this.tree.num_buckets;
+      @ ensures this.tree.num_buckets <= this.sorted_splitters.length;
+      @ ensures this.num_buckets <= 512;
+      @ ensures 0 <= 2 * index + (value < this.sorted_splitters[index - this.num_buckets / 2] ? 0 : 1) - this.num_buckets < this.num_buckets;
+      @ ensures this.isClassifiedAs(value, 2 * index + (value < this.sorted_splitters[index - this.num_buckets / 2] ? 0 : 1) - this.num_buckets);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyEqHelper(int value, int index) {
+        //@ ghost boolean r0 = this.tree.classifyInit(value);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires !this.equal_buckets;
+      @ requires this.tree.num_buckets <= index < 2 * this.tree.num_buckets;
+      @ requires this.tree.isClassifiedAs(value, index - this.tree.num_buckets);
+      @ ensures this.num_buckets <= 256;
+      @ ensures 0 <= index - this.num_buckets < this.num_buckets;
+      @ ensures this.isClassifiedAs(value, index - this.num_buckets);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyNeqHelper(int value, int index) {
+        //@ ghost boolean r0 = this.tree.classifyInit(value);
+        return true;
+    }
+
+    /*@ public model_behaviour
+      @ requires \dl_inInt(value);
+      @ ensures \result;
+      @ model boolean classifyLemma(int value) {
+      @     return this.classify(value) == (this.equal_buckets ?
+      @         2 * this.tree.classify(value) + (value < this.sorted_splitters[this.tree.classify(value) - this.num_buckets / 2] ? 0 : 1) - this.num_buckets :
+      @         this.tree.classify(value) - this.num_buckets);
+      @ }
+      @*/
+
     /*@ public normal_behaviour
+      @ requires \dl_inInt(value);
       @ ensures 0 <= \result < this.num_buckets;
       @ ensures this.isClassifiedAs(value, \result);
-      @
-      @ // Needed to bring this method to logic
-      @ ensures_free \result == this.classify(value);
       @
       @ assignable \strictly_nothing;
       @
       @ accessible this.sorted_splitters[*], this.tree.tree[*];
+      @ also public normal_behaviour
+      @ requires \dl_inInt(value);
+      @ // Link between the method and its logic function
+      @ ensures \result == this.classify(value);
+      @ assignable \strictly_nothing;
       @*/
     public int classify(int value) {
+        {
+            value = value;
+        }
         int index = this.tree.classify(value);
         int bucket;
         if (this.equal_buckets) {
+            //@ ghost boolean r1 = this.classifyEqHelper(value, index);
             int bucket_index = index - this.num_buckets / 2;
             boolean equal_to_splitter = !Constants.cmp(value, this.sorted_splitters[bucket_index]);
             bucket = 2 * index + Constants.toInt(equal_to_splitter) - this.num_buckets;
         } else {
+            //@ ghost boolean r1 = this.classifyNeqHelper(value, index);
             bucket = index - this.num_buckets;
         }
         return bucket;
+    }
+
+    /*@ normal_behaviour
+      @ requires this.equal_buckets;
+      @ requires \dl_inInt(value);
+      @ requires this.tree.num_buckets <= index < 2 * this.tree.num_buckets;
+      @ requires index == this.tree.classify(value);
+      @ ensures this.num_buckets / 2 == this.tree.num_buckets;
+      @ ensures 0 <= index - this.num_buckets / 2 < this.tree.num_buckets;
+      @ ensures this.tree.num_buckets <= this.sorted_splitters.length;
+      @ ensures this.num_buckets <= 512;
+      @ ensures this.classOf(value) == 2 * index + (value < this.sorted_splitters[index - this.num_buckets / 2] ? 0 : 1) - this.num_buckets;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyAllEqHelper(int value, int index) {
+        //@ ghost boolean r0 = this.tree.classifyInit(value);
+        //@ assert this.classifyLemma(value);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires !this.equal_buckets;
+      @ requires \dl_inInt(value);
+      @ requires this.tree.num_buckets <= index < 2 * this.tree.num_buckets;
+      @ requires index == this.tree.classify(value);
+      @ ensures this.num_buckets == this.tree.num_buckets;
+      @ ensures this.num_buckets <= 256;
+      @ ensures 0 <= index - this.num_buckets < this.num_buckets;
+      @ ensures this.classOf(value) == index - this.num_buckets;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyAllNeqHelper(int value, int index) {
+        //@ ghost boolean r0 = this.tree.classifyInit(value);
+        //@ assert this.classifyLemma(value);
+        return true;
     }
 
     /*@ public normal_behaviour
@@ -313,11 +443,13 @@ public final class Classifier {
       @ assignable indices[*];
       @*/
     public void classify_all(int[] values, int begin, int end, int[] indices) {
+        //@ ghost boolean r0 = this.tree.classifyInit(0);
         this.tree.classify_all(values, begin, end, indices);
         if (this.equal_buckets) {
             /*@ loop_invariant 0 <= i <= indices.length;
-              @ loop_invariant (\forall int j; 0 <= j < i; this.classify(values[begin + j]) == indices[j]);
+              @ loop_invariant (\forall int j; 0 <= j < i; this.classOf(values[begin + j]) == indices[j]);
               @ loop_invariant (\forall int j; i <= j < indices.length; this.tree.classify(values[begin + j]) == indices[j]);
+              @ loop_invariant (\forall int j; i <= j < indices.length; this.tree.num_buckets <= indices[j] < 2 * this.tree.num_buckets);
               @ loop_invariant \invariant_for(this) && \invariant_for(this.tree);
               @
               @ decreases indices.length - i;
@@ -325,21 +457,28 @@ public final class Classifier {
               @*/
             for (int i = 0; i < indices.length; ++i) {
                 final int value = values[begin + i];
+                //@ assert \dl_inInt(value);
                 final int index = indices[i];
+                //@ ghost boolean h = this.classifyAllEqHelper(value, index);
+                //@ assert this.tree.num_buckets <= index < 2 * this.tree.num_buckets;
+                //@ assert 0 <= (index - this.num_buckets / 2) < this.sorted_splitters.length;
                 final int bucket = index - this.num_buckets / 2;
                 final boolean equal_to_splitter = !Constants.cmp(value, this.sorted_splitters[bucket]);
                 indices[i] = 2 * index + Constants.toInt(equal_to_splitter) - this.num_buckets;
             }
         } else {
             /*@ loop_invariant 0 <= i <= indices.length;
-              @ loop_invariant (\forall int j; 0 <= j < i; this.classify(values[begin + j]) == indices[j]);
+              @ loop_invariant (\forall int j; 0 <= j < i; this.classOf(values[begin + j]) == indices[j]);
               @ loop_invariant (\forall int j; i <= j < indices.length; this.tree.classify(values[begin + j]) == indices[j]);
+              @ loop_invariant (\forall int j; i <= j < indices.length; this.tree.num_buckets <= indices[j] < 2 * this.tree.num_buckets);
               @ loop_invariant \invariant_for(this) && \invariant_for(this.tree);
               @
               @ decreases indices.length - i;
               @ assignable indices[*];
               @*/
             for (int i = 0; i < indices.length; ++i) {
+                //@ assert \dl_inInt(values[begin + i]);
+                //@ ghost boolean h = this.classifyAllNeqHelper(values[begin + i], indices[i]);
                 indices[i] -= this.num_buckets;
             }
         }
@@ -354,7 +493,8 @@ public final class Classifier {
       @ model boolean allElementsCounted(int[] values, int begin, int write, int[] bucket_starts) {
       @     return
       @         (\forall int b; 0 <= b && b < this.num_buckets; bucket_starts[b] == this.countClassOfSliceEq(values, begin, write, b)) &&
-      @         (\sum int b; 0 <= b < this.num_buckets; bucket_starts[b]) == write - begin;
+      @         // no overflow: the counts must add up without wrapping
+      @         (\sum int b; 0 <= b < this.num_buckets; (\bigint) bucket_starts[b]) == write - begin;
       @ }
       @*/
 
@@ -366,6 +506,8 @@ public final class Classifier {
       @ requires bucket_starts.length >= this.num_buckets;
       @ requires buffers.num_buckets == this.num_buckets;
       @ requires Buffers.isBlockAligned(write - begin);
+      @ // no overflow: isClassifiedBlocksRange (and the footprint values[begin..write - 1]) need it
+      @ requires 0 <= begin && begin <= write;
       @ accessible
       @     this.sorted_splitters[*], this.tree.tree[*],
       @     values[begin..write - 1],
@@ -383,6 +525,8 @@ public final class Classifier {
 
     /*@ model_behaviour
       @ requires \invariant_for(buffers);
+      @ // no overflow: under Java int semantics the sum below wraps without this bound
+      @ requires (\bigint) Functions.countElement(values, begin, write, element) + Functions.countElement(values, read, end, element) + buffers.countElement(element) <= 2147483647;
       @ ensures \result >= 0;
       @
       @ accessible values[begin..write - 1];
@@ -402,7 +546,7 @@ public final class Classifier {
     /*@ model_behaviour
       @ requires 0 <= len <= Buffers.BUFFER_SIZE;
       @
-      @ ensures \result ==> Buffers.bufferSizeForBucketLen(len + writtenElements) == len;
+      @ ensures (\result && writtenElements <= 2147483647 - len) ==> Buffers.bufferSizeForBucketLen(len + writtenElements) == len;
       @ static model no_state boolean isValidBufferLen(int len, int writtenElements) {
       @     return
       @         0 <= writtenElements &&
@@ -542,6 +686,7 @@ public final class Classifier {
                     write += Buffers.BUFFER_SIZE;
                 }
             }
+            //@ assert \dl_inInt(value);
             buffers.push(bucket, value);
             //@ assert \invariant_for(this) && Functions.countElementSplit(values, i + j, i + j + 1, end);
             // permutation property: elements in [begin,write) stayed the same, split first in [read,end), split on element = value
@@ -653,8 +798,15 @@ public final class Classifier {
 
         /*@ loop_invariant 0 <= j <= this.num_buckets;
           @ loop_invariant 0 < j ==> bucket_starts[j - 1] <= sum && bucket_starts[0] == 0;
+          @ // no overflow: the prefix sums are bounded by the total end - begin
           @ loop_invariant sum == (\sum int b; 0 <= b < j;
-          @     \old(this.countClassOfSliceEq(values, begin, write, b)) + \old(buffers.bufferLen(b))
+          @     (\bigint) \old(this.countClassOfSliceEq(values, begin, write, b)) + \old(buffers.bufferLen(b))
+          @ );
+          @ loop_invariant (\sum int b; 0 <= b < this.num_buckets;
+          @     (\bigint) \old(this.countClassOfSliceEq(values, begin, write, b)) + \old(buffers.bufferLen(b))
+          @ ) == (\bigint) end - begin;
+          @ loop_invariant (\forall int b; 0 <= b < this.num_buckets;
+          @     0 <= \old(this.countClassOfSliceEq(values, begin, write, b)) && 0 <= \old(buffers.bufferLen(b))
           @ );
           @ loop_invariant Functions.isSortedSlice(bucket_starts, 0, j);
           @ loop_invariant (\forall int b; j <= b < this.num_buckets; bucket_starts[b] == \old(this.countClassOfSliceEq(values, begin, write, b)));

@@ -1,0 +1,11 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEqLemma((I,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+allRight  formula=12  sk=b_0
+impRight  formula=12
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=13  term=0  i=i
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=8  term=0  i=i
+        notLeft  formula=1
+        equal_bsum1  formula=11
+        allRight  formula=11  sk=i_0
+        impRight  formula=11
+        instAll  formula=12  term=0,2,2,0,0,0  ifseqformula=9
