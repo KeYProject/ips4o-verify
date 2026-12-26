@@ -1,35 +1,26 @@
 # User interactions in main:src/main/key-overflow/overflow/de.wiesler.Permute(de.wiesler.Permute__place_block(int,(I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Permute[de.wiesler.Permute::place_block(int,[I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,[I,[I,[I)].JML normal_behavior operation contract.0
-# class: Permute  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 25  branches: 60
-# replay: error  replay_closed: None  replay_open_goals: None
-# replay_error: de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 694, goal 613, rule translateJavaAddInt not available or not applicable in this context.; de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 3250, goal 2943, rule translateJavaAddInt not available or not applicable in this context.; de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 4770, goal 4207, rule translateJavaAddInt not available or not applicable in this context.
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-        precOfInt  step=1  kind=rule  category=other  order=585  line=678  branch=1.3.4.5.13  formula=91  printed_formula=null  printed_term=null
-        andRight  step=2  kind=rule  category=logic  order=586  line=679  branch=1.3.4.5.13  formula=91  printed_formula=null  printed_term=null
-          leq_to_geq  step=3  kind=rule  category=other  order=587  line=681  branch=1.3.4.5.13.14  formula=91  printed_formula=null  printed_term=null
-          bsum_positive  step=4  kind=rule  category=arithmetic  order=588  line=682  branch=1.3.4.5.13.14  formula=91  printed_formula=null  printed_term=null
-          allRight  step=5  kind=rule  category=quantifier  order=589  line=683  branch=1.3.4.5.13.14  formula=91  inst.sk=b_0  printed_formula=null  printed_term=null
-          Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  step=6  kind=rule  category=definition-axiom  order=590  line=684  branch=1.3.4.5.13.14  formula=91  term=0,1  target=de.wiesler.BucketPointers::remainingWriteCountOfBucket  printed_formula=null  printed_term=null
-          Contract_axiom_for_nextWriteOf_in_BucketPointers  step=7  kind=rule  category=contract-axiom  order=591  line=685  branch=1.3.4.5.13.14  formula=91  term=1,0,1  target=BucketPointers::nextWriteOf  printed_formula=null  printed_term=null
-          applyEqReverse  step=8  kind=rule  category=equality  order=800  line=896  branch=1.3.4.5.13.15  formula=91  term=1,1  ifseqformula=31  printed_formula=null  printed_term=null
-          bsum_less_same_index  step=9  kind=rule  category=arithmetic  order=801  line=897  branch=1.3.4.5.13.15  formula=91  printed_formula=null  printed_term=null
-          andRight  step=10  kind=rule  category=logic  order=802  line=898  branch=1.3.4.5.13.15  formula=91  printed_formula=null  printed_term=null
-            allRight  step=11  kind=rule  category=quantifier  order=803  line=900  branch=1.3.4.5.13.15.16  formula=91  inst.sk=b0_0  printed_formula=null  printed_term=null
-            impRight  step=12  kind=rule  category=logic  order=804  line=901  branch=1.3.4.5.13.15.16  formula=91  printed_formula=null  printed_term=null
-            allLeftHide  step=13  kind=rule  category=quantifier  order=805  line=902  branch=1.3.4.5.13.15.16  formula=54  inst.t=b0_0  printed_formula=null  printed_term=null
-            impLeft  step=14  kind=rule  category=logic  order=806  line=903  branch=1.3.4.5.13.15.16  formula=54  printed_formula=null  printed_term=null
-              eqTermCut  step=15  kind=rule  category=cut  order=1129  line=1229  branch=1.3.4.5.13.15.16.18  formula=96  term=2,1  inst.s=_target_bucket_0  printed_formula=null  printed_term=null
-                Use Dependency Contract  step=16  kind=builtin  category=dependency-contract  order=1317  line=1420  branch=1.3.4.5.13.15.16.18.20  formula=97  term=0  ifInst={"label":"","formula":"98","term":"2,1"}  ifInst={"label":"","formula":"52"}  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0  target=de.wiesler.BucketPointers[de.wiesler.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0  printed_formula=null  printed_term=null
-                impLeft  step=17  kind=rule  category=logic  order=1318  line=1421  branch=1.3.4.5.13.15.16.18.20  formula=69  printed_formula=null  printed_term=null
-                  One Step Simplification  step=18  kind=builtin  category=builtin-simplification  order=1319  line=1423  branch=1.3.4.5.13.15.16.18.20.21  formula=69  ifInst={"label":"","formula":"95"}  ifInst={"label":"","formula":"12"}  ifInst={"label":"","formula":"25"}  printed_formula=null  printed_term=null
-                    disjointDefinition  step=19  kind=rule  category=other  order=2005  line=2137  branch=1.3.4.5.13.15.16.18.20.21.31  formula=69  printed_formula=null  printed_term=null
-                    distributeIntersection_2  step=20  kind=rule  category=other  order=2006  line=2138  branch=1.3.4.5.13.15.16.18.20.21.31  formula=69  term=0  printed_formula=null  printed_term=null
-                    distributeIntersection_2  step=21  kind=rule  category=other  order=2007  line=2139  branch=1.3.4.5.13.15.16.18.20.21.31  formula=69  term=0,0  printed_formula=null  printed_term=null
-                    unionEqualsEmpty  step=22  kind=rule  category=other  order=2008  line=2140  branch=1.3.4.5.13.15.16.18.20.21.31  formula=69  printed_formula=null  printed_term=null
-                    unionEqualsEmpty  step=23  kind=rule  category=other  order=2009  line=2141  branch=1.3.4.5.13.15.16.18.20.21.31  formula=69  term=0  printed_formula=null  printed_term=null
-            instEx  step=24  kind=rule  category=quantifier  order=3407  line=3562  branch=1.3.4.5.13.15.39  formula=54  term=2,1  ifseqformula=91  printed_formula=null  printed_term=null
-          ifthenelse_split  step=25  kind=rule  category=logic  order=5675  line=5879  branch=1.3.4.41.45.57  formula=75  term=0,0  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+              precOfInt  formula=91
+              andRight  formula=91
+                leq_to_geq  formula=91
+                bsum_positive  formula=91
+                allRight  formula=91  sk=b_0
+                Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=91  term=0,1
+                Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=91  term=1,0,1
+                  applyEqReverse  formula=91  term=1,1  ifseqformula=31
+                  bsum_less_same_index  formula=91
+                  andRight  formula=91
+                    allRight  formula=91  sk=b0_0
+                    impRight  formula=91
+                    allLeftHide  formula=54  t=b0_0
+                    impLeft  formula=54
+                        eqTermCut  formula=96  term=2,1  s=_target_bucket_0
+                        Use Dependency Contract  formula=97  term=0  formula=98  term=2,1  formula=52  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0
+                        impLeft  formula=69
+                        disjointDefinition  formula=69
+                        distributeIntersection_2  formula=69  term=0
+                        distributeIntersection_2  formula=69  term=0,0
+                        unionEqualsEmpty  formula=69
+                        unionEqualsEmpty  formula=69  term=0
+                        instEx  formula=54  term=2,1  ifseqformula=91
+                        ifthenelse_split  formula=75  term=0,0

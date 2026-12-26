@@ -1,12 +1,6 @@
 # User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify(int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Classifier[de.wiesler.Classifier::classify(int)].JML normal_behavior operation contract.0
-# class: Classifier  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 4  branches: 72
-# replay: error  replay_closed: None  replay_open_goals: None
-# replay_error: de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 112, goal 45, rule andLeft not available or not applicable in this context.
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-              expand_inInt  step=1  kind=rule  category=other  order=4388  line=4510  branch=1.2.3.4.10.11.17.18  formula=22  printed_formula=null  printed_term=null
-              andRight  step=2  kind=rule  category=logic  order=4389  line=4511  branch=1.2.3.4.10.11.17.18  formula=22  printed_formula=null  printed_term=null
-                expand_inInt  step=3  kind=rule  category=other  order=8375  line=8564  branch=1.2.3.4.10.11.17.37.38  formula=22  printed_formula=null  printed_term=null
-                andRight  step=4  kind=rule  category=logic  order=8376  line=8565  branch=1.2.3.4.10.11.17.37.38  formula=22  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+                        expand_inInt  formula=22
+                        andRight  formula=22
+                        expand_inInt  formula=22
+                        andRight  formula=22

@@ -1,9 +1,4 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isBucketPartitioned((I,int,int,int,int)).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Sorter[de.wiesler.Sorter::isBucketPartitioned([I,int,int,int,int)].JML accessible clause.0
-# class: Sorter  tree: key  proof_kind: accessible clause  parse: ok  steps: 2  branches: 17
-# replay: error  replay_closed: None  replay_open_goals: None
-# replay_error: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO". (file: /home/local/weigl/oc-trees/main-replay/src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isBucketPartitioned((I,int,int,int,int)).JML accessible clause.0.proof; caused by: java.io.IOException: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO".)
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=1  kind=rule  category=definition-axiom  order=19  line=83  branch=1  formula=18  term=1,1  inst.i=i  inst.j=j  target=de.wiesler.Sorter::isBucketPartitioned  printed_formula=null  printed_term=null
-Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  step=2  kind=rule  category=definition-axiom  order=20  line=84  branch=1  formula=18  term=0  inst.i=i  inst.j=j  target=de.wiesler.Sorter::isBucketPartitioned  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=18  term=1,1  i=i  j=j
+Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=18  term=0  i=i  j=j

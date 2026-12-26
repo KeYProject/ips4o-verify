@@ -1,20 +1,11 @@
 # User interactions in main:src/main/key-overflow/overflow/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__increment_write(int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.BucketPointers[de.wiesler.BucketPointers::increment_write(int)].JML normal_behavior operation contract.0
-# class: BucketPointers  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 9  branches: 36
-# replay: error  replay_closed: None  replay_open_goals: None
-# replay_error: de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 449, goal 379, rule translateJavaSubInt not available or not applicable in this context.; de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 1750, goal 766, rule translateJavaAddInt not available or not applicable in this context.; de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 2905, goal 1219, rule translateJavaAddInt not available or not applicable in this context.; de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 3844, goal 1577, rule trans...
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-            expand_inInt  step=1  kind=rule  category=other  order=3439  line=3530  branch=1.3.5.7.8.9.10  formula=13  printed_formula=null  printed_term=null
-            andRight  step=2  kind=rule  category=logic  order=3440  line=3531  branch=1.3.5.7.8.9.10  formula=13  printed_formula=null  printed_term=null
-                  andRight  step=3  kind=rule  category=logic  order=5337  line=5458  branch=1.3.5.7.8.9.13.14.15.22  formula=14  printed_formula=null  printed_term=null
-                    expand_inInt  step=4  kind=rule  category=other  order=5340  line=5464  branch=1.3.5.7.8.9.13.14.15.22.24  formula=14  printed_formula=null  printed_term=null
-                    andRight  step=5  kind=rule  category=logic  order=5341  line=5465  branch=1.3.5.7.8.9.13.14.15.22.24  formula=14  printed_formula=null  printed_term=null
-                      pullOutSelect  step=6  kind=rule  category=other  order=6893  line=7029  branch=1.3.5.7.8.9.13.14.15.22.24.26  formula=14  term=1  inst.selectSK=arr_1  printed_formula=null  printed_term=null
-                      cut  step=7  kind=rule  category=cut  order=6894  line=7030  branch=1.3.5.7.8.9.13.14.15.22.24.26  inst.cutFormula=leq(Z(0(#)), arr_1<<selectSK>>)<<origin("User_Interaction @ node 27230 (cut)","[]")>>  printed_formula=null  printed_term=null
-                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  step=8  kind=rule  category=definition-axiom  order=6943  line=7082  branch=1.3.5.7.8.9.13.14.15.22.24.26.28  formula=12  term=1,1  target=de.wiesler.BucketPointers::writtenCountOfBucket  printed_formula=null  printed_term=null
-                        Contract_axiom_for_nextWriteOf_in_BucketPointers  step=9  kind=rule  category=contract-axiom  order=6944  line=7083  branch=1.3.5.7.8.9.13.14.15.22.24.26.28  formula=12  term=0,1,1  target=BucketPointers::nextWriteOf  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+                    expand_inInt  formula=13
+                    andRight  formula=13
+                        andRight  formula=14
+                        expand_inInt  formula=14
+                        andRight  formula=14
+                        pullOutSelect  formula=14  term=1  selectSK=arr_1
+                        cut  cutFormula=leq(Z(0(#)), arr_1<<selectSK>>)
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=12  term=1,1
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=12  term=0,1,1

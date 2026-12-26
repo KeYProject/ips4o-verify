@@ -1,30 +1,19 @@
 # User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsInRange((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Sorter[de.wiesler.Sorter::equalityBucketsInRange([I,int,int,[I,int,int,int)].JML accessible clause.0
-# class: Sorter  tree: key  proof_kind: accessible clause  parse: ok  steps: 23  branches: 29
-# replay: error  replay_closed: None  replay_open_goals: None
-# replay_error: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO". (file: /home/local/weigl/oc-trees/main-replay/src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsInRange((I,int,int,(I,int,int,int)).JML accessible clause.0.proof; caused by: java.io.IOException: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO".)
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  step=1  kind=rule  category=definition-axiom  order=23  line=88  branch=1  formula=21  term=0  inst.b=b  target=de.wiesler.Sorter::equalityBucketsInRange  printed_formula=null  printed_term=null
-Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  step=2  kind=rule  category=definition-axiom  order=24  line=89  branch=1  formula=21  term=1,1  inst.b=b  target=de.wiesler.Sorter::equalityBucketsInRange  printed_formula=null  printed_term=null
-One Step Simplification  step=3  kind=builtin  category=builtin-simplification  order=25  line=90  branch=1  formula=21  printed_formula=null  printed_term=null
-equivAllRight  step=4  kind=rule  category=logic  order=26  line=91  branch=1  formula=21  printed_formula=null  printed_term=null
-allRight  step=5  kind=rule  category=quantifier  order=27  line=92  branch=1  formula=21  inst.sk=b_0  printed_formula=null  printed_term=null
-eqTermCut  step=6  kind=rule  category=cut  order=28  line=93  branch=1  formula=21  term=2,0,1,1  inst.s=javaAddInt(begin,\n           int::select(heap, bucket_starts, arr(b_0)))  printed_formula=null  printed_term=null
-  eqTermCut  step=7  kind=rule  category=cut  order=29  line=96  branch=1.2  formula=22  term=3,0,1,1  inst.s=javaAddInt(begin,\n           int::select(heap,\n                       bucket_starts,\n                       arr(javaAddInt(b_0, Z(1(#))))))  printed_formula=null  printed_term=null
-    applyEq  step=8  kind=rule  category=equality  order=30  line=101  branch=1.2.3  formula=23  term=2,0,1,1  ifseqformula=2  printed_formula=null  printed_term=null
-    applyEq  step=9  kind=rule  category=equality  order=31  line=102  branch=1.2.3  formula=23  term=3,0,1,1  ifseqformula=1  printed_formula=null  printed_term=null
-    Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  step=10  kind=rule  category=definition-axiom  order=32  line=103  branch=1.2.3  formula=23  term=0,1,1  inst.i=i  target=de.wiesler.Sorter::isEqualityBucket  printed_formula=null  printed_term=null
-    Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  step=11  kind=rule  category=definition-axiom  order=33  line=104  branch=1.2.3  formula=23  term=0,1,0  inst.i=i  target=de.wiesler.Sorter::isEqualityBucket  printed_formula=null  printed_term=null
-    One Step Simplification  step=12  kind=builtin  category=builtin-simplification  order=34  line=105  branch=1.2.3  formula=23  printed_formula=null  printed_term=null
-    Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  step=13  kind=rule  category=definition-axiom  order=35  line=106  branch=1.2.3  formula=19  term=0  target=de.wiesler.Functions::isValidBucketStarts  printed_formula=null  printed_term=null
-    One Step Simplification  step=14  kind=builtin  category=builtin-simplification  order=36  line=107  branch=1.2.3  formula=19  printed_formula=null  printed_term=null
-    Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  step=15  kind=rule  category=definition-axiom  order=40  line=111  branch=1.2.3  formula=21  term=0  inst.j=j  inst.i=i  target=de.wiesler.Functions::isSortedSliceTransitive  printed_formula=null  printed_term=null
-    One Step Simplification  step=16  kind=builtin  category=builtin-simplification  order=41  line=112  branch=1.2.3  formula=21  printed_formula=null  printed_term=null
-    allLeft  step=17  kind=rule  category=quantifier  order=42  line=113  branch=1.2.3  formula=21  inst.t=Z(0(#))  printed_formula=null  printed_term=null
-    impLeft  step=18  kind=rule  category=logic  order=43  line=114  branch=1.2.3  formula=21  printed_formula=null  printed_term=null
-      allLeft  step=19  kind=rule  category=quantifier  order=257  line=331  branch=1.2.3.5  formula=22  inst.t=add(b_0, Z(1(#)))  printed_formula=null  printed_term=null
-      impLeft  step=20  kind=rule  category=logic  order=258  line=332  branch=1.2.3.5  formula=22  printed_formula=null  printed_term=null
-        allLeft  step=21  kind=rule  category=quantifier  order=1587  line=1676  branch=1.2.3.5.13  formula=21  inst.t=b_0  printed_formula=null  printed_term=null
-        impLeft  step=22  kind=rule  category=logic  order=1588  line=1677  branch=1.2.3.5.13  formula=21  printed_formula=null  printed_term=null
-          allLeft  step=23  kind=rule  category=quantifier  order=3103  line=3207  branch=1.2.3.5.13.21  formula=22  inst.t=num_buckets<<origin("User_Interaction @ node 5153 (allLeft)","[]")>>  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=21  term=0  b=b
+Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=21  term=1,1  b=b
+equivAllRight  formula=21
+allRight  formula=21  sk=b_0
+    applyEq  formula=23  term=2,0,1,1  ifseqformula=2
+    applyEq  formula=23  term=3,0,1,1  ifseqformula=1
+    Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  formula=23  term=0,1,1  i=i
+    Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  formula=23  term=0,1,0  i=i
+    Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=19  term=0
+    Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=21  term=0  j=j  i=i
+    allLeft  formula=21  t=Z(0(#))
+    impLeft  formula=21
+        allLeft  formula=22  t=add(b_0, Z(1(#)))
+        impLeft  formula=22
+                        allLeft  formula=21  t=b_0
+                        impLeft  formula=21
+                        allLeft  formula=22  t=num_buckets

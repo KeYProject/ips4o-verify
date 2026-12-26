@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isValidSubSlice((I,int,int,int,int)).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Functions[de.wiesler.Functions::isValidSubSlice([I,int,int,int,int)].JML accessible clause.0
-# class: Functions  tree: key  proof_kind: accessible clause  parse: ok  steps: 0  branches: 1
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key-overflow/overflow/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__distribute(int,(I,int,int,int,int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Buffers[de.wiesler.Buffers::distribute(int,[I,int,int,int,int)].JML normal_behavior operation contract.0
-# class: Buffers  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 45
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

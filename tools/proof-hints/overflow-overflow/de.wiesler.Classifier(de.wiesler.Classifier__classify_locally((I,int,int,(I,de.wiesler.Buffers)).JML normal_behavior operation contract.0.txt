@@ -1,7 +1,3 @@
 # User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_locally((I,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Classifier[de.wiesler.Classifier::classify_locally([I,int,int,[I,de.wiesler.Buffers)].JML normal_behavior operation contract.0
-# class: Classifier  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 1  branches: 94
-# replay: ok  replay_closed: True  replay_open_goals: 0
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-                                    Class_invariant_axiom_for_de_wiesler_Buffers  step=1  kind=rule  category=class-invariant-axiom  order=4460  line=4650  branch=1.14.16.17.19.20.22.35.37.39.51.52.65.67.68.69.70.71.72  formula=121  polarity=succedent  target=de_wiesler_Buffers  printed_formula="buffers.<inv>@heapAfter_calculate_bucket_starts"  printed_term="buffers.<inv>@heapAfter_calculate_bucket_starts"
+# (rule name, position, instantiation); indentation = branch depth
+                        Class_invariant_axiom_for_de_wiesler_Buffers  formula=121

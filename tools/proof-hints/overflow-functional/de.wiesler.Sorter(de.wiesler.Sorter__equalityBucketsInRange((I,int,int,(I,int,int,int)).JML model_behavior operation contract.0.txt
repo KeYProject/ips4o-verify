@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsInRange((I,int,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Sorter[de.wiesler.Sorter::equalityBucketsInRange([I,int,int,[I,int,int,int)].JML model_behavior operation contract.0
-# class: Sorter  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 0  branches: 1
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

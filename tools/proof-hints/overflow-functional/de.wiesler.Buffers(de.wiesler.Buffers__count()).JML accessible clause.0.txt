@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__count()).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Buffers[de.wiesler.Buffers::count()].JML accessible clause.0
-# class: Buffers  tree: overflow-functional  proof_kind: accessible clause  parse: ok  steps: 0  branches: 3
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

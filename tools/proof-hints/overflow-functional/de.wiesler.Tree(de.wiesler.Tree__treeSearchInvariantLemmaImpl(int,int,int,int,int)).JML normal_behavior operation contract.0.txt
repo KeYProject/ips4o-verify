@@ -1,40 +1,32 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariantLemmaImpl(int,int,int,int,int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemmaImpl(int,int,int,int,int)].JML normal_behavior operation contract.0
-# class: Tree  tree: overflow-functional  proof_kind: normal operation contract  parse: ok  steps: 32  branches: 263
-# replay: error  replay_closed: None  replay_open_goals: None
-# replay_error: de.uka.ilkd.key.proof.io.ProblemLoaderException: Error loading proof.
-Line 116, goal 40, rule translateJavaDivInt not available or not applicable in this context.
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-      powPositive  step=1  kind=rule  category=arithmetic  order=89  line=168  branch=1.2.3.5  formula=24  term=0  printed_formula=null  printed_term=null
-          powSplitFactor  step=2  kind=rule  category=arithmetic  order=156  line=267  branch=1.16.18.19.20.22  formula=26  term=0  printed_formula=null  printed_term=null
-              powSplitFactor  step=3  kind=rule  category=arithmetic  order=259  line=402  branch=1.16.18.33.35.36.37.39  formula=28  term=0  printed_formula=null  printed_term=null
-                  geq_to_leq  step=4  kind=rule  category=other  order=361  line=536  branch=1.16.18.33.35.50.52.53.54.56  formula=30  printed_formula=null  printed_term=null
-                          logDefinition  step=5  kind=rule  category=arithmetic  order=3386  line=3661  branch=1.16.18.33.35.50.52.67.69.98.100.101.102.104  formula=34  term=0  printed_formula=null  printed_term=null
-                                  geq_to_leq  step=6  kind=rule  category=other  order=4490  line=4805  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.123.124.126  formula=37  printed_formula=null  printed_term=null
-                                      Contract_axiom_for_piLemma_in_Tree  step=7  kind=rule  category=contract-axiom  order=4638  line=4985  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.140.141.143  formula=39  term=0  target=Tree::piLemma  printed_formula=null  printed_term=null
-                                          Definition_axiom_for_piLemma_in_de_wiesler_Tree  step=8  kind=rule  category=definition-axiom  order=5133  line=5512  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.157.158.160  formula=39  term=0  target=de.wiesler.Tree::piLemma  printed_formula=null  printed_term=null
-                                          One Step Simplification  step=9  kind=builtin  category=builtin-simplification  order=5134  line=5513  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.157.158.160  formula=39  printed_formula=null  printed_term=null
-                                          Definition_axiom_for_piLemmaLeft_in_de_wiesler_Tree  step=10  kind=rule  category=definition-axiom  order=5136  line=5515  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.157.158.160  formula=39  term=0  target=de.wiesler.Tree::piLemmaLeft  printed_formula=null  printed_term=null
-                                          Definition_axiom_for_piLemmaRight_in_de_wiesler_Tree  step=11  kind=rule  category=definition-axiom  order=5137  line=5516  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.157.158.160  formula=40  term=0  target=de.wiesler.Tree::piLemmaRight  printed_formula=null  printed_term=null
-                                          ifthenelse_split  step=12  kind=rule  category=logic  order=5140  line=5519  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.157.158.160  formula=42  term=0  printed_formula=null  printed_term=null
-                                              Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  step=13  kind=rule  category=definition-axiom  order=5334  line=5749  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.176.177.179  formula=17  term=0  target=de.wiesler.Tree::treeSearchInvariant  printed_formula=null  printed_term=null
-                                              powSplitFactor  step=14  kind=rule  category=arithmetic  order=5340  line=5755  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.176.177.179  formula=24  term=0  printed_formula=null  printed_term=null
-                                              impLeft  step=15  kind=rule  category=logic  order=5341  line=5756  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.176.177.179  formula=24  printed_formula=null  printed_term=null
-                                                powSplitFactor  step=16  kind=rule  category=arithmetic  order=5472  line=5890  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.176.177.179.181  formula=24  term=1,1  printed_formula=null  printed_term=null
-                                                impLeft  step=17  kind=rule  category=logic  order=5473  line=5891  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.176.177.179.181  formula=24  printed_formula=null  printed_term=null
-                                                  Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  step=18  kind=rule  category=definition-axiom  order=9506  line=10024  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221  formula=45  term=0  target=de.wiesler.Tree::treeSearchInvariant  printed_formula=null  printed_term=null
-                                                      applyEq  step=19  kind=rule  category=equality  order=11249  line=11783  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=46  term=0,0,0,0  ifseqformula=34  printed_formula=null  printed_term=null
-                                                      translateJavaDivInt  step=20  kind=rule  category=java-translation  order=11250  line=11784  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=46  term=1,0  printed_formula=null  printed_term=null
-                                                      translateJavaDivInt  step=21  kind=rule  category=java-translation  order=11251  line=11785  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=44  term=0,1  printed_formula=null  printed_term=null
-                                                      applyEqReverse  step=22  kind=rule  category=equality  order=11252  line=11786  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=46  term=1,0  ifseqformula=44  printed_formula=null  printed_term=null
-                                                      Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  step=23  kind=rule  category=definition-axiom  order=11253  line=11787  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=18  term=0  target=de.wiesler.Tree::treeSearchInvariant  printed_formula=null  printed_term=null
-                                                      One Step Simplification  step=24  kind=builtin  category=builtin-simplification  order=11254  line=11788  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=18  ifInst={"label":"","formula":"20"}  printed_formula=null  printed_term=null
-                                                      powSplitFactor  step=25  kind=rule  category=arithmetic  order=11259  line=11793  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=25  term=0  printed_formula=null  printed_term=null
-                                                      impLeft  step=26  kind=rule  category=logic  order=11260  line=11794  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230  formula=25  printed_formula=null  printed_term=null
-                                                        powPositive  step=27  kind=rule  category=arithmetic  order=11449  line=11986  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230.232  formula=26  term=0  printed_formula=null  printed_term=null
-                                                        impLeft  step=28  kind=rule  category=logic  order=11450  line=11987  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230.232  formula=26  printed_formula=null  printed_term=null
-                                                          translateJavaDivInt  step=29  kind=rule  category=java-translation  order=11642  line=12182  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230.232.234  formula=48  term=0,0,2,0  printed_formula=null  printed_term=null
-                                                          translateJavaDivInt  step=30  kind=rule  category=java-translation  order=11643  line=12183  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230.232.234  formula=48  term=0,1,0  printed_formula=null  printed_term=null
-                                                          applyEq  step=31  kind=rule  category=equality  order=11644  line=12184  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230.232.234  formula=52  term=1,0  ifseqformula=50  printed_formula=null  printed_term=null
-                                                          ifthenelse_split  step=32  kind=rule  category=logic  order=11645  line=12185  branch=1.16.18.33.35.50.52.67.69.98.100.117.119.121.122.137.139.154.156.173.175.216.218.219.220.221.222.230.232.234  formula=52  term=0,0  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+          powPositive  formula=24  term=0
+                        powSplitFactor  formula=26  term=0
+                        powSplitFactor  formula=28  term=0
+                        geq_to_leq  formula=30
+                        logDefinition  formula=34  term=0
+                        geq_to_leq  formula=37
+                        Contract_axiom_for_piLemma_in_Tree  formula=39  term=0
+                        Definition_axiom_for_piLemma_in_de_wiesler_Tree  formula=39  term=0
+                        Definition_axiom_for_piLemmaLeft_in_de_wiesler_Tree  formula=39  term=0
+                        Definition_axiom_for_piLemmaRight_in_de_wiesler_Tree  formula=40  term=0
+                        ifthenelse_split  formula=42  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=17  term=0
+                        powSplitFactor  formula=24  term=0
+                        impLeft  formula=24
+                        powSplitFactor  formula=24  term=1,1
+                        impLeft  formula=24
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=45  term=0
+                        applyEq  formula=46  term=0,0,0,0  ifseqformula=34
+                        translateJavaDivInt  formula=46  term=1,0
+                        translateJavaDivInt  formula=44  term=0,1
+                        applyEqReverse  formula=46  term=1,0  ifseqformula=44
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=18  term=0
+                        powSplitFactor  formula=25  term=0
+                        impLeft  formula=25
+                        powPositive  formula=26  term=0
+                        impLeft  formula=26
+                        translateJavaDivInt  formula=48  term=0,0,2,0
+                        translateJavaDivInt  formula=48  term=0,1,0
+                        applyEq  formula=52  term=1,0  ifseqformula=50
+                        ifthenelse_split  formula=52  term=0,0

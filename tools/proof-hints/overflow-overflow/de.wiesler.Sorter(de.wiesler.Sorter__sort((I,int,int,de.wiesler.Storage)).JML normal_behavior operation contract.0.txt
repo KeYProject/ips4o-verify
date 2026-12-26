@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Sorter[de.wiesler.Sorter::sort([I,int,int,de.wiesler.Storage)].JML normal_behavior operation contract.0
-# class: Sorter  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 15
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

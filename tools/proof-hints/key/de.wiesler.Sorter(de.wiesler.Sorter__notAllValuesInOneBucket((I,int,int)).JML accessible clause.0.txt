@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucket((I,int,int)).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Sorter[de.wiesler.Sorter::notAllValuesInOneBucket([I,int,int)].JML accessible clause.0
-# class: Sorter  tree: key  proof_kind: accessible clause  parse: ok  steps: 0  branches: 3
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

@@ -1,7 +1,3 @@
 # User interactions in main:src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__Tree((I,(I,int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Tree[de.wiesler.Tree::Tree([I,[I,int)].JML normal_behavior operation contract.0
-# class: Tree  tree: key  proof_kind: normal operation contract  parse: ok  steps: 1  branches: 37
-# replay: ok  replay_closed: True  replay_open_goals: 0
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-        shiftLeftLowerBoundGe  step=1  kind=rule  category=other  order=167  line=238  branch=1.2.3.5.6  formula=20  term=0  polarity=succedent  ifseqformula=6  printed_formula="javaShiftLeftInt(1, log_buckets) >= 2"  printed_term="javaShiftLeftInt(1, log_buckets)"
+# (rule name, position, instantiation); indentation = branch depth
+          shiftLeftLowerBoundGe  formula=20  term=0  ifseqformula=6

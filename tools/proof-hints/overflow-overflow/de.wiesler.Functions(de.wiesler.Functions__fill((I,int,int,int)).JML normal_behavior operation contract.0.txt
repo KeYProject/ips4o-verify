@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key-overflow/overflow/de.wiesler.Functions(de.wiesler.Functions__fill((I,int,int,int)).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Functions[de.wiesler.Functions::fill([I,int,int,int)].JML normal_behavior operation contract.0
-# class: Functions  tree: overflow-overflow  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 16
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

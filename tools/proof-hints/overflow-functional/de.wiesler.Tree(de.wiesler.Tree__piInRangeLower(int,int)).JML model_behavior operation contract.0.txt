@@ -1,13 +1,8 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piInRangeLower(int,int)).JML model_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Tree[de.wiesler.Tree::piInRangeLower(int,int)].JML model_behavior operation contract.0
-# class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 7  branches: 9
-# replay: ok  replay_closed: True  replay_open_goals: 0
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-Definition_axiom_for_pi_in_de_wiesler_Tree  step=1  kind=rule  category=definition-axiom  order=7  line=69  branch=1  formula=6  term=1  polarity=succedent  target=de.wiesler.Tree::pi  printed_formula="1 <= de.wiesler.Tree::pi(b, log_buckets)"  printed_term="de.wiesler.Tree::pi(b, log_buckets)"
-powPositive  step=2  kind=rule  category=arithmetic  order=8  line=70  branch=1  formula=6  term=1,1  polarity=succedent  printed_formula="1\n<=   (2 * (b - pow(2, log(2, b))) + 1)\n   * pow(2, javaSubInt(log_buckets, 1) - log(2, b))"  printed_term="pow(2, javaSubInt(log_buckets, 1) - log(2, b))"
-powLogLess  step=3  kind=rule  category=arithmetic  order=9  line=71  branch=1  formula=7  term=1,1,0,0,1  polarity=succedent  printed_formula="1\n<=   (2 * (b - pow(2, log(2, b))) + 1)\n   * pow(2, javaSubInt(log_buckets, 1) - log(2, b))"  printed_term="pow(2, log(2, b))"
-impLeft  step=4  kind=rule  category=logic  order=10  line=72  branch=1  formula=1  polarity=antecedent  printed_formula="b >= 1 & 2 >  1 -> pow(2, log(2, b)) <= b"  printed_term="b >= 1 & 2 >  1 -> pow(2, log(2, b)) <= b"
-  impLeft  step=5  kind=rule  category=logic  order=84  line=149  branch=1.3  formula=2  polarity=antecedent  printed_formula="javaSubInt(log_buckets, 1) - log(2, b) >= 0 & 2 >  1\n-> pow(2, javaSubInt(log_buckets, 1) - log(2, b)) >= 1"  printed_term="javaSubInt(log_buckets, 1) - log(2, b) >= 0 & 2 >  1\n-> pow(2, javaSubInt(log_buckets, 1) - log(2, b)) >= 1"
-    andRight  step=6  kind=rule  category=logic  order=85  line=151  branch=1.3.4  formula=7  polarity=succedent  printed_formula="javaSubInt(log_buckets, 1) - log(2, b) >= 0 & 2 >  1"  printed_term="javaSubInt(log_buckets, 1) - log(2, b) >= 0 & 2 >  1"
-      cut  step=7  kind=rule  category=cut  order=86  line=153  branch=1.3.4.5  inst.cutFormula=lt(log(Z(2(#)), b),\n   log_buckets<<origin("User_Interaction @ node 2705 (cut)","[]")>>)<<origin("User_Interaction @ node 2705 (cut)","[]")>>  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_pi_in_de_wiesler_Tree  formula=6  term=1
+powPositive  formula=6  term=1,1
+powLogLess  formula=7  term=1,1,0,0,1
+impLeft  formula=1
+    impLeft  formula=2
+      andRight  formula=7

@@ -1,6 +1,0 @@
-# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__num_buckets()).JML normal_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Classifier[de.wiesler.Classifier::num_buckets()].JML normal_behavior operation contract.0
-# class: Classifier  tree: key  proof_kind: normal operation contract  parse: ok  steps: 0  branches: 7
-# replay: not-needed  replay_closed: None  replay_open_goals: None
-# (no userinteraction nodes found)

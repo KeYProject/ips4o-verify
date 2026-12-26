@@ -1,22 +1,15 @@
 # User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBucketClassifiedWith(int,de.wiesler.Classifier)).JML accessible clause.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Buffers[de.wiesler.Buffers::isBucketClassifiedWith(int,de.wiesler.Classifier)].JML accessible clause.0
-# class: Buffers  tree: key  proof_kind: accessible clause  parse: ok  steps: 15  branches: 39
-# replay: error  replay_closed: None  replay_open_goals: None
-# replay_error: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO". (file: /home/local/weigl/oc-trees/main-replay/src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBucketClassifiedWith(int,de.wiesler.Classifier)).JML accessible clause.0.proof; caused by: java.io.IOException: Can't call static factory method "loadFrom" on class "de.uka.ilkd.key.proof.init.DependencyContractPO".)
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-One Step Simplification  step=1  kind=builtin  category=builtin-simplification  order=16  line=79  branch=1  formula=14  printed_formula=null  printed_term=null
-Definition_axiom_for_isBucketClassifiedWith_in_de_wiesler_Buffers  step=2  kind=rule  category=definition-axiom  order=17  line=80  branch=1  formula=14  term=0  inst.i=i  ifseqformula=4  target=de.wiesler.Buffers::isBucketClassifiedWith  printed_formula=null  printed_term=null
-Definition_axiom_for_isBucketClassifiedWith_in_de_wiesler_Buffers  step=3  kind=rule  category=definition-axiom  order=18  line=81  branch=1  formula=14  term=1  inst.i=i  ifseqformula=4  target=de.wiesler.Buffers::isBucketClassifiedWith  printed_formula=null  printed_term=null
-One Step Simplification  step=4  kind=builtin  category=builtin-simplification  order=19  line=82  branch=1  formula=14  printed_formula=null  printed_term=null
-Use Dependency Contract  step=5  kind=builtin  category=dependency-contract  order=20  line=83  branch=1  formula=14  term=0,1,1,0,0,0,1  ifInst={"label":"","formula":"14","term":"0,0,2,0,1,0,0,0"}  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferAt(int)].JML accessible clause.0  target=de.wiesler.Buffers[de.wiesler.Buffers::bufferAt(int)].JML accessible clause.0  printed_formula=null  printed_term=null
-impLeft  step=6  kind=rule  category=logic  order=21  line=84  branch=1  formula=12  printed_formula=null  printed_term=null
-  applyEq  step=7  kind=rule  category=equality  order=515  line=629  branch=1.19  formula=15  term=0,1,1,0,0,0,1  ifseqformula=12  printed_formula=null  printed_term=null
-  applyEq  step=8  kind=rule  category=equality  order=516  line=630  branch=1.19  formula=15  term=0,0,2,0,1,0,0,1  ifseqformula=12  printed_formula=null  printed_term=null
-  ifthenelse_split  step=9  kind=rule  category=logic  order=517  line=631  branch=1.19  formula=15  term=0  printed_formula=null  printed_term=null
-    ifthenelse_split  step=10  kind=rule  category=logic  order=518  line=633  branch=1.19.20  formula=16  term=1  printed_formula=null  printed_term=null
-      allRight  step=11  kind=rule  category=quantifier  order=522  line=640  branch=1.19.20.22  formula=16  inst.sk=i_0  printed_formula=null  printed_term=null
-      allLeftHide  step=12  kind=rule  category=quantifier  order=523  line=641  branch=1.19.20.22  formula=1  inst.t=i_0  printed_formula=null  printed_term=null
-      Use Dependency Contract  step=13  kind=builtin  category=dependency-contract  order=524  line=642  branch=1.19.20.22  formula=16  term=0,1  ifInst={"label":"","formula":"1","term":"0,1"}  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0  target=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0  printed_formula=null  printed_term=null
-      impLeft  step=14  kind=rule  category=logic  order=525  line=643  branch=1.19.20.22  formula=14  printed_formula=null  printed_term=null
-    ifthenelse_split  step=15  kind=rule  category=logic  order=639  line=799  branch=1.19.37  formula=16  term=1  printed_formula=null  printed_term=null
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isBucketClassifiedWith_in_de_wiesler_Buffers  formula=14  term=0  i=i  ifseqformula=4
+Definition_axiom_for_isBucketClassifiedWith_in_de_wiesler_Buffers  formula=14  term=1  i=i  ifseqformula=4
+Use Dependency Contract  formula=14  term=0,1,1,0,0,0,1  formula=14  term=0,0,2,0,1,0,0,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferAt(int)].JML accessible clause.0
+impLeft  formula=12
+    applyEq  formula=15  term=0,1,1,0,0,0,1  ifseqformula=12
+    applyEq  formula=15  term=0,0,2,0,1,0,0,1  ifseqformula=12
+    ifthenelse_split  formula=15  term=0
+      ifthenelse_split  formula=16  term=1
+          allRight  formula=16  sk=i_0
+          allLeftHide  formula=1  t=i_0
+          Use Dependency Contract  formula=16  term=0,1  formula=1  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+          impLeft  formula=14
+                    ifthenelse_split  formula=16  term=1

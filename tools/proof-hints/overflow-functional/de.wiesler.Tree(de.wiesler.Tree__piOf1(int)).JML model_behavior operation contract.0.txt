@@ -1,12 +1,8 @@
 # User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piOf1(int)).JML model_behavior operation contract.0.proof
-# (rule/builtin name, full attributes, position, printed target); indentation = branch depth; step = file order
-# contract: de.wiesler.Tree[de.wiesler.Tree::piOf1(int)].JML model_behavior operation contract.0
-# class: Tree  tree: overflow-functional  proof_kind: model operation contract  parse: ok  steps: 6  branches: 5
-# replay: ok  replay_closed: True  replay_open_goals: 0
-# Attributes: formula/term are proof-file positions; polarity is replay-derived (antecedent/succedent); printed_formula/printed_term are JSON strings (or null) from KeY 2.11 replay; inst.<name>=<value> preserves each (inst "name=value") pair (including cutFormula); ifInst is JSON; branch=pre-order branch-block id path.
-Definition_axiom_for_pi_in_de_wiesler_Tree  step=1  kind=rule  category=definition-axiom  order=6  line=65  branch=1  formula=5  term=0  polarity=succedent  target=de.wiesler.Tree::pi  printed_formula="de.wiesler.Tree::pi(1, log_buckets)\n= pow(2, log_buckets) - jdiv(pow(2, log_buckets), 2)"  printed_term="de.wiesler.Tree::pi(1, log_buckets)"
-log1Concrete  step=2  kind=rule  category=arithmetic  order=7  line=66  branch=1  formula=5  term=1,1,1,0,0,0  polarity=succedent  printed_formula="(2 * (1 - pow(2, log(2, 1))) + 1)\n  * pow(2, javaSubInt(log_buckets, 1) - log(2, 1))\n= pow(2, log_buckets) - jdiv(pow(2, log_buckets), 2)"  printed_term="log(2, 1)"
-ifthenelse_split  step=3  kind=rule  category=logic  order=8  line=67  branch=1  formula=5  term=1,1,1,0,0,0  polarity=succedent  printed_formula="(    2\n       * (  1\n          - pow(2,\n                \\if (2 >  1)\n                    \\then (0)\n                    \\else (undefinedLog(2, 1))))\n     + 1)\n  * pow(2, javaSubInt(log_buckets, 1) - log(2, 1))\n= pow(2, log_buckets) - jdiv(pow(2, log_buckets), 2)"  printed_term="\\if (2 >  1)  \\then (0)  \\else (undefinedLog(2, 1))"
-  eqTermCut  step=4  kind=rule  category=cut  order=9  line=69  branch=1.2  formula=6  term=0  polarity=succedent  inst.s=pow(Z(2(#)), sub(log_buckets, Z(1(#))))  printed_formula="(2 * (1 - pow(2, 0)) + 1)\n  * pow(2, javaSubInt(log_buckets, 1) - log(2, 1))\n= pow(2, log_buckets) - jdiv(pow(2, log_buckets), 2)"  printed_term="(2 * (1 - pow(2, 0)) + 1)\n* pow(2, javaSubInt(log_buckets, 1) - log(2, 1))"
-    applyEq  step=5  kind=rule  category=equality  order=10  line=71  branch=1.2.3  formula=7  term=0  polarity=succedent  ifseqformula=1  printed_formula="(2 * (1 - pow(2, 0)) + 1)\n  * pow(2, javaSubInt(log_buckets, 1) - log(2, 1))\n= pow(2, log_buckets) - jdiv(pow(2, log_buckets), 2)"  printed_term="(2 * (1 - pow(2, 0)) + 1)\n* pow(2, javaSubInt(log_buckets, 1) - log(2, 1))"
-    powSplitFactor  step=6  kind=rule  category=arithmetic  order=11  line=72  branch=1.2.3  formula=7  term=0,1  polarity=succedent  printed_formula="pow(2, log_buckets - 1)\n= pow(2, log_buckets) - jdiv(pow(2, log_buckets), 2)"  printed_term="pow(2, log_buckets)"
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_pi_in_de_wiesler_Tree  formula=5  term=0
+log1Concrete  formula=5  term=1,1,1,0,0,0
+ifthenelse_split  formula=5  term=1,1,1,0,0,0
+  eqTermCut  formula=6  term=0  s=pow(Z(2(#)), sub(log_buckets, Z(1(#))))
+    applyEq  formula=7  term=0  ifseqformula=1
+    powSplitFactor  formula=7  term=0,1
