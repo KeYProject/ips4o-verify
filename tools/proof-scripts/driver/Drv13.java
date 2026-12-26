@@ -15,11 +15,12 @@ public class Drv13 {
     System.out.println("LOADED open " + p.openGoals().size());
     if (System.getenv("PRUNE") != null) { for (String sn : System.getenv("PRUNE").split(",")) { int sr = Integer.parseInt(sn.trim()); Node nd = null; java.util.ArrayDeque<Node> st = new java.util.ArrayDeque<>(); st.push(p.root()); while (!st.isEmpty()) { Node x = st.pop(); if (x.serialNr() == sr) { nd = x; break; } for (int ci = 0; ci < x.childrenCount(); ci++) st.push(x.child(ci)); } if (nd == null) { System.out.println("PRUNE notfound " + sr); continue; } p.pruneProof(nd); System.out.println("PRUNED " + sr + " open " + p.openGoals().size()); } }
     if (System.getenv("NOTACLET0") != null) for (Goal g : p.openGoals()) for (String tn : System.getenv("NOTACLET0").split(",")) { var ap = g.ruleAppIndex().tacletIndex().lookup(tn); if (ap != null) { g.ruleAppIndex().tacletIndex().remove(ap); g.ruleAppIndex().clearIndexes(); System.out.println("NOTACLET0 " + g.node().serialNr() + " " + tn); } }
-    String scr = System.getenv("SCRIPT"); String sel = System.getenv("SEL"); Map<String,String> smap = new HashMap<>(); if (System.getenv("SMAP")!=null) for (String l : Files.readAllLines(Paths.get(System.getenv("SMAP")))) { String[] q=l.trim().split("\\s+"); if (q.length==2) smap.put(q[0],q[1]); } if (scr==null && !smap.isEmpty()) scr="MAP";
+    ENV = env; String scr = System.getenv("SCRIPT"); String sel = System.getenv("SEL"); Map<String,String> smap = new HashMap<>(); if (System.getenv("SMAP")!=null) for (String l : Files.readAllLines(Paths.get(System.getenv("SMAP")))) { String[] q=l.trim().split("\\s+"); if (q.length==2) smap.put(q[0],q[1]); } if (scr==null && !smap.isEmpty()) scr="MAP";
     if (scr != null) {
       Set<String> ss = sel == null ? null : new HashSet<>(Arrays.asList(sel.split(",")));
       List<Goal> gs = new ArrayList<>(); for (Goal g : p.openGoals()) gs.add(g);
       for (Goal g : gs) { if (!p.openGoals().contains(g)) continue;
+        if (ss != null && ss.contains("match")) { if (!under(g, null)) continue; } else
         if (ss != null && !ss.contains("all") && !ss.contains("" + g.node().serialNr())) continue; String sc = smap.isEmpty()? scr : smap.get("" + g.node().serialNr()); if (sc == null) continue;
         try { var eng = new de.uka.ilkd.key.scripts.ProofScriptEngine(p); eng.setInitiallySelectedGoal(g); eng.execute(env.getUi(), Paths.get(sc)); }
         catch (Exception e) { Throwable c=e; while(c.getCause()!=null) c=c.getCause(); System.out.println("CAUSE " + c); System.out.println("SCRIPT ERR " + g.node().serialNr() + " " + e.toString().substring(0, Math.min(3000, e.toString().length()))); } }
@@ -53,7 +54,7 @@ public class Drv13 {
     if (System.getenv("MODFIX") != null) modfix(p, env, Integer.parseInt(System.getenv("MODFIX")));
     if (System.getenv("FIXCA") != null) fixca(p, env, System.getenv("FIXCA"));
     if (System.getenv("NOTACLET") != null) for (Goal g : p.openGoals()) for (String tn : System.getenv("NOTACLET").split(",")) { var ap = g.ruleAppIndex().tacletIndex().lookup(tn); if (ap != null) { g.ruleAppIndex().tacletIndex().remove(ap); g.ruleAppIndex().clearIndexes(); System.out.println("NOTACLET " + g.node().serialNr() + " " + tn); } }
-    if (System.getenv("PLAN") != null) for (String st : System.getenv("PLAN").split(",")) {
+    if (System.getenv("PLAN") != null) for (String st : System.getenv("PLAN").split(System.getenv("PLANSEP") == null ? "," : System.getenv("PLANSEP"))) {
       char c = st.charAt(0); String arg = st.substring(1);
       if (c == 'A') { p.getSettings().getStrategySettings().setMaxSteps(Integer.parseInt(arg)); List<Goal> gs = new ArrayList<>(); for (Goal g : p.openGoals()) gs.add(g); for (Goal g : gs) { if (!p.openGoals().contains(g)) continue; if (!under(g, selset())) continue; env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(g)); } }
       else if (c == 'D') divfix(p, env, Integer.parseInt(arg));
@@ -68,6 +69,10 @@ public class Drv13 {
       else if (c == 'U') uinst(p, env, arg);
       else if (c == 'P') pruneTo(p, arg);
       else if (c == 'X') refl(p);
+      else if (c == 'K') kcut(p, env, arg);
+      else if (c == 'J') ksplit(p, env, arg);
+      else if (c == 'V') vdiag(p);
+      else if (c == 'G') gapply(p, env, arg);
       else if (c == 'Y') { for (Goal g : p.openGoals()) for (String tn : arg.split("\\+")) { if (g.ruleAppIndex().tacletIndex().lookup(tn) == null) { var tc = p.getInitConfig().lookupActiveTaclet(new org.key_project.logic.Name(tn)); if (tc != null) { g.ruleAppIndex().tacletIndex().add(de.uka.ilkd.key.rule.NoPosTacletApp.createNoPosTacletApp(tc)); g.ruleAppIndex().clearIndexes(); } } } }
       else if (c == 'F') fixca(p, env, arg);
       else if (c == 'S') { String[] q = arg.split("="); de.uka.ilkd.key.strategy.StrategyProperties sp = p.getSettings().getStrategySettings().getActiveStrategyProperties(); sp.setProperty(q[0], q[1]); de.uka.ilkd.key.strategy.JavaStrategy.updateStrategySettings(p, sp); p.setActiveStrategy(p.getServices().getProfile().getDefaultStrategyFactory().create(p, sp)); }
@@ -100,7 +105,8 @@ public class Drv13 {
   static KeYEnvironment<?> ENV; static boolean DUMPING = false; static String MATCH = null;
   static boolean under(Goal g, java.util.Set<Integer> ss) {
     String m = DUMPING ? null : (MATCH != null ? (MATCH.isEmpty() ? null : MATCH) : System.getenv("AUTOMATCH"));
-    if (m != null) { StringBuilder sb = new StringBuilder(); for (var f : g.sequent().succedent().asList()) sb.append(de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) f.formula(), ENV.getServices()).replaceAll("\\s+", " ")).append(" ;; ");
+    boolean whole = m != null && m.startsWith("A:"); if (whole) m = m.substring(2);
+    if (m != null) { StringBuilder sb = new StringBuilder(); for (var f : (whole ? g.sequent().asList() : g.sequent().succedent().asList())) sb.append(de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) f.formula(), ENV.getServices()).replaceAll("\\s+", " ")).append(" ;; ");
       boolean neg = m.startsWith("!"); boolean hit = java.util.regex.Pattern.compile(neg ? m.substring(1) : m).matcher(sb).find(); if (hit == neg) return false; }
     if (ss == null) return true; Node n = g.node(); while (n != null) { if (ss.contains(n.serialNr())) return true; n = n.parent(); } return false; }
   static void collectMods(de.uka.ilkd.key.logic.JTerm t, java.util.LinkedHashSet<de.uka.ilkd.key.logic.JTerm> out, String den) {
@@ -524,6 +530,93 @@ public class Drv13 {
       } }
     System.out.println("REFL cand " + m + " active=" + (p.getInitConfig().lookupActiveTaclet(new org.key_project.logic.Name("seqPermRefl")) != null));
     for (Goal g : p.openGoals()) { var tc = g.ruleAppIndex().tacletIndex(); boolean found = false; for (var a : tc.allNoPosTacletApps()) if (a.taclet().name().toString().equals("seqPermRefl")) found = true; System.out.println("REFL inIndex(noPos)=" + found); break; }
+  }
+  static void kcut(Proof p, KeYEnvironment<?> env, String arg) {
+    String[] q = arg.split("@@", 2); int steps = Integer.parseInt(q[0]); String fs = q[1];
+    int ok = 0, fail = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g : todo) { if (!under(g, selset())) continue;
+      try {
+        de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces());
+        de.uka.ilkd.key.logic.JTerm f = parseIn(p, g, fs);
+        Goal u = cutProve(p, env, g, f, steps);
+        if (u == null) { fail++; System.out.println("KCUT fail " + g.node().serialNr()); continue; }
+        ok++;
+        p.getSettings().getStrategySettings().setMaxSteps(steps);
+        env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(u));
+      } catch (Throwable ex) { fail++; System.out.println("KCUT err " + g.node().serialNr() + " " + ex); }
+    }
+    System.out.println("KCUT done ok=" + ok + " fail=" + fail + " open " + p.openGoals().size());
+  }
+  static de.uka.ilkd.key.logic.JTerm parseIn(Proof p, Goal g, String fs) {
+    var ns = p.getServices().getNamespaces().copy(); ns.add(g.getLocalNamespaces());
+    for (var f : g.node().getLocalFunctions()) ns.functions().add(f);
+    for (var v : g.node().getLocalProgVars()) ns.programVariables().add(v);
+    return new de.uka.ilkd.key.nparser.KeyIO(p.getServices(), ns).parseExpression(fs);
+  }
+  static void ksplit(Proof p, KeYEnvironment<?> env, String arg) {
+    String[] q = arg.split("@@", 2); int steps = Integer.parseInt(q[0]); String fs = q[1];
+    int n = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g : todo) { if (!under(g, selset())) continue;
+      try {
+        de.uka.ilkd.key.logic.JTerm f = parseIn(p, g, fs);
+        de.uka.ilkd.key.rule.Taclet cut = p.getInitConfig().lookupActiveTaclet(new org.key_project.logic.Name("cut"));
+        var app = de.uka.ilkd.key.rule.NoPosTacletApp.createNoPosTacletApp(cut);
+        var a2 = app.addCheckedInstantiation(app.uninstantiatedVars().iterator().next(), f, p.getServices(), true);
+        var res = g.apply(a2); n++;
+        p.getSettings().getStrategySettings().setMaxSteps(steps);
+        for (Goal c : res) env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(c));
+      } catch (Throwable ex) { System.out.println("KSPLIT err " + g.node().serialNr() + " " + ex); }
+    }
+    System.out.println("KSPLIT " + n + " open " + p.openGoals().size());
+  }
+  static void collOps(de.uka.ilkd.key.logic.JTerm t, Map<String, Set<String>> m) {
+    if (t.arity() == 0 || t.op().name().toString().contains("::")) m.computeIfAbsent(t.op().name().toString(), k -> new TreeSet<>()).add(t.op().getClass().getSimpleName() + "@" + System.identityHashCode(t.op()) + ":" + t.sort().name());
+    for (int i = 0; i < t.arity(); i++) collOps(t.sub(i), m);
+  }
+  static void vdiag(Proof p) {
+    for (Goal g : p.openGoals()) { if (!under(g, selset())) continue;
+      Map<String, Set<String>> m = new TreeMap<>(); for (var sf : g.sequent()) collOps((de.uka.ilkd.key.logic.JTerm) sf.formula(), m);
+      for (var e : m.entrySet()) if (e.getValue().size() > 1) System.out.println("VDIAG " + g.node().serialNr() + " " + e.getKey() + " " + e.getValue());
+      System.out.println("VDIAG " + g.node().serialNr() + " automatic=" + g.isAutomatic());
+    }
+  }
+  // G<taclet>@@<assumesRegex>@@sv=val;sv=val  (variable SVs first get fresh LogicVariables named val; other SVs parsed)
+  static void gapply(Proof p, KeYEnvironment<?> env, String arg) {
+    String[] q = arg.split("@@", 3); String tn = q[0]; String are = q[1]; String spec = q.length > 2 ? q[2] : "";
+    int n = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g : todo) { if (!under(g, selset())) continue;
+      try {
+        de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces());
+        var apps = g.ruleAppIndex().getNoFindTaclet(new org.key_project.prover.proof.rulefilter.TacletFilter() { protected boolean filter(org.key_project.prover.rules.Taclet tt) { return tt.name().toString().equals(tn); } }, sv);
+        if (apps.isEmpty()) { System.out.println("GAPPLY notaclet " + g.node().serialNr()); continue; }
+        de.uka.ilkd.key.rule.TacletApp ap = apps.head();
+        var ns = p.getServices().getNamespaces().copy(); ns.add(g.getLocalNamespaces());
+        for (var f : g.node().getLocalFunctions()) ns.functions().add(f);
+        Map<String,String> sp = new LinkedHashMap<>(); for (String kv : spec.split(";")) { if (kv.isBlank()) continue; int e = kv.indexOf('='); sp.put(kv.substring(0, e).trim(), kv.substring(e + 1).trim()); }
+        // variable SVs
+        for (var x : ap.uninstantiatedVars()) { String nm = x.name().toString(); if (!sp.containsKey(nm)) continue;
+          if (x instanceof de.uka.ilkd.key.logic.op.VariableSV) {
+            var lv = new de.uka.ilkd.key.logic.op.LogicVariable(new org.key_project.logic.Name(sp.get(nm)), x.sort());
+            ns.variables().add(lv);
+            ap = ap.addCheckedInstantiation(x, p.getServices().getTermBuilder().var(lv), sv, true);
+          } }
+        for (var x : ap.uninstantiatedVars()) { String nm = x.name().toString(); if (!sp.containsKey(nm)) continue;
+          if (x instanceof de.uka.ilkd.key.logic.op.VariableSV) continue;
+          de.uka.ilkd.key.logic.JTerm t = new de.uka.ilkd.key.nparser.KeyIO(p.getServices(), ns).parseExpression(sp.get(nm));
+          ap = ap.addCheckedInstantiation(x, t, sv, true); }
+        var cands = ap.findIfFormulaInstantiations(g.sequent(), sv);
+        de.uka.ilkd.key.rule.TacletApp chosen = null; var pat = java.util.regex.Pattern.compile(are);
+        for (var c : cands) { var ifs = c.assumesFormulaInstantiations(); if (ifs == null) continue; String txt = pr(p, (de.uka.ilkd.key.logic.JTerm) ifs.head().getSequentFormula().formula());
+          if (pat.matcher(txt).find()) { chosen = c; break; } }
+        if (chosen == null) { System.out.println("GAPPLY noassumes " + g.node().serialNr() + " cands=" + cands.size()); continue; }
+        chosen = chosen.tryToInstantiate(sv);
+        g.apply(chosen); n++;
+      } catch (Throwable ex) { System.out.println("GAPPLY err " + g.node().serialNr() + " " + ex); }
+    }
+    System.out.println("GAPPLY " + tn + " " + n + " open " + p.openGoals().size());
   }
   static void collectDivs(de.uka.ilkd.key.logic.JTerm t, java.util.LinkedHashSet<de.uka.ilkd.key.logic.JTerm> out, String den) {
     if (t.op().name().toString().equals("div") && t.arity() == 2 && t.sub(1).toString().equals(den) && t.freeVars().isEmpty() && !t.containsJavaBlockRecursive()) out.add(t);

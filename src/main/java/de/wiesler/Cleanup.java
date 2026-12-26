@@ -90,6 +90,8 @@ public final class Cleanup {
           @ );
           @
           @ loop_invariant \invariant_for(classifier) && \invariant_for(bucket_pointers) && \invariant_for(buffers);
+          @ loop_invariant buffers.buffer != null && buffers.indices != null && bucket_pointers.buffer != null &&
+          @     classifier.sorted_splitters != null && classifier.tree != null && classifier.tree.tree != null;
           @
           @ assignable values[begin..end - 1];
           @
@@ -100,7 +102,7 @@ public final class Cleanup {
             final int relative_start = bucket_starts[bucket];
             final int relative_stop = bucket_starts[bucket + 1];
             final int relative_write = bucket_pointers.write(bucket);
-            //@ assert \dl_inInt(begin + relative_start) && \dl_inInt(begin + relative_stop);
+            //@ assert \dl_inInt((\bigint) begin + relative_start) && \dl_inInt((\bigint) begin + relative_stop);
             final int start = begin + relative_start;
             final int stop = begin + relative_stop;
             final int write = begin + relative_write;
@@ -109,7 +111,7 @@ public final class Cleanup {
               @     Buffers.blockAligned(bucket_starts[num_buckets]) == bucket_pointers.bucketStart(num_buckets);
               @*/
 
-            //@ assert \dl_inInt(begin + bucket_pointers.bucketStart(bucket)) && \dl_inInt(begin + bucket_pointers.bucketStart(bucket + 1));
+            //@ assert \dl_inInt((\bigint) begin + bucket_pointers.bucketStart(bucket)) && \dl_inInt((\bigint) begin + bucket_pointers.bucketStart(bucket + 1));
 
             /*@ normal_behaviour
               @ ensures classifier.isClassOfSlice(values, start, stop, bucket);

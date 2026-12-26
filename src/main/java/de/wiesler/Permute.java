@@ -26,6 +26,7 @@ public final class Permute {
       @
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires 0 <= target_bucket < classifier.num_buckets;
       @ requires (int) bucket_pointers.bucket_starts[classifier.num_buckets] == end - begin;
       @ requires bucket_pointers.first_empty_position <= end - begin;
@@ -335,6 +336,7 @@ public final class Permute {
       @
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires 0 <= target_bucket < classifier.num_buckets;
       @ requires (int) bucket_pointers.bucket_starts[classifier.num_buckets] == end - begin;
       @ requires bucket_pointers.first_empty_position <= end - begin;
@@ -458,6 +460,7 @@ public final class Permute {
       @
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires (int) bucket_pointers.bucket_starts[classifier.num_buckets] == end - begin;
       @ requires bucket_pointers.first_empty_position <= end - begin;
       @ requires (\forall int b; 0 <= b < classifier.num_buckets;
