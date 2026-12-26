@@ -16,6 +16,9 @@ public final class Cleanup {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ // begin + bucketStart(num_buckets) <= begin + (end - begin) + BUFFER_SIZE - 1 <= Integer.MAX_VALUE: needed by
+      @ // BucketPointers.writtenElementsOfBucket* (no overflow of the bucket offsets)
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires Functions.isValidBucketStarts(bucket_starts, classifier.num_buckets);
       @ requires bucket_starts[classifier.num_buckets] == end - begin;
       @ requires classifier.num_buckets == buffers.num_buckets && classifier.num_buckets == bucket_pointers.num_buckets;

@@ -51,7 +51,7 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 10000,
+        "MaximumNumberOfAutomaticApplications" : 100000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
@@ -94,8 +94,10 @@
 \proof {
 (keyLog "0" (keyUser "Julian" ) (keyVersion "82c4308ea5"))
 (keyLog "1" (keyUser "weigl" ) (keyVersion "c2105cd7ac14013ebf7d46f0184fb281b49292b3"))
+(keyLog "2" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
+(keyLog "3" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "12")
+(autoModeTime "83")
 
 (branch "dummy ID"
  (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f"))
@@ -109,6 +111,19 @@
 (rule "andLeft" (formula "1"))
 (rule "andLeft" (formula "3"))
 (rule "andLeft" (formula "9"))
-(rule "close" (formula "11") (ifseqformula "9"))
+(rule "expandInRangeInt" (formula "4"))
+(rule "expandInRangeInt" (formula "3") (term "1,0,0,0"))
+(rule "expandInRangeInt" (formula "3") (term "1,0,0"))
+(rule "expandInRangeInt" (formula "3") (term "1"))
+(rule "replace_int_MAX" (formula "4") (term "1,0"))
+(rule "replace_int_MIN" (formula "4") (term "0,1"))
+(rule "replace_int_MAX" (formula "3") (term "1,0,1,0,0,0"))
+(rule "replace_int_MIN" (formula "3") (term "0,1,1,0,0,0"))
+(rule "replace_int_MAX" (formula "3") (term "1,0,1,0,0"))
+(rule "replace_int_MIN" (formula "3") (term "0,1,1,0,0"))
+(rule "replace_int_MAX" (formula "3") (term "1,0,1"))
+(rule "replace_int_MIN" (formula "3") (term "0,1,1"))
+(rule "andLeft" (formula "10"))
+(rule "close" (formula "12") (ifseqformula "10"))
 )
 }

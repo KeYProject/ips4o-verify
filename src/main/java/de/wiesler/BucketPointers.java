@@ -118,6 +118,8 @@ public final class BucketPointers {
       @ requires 0 <= bucket < this.num_buckets;
       @ requires overflow.length == Buffers.BUFFER_SIZE;
       @ requires \invariant_for(classifier);
+      @ // no overflow of begin + nextWriteOf(bucket): otherwise the slice wraps around and reads outside the footprint
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.bucketStart(bucket) .. begin + this.nextWriteOf(bucket) - 1], overflow[*], this.buffer[2 * bucket + 1], classifier.sorted_splitters[*], classifier.tree.tree[*];
       @ model boolean writtenElementsOfBucketClassified(Classifier classifier, int[] values, int begin, int end, int[] overflow, int bucket) {
@@ -131,6 +133,8 @@ public final class BucketPointers {
     /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires \invariant_for(classifier);
+      @ // isClassifiedBlocksRange needs 0 <= begin + nextWriteOf(bucket) and no overflow of begin + lastReadOf(bucket)
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.nextWriteOf(bucket) .. begin + this.lastReadOf(bucket) - 1], this.buffer[2 * bucket..2 * bucket + 1], classifier.sorted_splitters[*], classifier.tree.tree[*];
       @ model boolean elementsToReadOfBucketBlockClassified(Classifier classifier, int[] values, int begin, int end, int bucket) {
@@ -141,6 +145,8 @@ public final class BucketPointers {
     /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires overflow.length == Buffers.BUFFER_SIZE;
+      @ // no overflow of begin + nextWriteOf(bucket): otherwise the slice wraps around and reads outside the footprint
+      @ requires 0 <= begin && (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.bucketStart(bucket) .. begin + this.nextWriteOf(bucket) - 1], overflow[*], this.buffer[2 * bucket + 1];
       @ model int writtenElementsOfBucketCountElement(int[] values, int begin, int end, int[] overflow, int bucket, int element) {

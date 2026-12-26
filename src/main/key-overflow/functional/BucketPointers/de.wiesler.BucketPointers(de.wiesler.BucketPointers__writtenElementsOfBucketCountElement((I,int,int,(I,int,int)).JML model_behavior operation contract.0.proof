@@ -51,7 +51,7 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 1000000,
+        "MaximumNumberOfAutomaticApplications" : 100000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
@@ -93,11 +93,13 @@
 
 \proof {
 (keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
+(keyLog "1" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
+(keyLog "2" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "177")
+(autoModeTime "237")
 
 (branch "dummy ID"
- (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f") (proofscript))
+ (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,heapBefore,o,f"))
 (rule "expandInRangeInt" (formula "1") (term "1,0,0,0,0,1,0,0,0"))
 (rule "expandInRangeInt" (formula "1") (term "1,0,0,0,1,0,0,0"))
 (rule "expandInRangeInt" (formula "1") (term "1,0,1,0,0,0"))
@@ -120,6 +122,8 @@
 (rule "andLeft" (formula "1"))
 (rule "andLeft" (formula "3"))
 (rule "andLeft" (formula "9"))
-(rule "close" (formula "11") (ifseqformula "9"))
+(rule "andLeft" (formula "3"))
+(rule "andLeft" (formula "11"))
+(rule "close" (formula "13") (ifseqformula "11"))
 )
 }
