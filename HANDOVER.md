@@ -113,3 +113,30 @@ Unproved dependency to keep in mind: the `Tree::classify` accessible clause (out
 
 `/home/tmp/claude-5720/s/220923667373/scratchpad`: `rp.sh` (replay helper), `*_replay.log` (latest: `sub_replay.log` = `unify-src` 657d97e, `wip_replay.log` = the WIP branch),
 `gen_wiki2.py`, and the agents' old worktrees `wt`, `wtSP`, `wtBP2`, `wtCL2` (all of their content is now on `unify-src-wip`).
+
+## SOUNDNESS ISSUE found 2026-12-26: `JavaCard:on` (read this first)
+
+- The load files and every proof use the choice `JavaCard:on` (as on `main`). It enables the
+  KeY taclet `arrayLengthIsAShort` (every array length <= 32767).
+- The Buffers invariant states `buffer.length == BUFFER_SIZE * MAX_BUCKETS == 131072`, so any
+  sequent containing the expanded Buffers invariant is contradictory: such proofs may be vacuous.
+  The Classifier agent's `finish_batch` proof closed 25 branches by that contradiction and was
+  NOT installed.
+- Experiment (all proofs replayed at 1f5df1a with `JavaCard:off` in load files and headers):
+  315 -> 191 closed; 124 proofs no longer replay (list: rerun the experiment, recipe below).
+  Replay failure only means the proof applied the rule, not that it depends on the contradiction.
+- Recommended: switch the project to `JavaCard:off` and re-prove the 124 (try
+  `tools/proof-scripts/driver/Drv8.java`: load the old proof as far as it replays, then auto).
+  Recipe: fresh worktree; `sed -i 's/"JavaCard" : "JavaCard:on"/"JavaCard" : "JavaCard:off"/'`
+  on all `*.proof`; `sed -i 's/JavaCard-JavaCard\\\\:on/JavaCard-JavaCard\\\\:off/'` on all
+  `project*.key`; full replay.
+
+## Status at 7efce2c (end of 2026-12-26 session)
+- Committed since 86d3745: f2b5959 (9 accessible/Buffers), 7c2d91c (copy_nonoverlapping),
+  1f5df1a (Tree::build, classify_all ensures_free -> ensures), 6784446 (9 Classifier),
+  7efce2c (8 BucketPointers). Full replay (JavaCard:on): 324/421 at 6784446, plus 8 at 7efce2c.
+- Open: finish_batch (15 goals under JavaCard:off), BucketPointers constructor, the two
+  writtenElementsOfBucket* and elementsToReadOfBucketBlockClassified accessible clauses (false
+  without a `0 <= begin && begin + bucketStart(num_buckets) <= MAX_INT` precondition),
+  copy_unique (patch in old scratchpad, may be gone), Permute chain (branch unify-src-wip; the
+  Permute agent was stopped mid-work, its worktree was scratchpad/wtP, unreviewed).

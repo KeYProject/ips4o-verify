@@ -1,0 +1,5 @@
+exec(open('/home/tmp/claude-5720/s/220923667373/scratchpad/cx/fbc.py').read())
+g=prelude()
+print('after prelude', sorted(ids()))
+sc('macro "symbex";',g)
+for l in r.raw('WIDTH 150\nLIST\n'): print(l[:150])

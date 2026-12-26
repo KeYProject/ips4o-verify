@@ -108,7 +108,7 @@
 \proof {
 (keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "5220")
+(autoModeTime "4919")
 
 (branch "dummy ID"
  (builtin "One Step Simplification" (formula "1") (newnames "heapAtPre,o,f"))

@@ -58,6 +58,8 @@ public final class Sorter {
       @
       @ accessible values[begin..end - 1];
       @
+      @ accessible values[begin + bucket_begin..end - 1];
+      @
       @ static model boolean isBucketPartitioned(int[] values, int begin, int end, int bucket_begin, int bucket_end) {
       @     return // for all bucket elements
       @         (\forall
@@ -147,7 +149,9 @@ public final class Sorter {
 
     /*@ public model_behaviour
       @ requires true;
-      @ accessible \nothing;
+      @
+      @ accessible values[begin + bucket_begin..begin + bucket_end - 1];
+      @
       @ static model boolean smallBucketIsSorted(int[] values, int begin, int end, int bucket_begin, int bucket_end) {
       @     return true;
       @ }
