@@ -1,9 +1,8 @@
-// KEY_PROOF_STATUS closed 0
 \profile "Java Profile";
 
 \settings {
     "Choice" : {
-        "JavaCard" : "JavaCard:on",
+        "JavaCard" : "JavaCard:off",
         "Strings" : "Strings:on",
         "assertions" : "assertions:safe",
         "bigint" : "bigint:on",
@@ -52,7 +51,7 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 10000,
+        "MaximumNumberOfAutomaticApplications" : 100000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
@@ -82,7 +81,7 @@
 } 
 
 
-\javaSource "../../java";
+\javaSource "/home/tmp/claude-5720/s/220923667373/scratchpad/wtJ2/src/main/java";
 
 \proofObligation 
 // 
@@ -94,8 +93,9 @@
 
 \proof {
 (keyLog "0" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
+(keyLog "1" (keyUser "weigl" ) (keyVersion "91ef915e33d636b821e6ccb08bb9750d6bd6bbee"))
 
-(autoModeTime "596")
+(autoModeTime "831")
 
 (branch "dummy ID"
  (builtin "One Step Simplification" (formula "1") (newnames "self,anon_heap"))
@@ -333,35 +333,60 @@
 (rule "inEqSimp_or_subsumption0" (formula "16") (term "0,0,0,0"))
 (rule "qeq_literals" (formula "16") (term "0,0,0,0,0,0"))
  (builtin "One Step Simplification" (formula "16"))
-(rule "arrayLengthIsAShort" (formula "12") (term "0"))
- (builtin "One Step Simplification" (formula "12"))
-(rule "expandInRangeShort" (formula "12"))
-(rule "replace_short_MAX" (formula "12") (term "1,0"))
-(rule "replace_short_MIN" (formula "12") (term "0,1"))
-(rule "andLeft" (formula "12"))
-(rule "inEqSimp_commuteLeq" (formula "13"))
-(rule "applyEq" (formula "12") (term "0") (ifseqformula "14"))
-(rule "leq_literals" (formula "12"))
-(rule "true_left" (formula "12"))
-(rule "applyEq" (formula "12") (term "0") (ifseqformula "13"))
-(rule "qeq_literals" (formula "12"))
-(rule "true_left" (formula "12"))
-(rule "arrayLengthNotNegative" (formula "12") (term "0"))
-(rule "applyEq" (formula "12") (term "0") (ifseqformula "13"))
-(rule "qeq_literals" (formula "12"))
-(rule "true_left" (formula "12"))
-(rule "arrayLengthIsAShort" (formula "11") (term "0"))
- (builtin "One Step Simplification" (formula "11"))
-(rule "expandInRangeShort" (formula "11"))
-(rule "replace_short_MAX" (formula "11") (term "1,0"))
-(rule "replace_short_MIN" (formula "11") (term "0,1"))
-(rule "andLeft" (formula "11"))
-(rule "inEqSimp_commuteLeq" (formula "12"))
-(rule "applyEq" (formula "12") (term "0") (ifseqformula "13"))
-(rule "qeq_literals" (formula "12"))
-(rule "true_left" (formula "12"))
-(rule "applyEq" (formula "11") (term "0") (ifseqformula "12"))
-(rule "leq_literals" (formula "11"))
-(rule "closeFalse" (formula "11"))
+(rule "allLeft" (formula "15") (inst "t=b_0:int"))
+(rule "inEqSimp_commuteGeq" (formula "15") (term "1,0"))
+(rule "inEqSimp_contradInEq1" (formula "15") (term "0,0,0") (ifseqformula "4"))
+(rule "qeq_literals" (formula "15") (term "0,0,0,0"))
+ (builtin "One Step Simplification" (formula "15"))
+(rule "inEqSimp_contradInEq0" (formula "15") (term "0,0") (ifseqformula "2"))
+(rule "qeq_literals" (formula "15") (term "0,0,0"))
+ (builtin "One Step Simplification" (formula "15"))
+(rule "inEqSimp_contradInEq1" (formula "15") (term "0") (ifseqformula "3"))
+(rule "inEqSimp_homoInEq1" (formula "15") (term "0,0"))
+(rule "polySimp_pullOutFactor1b" (formula "15") (term "0,0,0"))
+(rule "add_literals" (formula "15") (term "1,1,0,0,0"))
+(rule "times_zero_1" (formula "15") (term "1,0,0,0"))
+(rule "add_literals" (formula "15") (term "0,0,0"))
+(rule "leq_literals" (formula "15") (term "0,0"))
+ (builtin "One Step Simplification" (formula "15"))
+(rule "allLeft" (formula "17") (inst "t=b_0:int"))
+(rule "inEqSimp_commuteGeq" (formula "17") (term "1,0"))
+(rule "inEqSimp_contradInEq1" (formula "17") (term "0,0,0") (ifseqformula "4"))
+(rule "qeq_literals" (formula "17") (term "0,0,0,0"))
+ (builtin "One Step Simplification" (formula "17"))
+(rule "inEqSimp_contradInEq0" (formula "17") (term "0,0") (ifseqformula "2"))
+(rule "qeq_literals" (formula "17") (term "0,0,0"))
+ (builtin "One Step Simplification" (formula "17"))
+(rule "inEqSimp_contradInEq1" (formula "17") (term "0") (ifseqformula "3"))
+(rule "inEqSimp_homoInEq1" (formula "17") (term "0,0"))
+(rule "polySimp_pullOutFactor1b" (formula "17") (term "0,0,0"))
+(rule "add_literals" (formula "17") (term "1,1,0,0,0"))
+(rule "times_zero_1" (formula "17") (term "1,0,0,0"))
+(rule "add_literals" (formula "17") (term "0,0,0"))
+(rule "leq_literals" (formula "17") (term "0,0"))
+ (builtin "One Step Simplification" (formula "17"))
+(rule "ifthenelse_split" (formula "1") (term "0"))
+(branch " select<boolean>(heap, final<int[]>(self, de.wiesler.Buffers::#indices), java.lang.Object::#$created) = TRUE TRUE"
+   (rule "applyEqReverse" (formula "25") (term "0,0") (ifseqformula "2"))
+   (rule "applyEqReverse" (formula "25") (term "0,1") (ifseqformula "2"))
+   (rule "hideAuxiliaryEq" (formula "2"))
+   (rule "replace_known_left" (formula "24") (term "0") (ifseqformula "15"))
+    (builtin "One Step Simplification" (formula "24") (ifInst ""  (formula "17")))
+   (rule "closeTrue" (formula "24"))
+)
+(branch " select<boolean>(heap, final<int[]>(self, de.wiesler.Buffers::#indices), java.lang.Object::#$created) = TRUE FALSE"
+   (rule "applyEqReverse" (formula "25") (term "0,0") (ifseqformula "1"))
+   (rule "applyEqReverse" (formula "25") (term "0,1") (ifseqformula "1"))
+   (rule "hideAuxiliaryEq" (formula "1"))
+   (rule "differentValuesForSameHeapAndFieldImplyDifferentObjects" (formula "18") (ifseqformula "6"))
+   (rule "eqSymm" (formula "18"))
+   (rule "sortsDisjointModuloNull" (formula "18"))
+   (rule "replace_known_right" (formula "18") (term "0") (ifseqformula "21"))
+    (builtin "One Step Simplification" (formula "18") (ifInst ""  (formula "24")))
+   (rule "false_right" (formula "18"))
+   (rule "referencedObjectIsCreatedRightFinal" (formula "18") (ifseqformula "20"))
+   (rule "orRight" (formula "18"))
+   (rule "close" (formula "18") (ifseqformula "6"))
+)
 )
 }

@@ -3,7 +3,7 @@
 
 \settings {
     "Choice" : {
-        "JavaCard" : "JavaCard:on",
+        "JavaCard" : "JavaCard:off",
         "Strings" : "Strings:on",
         "assertions" : "assertions:safe",
         "bigint" : "bigint:on",
