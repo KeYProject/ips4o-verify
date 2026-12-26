@@ -204,6 +204,7 @@ public final class Buffers {
       @*/
     public void push(int bucket, int value) {
         /*@ normal_behaviour
+          @ ensures value == \old(value);
           @ assignable \nothing;
           @*/
         {
