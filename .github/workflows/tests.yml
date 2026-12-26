@@ -110,6 +110,9 @@ jobs:
               statistics=statistics-overflow-methods.json
               ;;
             overflow-constructors)
+              # proof files in the shared src/main/key tree point at java-constr,
+              # which therefore must exist alongside the overflow load file's source
+              prepare_constr_source src/main/java-constr
               prepare_constr_source src/main/java-constr-overflow
               proof_path=src/main/key
               project=src/main/key-overflow/project-constr.key
