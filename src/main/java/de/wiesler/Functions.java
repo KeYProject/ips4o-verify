@@ -23,6 +23,20 @@ public final class Functions {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= length;
+      @ requires 0 <= srcPos && (\bigint) srcPos + length <= src.length;
+      @ requires 0 <= destPos && (\bigint) destPos + length <= dest.length;
+      @ requires (\forall int i; 0 <= i && i < length; dest[(\bigint) destPos + i] == src[(\bigint) srcPos + i]);
+      @
+      @ ensures \result;
+      @
+      @ static model boolean countElementShift(int[] src, int srcPos, int[] dest, int destPos, int length) {
+      @     return (\forall int element; true;
+      @         countElement(dest, destPos, destPos + length, element) == countElement(src, srcPos, srcPos + length, element));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ ensures \result ==> Functions.isSortedSliceTransitive(values, begin, end);
       @
       @ accessible values[begin..end - 1];
@@ -117,8 +131,8 @@ public final class Functions {
 
     /*@ public normal_behaviour
       @ requires 0 <= length;
-      @ requires 0 <= srcPos && srcPos + length <= src.length;
-      @ requires 0 <= destPos && destPos + length <= dest.length;
+      @ requires 0 <= srcPos && (\bigint) srcPos + length <= src.length;
+      @ requires 0 <= destPos && (\bigint) destPos + length <= dest.length;
       @ requires \disjoint(src[srcPos..srcPos + length - 1], dest[destPos..destPos + length - 1]);
       @
       @ ensures (\forall int i; 0 <= i && i < length; dest[destPos + i] == src[srcPos + i]);
@@ -131,7 +145,8 @@ public final class Functions {
       @*/
     public static void copy_nonoverlapping(int[] src, int srcPos, int[] dest, int destPos, int length) {
         /*@ loop_invariant 0 <= i <= length;
-          @ loop_invariant (\forall int j; 0 <= j < i; dest[destPos + j] == src[srcPos + j]);
+          @ loop_invariant (\forall int j; 0 <= j < i; dest[(\bigint) destPos + j] == src[(\bigint) srcPos + j]);
+          @ loop_invariant src == dest ==> ((\bigint) srcPos + length <= destPos || (\bigint) destPos + length <= srcPos || length == 0);
           @
           @ decreases length - i;
           @
@@ -140,6 +155,7 @@ public final class Functions {
         for (int i = 0; i < length; ++i) {
             dest[destPos + i] = src[srcPos + i];
         }
+        //@ assert countElementShift(src, srcPos, dest, destPos, length);
         // System.arraycopy(src, srcPos, dest, destPos, length);
     }
 

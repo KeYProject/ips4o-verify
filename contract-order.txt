@@ -25,6 +25,7 @@ de.wiesler.SampleParameters[de.wiesler.SampleParameters::SampleParameters(int)].
 de.wiesler.Functions[de.wiesler.Functions::bucketStartsOrdering([I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::countElementSplit([I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.Functions[de.wiesler.Functions::countElementShift([I,int,[I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::isSortedSeqTransitive(\seq)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::isSortedSeqTransitiveFromSlice([I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML model_behavior operation contract.0
