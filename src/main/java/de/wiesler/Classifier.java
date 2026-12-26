@@ -52,6 +52,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= length && srcPos <= 2147483647 - length && destPos <= 2147483647 - length;
       @ requires this.isClassOfSlice(src, srcPos, srcPos + length, bucket);
       @ requires (\forall int i; 0 <= i && i < length; dest[destPos + i] == src[srcPos + i]);
       @
@@ -76,7 +77,7 @@ public final class Classifier {
 
     /*@ public model_behaviour
       @ requires this.isClassOfSlice(values, begin, end, bucket);
-      @ requires begin <= end;
+      @ requires 0 <= begin && begin <= end;
       @
       @ ensures \result;
       @
@@ -120,7 +121,7 @@ public final class Classifier {
       @*/
 
     /*@ public model_behaviour
-      @ requires begin <= mid <= end;
+      @ requires 0 <= begin && begin <= mid && mid <= end;
       @ requires Buffers.isBlockAligned(end - begin);
       @ requires Buffers.isBlockAligned(mid - begin);
       @
@@ -168,13 +169,47 @@ public final class Classifier {
     }
 
     /*@ public model_behaviour
-      @ requires this.tree.classOfFirstSplitters();
+      @ requires this.tree.num_buckets <= this.tree.classify(this.sorted_splitters[0]) < 2 * this.tree.num_buckets;
+      @ requires this.tree.num_buckets <= this.tree.classify(this.sorted_splitters[1]) < 2 * this.tree.num_buckets;
+      @ requires this.tree.classify(this.sorted_splitters[0]) != this.tree.classify(this.sorted_splitters[1]);
       @ ensures \result;
       @
       @ model boolean classOfFirstSplitters() {
       @     return this.classOf(this.sorted_splitters[0]) != this.classOf(this.sorted_splitters[1]);
       @ }
       @*/
+
+    /*@ normal_behaviour
+      @ requires this.sorted_splitters[0] < this.sorted_splitters[1];
+      @ ensures this.classOfFirstSplitters();
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean firstSplittersLemma() {
+        //@ ghost int c0 = this.tree.classify(this.sorted_splitters[0]);
+        //@ ghost int c1 = this.tree.classify(this.sorted_splitters[1]);
+        //@ ghost boolean fl = this.tree.classifyFirstLemma(c0, c1);
+        return true;
+    }
+
+    /*@ normal_behaviour
+      @ requires 2 <= n && n <= 255;
+      @ requires 1 <= lb && lb <= 31 && Constants.isLog2Of(n, lb - 1);
+      @ ensures 2 <= lb && lb <= 8;
+      @ ensures (1 << lb) == \dl_pow(2, lb);
+      @ ensures n < \dl_pow(2, lb) && \dl_pow(2, lb) <= 256 && 4 <= \dl_pow(2, lb);
+      @ ensures \dl_pow(2, lb) % 2 == 0 && (2 * \dl_pow(2, lb)) % 2 == 0;
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    static boolean fromSortedLog(int n, int lb) {
+        //@ assert 2 <= lb && lb <= 8;
+        //@ ghost boolean p0 = Tree.powMono(lb, 8);
+        //@ ghost boolean p1 = Tree.powMono(2, lb);
+        //@ ghost boolean p2 = Tree.shiftPow(lb);
+        //@ ghost boolean p3 = Tree.powDouble(lb - 1);
+        return true;
+    }
 
     /*@ public normal_behaviour
       @ requires 0 <= num_splitters <= splitters.length;
@@ -210,6 +245,7 @@ public final class Classifier {
 
         // Fill the array to the next power of two
         int log_buckets = Constants.log2(num_splitters) + 1;
+        //@ ghost boolean hl = Classifier.fromSortedLog(num_splitters, log_buckets);
         // Cut for result >= Constants.LOG_MAX_BUCKETS, lower bound
         //@ assert log_buckets <= Constants.LOG_MAX_BUCKETS;
         int actual_num_buckets = 1 << log_buckets;
@@ -234,7 +270,9 @@ public final class Classifier {
             splitters[i] = splitters[num_splitters - 1];
         }
 
+        //@ assert splitters[0] < splitters[1];
         Classifier classifier = new Classifier(splitters, tree, log_buckets, use_equal_buckets);
+        //@ ghost boolean fl = classifier.firstSplittersLemma();
         //@ assert classifier.classOfFirstSplitters();
         return classifier;
     }
