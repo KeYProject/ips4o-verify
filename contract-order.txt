@@ -244,8 +244,6 @@ de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].
 
 de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
 
-de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedUntil([I,int,int,int,[I,de.wiesler.Buffers)].JML accessible clause.0
-
 de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
 de.wiesler.Buffers[java.lang.Object::$inv()].JML accessible clause.0
 
@@ -257,6 +255,8 @@ de.wiesler.Buffers[de.wiesler.Buffers::countElement(int)].JML accessible clause.
 de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
 
 de.wiesler.Classifier[de.wiesler.Classifier::countElement([I,int,int,int,int,de.wiesler.Buffers,int)].JML accessible clause.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedUntil([I,int,int,int,[I,de.wiesler.Buffers)].JML accessible clause.0
 
 de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
 de.wiesler.BucketPointers[java.lang.Object::$inv()].JML accessible clause.0

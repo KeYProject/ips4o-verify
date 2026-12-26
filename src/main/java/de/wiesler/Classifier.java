@@ -505,6 +505,8 @@ public final class Classifier {
       @ requires bucket_starts.length >= this.num_buckets;
       @ requires buffers.num_buckets == this.num_buckets;
       @ requires Buffers.isBlockAligned(write - begin);
+      @ // no overflow: isClassifiedBlocksRange (and the footprint values[begin..write - 1]) need it
+      @ requires 0 <= begin && begin <= write;
       @ accessible
       @     this.sorted_splitters[*], this.tree.tree[*],
       @     values[begin..write - 1],
