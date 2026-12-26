@@ -9,6 +9,37 @@ Date: 2026-12-24 (for continuation after the token reset on Sat 2026-12-26)
 | `unify-src` | verified state: every commit was full-replayed in a clean worktree with no regressions | PR #4 (draft) |
 | `unify-src-wip` | `unify-src` + the Permute work: `values.length <= Buffers.MAX_LEN` added along the Sorter → Partition → Permute chain. Partition::partition and Sorter::partition are NOT yet re-proved for it (they fail replay there) | **not** merged; finish the re-proofs, full-replay, then merge |
 
+## Current state (2026-12-26, `unify-src-next` @ `571937b`, PR #6)
+
+- All proofs were consolidated into the single `src/main/key` tree (commit
+  `daca81e`); `src/main/key-overflow/{functional,overflow}` was removed and
+  `src/main/key-overflow` retains only `project.key` / `project-constr.key`.
+  The unique closed overflow proofs were moved into `src/main/key`, duplicate
+  bracket-name proofs were removed/renamed, and the five
+  `java.lang.Object::\$inv()` proofs were renamed to the canonical filename
+  (`java.lang.Object___inv()). ...`) so `CheckerKt` finds them.
+- Saved-proof replay of the 344 proof files in `src/main/key` is 344/344
+  `REPLAY closed 0`. The remaining genuinely open non-ignored obligations are
+  `Permute::permute`, `Permute::swap_block`, and the `BucketPointers`
+  constructor.
+- Proof interaction tooling: `ProofReplayDump` was migrated to KeY PR #4038
+  (`weigl/key-cli`, commits `97c7b0290a` and `e89317d2e6`) with formats
+  `--format script|json`, `--steps all|interactive`, and `--output FILE`
+  (stdout by default). The script format emits executable KeY proof-script
+  `rule`/`cut` commands with formula/term matchers and term instantiations;
+  `--steps interactive` emits only `userinteraction` nodes as a fragment.
+- **Newer ruleset caveat:** the replay 344/344 figure is NOT a fresh-proof
+  gate. The updated `AGENT-KEY` ruleset requires fresh proof closure decided
+  by `key-cli`/`key-citool`, no user-defined taclets/axioms in load files, and
+  no `ensures_free`/`requires_free`. Currently all four load files still
+  contain the pre-existing `intSelectInInt` axiom and `Buffers.blockAligned`,
+  `Constants.log2`, and `Tree::classify_all` still use `ensures_free`; the
+  Makefile `check` target uses replay. Removing these and adding the
+  fresh-proof gate (canonical obligation list, per-row settings/status/time/
+  open-goal count, saved closed/partial `.proof.gz`, stats, own
+  `-Djava.io.tmpdir`, `-XX:-UsePerfData`, per-row heap, parallel prover) is
+  the next work item before claiming closure under the updated ruleset.
+
 Status table (per contract, regenerated from a full replay): wiki page
 [Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status).
 Summary and spec changes: PR #4 description and `docs/unification-report.md` §6.
@@ -25,14 +56,16 @@ User rules (from the session):
 - (2) Mine `main`'s user interactions: `tools/proof-hints/<tree>/<proof>.txt` (cuts, instantiations, contract applications in branch order).
 - No `assume`, no `_free`. The executable Java must stay identical (ghost/JML only; check with `javap` when adding helper methods).
 - One project axiom is approved: `intSelectInInt` (int heap reads are in int range), inline in all four load files.
+  **Superseded (2026-12-26)** by the updated `AGENT-KEY` ruleset: no user-defined taclets/axioms in load files, no
+  JML `assume`, no `ensures_free`/`requires_free`, and closure must be decided by fresh proof runs. The existing
+  `intSelectInInt` axiom and `ensures_free` clauses are still present and must be removed as follow-up work.
 - Don't ask for confirmation; spawn parallel agents; commit/push only verified work.
 
 ## How to verify and commit (the procedure that has worked)
 
 1. `git worktree add --detach <scratch>/wtNN HEAD`, apply the agent's diff, and copy its proof files (fix `\javaSource`:
-   `../../java` in `src/main/key/<Class>/`, `../java` for files directly in `src/main/key/`, `../../../java` in
-   `key-overflow/{functional,overflow}/<Class>/`, `../../java` directly in `key-overflow/functional/`; constructor
-   proofs use `java-constr[-overflow]`).
+   `../../java` in `src/main/key/<Class>/`, `../java` for files directly in `src/main/key/`; constructor
+   proofs use `java-constr[-overflow]`). All proofs live in the single `src/main/key` proof tree.
 2. `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew compileJava`, `make unpack-proofs`, then create the
    `java-constr` and `java-constr-overflow` copies (Makefile recipe: `cp -r src/main/java ...` plus a `sed` that removes `no_state` from
    `bucketStart`/`bucketSize`).

@@ -118,6 +118,8 @@ public final class BucketPointers {
       @ requires 0 <= bucket < this.num_buckets;
       @ requires overflow.length == Buffers.BUFFER_SIZE;
       @ requires \invariant_for(classifier);
+      @ requires 0 <= begin;
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.bucketStart(bucket) .. begin + this.nextWriteOf(bucket) - 1], overflow[*], this.buffer[2 * bucket + 1], classifier.sorted_splitters[*], classifier.tree.tree[*];
       @ model boolean writtenElementsOfBucketClassified(Classifier classifier, int[] values, int begin, int end, int[] overflow, int bucket) {
@@ -131,6 +133,8 @@ public final class BucketPointers {
     /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires \invariant_for(classifier);
+      @ requires 0 <= begin;
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.nextWriteOf(bucket) .. begin + this.lastReadOf(bucket) - 1], this.buffer[2 * bucket..2 * bucket + 1], classifier.sorted_splitters[*], classifier.tree.tree[*];
       @ model boolean elementsToReadOfBucketBlockClassified(Classifier classifier, int[] values, int begin, int end, int bucket) {
@@ -141,6 +145,8 @@ public final class BucketPointers {
     /*@ public model_behaviour
       @ requires 0 <= bucket < this.num_buckets;
       @ requires overflow.length == Buffers.BUFFER_SIZE;
+      @ requires 0 <= begin;
+      @ requires (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
       @
       @ accessible values[begin + this.bucketStart(bucket) .. begin + this.nextWriteOf(bucket) - 1], overflow[*], this.buffer[2 * bucket + 1];
       @ model int writtenElementsOfBucketCountElement(int[] values, int begin, int end, int[] overflow, int bucket, int element) {
@@ -287,6 +293,60 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires (int) this.bucket_starts[this.num_buckets] == end - begin;
+      @ requires values.length <= Buffers.MAX_LEN;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ // blockAligned adds at most BUFFER_SIZE - 1, and values.length <= MAX_LEN = MAX_INT - BUFFER_SIZE + 1
+      @ model boolean beginPlusBucketStartBounded(int[] values, int begin, int end) {
+      @     return (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires 0 <= bucket <= this.num_buckets;
+      @ requires (int) this.bucket_starts[bucket] == end - begin;
+      @ requires this != null;
+      @ ensures \result;
+      @ model boolean bucketStartNumBucketsEq(int[] values, int begin, int end, int bucket) {
+      @     return this.bucketStart(bucket) == Buffers.blockAligned(end - begin);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires this != null;
+      @ requires this.buffer != null;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean writtenCountNonneg(int bucket) {
+      @     return 0 <= this.writtenCountOfBucket(bucket);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires this != null;
+      @ requires this.buffer != null;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean writtenCountLeSize(int bucket) {
+      @     return this.writtenCountOfBucket(bucket) <= this.bucketSize(bucket);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean bucketSizeLeMaxLemma(int bucket) {
+      @     return this.bucketSize(bucket) <= Buffers.MAX_LEN;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires begin <= mid <= end;
       @ ensures \result;
       @ // splitting a slice splits its class count (like Functions.countElementSplit)
@@ -336,10 +396,371 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= value <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedMax(int value) {
+      @     return Buffers.blockAligned(value) <= Buffers.MAX_LEN;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= value <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedIsAligned(int value) {
+      @     return Buffers.isBlockAligned(Buffers.blockAligned(value));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= value <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedNonneg(int value) {
+      @     return 0 <= Buffers.blockAligned(value);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= low <= high <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean subJintNonneg(int low, int high) {
+      @     return 0 <= high - low;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= low <= high <= Buffers.MAX_LEN;
+      @ requires Buffers.isBlockAligned(low) && Buffers.isBlockAligned(high);
+      @ ensures \result;
+      @ static model no_state boolean subJintAligned(int low, int high) {
+      @     return Buffers.isBlockAligned(high - low);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= base;
+      @ requires 0 <= low && low <= high;
+      @ requires (\bigint) base + high <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ static model no_state boolean offsetDiffCancel(int base, int low, int high) {
+      @     return (base + high) - (base + low) == high - low;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= base;
+      @ requires 0 <= high;
+      @ requires (\bigint) base + high <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ static model no_state boolean offsetSubCancel(int base, int high) {
+      @     return (base + high) - base == high;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires true;
+      @ ensures \result;
+      @ static model no_state boolean moduloAddInt(int a, int b) {
+      @     return (a + b) == (a + 0) + b;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= base;
+      @ requires 0 <= low <= high;
+      @ requires (\bigint) base + high <= Integer.MAX_VALUE;
+      @ ensures \result;
+      @ static model no_state boolean addJintMonotone(int base, int low, int high) {
+      @     return base + low <= base + high;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= value && value <= Buffers.MAX_LEN;
+      @ requires Buffers.isBlockAligned(value);
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedDivMod(int value) {
+      @     return value / Buffers.BUFFER_SIZE >= 0 &&
+      @         value / Buffers.BUFFER_SIZE * Buffers.BUFFER_SIZE == value;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= low && low <= high && high <= Buffers.MAX_LEN;
+      @ requires Buffers.isBlockAligned(low) && Buffers.isBlockAligned(high);
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedDivSub(int low, int high) {
+      @     return (high - low) / Buffers.BUFFER_SIZE ==
+      @         high / Buffers.BUFFER_SIZE - low / Buffers.BUFFER_SIZE;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= low && low <= high && high <= Buffers.MAX_LEN;
+      @ requires Buffers.isBlockAligned(low) && Buffers.isBlockAligned(high);
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedDivLe(int low, int high) {
+      @     return low / Buffers.BUFFER_SIZE <= high / Buffers.BUFFER_SIZE;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= value && value <= Integer.MAX_VALUE;
+      @ requires Buffers.isBlockAligned(value);
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedLeMax(int value) {
+      @     return value <= Buffers.MAX_LEN;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= start && start <= Buffers.MAX_LEN;
+      @ requires Buffers.isBlockAligned(start);
+      @ ensures \result;
+      @ static model no_state boolean offsetBlockIndex(int base, int start, int block) {
+      @     return ((base + start) + block * Buffers.BUFFER_SIZE ==
+      @             base + (start / Buffers.BUFFER_SIZE + block) * Buffers.BUFFER_SIZE) &&
+      @         ((base + start) + (block + 1) * Buffers.BUFFER_SIZE ==
+      @             base + ((start / Buffers.BUFFER_SIZE + block) + 1) * Buffers.BUFFER_SIZE);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= start <= stop <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedSubNonneg(int start, int stop) {
+      @     return 0 <= Buffers.blockAligned(stop) - Buffers.blockAligned(start);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= start <= stop <= Buffers.MAX_LEN;
+      @ ensures \result;
+      @ static model no_state boolean blockAlignedSubAligned(int start, int stop) {
+      @     return Buffers.isBlockAligned(Buffers.blockAligned(stop) - Buffers.blockAligned(start));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= begin;
+      @ requires 0 <= fullEnd;
+      @ requires 0 <= subStart && subStart <= subEnd && subEnd <= fullEnd;
+      @ requires Buffers.isBlockAligned(fullEnd);
+      @ requires Buffers.isBlockAligned(subStart) && Buffers.isBlockAligned(subEnd);
+      @ requires (\bigint) begin + fullEnd <= Integer.MAX_VALUE;
+      @ requires classifier.isClassifiedBlocksRange(values, begin, begin + fullEnd);
+      @ ensures \result;
+      @ model boolean classifiedBlocksRangeSubrange(Classifier classifier, int[] values, int begin, int fullEnd, int subStart, int subEnd) {
+      @     return classifier.isClassifiedBlocksRange(values, begin + subStart, begin + subEnd);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires 0 <= i <= j <= this.num_buckets;
       @ ensures \result;
       @ model boolean bucketStartMonotone(int i, int j) {
       @     return this.bucketStart(i) <= this.bucketStart(j);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= bucket <= this.num_buckets;
+      @ ensures \result;
+      @ model boolean bucketStartsInRange(int bucket) {
+      @     return 0 <= (int) this.bucket_starts[bucket] &&
+      @         (int) this.bucket_starts[bucket] <= (int) this.bucket_starts[this.num_buckets] &&
+      @         (int) this.bucket_starts[this.num_buckets] <= Buffers.MAX_LEN;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= i <= j <= this.num_buckets;
+      @ ensures \result;
+      @ model boolean bucketStartsMonotone(int i, int j) {
+      @     return (int) this.bucket_starts[i] <= (int) this.bucket_starts[j];
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= i <= j <= this.num_buckets;
+      @ ensures \result;
+      @ model boolean bucketStartMonotoneRaw(int i, int j) {
+      @     return Buffers.blockAligned((int) this.bucket_starts[i]) <=
+      @         Buffers.blockAligned((int) this.bucket_starts[j]);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean firstEmptyPositionBound() {
+      @     return 0 <= this.first_empty_position &&
+      @         this.first_empty_position <= (int) this.bucket_starts[this.num_buckets];
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean bucketStartZero() {
+      @     return this.bucketStart(0) == 0;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= bucket <= this.num_buckets;
+      @ ensures \result;
+      @ model boolean bucketStartAligned(int bucket) {
+      @     return Buffers.isBlockAligned(this.bucketStart(bucket));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= bucket <= this.num_buckets;
+      @ ensures \result;
+      @ model boolean bucketStartBounds(int bucket) {
+      @     return 0 <= this.bucketStart(bucket) && this.bucketStart(bucket) <= Buffers.MAX_LEN;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires this.isAtInitialState();
+      @ ensures \result;
+      @ model boolean initialNextWriteStart(int bucket) {
+      @     return this.nextWriteOf(bucket) == this.bucketStart(bucket);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires this.isAtInitialState();
+      @ ensures \result;
+      @ model boolean initialLastReadMaximal(int bucket) {
+      @     return BucketPointers.readIsMaximal(this.bucketStart(bucket), this.lastReadOf(bucket), this.bucketStart(bucket + 1), this.first_empty_position);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean firstEmptyPositionAligned() {
+      @     return Buffers.isBlockAligned(this.first_empty_position);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires this.isAtInitialState();
+      @ ensures \result;
+      @ model boolean initialLastReadBounds(int bucket) {
+      @     return this.nextWriteOf(bucket) < this.lastReadOf(bucket) ==>
+      @         this.bucketStart(bucket) < this.first_empty_position &&
+      @         this.lastReadOf(bucket) <= this.first_empty_position &&
+      @         this.bucketStart(bucket) <= this.lastReadOf(bucket) &&
+      @         0 <= this.bucketStart(bucket) &&
+      @         0 <= this.lastReadOf(bucket) &&
+      @         Buffers.isBlockAligned(this.bucketStart(bucket)) &&
+      @         Buffers.isBlockAligned(this.lastReadOf(bucket));
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires end - begin == (int) this.bucket_starts[this.num_buckets];
+      @ ensures \result;
+      @ model boolean initialReadRangeBound(int[] values, int begin, int end) {
+      @     return 0 <= this.first_empty_position &&
+      @         (\bigint) begin + (\bigint) this.first_empty_position <= (\bigint) end &&
+      @         begin + this.first_empty_position <= end;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires true;
+      @ ensures \result;
+      @ static model no_state boolean minConditionalEq(int value, int limit) {
+      @     return (value <= limit ? value : limit) == (value < limit ? value : limit);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires begin == end;
+      @ ensures \result;
+      @ model boolean countElementEmpty(int[] values, int begin, int end, int element) {
+      @     return Functions.countElement(values, begin, end, element) == 0;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires begin == end;
+      @ ensures \result;
+      @ model boolean classCountEmpty(Classifier classifier, int[] values, int begin, int end, int cls) {
+      @     return classifier.countClassOfSliceEq(values, begin, end, cls) == 0;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= begin <= end;
+      @ ensures \result;
+      @ model boolean classifierCountBounds(Classifier classifier, int[] values, int begin, int end, int bucket) {
+      @     return 0 <= classifier.countClassOfSliceEq(values, begin, end, bucket) &&
+      @         classifier.countClassOfSliceEq(values, begin, end, bucket) <= end - begin &&
+      @         classifier.countClassOfSliceEq(values, begin, end, bucket) <= 2147483647 &&
+      @         -2147483648 <= classifier.countClassOfSliceEq(values, begin, end, bucket);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires end - begin == (int) this.bucket_starts[this.num_buckets];
+      @ requires this.isAtInitialState();
+      @ requires 0 <= bucket < this.num_buckets;
+      @ ensures \result;
+      @ model boolean initialReadPrefixBounds(int[] values, int begin, int end, int bucket) {
+      @     return begin <= begin + (this.bucketStart(bucket) < this.first_empty_position ? this.bucketStart(bucket) : this.first_empty_position) &&
+      @         begin + (this.bucketStart(bucket) < this.first_empty_position ? this.bucketStart(bucket) : this.first_empty_position) <=
+      @             begin + (this.bucketStart(bucket + 1) < this.first_empty_position ? this.bucketStart(bucket + 1) : this.first_empty_position) &&
+      @         begin + (this.bucketStart(bucket + 1) < this.first_empty_position ? this.bucketStart(bucket + 1) : this.first_empty_position) <= end;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires end - begin == (int) this.bucket_starts[this.num_buckets];
+      @ requires this.isAtInitialState();
+      @ requires 0 <= bucket < this.num_buckets;
+      @ ensures \result;
+      @ model boolean initialReadBucketCountStep(int[] values, int begin, int end, int bucket, int element) {
+      @     return this.elementsToReadOfBucketCountElement(values, begin, end, bucket, element) ==
+      @         Functions.countElement(values,
+      @             begin + (this.bucketStart(bucket) < this.first_empty_position ? this.bucketStart(bucket) : this.first_empty_position),
+      @             begin + (this.bucketStart(bucket + 1) < this.first_empty_position ? this.bucketStart(bucket + 1) : this.first_empty_position),
+      @             element);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires \invariant_for(this);
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires end - begin == (int) this.bucket_starts[this.num_buckets];
+      @ requires this.isAtInitialState();
+      @ requires 0 <= bucket < this.num_buckets;
+      @ ensures \result;
+      @ model boolean initialReadBucketClassEqStep(Classifier classifier, int[] values, int begin, int end, int bucket, int cls) {
+      @     return this.elementsToReadOfBucketCountClassEq(classifier, values, begin, end, bucket, cls) ==
+      @         classifier.countClassOfSliceEq(values,
+      @             begin + (this.bucketStart(bucket) < this.first_empty_position ? this.bucketStart(bucket) : this.first_empty_position),
+      @             begin + (this.bucketStart(bucket + 1) < this.first_empty_position ? this.bucketStart(bucket + 1) : this.first_empty_position),
+      @             cls);
       @ }
       @*/
 
@@ -525,6 +946,29 @@ public final class BucketPointers {
       @ }
       @*/
 
+    /*@ public model_behaviour
+      @ requires 0 <= start;
+      @ requires stop <= Buffers.MAX_LEN;
+      @ requires start <= lastRead && lastRead <= stop;
+      @ requires start <= nextWrite && nextWrite <= stop;
+      @ requires start == lastRead || lastRead <= firstEmpty;
+      @ requires Buffers.isBlockAligned(lastRead) && Buffers.isBlockAligned(nextWrite);
+      @ requires nextWrite == start;
+      @ requires lastRead == (firstEmpty <= start ? start : (stop <= firstEmpty ? stop : firstEmpty));
+      @ requires remaining <= stop - start;
+      @ ensures \result;
+      @ static no_state model boolean initialBucketInvariantAt(int start, int stop, int lastRead, int nextWrite, int firstEmpty, int remaining) {
+      @     return 0 <= start && stop <= Buffers.MAX_LEN &&
+      @         start <= lastRead && lastRead <= stop &&
+      @         start <= nextWrite && nextWrite <= stop &&
+      @         (start == lastRead || lastRead <= firstEmpty) &&
+      @         Buffers.isBlockAligned(lastRead) && Buffers.isBlockAligned(nextWrite) &&
+      @         nextWrite == start &&
+      @         lastRead == (firstEmpty <= start ? start : (stop <= firstEmpty ? stop : firstEmpty)) &&
+      @         remaining <= stop - start;
+      @ }
+      @*/
+
     /*@ public normal_behaviour
       @ requires Functions.isSortedSliceTransitive(bucket_starts, 0, num_buckets + 1);
       @ requires num_buckets + 1 <= bucket_starts.length;
@@ -560,10 +1004,16 @@ public final class BucketPointers {
 
         /*@ loop_invariant 0 <= bucket && bucket <= num_buckets;
           @ loop_invariant (\forall int b; 0 <= b < bucket;
-          @     this.isValidBucketPointer(b) &&
-          @     this.isAtInitialBucketState(b) &&
-          @     bucket_starts[b + 1] - bucket_starts[b] - Buffers.bufferSizeForBucketLen(bucket_starts[b + 1] - bucket_starts[b]) <= this.bucketSize(b)
+          @     BucketPointers.initialBucketInvariantAt(
+          @         Buffers.blockAligned(bucket_starts[b]),
+          @         Buffers.blockAligned(bucket_starts[b + 1]),
+          @         this.buffer[2 * b],
+          @         this.buffer[2 * b + 1],
+          @         this.first_empty_position,
+          @         bucket_starts[b + 1] - bucket_starts[b] - Buffers.bufferSizeForBucketLen(bucket_starts[b + 1] - bucket_starts[b])
+          @     )
           @ );
+          @ loop_invariant Functions.isSortedSeqTransitive(this.bucket_starts);
           @
           @ decreases num_buckets - bucket;
           @

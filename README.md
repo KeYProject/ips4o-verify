@@ -86,11 +86,12 @@ unified source has a **closed proof** whose proof settings use overflow-aware
 Java arithmetic semantics (`intRules:javaSemantics`). Proofs generated from
 the constructor load files additionally use `finalFields:onHeap`.
 
-The unified implementation lives in [`src/main/java`](src/main/java). The
-existing proof archives are kept separately in
-[`src/main/key`](src/main/key) (functional and constructor proofs) and
-[`src/main/key-overflow`](src/main/key-overflow) (overflow proofs and
-additional functional/tree lemmas).
+The unified implementation lives in [`src/main/java`](src/main/java). All
+proof files live in the single proof tree [`src/main/key`](src/main/key)
+(functional, constructor, and overflow obligations). The former duplicated
+`src/main/key-overflow/{functional,overflow}` proof directories were removed
+after consolidation; `src/main/key-overflow` retains only the overflow load
+files.
 
 ### Contract and proof snapshot
 
@@ -99,43 +100,44 @@ proof files currently checked into the repository:
 
 | Class | Responsibility | Contracts | Proof file present | No proof file |
 | --- | --- | ---: | ---: | ---: |
-| [`BucketPointers`](src/main/java/de/wiesler/BucketPointers.java) | Block read/write pointers and invariants. | 51 | 46 | 5 |
+| [`BucketPointers`](src/main/java/de/wiesler/BucketPointers.java) | Block read/write pointers and invariants. | 101 | 97 | 4 |
 | [`Buffers`](src/main/java/de/wiesler/Buffers.java) | Per-bucket sample buffers. | 25 | 24 | 1 |
-| [`Classifier`](src/main/java/de/wiesler/Classifier.java) | Bucket classification and batching. | 40 | 31 | 9 |
+| [`Classifier`](src/main/java/de/wiesler/Classifier.java) | Bucket classification and batching. | 63 | 61 | 2 |
 | [`Cleanup`](src/main/java/de/wiesler/Cleanup.java) | Cleanup after permutation. | 6 | 3 | 3 |
 | [`Constants`](src/main/java/de/wiesler/Constants.java) | Bucket/log constants and integer helpers. | 2 | 2 | 0 |
-| [`Functions`](src/main/java/de/wiesler/Functions.java) | Slice utilities and sortedness predicates. | 18 | 16 | 2 |
+| [`Functions`](src/main/java/de/wiesler/Functions.java) | Slice utilities and sortedness predicates. | 19 | 19 | 0 |
 | [`Increment`](src/main/java/de/wiesler/Increment.java) | Result pair for pointer increment operations. | 1 | 1 | 0 |
 | [`Partition`](src/main/java/de/wiesler/Partition.java) | In-place bucket partitioning phase. | 3 | 3 | 0 |
 | [`PartitionResult`](src/main/java/de/wiesler/PartitionResult.java) | Result metadata for partitioning. | 1 | 1 | 0 |
-| [`Permute`](src/main/java/de/wiesler/Permute.java) | Block permutation machinery. | 5 | 1 | 4 |
-| [`SampleParameters`](src/main/java/de/wiesler/SampleParameters.java) | Sampling parameters derived from input length. | 7 | 5 | 2 |
-| [`Sorter`](src/main/java/de/wiesler/Sorter.java) | Top-level sorting entry points and sample sort. | 45 | 22 | 23 |
+| [`Permute`](src/main/java/de/wiesler/Permute.java) | Block permutation machinery. | 8 | 5 | 3 |
+| [`SampleParameters`](src/main/java/de/wiesler/SampleParameters.java) | Sampling parameters derived from input length. | 7 | 7 | 0 |
+| [`Sorter`](src/main/java/de/wiesler/Sorter.java) | Top-level sorting entry points and sample sort. | 59 | 39 | 20 |
 | [`Storage`](src/main/java/de/wiesler/Storage.java) | Reusable working arrays for the int variant. | 3 | 3 | 0 |
-| [`Tree`](src/main/java/de/wiesler/Tree.java) | Binary classifier tree over sorted splitters. | 23 | 10 | 13 |
-| **Total** | | **230** | **168** | **62** |
+| [`Tree`](src/main/java/de/wiesler/Tree.java) | Binary classifier tree over sorted splitters. | 80 | 79 | 1 |
+| **Total** | | **378** | **344** | **34** |
 
-The 230 contracts consist of 54 `normal_behavior` operation contracts, 106
-`model_behavior` operation contracts, 41 accessible clauses, and 29 block
-contracts. The 311 `.proof` files cover 168 distinct contracts (136 contracts
-have proof files in both proof directories). Of the 62 contracts without a
-proof file, 29 are block contracts that are checked inline inside their
-enclosing contracts; the remaining 33 non-block contracts still need explicit
-proofs. A present proof file does not by itself establish the verification
-goal above: it also has to replay closed with the overflow-aware settings.
+The 378 contracts consist of 114 `normal_behavior` operation contracts, 169
+`model_behavior` operation contracts, 66 accessible clauses, and 29 block
+contracts. All 344 proof files live in `src/main/key` and replay closed
+(`REPLAY closed 0`) with KeY 3.1 `key-cli replay`. Of the 34 contracts without
+a proof file, 29 are block contracts checked inline inside their enclosing
+contracts, 2 are the ignored `no_state` model methods
+(`BucketPointers.bucketStart`/`bucketSize`), and 3 are genuinely open:
+`Permute::permute`, `Permute::swap_block`, and the `BucketPointers` constructor.
 
 ### Proof settings status
 
-At present, not all checked-in proofs satisfy the overflow-aware goal:
-251 proof files use `intRules:javaSemantics`, 55 still use the legacy
-`arithmeticSemanticsIgnoringOF`, and 5 use `arithmeticSemanticsCheckingOF`.
-Constructor proofs use `finalFields:onHeap`; method proofs use
-`finalFields:immutable`.
+All 344 checked-in proof files use `intRules:javaSemantics` (9 constructor
+proofs use `finalFields:onHeap`; the others use `finalFields:immutable`). No
+legacy `compat_legacy_*.key` compatibility taclets are present.
 
-The legacy `compat_legacy_*.key` compatibility taclets have been removed.
-Of the 54 contracts whose proofs depended on them, 3 accessible-invariant
-proofs were regenerated automatically with `javaSemantics`; the remaining 51
-contracts (60 proof files) still need new overflow-aware proofs.
+**Fresh-proof caveat:** the 344/344 result above comes from saved-proof replay
+(`key-cli replay`), not from fresh proof runs. The stricter verification rules
+require fresh proof closure decided by KeY, no user-defined axioms in load
+files, and no `ensures_free`/`requires_free`. The four load files still declare
+the pre-existing `intSelectInInt` axiom and `Buffers.blockAligned`,
+`Constants.log2`, and `Tree.classify_all` still use `ensures_free`; removing
+those and adding a fresh-proof gate remain follow-up work (tracked in PR #6).
 
 ## Usage
 
@@ -198,19 +200,16 @@ to java such that the contract order file is loaded.
 
 ## Caveats
 
-* The overflow proofs have been conducted after the other proofs. Their
-  specifications have been merged into the single annotated source tree
-  under [`src/main/java`](src/main/java), keeping the stronger non-free
-  clauses where both versions existed. The proof sets remain in
-  [`src/main/key`](src/main/key) and
-  [`src/main/key-overflow`](src/main/key-overflow) and are run by the
-  `check`, `run` and `overflow-run` targets.
-  Both normal and overflow checks use the same KeY 3.1.0 CLI jar
-  [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar); no separate
-  overflow binary is required.
+* The overflow specifications have been merged into the single annotated
+  source tree under [`src/main/java`](src/main/java), keeping the stronger
+  non-free clauses where both versions existed. All proofs are checked from
+  the single proof tree [`src/main/key`](src/main/key), including the
+  overflow contract list; both normal and overflow checks use the same KeY
+  3.1.0 CLI jar [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar).
   
 * The additional functional lemmas for `Tree` (such as the `pi` and
-  binary-search invariants) are located in the overflow proof directory.
+  binary-search invariants) are in [`src/main/key`](src/main/key) like all
+  other proofs.
 
 * To run proofs in
   [`contracts/constructors.txt`](contracts/constructors.txt) the

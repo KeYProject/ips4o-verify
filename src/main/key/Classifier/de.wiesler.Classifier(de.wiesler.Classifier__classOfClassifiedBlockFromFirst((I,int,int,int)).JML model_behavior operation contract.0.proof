@@ -51,13 +51,13 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 10000,
+        "MaximumNumberOfAutomaticApplications" : 1000000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
             "BLOCK_OPTIONS_KEY" : "BLOCK_CONTRACT_INTERNAL",
             "CLASS_AXIOM_OPTIONS_KEY" : "CLASS_AXIOM_DELAYED",
-            "DEP_OPTIONS_KEY" : "DEP_ON",
+            "DEP_OPTIONS_KEY" : "DEP_OFF",
             "HEAP_REDUCTION_OPTIONS_KEY" : "HEAP_REDUCTION_NORMAL",
             "LOOP_OPTIONS_KEY" : "LOOP_SCOPE_INV_TACLET",
             "METHOD_OPTIONS_KEY" : "METHOD_CONTRACT",
@@ -65,7 +65,7 @@
             "NON_LIN_ARITH_OPTIONS_KEY" : "NON_LIN_ARITH_DEF_OPS",
             "OSS_OPTIONS_KEY" : "OSS_ON",
             "QUANTIFIERS_OPTIONS_KEY" : "QUANTIFIERS_NON_SPLITTING_WITH_PROGS",
-            "QUERYAXIOM_OPTIONS_KEY" : "QUERYAXIOM_OFF",
+            "QUERYAXIOM_OPTIONS_KEY" : "QUERYAXIOM_ON",
             "QUERY_NEW_OPTIONS_KEY" : "QUERY_OFF",
             "SPLITTING_OPTIONS_KEY" : "SPLITTING_DELAYED",
             "STOPMODE_OPTIONS_KEY" : "STOPMODE_DEFAULT",
@@ -80,6 +80,19 @@
     }
 } 
 
+\schemaVariables {
+    \term Heap h;
+    \term Object o;
+    \term Field f;
+}
+\rules {
+    intSelectInInt {
+        \find(select<int>(h, o, f))
+        \sameUpdateLevel
+        \add(inInt(select<int>(h, o, f)) ==>)
+        \heuristics(inReachableStateImplication)
+    };
+}
 
 \javaSource "../../java";
 

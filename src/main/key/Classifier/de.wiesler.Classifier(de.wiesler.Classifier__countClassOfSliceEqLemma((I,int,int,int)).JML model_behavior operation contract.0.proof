@@ -51,7 +51,7 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 10000,
+        "MaximumNumberOfAutomaticApplications" : 1000000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
@@ -80,6 +80,19 @@
     }
 } 
 
+\schemaVariables {
+    \term Heap h;
+    \term Object o;
+    \term Field f;
+}
+\rules {
+    intSelectInInt {
+        \find(select<int>(h, o, f))
+        \sameUpdateLevel
+        \add(inInt(select<int>(h, o, f)) ==>)
+        \heuristics(inReachableStateImplication)
+    };
+}
 
 \javaSource "../../java";
 

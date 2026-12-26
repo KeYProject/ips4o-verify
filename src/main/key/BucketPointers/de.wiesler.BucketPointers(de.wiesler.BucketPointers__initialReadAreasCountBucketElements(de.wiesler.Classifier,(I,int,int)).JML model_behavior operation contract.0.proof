@@ -16,6 +16,7 @@
         "methodExpansion" : "methodExpansion:modularOnly",
         "modelFields" : "modelFields:treatAsAxiom",
         "moreSeqRules" : "moreSeqRules:on",
+        "optimisedSelectRules" : "optimisedSelectRules:on",
         "permissions" : "permissions:off",
         "programRules" : "programRules:Java",
         "reach" : "reach:on",

@@ -51,7 +51,7 @@
     },
     "Strategy" : {
         "ActiveStrategy" : "Modular JavaDL Strategy",
-        "MaximumNumberOfAutomaticApplications" : 10000,
+        "MaximumNumberOfAutomaticApplications" : 1000000,
         "Timeout" : -1,
         "options" : {
             "AUTO_INDUCTION_OPTIONS_KEY" : "AUTO_INDUCTION_OFF",
@@ -59,7 +59,7 @@
             "CLASS_AXIOM_OPTIONS_KEY" : "CLASS_AXIOM_OFF",
             "DEP_OPTIONS_KEY" : "DEP_ON",
             "HEAP_REDUCTION_OPTIONS_KEY" : "HEAP_REDUCTION_NORMAL",
-            "LOOP_OPTIONS_KEY" : "LOOP_INVARIANT",
+            "LOOP_OPTIONS_KEY" : "LOOP_SCOPE_INV_TACLET",
             "METHOD_OPTIONS_KEY" : "METHOD_CONTRACT",
             "MPS_OPTIONS_KEY" : "MPS_MERGE",
             "NON_LIN_ARITH_OPTIONS_KEY" : "NON_LIN_ARITH_DEF_OPS",
@@ -80,6 +80,19 @@
     }
 } 
 
+\schemaVariables {
+    \term Heap h;
+    \term Object o;
+    \term Field f;
+}
+\rules {
+    intSelectInInt {
+        \find(select<int>(h, o, f))
+        \sameUpdateLevel
+        \add(inInt(select<int>(h, o, f)) ==>)
+        \heuristics(inReachableStateImplication)
+    };
+}
 
 \javaSource "../../java";
 

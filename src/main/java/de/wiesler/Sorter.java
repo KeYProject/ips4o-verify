@@ -5,6 +5,7 @@ public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires Constants.ACTUAL_BASE_CASE_SIZE < end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \disjoint(storage.allArrays, values[*]);
       @ requires \invariant_for(storage);
       @
@@ -50,7 +51,12 @@ public final class Sorter {
     }
 
     /*@ public model_behaviour
-      @ requires true;
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires bucket_begin <= bucket_end;
+      @ requires begin <= begin + bucket_begin <= end;
+      @ requires begin <= begin + bucket_end <= end;
+      @
+      @ accessible values[begin..end - 1];
       @
       @ accessible values[begin + bucket_begin..end - 1];
       @
@@ -269,6 +275,7 @@ public final class Sorter {
       @ requires (\forall int b; 0 <= b < bucket_starts.length; bucket_starts[b] == 0);
       @ requires end - begin > Constants.ACTUAL_BASE_CASE_SIZE;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \invariant_for(storage);
       @
       @ requires \disjoint(values[*], bucket_starts[*], storage.allArrays);
@@ -424,6 +431,7 @@ public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires 0 <= bucket && bucket < num_buckets;
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets) && bucket_starts[num_buckets] == end - begin;
       @ requires Sorter.allBucketsInRangeSorted(values, begin, end, bucket_starts, num_buckets, 0, bucket);
@@ -511,6 +519,7 @@ public final class Sorter {
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin > Constants.ACTUAL_BASE_CASE_SIZE;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \invariant_for(storage);
       @ requires \disjoint(storage.allArrays, values[*]);
       @
@@ -749,6 +758,7 @@ public final class Sorter {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires \invariant_for(storage);
       @ requires \disjoint(storage.allArrays, values[*]);
       @

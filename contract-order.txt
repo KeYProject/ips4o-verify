@@ -8,6 +8,20 @@ de.wiesler.Functions[de.wiesler.Functions::fill([I,int,int,int)].JML normal_beha
 de.wiesler.Buffers[de.wiesler.Buffers::align_to_next_block(int)].JML normal_behavior operation contract.0
 de.wiesler.Buffers[de.wiesler.Buffers::blockAligned(int)].JML model_behavior operation contract.0
 
+de.wiesler.Functions[de.wiesler.Functions::isSortedSeqTransitiveFromSlice([I,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedInRange(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::alignedBoundariesKeepEnoughSpace(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialBucketInvariantAt(int,int,int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedMonotone(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::isValidBucketPointer(int)].JML accessible clause.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML accessible clause.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::isAtInitialBucketState(int)].JML accessible clause.0
+
 # constructors here just to be safe that they don't use contracts proven in the final heap
 de.wiesler.Tree[de.wiesler.Tree::piLemmaUpperBound(int)].JML model_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::piInRangeLower(int,int)].JML model_behavior operation contract.0
@@ -24,10 +38,10 @@ de.wiesler.SampleParameters[de.wiesler.SampleParameters::SampleParameters(int)].
 # model behaviours
 de.wiesler.Functions[de.wiesler.Functions::bucketStartsOrdering([I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.Functions[de.wiesler.Functions::countElementBounds([I,int,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::countElementSplit([I,int,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::countElementShift([I,int,[I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::isSortedSeqTransitive(\seq)].JML model_behavior operation contract.0
-de.wiesler.Functions[de.wiesler.Functions::isSortedSeqTransitiveFromSlice([I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::isSortedSliceTransitive([I,int,int)].JML model_behavior operation contract.0
 de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML model_behavior operation contract.0
@@ -89,6 +103,7 @@ de.wiesler.Tree[de.wiesler.Tree::classifyInitAll([I,int,int,[I,[I)].JML normal_b
 de.wiesler.Tree[de.wiesler.Tree::classifyExitAll([I,int,int,[I,[I)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::isClassifiedAs(int,int)].JML model_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classifyBoundsLemma(int)].JML model_behavior operation contract.0
 
 de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].JML model_behavior operation contract.0
 de.wiesler.Classifier[de.wiesler.Classifier::classOfClassifiedBlockFromFirst([I,int,int,int)].JML model_behavior operation contract.0
@@ -130,9 +145,40 @@ de.wiesler.Buffers[de.wiesler.Buffers::isBlockAlignedAdd(int,int)].JML model_beh
 de.wiesler.Buffers[de.wiesler.Buffers::isBlockAlignedSub(int,int)].JML model_behavior operation contract.0
 de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML model_behavior operation contract.0
 de.wiesler.Buffers[de.wiesler.Buffers::isEmpty()].JML model_behavior operation contract.0
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedInRange(int)].JML model_behavior operation contract.0
 
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedMonotone(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedMax(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedIsAligned(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedNonneg(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::subJintNonneg(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::subJintAligned(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::offsetDiffCancel(int,int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::offsetSubCancel(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::moduloAddInt(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::addJintMonotone(int,int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedDivMod(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedDivSub(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedDivLe(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedLeMax(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::offsetBlockIndex(int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedSubNonneg(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedSubAligned(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::classifiedBlocksRangeSubrange(de.wiesler.Classifier,[I,int,int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartsInRange(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartsMonotone(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartMonotoneRaw(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::firstEmptyPositionBound()].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartZero()].JML model_behavior operation contract.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStart(int)].JML model_behavior operation contract.0
 
@@ -147,9 +193,36 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketCount
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadCountClassEqBounded(de.wiesler.Classifier,[I,int,int,int)].JML model_behavior operation contract.0
 
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::beginPlusBucketStartBounded([I,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartNumBucketsEq([I,int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountNonneg(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountLeSize(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketSizeLeMaxLemma(int)].JML model_behavior operation contract.0
+
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::countClassOfSliceEqSplit(de.wiesler.Classifier,[I,int,int,int,int)].JML model_behavior operation contract.0
 
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::alignedBoundariesKeepEnoughSpace(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartAligned(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartBounds(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialNextWriteStart(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialLastReadMaximal(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::firstEmptyPositionAligned()].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialLastReadBounds(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialReadRangeBound([I,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::minConditionalEq(int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::countElementEmpty([I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::classCountEmpty(de.wiesler.Classifier,[I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::classifierCountBounds(de.wiesler.Classifier,[I,int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialReadPrefixBounds([I,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialReadBucketCountStep([I,int,int,int,int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialReadBucketClassEqStep(de.wiesler.Classifier,[I,int,int,int,int)].JML model_behavior operation contract.0
+
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::countElement([I,int,int,[I,int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::disjointBucketsAreaLemma([I,int,int,int,int,int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::disjointBucketsLemma(int)].JML model_behavior operation contract.0
@@ -183,6 +256,12 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::overflowBucketCharacteristi
 de.wiesler.Cleanup[de.wiesler.Cleanup::cleanedUpSlice([I,int,int,int,int,de.wiesler.Classifier,int)].JML model_behavior operation contract.0
 
 de.wiesler.Permute[de.wiesler.Permute::countBucketElementsEverywhere([I,int,int,int,de.wiesler.BucketPointers,de.wiesler.Classifier)].JML model_behavior operation contract.0
+
+de.wiesler.Permute[de.wiesler.Permute::inputFacts([I,[I,[I,[I,[I,[I,[I,de.wiesler.Classifier,de.wiesler.BucketPointers)].JML model_behavior operation contract.0
+
+de.wiesler.Permute[de.wiesler.Permute::swapSpaceLemma(int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.Permute[de.wiesler.Permute::spaceAndCountLemma(int,int,int,int,int,int,int,int,int)].JML model_behavior operation contract.0
 
 de.wiesler.Partition[de.wiesler.Partition::allBucketsClassified([I,int,int,de.wiesler.Classifier,[I)].JML model_behavior operation contract.0
 de.wiesler.Partition[de.wiesler.Partition::bucketCountsToTotalCount([I,int,int,[I,int)].JML model_behavior operation contract.0
@@ -225,6 +304,33 @@ de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML acce
 de.wiesler.Tree[java.lang.Object::<inv>()].JML accessible clause.0
 de.wiesler.Tree[java.lang.Object::$inv()].JML accessible clause.0
 
+de.wiesler.Tree[de.wiesler.Tree::isClassifiedAs(int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::binarySearchInvariantLemma(int,int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::treeSplitterLemma(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::treeSearchInvariantLemmaImpl(int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyInit(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyInitB(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyInitT(int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyExit(int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::bsiRange(int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyBsi(int,int,int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyIdx(int,int,int,int)].JML accessible clause.0
+de.wiesler.Tree[de.wiesler.Tree::classifyStepPre(int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyStepT(int,int,int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyStep(int,int,int,int,int,int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::sortedSlicePair(int,int)].JML model_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::sortedSlicePair(int,int)].JML accessible clause.0
+
+de.wiesler.Tree[de.wiesler.Tree::binarySearchUnique(int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::binarySearchUnique(int,int,int)].JML accessible clause.0
+
 de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML accessible clause.0
 
 de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
@@ -259,17 +365,13 @@ de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].
 de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
 de.wiesler.BucketPointers[java.lang.Object::$inv()].JML accessible clause.0
 
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::isValidBucketPointer(int)].JML accessible clause.0
+
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketBlockClassified(de.wiesler.Classifier,[I,int,int,int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketCountClassEq(de.wiesler.Classifier,[I,int,int,int,int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketCountElement([I,int,int,int,int)].JML accessible clause.0
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::isAtInitialBucketState(int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::toReadCountOfBucket(int)].JML accessible clause.0
-de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsOfBucketClassified(de.wiesler.Classifier,[I,int,int,[I,int)].JML accessible clause.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsOfBucketCountElement([I,int,int,[I,int,int)].JML accessible clause.0
 
@@ -309,7 +411,7 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::write(int)].JML normal_beha
 
 de.wiesler.Tree[de.wiesler.Tree::classifyFirstLemma(int,int)].JML normal_behavior operation contract.0
 
-de.wiesler.Tree[de.wiesler.Tree::classOfFirstSplitters()].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::classOfFirstSplitters()].JML model_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::sortedAt(int,int)].JML normal_behavior operation contract.0
 
