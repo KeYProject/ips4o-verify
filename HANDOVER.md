@@ -33,7 +33,9 @@ User rules (from the session):
 - (2) Mine `main`'s user interactions: `tools/proof-hints/<tree>/<proof>.txt`.
 - No `assume`, no `_free`. The executable Java must stay identical (ghost/JML only; check with `javap`).
 - One project axiom is approved: `intSelectInInt` (int heap reads are in int range), inline in all four load files.
-  Open question to the user: their AGENT-KEY guide forbids user taclets; replace it by lemma methods?
+  The user confirmed it ("a missing gap in KeY") although their AGENT-KEY guide forbids user taclets.
+- **Every deviation from the soundness rules must be listed in the PR #4 description** (section
+  "Deviations from the soundness rules"): add or remove an item whenever a deviation changes.
 - Don't ask for confirmation; spawn parallel agents; commit/push only verified work.
 
 ## How to verify and commit (the procedure that has worked)
