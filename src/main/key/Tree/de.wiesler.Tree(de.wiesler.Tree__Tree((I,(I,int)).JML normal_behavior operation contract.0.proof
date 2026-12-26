@@ -94,7 +94,7 @@
     };
 }
 
-\javaSource "/home/tmp/claude-5720/s/220923667373/scratchpad/wtJ2/src/main/java-constr";
+\javaSource "../../java-constr";
 
 \proofObligation 
 // 

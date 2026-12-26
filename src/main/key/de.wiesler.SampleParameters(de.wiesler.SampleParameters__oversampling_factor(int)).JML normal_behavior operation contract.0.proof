@@ -81,7 +81,7 @@
 } 
 
 
-\javaSource "../../main/java";
+\javaSource "../java";
 
 \proofObligation 
 // 

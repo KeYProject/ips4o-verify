@@ -82,7 +82,7 @@
 } 
 
 
-\javaSource "../../main/java-constr";
+\javaSource "../java-constr";
 
 \proofObligation 
 // 
