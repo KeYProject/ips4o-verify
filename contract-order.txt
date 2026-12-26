@@ -16,7 +16,6 @@ de.wiesler.Tree[de.wiesler.Tree::piInRangeUpper(int,int)].JML model_behavior ope
 de.wiesler.Storage[de.wiesler.Storage::Storage()].JML normal_behavior operation contract.0
 de.wiesler.Buffers[de.wiesler.Buffers::Buffers([I,[I,int)].JML normal_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::BucketPointers([I,int,int,[I)].JML normal_behavior operation contract.0
-de.wiesler.Classifier[de.wiesler.Classifier::Classifier([I,[I,int,boolean)].JML normal_behavior operation contract.0
 de.wiesler.Increment[de.wiesler.Increment::Increment(boolean,int)].JML normal_behavior operation contract.0
 de.wiesler.PartitionResult[de.wiesler.PartitionResult::PartitionResult(int,boolean)].JML normal_behavior operation contract.0
 de.wiesler.SampleParameters[de.wiesler.SampleParameters::SampleParameters(int)].JML normal_behavior operation contract.0
@@ -64,6 +63,8 @@ de.wiesler.Tree[de.wiesler.Tree::buildInner(int,int,int,int,int,int,int)].JML no
 de.wiesler.Tree[de.wiesler.Tree::build([I)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::Tree([I,[I,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::Classifier([I,[I,int,boolean)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::stepCore(int,int,int,int,int,int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::treeSplitterLemma(int)].JML model_behavior operation contract.0
@@ -238,7 +239,6 @@ de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML
 
 de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlock([I,int,int)].JML accessible clause.0
 de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
-de.wiesler.Classifier[de.wiesler.Classifier::countElement([I,int,int,int,int,de.wiesler.Buffers,int)].JML accessible clause.0
 
 de.wiesler.Classifier[de.wiesler.Classifier::allElementsCounted([I,int,int,[I)].JML accessible clause.0
 
@@ -255,6 +255,8 @@ de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
 de.wiesler.Buffers[de.wiesler.Buffers::count()].JML accessible clause.0
 de.wiesler.Buffers[de.wiesler.Buffers::countElement(int)].JML accessible clause.0
 de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
+
+de.wiesler.Classifier[de.wiesler.Classifier::countElement([I,int,int,int,int,de.wiesler.Buffers,int)].JML accessible clause.0
 
 de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
 de.wiesler.BucketPointers[java.lang.Object::$inv()].JML accessible clause.0

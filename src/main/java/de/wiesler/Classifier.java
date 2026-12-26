@@ -522,6 +522,8 @@ public final class Classifier {
 
     /*@ model_behaviour
       @ requires \invariant_for(buffers);
+      @ // no overflow: under Java int semantics the sum below wraps without this bound
+      @ requires (\bigint) Functions.countElement(values, begin, write, element) + Functions.countElement(values, read, end, element) + buffers.countElement(element) <= 2147483647;
       @ ensures \result >= 0;
       @
       @ accessible values[begin..write - 1];
