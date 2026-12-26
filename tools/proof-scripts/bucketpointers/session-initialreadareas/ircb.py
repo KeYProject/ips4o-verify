@@ -1,0 +1,21 @@
+import sys,re; sys.path.insert(0,'/home/tmp/claude-5720/s/220923667373/scratchpad/bx')
+from lib import P
+p=P(sys.argv[1])
+NUM='final<int>(self, de.wiesler.BucketPointers::#num_buckets)'
+for x in ['rule impRight;','macro "simp-upd";']: p.st(x)
+p.rep('rule andLeft occ=0;')
+p.rep('rule notLeft occ=0;',6)
+p.appat('Definition_axiom_for_initialReadAreasCountBucketElementsLemma_in_de_wiesler_BucketPointers','L','.','self\\.initialReadAreasCountBucketElementsLemma\\(classifier, values, begin, end\\)')
+p.st('oss;')
+p.st('instantiate var=iv with="%s" hide;'%NUM)
+p.st('rule andRight;')
+for g,t in p.goals():
+    if 'forall' not in t: p.st('auto steps=3000;',g)
+p.st('rule allRight;'); p.st('rule impRight;')
+p.implprem("self.num_buckets", steps="auto steps=3000;")
+p.st("instantiate var=bucket with=\"bucket_0\" hide;")
+p.appat('Contract_axiom_for_bucketStart_in_de_wiesler_BucketPointers','L','.','de\\.wiesler\\.BucketPointers::bucketStart\\(self, self\\.num_buckets\\)')
+p.appat('Definition_axiom_for_elementsToReadCountClassEq_in_de_wiesler_BucketPointers','R','.','self\\.elementsToReadCountClassEq\\(classifier, values, begin, end, bucket_0\\)')
+p.st('auto steps=20000;')
+for g,t in p.goals(): print('LEFT',g,t[:300])
+if not p.goals(): p.save('/home/tmp/claude-5720/s/220923667373/scratchpad/bx/ircb_closed.proof')
