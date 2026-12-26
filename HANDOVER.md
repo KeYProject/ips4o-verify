@@ -30,9 +30,8 @@ User rules (from the session):
 ## How to verify and commit (the procedure that has worked)
 
 1. `git worktree add --detach <scratch>/wtNN HEAD`, apply the agent's diff, and copy its proof files (fix `\javaSource`:
-   `../../java` in `src/main/key/<Class>/`, `../java` for files directly in `src/main/key/`, `../../../java` in
-   `key-overflow/{functional,overflow}/<Class>/`, `../../java` directly in `key-overflow/functional/`; constructor
-   proofs use `java-constr[-overflow]`).
+   `../../java` in `src/main/key/<Class>/`, `../java` for files directly in `src/main/key/`; constructor
+   proofs use `java-constr[-overflow]`). All proofs live in the single `src/main/key` proof tree.
 2. `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew compileJava`, `make unpack-proofs`, then create the
    `java-constr` and `java-constr-overflow` copies (Makefile recipe: `cp -r src/main/java ...` plus a `sed` that removes `no_state` from
    `bucketStart`/`bucketSize`).

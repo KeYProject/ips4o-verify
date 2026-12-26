@@ -86,11 +86,12 @@ unified source has a **closed proof** whose proof settings use overflow-aware
 Java arithmetic semantics (`intRules:javaSemantics`). Proofs generated from
 the constructor load files additionally use `finalFields:onHeap`.
 
-The unified implementation lives in [`src/main/java`](src/main/java). The
-existing proof archives are kept separately in
-[`src/main/key`](src/main/key) (functional and constructor proofs) and
-[`src/main/key-overflow`](src/main/key-overflow) (overflow proofs and
-additional functional/tree lemmas).
+The unified implementation lives in [`src/main/java`](src/main/java). All
+proof files live in the single proof tree [`src/main/key`](src/main/key)
+(functional, constructor, and overflow obligations). The former duplicated
+`src/main/key-overflow/{functional,overflow}` proof directories were removed
+after consolidation; `src/main/key-overflow` retains only the overflow load
+files.
 
 ### Contract and proof snapshot
 
@@ -198,19 +199,16 @@ to java such that the contract order file is loaded.
 
 ## Caveats
 
-* The overflow proofs have been conducted after the other proofs. Their
-  specifications have been merged into the single annotated source tree
-  under [`src/main/java`](src/main/java), keeping the stronger non-free
-  clauses where both versions existed. The proof sets remain in
-  [`src/main/key`](src/main/key) and
-  [`src/main/key-overflow`](src/main/key-overflow) and are run by the
-  `check`, `run` and `overflow-run` targets.
-  Both normal and overflow checks use the same KeY 3.1.0 CLI jar
-  [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar); no separate
-  overflow binary is required.
+* The overflow specifications have been merged into the single annotated
+  source tree under [`src/main/java`](src/main/java), keeping the stronger
+  non-free clauses where both versions existed. All proofs are checked from
+  the single proof tree [`src/main/key`](src/main/key), including the
+  overflow contract list; both normal and overflow checks use the same KeY
+  3.1.0 CLI jar [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar).
   
 * The additional functional lemmas for `Tree` (such as the `pi` and
-  binary-search invariants) are located in the overflow proof directory.
+  binary-search invariants) are in [`src/main/key`](src/main/key) like all
+  other proofs.
 
 * To run proofs in
   [`contracts/constructors.txt`](contracts/constructors.txt) the

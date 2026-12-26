@@ -103,7 +103,7 @@ jobs:
               statistics=statistics-constructors.json
               ;;
             overflow-methods)
-              proof_path=src/main/key-overflow
+              proof_path=src/main/key
               project=src/main/key-overflow/project.key
               add_contract_args --contract contracts/overflow.txt
               add_contract_args --forbid-contract contracts/constructors.txt
@@ -111,7 +111,7 @@ jobs:
               ;;
             overflow-constructors)
               prepare_constr_source src/main/java-constr-overflow
-              proof_path=src/main/key-overflow
+              proof_path=src/main/key
               project=src/main/key-overflow/project-constr.key
               add_contract_args --contract contracts/constructors.txt
               statistics=statistics-overflow-constructors.json

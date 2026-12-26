@@ -3,7 +3,7 @@ CI_TOOL=tools/key-citool-1.7.0-mini.jar
 
 CHECKER=java -Dlogback.configurationFile=./gradle/disablelogging.xml -Dkey.contractOrder="contract-order.txt" -cp "$(KEY_JAR):$(CI_TOOL)" io.github.wadoon.keycitool.CheckerKt
 checkCommand=$(CHECKER) --no-auto-mode --proof-path src/main/key
-checkOverflowCommand=$(CHECKER) -v --no-auto-mode --proof-path src/main/key-overflow
+checkOverflowCommand=$(CHECKER) -v --no-auto-mode --proof-path src/main/key
 
 # Translate a contracts file into repeated shell-quoted CLI arguments.
 # Usage: $(call contract_args,<option>,<file>)
