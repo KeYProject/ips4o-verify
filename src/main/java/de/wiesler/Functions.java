@@ -56,6 +56,7 @@ public final class Functions {
 
     /*@ public model_behaviour
       @ requires 0 <= begin <= end <= values.length;
+      @ requires (\forall int k; begin <= k < end; \dl_inInt(values[k]));
       @ ensures \result;
       @ static model boolean isSortedSeqTransitiveFromSlice(int[] values, int begin, int end) {
       @     return isSortedSliceTransitive(values, begin, end) ==> isSortedSeqTransitive(\dl_seq_def_workaround(begin, end, values));

@@ -541,7 +541,6 @@ public final class Permute {
 
     /*@ public normal_behaviour
       @ requires \invariant_for(bucket_pointers);
-      @ requires bucket_pointers.buffer != null;
       @ requires \invariant_for(classifier);
       @ requires classifier.num_buckets == bucket_pointers.num_buckets;
       @ requires swap_1.length == Buffers.BUFFER_SIZE && swap_2.length == Buffers.BUFFER_SIZE && overflow.length == Buffers.BUFFER_SIZE;

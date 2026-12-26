@@ -11,6 +11,7 @@ de.wiesler.Buffers[de.wiesler.Buffers::blockAligned(int)].JML model_behavior ope
 de.wiesler.Functions[de.wiesler.Functions::isSortedSeqTransitiveFromSlice([I,int,int)].JML model_behavior operation contract.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedInRange(int)].JML model_behavior operation contract.0
+
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::alignedBoundariesKeepEnoughSpace(int,int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::initialBucketInvariantAt(int,int,int,int,int,int)].JML model_behavior operation contract.0
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::blockAlignedMonotone(int,int)].JML model_behavior operation contract.0
