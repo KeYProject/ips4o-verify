@@ -53,20 +53,13 @@ de.wiesler.Tree[de.wiesler.Tree::powSum(int,int)].JML normal_behavior operation 
 
 de.wiesler.Tree[de.wiesler.Tree::shiftEq(int,int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::buildLevel(int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::buildIdx(int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase1(int,int,int,int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase2(int,int,int,int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase4(int,int,int,int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase8(int,int,int,int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase16(int,int,int,int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase32(int,int,int,int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase64(int,int,int,int,int,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::linCase128(int,int,int,int,int,int)].JML normal_behavior operation contract.0
 
-de.wiesler.Tree[de.wiesler.Tree::linDispatch(int,int,int,int,int,int,int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::powCases(int)].JML normal_behavior operation contract.0
 
-de.wiesler.Tree[de.wiesler.Tree::buildInner(int,int,int,int,int,int,int,int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::buildIdx(int,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::mulNeg(int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::buildInner(int,int,int,int,int,int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::build([I)].JML normal_behavior operation contract.0
 
@@ -315,6 +308,14 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::write(int)].JML normal_beha
 de.wiesler.Tree[de.wiesler.Tree::classifyFirstLemma(int,int)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::classOfFirstSplitters()].JML normal_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::sortedAt(int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifiedUnique(int,int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyEq(int,int)].JML normal_behavior operation contract.0
+
+de.wiesler.Tree[de.wiesler.Tree::classifyEqAll([I,int,int,[I,[I)].JML normal_behavior operation contract.0
 
 de.wiesler.Tree[de.wiesler.Tree::classify_all([I,int,int,[I)].JML normal_behavior operation contract.0
 
