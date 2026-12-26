@@ -1,0 +1,5 @@
+# Proof files and generated proof-hint reports are huge generated artifacts: hide
+# their contents from textual diffs on GitHub.
+*.proof -diff
+*.proof.gz binary
+tools/proof-hints/** -diff
