@@ -493,7 +493,8 @@ public final class Classifier {
       @ model boolean allElementsCounted(int[] values, int begin, int write, int[] bucket_starts) {
       @     return
       @         (\forall int b; 0 <= b && b < this.num_buckets; bucket_starts[b] == this.countClassOfSliceEq(values, begin, write, b)) &&
-      @         (\sum int b; 0 <= b < this.num_buckets; bucket_starts[b]) == write - begin;
+      @         // no overflow: the counts must add up without wrapping
+      @         (\sum int b; 0 <= b < this.num_buckets; (\bigint) bucket_starts[b]) == write - begin;
       @ }
       @*/
 
@@ -797,8 +798,15 @@ public final class Classifier {
 
         /*@ loop_invariant 0 <= j <= this.num_buckets;
           @ loop_invariant 0 < j ==> bucket_starts[j - 1] <= sum && bucket_starts[0] == 0;
+          @ // no overflow: the prefix sums are bounded by the total end - begin
           @ loop_invariant sum == (\sum int b; 0 <= b < j;
-          @     \old(this.countClassOfSliceEq(values, begin, write, b)) + \old(buffers.bufferLen(b))
+          @     (\bigint) \old(this.countClassOfSliceEq(values, begin, write, b)) + \old(buffers.bufferLen(b))
+          @ );
+          @ loop_invariant (\sum int b; 0 <= b < this.num_buckets;
+          @     (\bigint) \old(this.countClassOfSliceEq(values, begin, write, b)) + \old(buffers.bufferLen(b))
+          @ ) == (\bigint) end - begin;
+          @ loop_invariant (\forall int b; 0 <= b < this.num_buckets;
+          @     0 <= \old(this.countClassOfSliceEq(values, begin, write, b)) && 0 <= \old(buffers.bufferLen(b))
           @ );
           @ loop_invariant Functions.isSortedSlice(bucket_starts, 0, j);
           @ loop_invariant (\forall int b; j <= b < this.num_buckets; bucket_starts[b] == \old(this.countClassOfSliceEq(values, begin, write, b)));
