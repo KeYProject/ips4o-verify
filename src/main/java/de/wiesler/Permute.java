@@ -2,6 +2,41 @@ package de.wiesler;
 
 /*@ spec_java_math @*/
 public final class Permute {
+
+    /*@ model_behaviour
+      @ requires true;
+      @ static model boolean inputFacts(int[] values, int[] current_swap, int[] other_swap, int[] overflow, int[] buffer, int[] sorted_splitters, int[] tree, Classifier classifier, BucketPointers bucket_pointers) {
+      @     return values != null &&
+      @         current_swap != null &&
+      @         other_swap != null &&
+      @         overflow != null &&
+      @         classifier != null &&
+      @         bucket_pointers != null &&
+      @         buffer != null &&
+      @         values != current_swap &&
+      @         values != other_swap &&
+      @         values != overflow &&
+      @         values != buffer &&
+      @         values != sorted_splitters &&
+      @         values != tree &&
+      @         current_swap != other_swap &&
+      @         current_swap != overflow &&
+      @         current_swap != buffer &&
+      @         current_swap != sorted_splitters &&
+      @         current_swap != tree &&
+      @         other_swap != overflow &&
+      @         other_swap != buffer &&
+      @         other_swap != sorted_splitters &&
+      @         other_swap != tree &&
+      @         overflow != buffer &&
+      @         overflow != sorted_splitters &&
+      @         overflow != tree &&
+      @         buffer != sorted_splitters &&
+      @         buffer != tree &&
+      @         sorted_splitters != tree;
+      @ }
+      @*/
+
     // Places the block in current_swap into target_bucket
     // Might skip blocks in current_swap if they are occupied and already in the right bucket
     //
@@ -20,6 +55,7 @@ public final class Permute {
     // * overflow if written now or before
     /*@ public normal_behaviour
       @ requires \invariant_for(bucket_pointers);
+      @ requires bucket_pointers.buffer != null;
       @ requires \invariant_for(classifier);
       @ requires classifier.num_buckets == bucket_pointers.num_buckets;
       @ requires current_swap.length == Buffers.BUFFER_SIZE && other_swap.length == Buffers.BUFFER_SIZE && overflow.length == Buffers.BUFFER_SIZE;
@@ -37,10 +73,11 @@ public final class Permute {
       @ requires classifier.isClassOfSlice(current_swap, 0, Buffers.BUFFER_SIZE, target_bucket);
       @
       @ requires (\forall int b; 0 <= b < classifier.num_buckets;
-      @     // Enough space for bucket elements
-      @     countBucketElementsEverywhere(values, begin, end, b, bucket_pointers, classifier) +
+      @     // Enough space for bucket elements (without int overflow)
+      @     (\bigint) bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, b) +
+      @         (\bigint) bucket_pointers.writtenCountOfBucket(b) +
       @         (b == target_bucket ? Buffers.BUFFER_SIZE : 0)
-      @         <= bucket_pointers.bucketSize(b) &&
+      @         <= (\bigint) bucket_pointers.bucketSize(b) &&
       @     bucket_pointers.elementsToReadOfBucketBlockClassified(classifier, values, begin, end, b) &&
       @     // All written elements are classified as b
       @     bucket_pointers.writtenElementsOfBucketClassified(classifier, values, begin, end, overflow, b)
@@ -89,7 +126,12 @@ public final class Permute {
             int[] other_swap,
             int[] overflow
     ) {
-        //@ assert bucket_pointers.bucketStart(classifier.num_buckets) == Buffers.blockAligned(end - begin) && bucket_pointers.disjointBucketsLemma(target_bucket);
+        //@ assert Permute.inputFacts(values, current_swap, other_swap, overflow, bucket_pointers.buffer, classifier.sorted_splitters, classifier.tree.tree, classifier, bucket_pointers);
+        //@ assert bucket_pointers.bucketStartNumBucketsEq(values, begin, end, classifier.num_buckets);
+        //@ assert bucket_pointers.bucketStart(classifier.num_buckets) == Buffers.blockAligned(end - begin);
+        //@ assert bucket_pointers.disjointBucketsLemma(target_bucket);
+        //@ assert bucket_pointers.beginPlusBucketStartBounded(values, begin, end);
+        //@ assert (\bigint) begin + bucket_pointers.bucketStart(classifier.num_buckets) <= Integer.MAX_VALUE;
 
         /*@ loop_invariant (\forall int b; 0 <= b < classifier.num_buckets;
           @     countBucketElementsEverywhere(values, begin, end, b, bucket_pointers, classifier) ==
@@ -108,6 +150,11 @@ public final class Permute {
           @ loop_invariant bucket_pointers.toReadCountOfBucket(target_bucket) <= \old(bucket_pointers.toReadCountOfBucket(target_bucket));
           @ loop_invariant bucket_pointers.remainingWriteCountOfBucket(target_bucket) <= \old(bucket_pointers.remainingWriteCountOfBucket(target_bucket));
           @
+          @ // Enough space for the block in the target bucket (without int overflow)
+          @ loop_invariant (\bigint) bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, target_bucket) +
+          @     (\bigint) bucket_pointers.writtenCountOfBucket(target_bucket) +
+          @     Buffers.BUFFER_SIZE <= (\bigint) bucket_pointers.bucketSize(target_bucket);
+          @
           @ loop_invariant \invariant_for(bucket_pointers) && \invariant_for(classifier);
           @
           @ assignable bucket_pointers.buffer[2 * target_bucket + 1];
@@ -117,6 +164,12 @@ public final class Permute {
         while (true) {
             //@ ghost \dl_Heap heapAtLoopBodyBegin = \dl_heap();
 
+            //@ assert 0 <= bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, target_bucket);
+            //@ assert bucket_pointers.writtenCountNonneg(target_bucket);
+            //@ assert bucket_pointers.writtenCountLeSize(target_bucket);
+            //@ assert bucket_pointers.bucketSizeLeMaxLemma(target_bucket);
+            //@ assert (\bigint) bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, target_bucket) + (\bigint) bucket_pointers.writtenCountOfBucket(target_bucket) + Buffers.BUFFER_SIZE <= (\bigint) bucket_pointers.bucketSize(target_bucket);
+            //@ assert Permute.swapSpaceLemma(bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, target_bucket), bucket_pointers.writtenCountOfBucket(target_bucket), bucket_pointers.bucketSize(target_bucket));
             //@ assert bucket_pointers.bucketSize(target_bucket) - bucket_pointers.writtenCountOfBucket(target_bucket) >= Buffers.BUFFER_SIZE;
             Increment increment = bucket_pointers.increment_write(target_bucket);
             boolean occupied = increment.occupied;
@@ -329,6 +382,7 @@ public final class Permute {
 
     /*@ public normal_behaviour
       @ requires \invariant_for(bucket_pointers);
+      @ requires bucket_pointers.buffer != null;
       @ requires \invariant_for(classifier);
       @ requires classifier.num_buckets == bucket_pointers.num_buckets;
       @ requires swap_1.length == Buffers.BUFFER_SIZE && swap_2.length == Buffers.BUFFER_SIZE && overflow.length == Buffers.BUFFER_SIZE;
@@ -344,9 +398,10 @@ public final class Permute {
       @ // swap_1 is classified as target_bucket
       @ requires classifier.isClassOfSlice(swap_1, 0, Buffers.BUFFER_SIZE, target_bucket);
       @ requires (\forall int b; 0 <= b < classifier.num_buckets;
-      @     countBucketElementsEverywhere(values, begin, end, b, bucket_pointers, classifier) +
+      @     (\bigint) bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, b) +
+      @         (\bigint) bucket_pointers.writtenCountOfBucket(b) +
       @         (b == target_bucket ? Buffers.BUFFER_SIZE : 0)
-      @         <= bucket_pointers.bucketSize(b) &&
+      @         <= (\bigint) bucket_pointers.bucketSize(b) &&
       @     bucket_pointers.elementsToReadOfBucketBlockClassified(classifier, values, begin, end, b) &&
       @     // All written elements are classified as b
       @     bucket_pointers.writtenElementsOfBucketClassified(classifier, values, begin, end, overflow, b)
@@ -390,6 +445,18 @@ public final class Permute {
         //@ ghost int first_target_bucket = target_bucket;
         boolean first_is_current_swap = true;
 
+        //@ assert bucket_pointers.beginPlusBucketStartBounded(values, begin, end);
+        //@ assert (\bigint) begin + bucket_pointers.bucketStart(classifier.num_buckets) <= Integer.MAX_VALUE;
+        //@ assert (\forall int b; 0 <= b < classifier.num_buckets;
+        //@     0 <= bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, b) &&
+        //@     bucket_pointers.writtenCountNonneg(b) &&
+        //@     bucket_pointers.writtenCountLeSize(b) &&
+        //@     bucket_pointers.bucketSizeLeMaxLemma(b));
+        //@ assert (\forall int b; 0 <= b < classifier.num_buckets;
+        //@     0 <= bucket_pointers.writtenCountOfBucket(b) &&
+        //@     bucket_pointers.writtenCountOfBucket(b) <= bucket_pointers.bucketSize(b) &&
+        //@     bucket_pointers.bucketSize(b) <= Buffers.MAX_LEN);
+
         /*@ loop_invariant (\forall int b; 0 <= b < classifier.num_buckets;
           @     // The old countBucketElementsEverywhere is missing the BUFFER_SIZE elements of first_target_bucket that were in swap_1
           @     // The current countBucketElementsEverywhere is missing the BUFFER_SIZE elements of target_bucket that are in swap_1
@@ -400,6 +467,19 @@ public final class Permute {
           @     bucket_pointers.elementsToReadOfBucketBlockClassified(classifier, values, begin, end, b) &&
           @     // All written elements are classified as b
           @     bucket_pointers.writtenElementsOfBucketClassified(classifier, values, begin, end, overflow, b)
+          @ );
+          @ loop_invariant (\forall int b; 0 <= b < classifier.num_buckets;
+          @     // Enough space for the block in the target bucket (without int overflow)
+          @     (\bigint) bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, b) +
+          @         (\bigint) bucket_pointers.writtenCountOfBucket(b) +
+          @         (b == target_bucket ? Buffers.BUFFER_SIZE : 0)
+          @         <= (\bigint) bucket_pointers.bucketSize(b)
+          @ );
+          @ loop_invariant (\forall int b; 0 <= b < classifier.num_buckets;
+          @     // countBucketElementsEverywhere does not overflow
+          @     (\bigint) countBucketElementsEverywhere(values, begin, end, b, bucket_pointers, classifier) ==
+          @         (\bigint) bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, b) +
+          @         (\bigint) bucket_pointers.writtenCountOfBucket(b)
           @ );
           @ loop_invariant 0 <= target_bucket < classifier.num_buckets;
           @ // The buffer is classified as target_bucket
@@ -449,8 +529,19 @@ public final class Permute {
       @ }
       @*/
 
+    /*@ public model_behaviour
+      @ requires 0 <= elements && 0 <= written;
+      @ requires written <= bucket_size && bucket_size <= Buffers.MAX_LEN;
+      @ requires (\bigint) elements + (\bigint) written + Buffers.BUFFER_SIZE <= (\bigint) bucket_size;
+      @ ensures \result;
+      @ static model boolean swapSpaceLemma(int elements, int written, int bucket_size) {
+      @     return bucket_size - written >= Buffers.BUFFER_SIZE;
+      @ }
+      @*/
+
     /*@ public normal_behaviour
       @ requires \invariant_for(bucket_pointers);
+      @ requires bucket_pointers.buffer != null;
       @ requires \invariant_for(classifier);
       @ requires classifier.num_buckets == bucket_pointers.num_buckets;
       @ requires swap_1.length == Buffers.BUFFER_SIZE && swap_2.length == Buffers.BUFFER_SIZE && overflow.length == Buffers.BUFFER_SIZE;
@@ -500,7 +591,10 @@ public final class Permute {
             final int[] swap_2,
             final int[] overflow
     ) {
+        //@ assert bucket_pointers.bucketStartNumBucketsEq(values, begin, end, classifier.num_buckets);
         //@ assert bucket_pointers.bucketStart(classifier.num_buckets) == Buffers.blockAligned(end - begin);
+        //@ assert bucket_pointers.beginPlusBucketStartBounded(values, begin, end);
+        //@ assert (\bigint) begin + bucket_pointers.bucketStart(classifier.num_buckets) <= Integer.MAX_VALUE;
         final int num_buckets = classifier.num_buckets();
 
         /*@ loop_invariant 0 <= bucket <= num_buckets;
@@ -628,4 +722,22 @@ public final class Permute {
             }
         }
     }
+
+    /*@ public model_behaviour
+      @ requires 0 <= eOld && 0 <= wOld && 0 <= eNew && 0 <= wNew;
+      @ requires eOld <= Buffers.MAX_INT && wOld <= Buffers.MAX_LEN;
+      @ requires eNew <= Buffers.MAX_INT && wNew <= Buffers.MAX_LEN;
+      @ requires 0 <= ifOld && ifOld <= Buffers.BUFFER_SIZE;
+      @ requires 0 <= ifNew && ifNew <= Buffers.BUFFER_SIZE;
+      @ requires 0 <= size && size <= Buffers.MAX_LEN;
+      @ requires (\bigint) eOld + (\bigint) wOld + ifOld <= (\bigint) size;
+      @ requires countOld == eOld + wOld;
+      @ requires countNew == eNew + wNew;
+      @ requires countOld + ifOld == countNew + ifNew;
+      @ ensures \result;
+      @ static model boolean spaceAndCountLemma(int eOld, int wOld, int countOld, int ifOld, int eNew, int wNew, int countNew, int ifNew, int size) {
+      @     return (\bigint) countNew == (\bigint) eNew + (\bigint) wNew &&
+      @         (\bigint) eNew + (\bigint) wNew + ifNew <= (\bigint) size;
+      @ }
+      @*/
 }

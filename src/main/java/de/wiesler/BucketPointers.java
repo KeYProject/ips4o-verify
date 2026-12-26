@@ -293,6 +293,60 @@ public final class BucketPointers {
       @*/
 
     /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires (int) this.bucket_starts[this.num_buckets] == end - begin;
+      @ requires values.length <= Buffers.MAX_LEN;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ // blockAligned adds at most BUFFER_SIZE - 1, and values.length <= MAX_LEN = MAX_INT - BUFFER_SIZE + 1
+      @ model boolean beginPlusBucketStartBounded(int[] values, int begin, int end) {
+      @     return (\bigint) begin + this.bucketStart(this.num_buckets) <= Integer.MAX_VALUE;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= begin <= end <= values.length;
+      @ requires 0 <= bucket <= this.num_buckets;
+      @ requires (int) this.bucket_starts[bucket] == end - begin;
+      @ requires this != null;
+      @ ensures \result;
+      @ model boolean bucketStartNumBucketsEq(int[] values, int begin, int end, int bucket) {
+      @     return this.bucketStart(bucket) == Buffers.blockAligned(end - begin);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires this != null;
+      @ requires this.buffer != null;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean writtenCountNonneg(int bucket) {
+      @     return 0 <= this.writtenCountOfBucket(bucket);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires this != null;
+      @ requires this.buffer != null;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean writtenCountLeSize(int bucket) {
+      @     return this.writtenCountOfBucket(bucket) <= this.bucketSize(bucket);
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires 0 <= bucket < this.num_buckets;
+      @ requires \invariant_for(this);
+      @ ensures \result;
+      @ model boolean bucketSizeLeMaxLemma(int bucket) {
+      @     return this.bucketSize(bucket) <= Buffers.MAX_LEN;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
       @ requires begin <= mid <= end;
       @ ensures \result;
       @ // splitting a slice splits its class count (like Functions.countElementSplit)

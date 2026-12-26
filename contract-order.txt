@@ -197,6 +197,16 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadOfBucketCount
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::elementsToReadCountClassEqBounded(de.wiesler.Classifier,[I,int,int,int)].JML model_behavior operation contract.0
 
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::beginPlusBucketStartBounded([I,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartNumBucketsEq([I,int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountNonneg(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountLeSize(int)].JML model_behavior operation contract.0
+
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketSizeLeMaxLemma(int)].JML model_behavior operation contract.0
+
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::countClassOfSliceEqSplit(de.wiesler.Classifier,[I,int,int,int,int)].JML model_behavior operation contract.0
 
 de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStartAligned(int)].JML model_behavior operation contract.0
@@ -250,6 +260,12 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::overflowBucketCharacteristi
 de.wiesler.Cleanup[de.wiesler.Cleanup::cleanedUpSlice([I,int,int,int,int,de.wiesler.Classifier,int)].JML model_behavior operation contract.0
 
 de.wiesler.Permute[de.wiesler.Permute::countBucketElementsEverywhere([I,int,int,int,de.wiesler.BucketPointers,de.wiesler.Classifier)].JML model_behavior operation contract.0
+
+de.wiesler.Permute[de.wiesler.Permute::inputFacts([I,[I,[I,[I,[I,[I,[I,de.wiesler.Classifier,de.wiesler.BucketPointers)].JML model_behavior operation contract.0
+
+de.wiesler.Permute[de.wiesler.Permute::swapSpaceLemma(int,int,int)].JML model_behavior operation contract.0
+
+de.wiesler.Permute[de.wiesler.Permute::spaceAndCountLemma(int,int,int,int,int,int,int,int,int)].JML model_behavior operation contract.0
 
 de.wiesler.Partition[de.wiesler.Partition::allBucketsClassified([I,int,int,de.wiesler.Classifier,[I)].JML model_behavior operation contract.0
 de.wiesler.Partition[de.wiesler.Partition::bucketCountsToTotalCount([I,int,int,[I,int)].JML model_behavior operation contract.0
