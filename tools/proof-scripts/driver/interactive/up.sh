@@ -1,0 +1,4 @@
+#!/bin/bash
+# up.sh tag proof
+cd /home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition; t=$1; rm -f /home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/srv/$t.in; mkfifo /home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/srv/$t.in; : > /home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/srv/$t.out
+( exec 3<>/home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/srv/$t.in; exec java -Xmx20g -Djava.io.tmpdir=/home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/jtmp -Dkey.contractOrder=/home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition/contract-order.txt -cp /home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/cls:tools/key-cli-3.1.0-dev.jar Srv "$2" <&3 > /home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/srv/$t.out 2>&1 ) & echo $! > /home/tmp/claude-5720/s/220923667373/scratchpad/w6-partition-tmp/srv/$t.pid

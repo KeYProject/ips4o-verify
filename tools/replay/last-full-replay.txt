@@ -268,7 +268,6 @@ REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equal
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucket((I,int,int)).JML accessible clause.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucketLemma((I,int,int)).JML model_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucketFromClassesLemma(de.wiesler.Classifier,(I,int,int,(I,int,int)).JML model_behavior operation contract.0.proof
-REPLAY incompatible proof repl | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__nonEmptyBucketsLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__permContainsLemma(_seq,_seq,int)).JML model_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__seqUpd(_seq,int,int)).JML model_behavior operation contract.0.proof
@@ -281,7 +280,6 @@ REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__small
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I)).JML normal_behavior operation contract.0.proof
-REPLAY incompatible proof repl | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__partition((I,int,int,(I,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sortednessFromPartitionSorted((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
 REPLAY incompatible proof repl | src/main/key-overflow/overflow/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__hasRemainingRead(int)).JML normal_behavior operation contract.0.proof
 REPLAY incompatible proof repl | src/main/key-overflow/overflow/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__write(int)).JML normal_behavior operation contract.0.proof
@@ -291,7 +289,6 @@ REPLAY incompatible proof repl | src/main/key-overflow/overflow/Buffers/de.wiesl
 REPLAY closed 0 | src/main/key-overflow/overflow/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__flush(int,(I,int,int)).JML normal_behavior operation contract.0.proof
 REPLAY incompatible proof repl | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__num_buckets()).JML normal_behavior operation contract.0.proof
 REPLAY incompatible proof repl | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__equal_buckets()).JML normal_behavior operation contract.0.proof
-REPLAY incompatible proof repl | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
 REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__alignedBoundariesKeepEnoughSpace(int,int)).JML model_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__Classifier((I,(I,int,boolean)).JML normal_behavior operation contract.0.proof
@@ -428,3 +425,7 @@ REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.w
 REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sortednessFromPartitionSorted((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
 REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Permute/de.wiesler.Permute(de.wiesler.Permute__permute((I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__partition((I,int,int,(I,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof

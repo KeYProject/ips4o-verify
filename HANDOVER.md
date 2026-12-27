@@ -1,12 +1,12 @@
 # Hand-over: unified source, javaSemantics + JavaCard:off re-verification
 
-Date: 2026-12-27. All agents are stopped and all their results are merged; nothing is running.
+Date: 2026-12-27. Agents may still be working on the two open contracts, in the scratch worktrees `w6-cleanup` and `w6-swapblock`.
 
 ## Where things stand
 
-**181 of the 188 contracts that need a proof are closed. 5 are open in scope, 2 are out of scope.** The project is NOT fully
-proven yet. Last full replay: 362 of 430 proof files close, no regressions. (The 179 quoted before was too low: the
-table generator mis-encoded file names containing `\seq`. `tools/replay/gen_wiki.py` is fixed.)
+**184 of the 188 contracts that need a proof are closed. 2 are open in scope (`Cleanup::cleanup`, `Permute::swap_block`), 2 are
+out of scope.** The project is NOT fully proven yet. 366 of 431 proof files close: full replay at 11a9acd, plus the proof-only
+additions since then, replayed one by one.
 
 | place | content |
 |---|---|
@@ -15,27 +15,24 @@ table generator mis-encoded file names containing `\seq`. `tools/replay/gen_wiki
 | `unify-src-next` / PR #6 | OpenCode session's work, built on `JavaCard:on`: its proofs don't count. Re-apply on top of `unify-src` and re-prove |
 | `unify-src-jcoff`, `unify-src-wip` | superseded; `-wip` is not merged, its Permute precondition chain was redone on `unify-src` |
 
-## Open work: 5 contracts
+## Open work: 2 contracts
 
 | contract | open goals | continue from | next step |
 |---|---:|---|---|
 | `Cleanup::cleanup` | 25 of 82 | `tools/proof-scripts/cleanup/` (README, `v2/cleanup-partial-25open.proof.gz`) | the goals after `distribute`, then the sort block |
 | `Permute::swap_block` | 35 of 62 | `tools/proof-scripts/permute/swap_block/` (README, 35-open partial) | `solr.arsolve` on the ~11 arithmetic goals; then a ghost lemma "moving one block updates the counts" |
-| `Permute::permute` | 24 of 38, **partial is stale** | `tools/proof-scripts/permute/permute-partial-24open.proof.gz` | it no longer loads since `countBucketElementsEverywhere` returns `\bigint` (a108840): port it with `DiffReplay` first |
-| `Sorter::sample_sort` | 35 | `tools/proof-scripts/sorter/partial/` (README, 35-open partial) | run the recipe that closed `sample` (in the README); it was started, not finished |
-| `Sorter::partition` | 31 | same folder, 31-open partial | 3 of the 31 are whole block proofs (297 goals were pruned back into them): use `main`'s hints, plain auto case-splits on `classOf` |
 
-`swap_block`, `permute` and `cleanup` are used by `Partition::partition` and `place_block`, which are closed relative to
-their contracts. The contracts of `swap_block` and `cleanup` have already turned out false under int wrap once (fixed
+`Partition::partition` (and so `Sorter::partition`) and `place_block` are closed relative to the contracts of these two.
+The contracts of `swap_block` and `cleanup` have already turned out false under int wrap once (fixed
 since), so a further spec fix could still reopen a closed caller.
 
 Everything can be worked on in parallel: one agent and one git worktree per contract. `main`'s manual steps for each are in
 `tools/proof-hints/<tree>/<proof>.txt`.
 
 Smaller items:
-- 68 proof files don't replay. 62 of them are stale duplicates: the same contract closes from the other tree
+- 65 proof files don't replay. 62 of them are stale duplicates: the same contract closes from the other tree
   (6 of these sit in `src/main/key`, 56 in `key-overflow`). `make check` fails on them. Delete them or replace them by the
-  closing twin. The other 6: 4 old proofs of open contracts, plus stale `treeSearchInvariantLemma` and Buffers
+  closing twin. The other 3: the old `cleanup` proof, plus stale `treeSearchInvariantLemma` and Buffers
   constructor files in `key-overflow/functional` (check these two against `src/main/key` first).
 - The `ensures_free` clauses of `Buffers.blockAligned` and `Constants.log2` stay assumed (KeY has no `binaryAnd` theory).
 - Out of scope: the `Tree::classify` accessible clause (`main` has no proof either, but Classifier proofs use it!) and
@@ -104,5 +101,9 @@ User rules (from the session):
 - **Strategy settings:** `STRAT` changes don't reach existing goals; set them in the load file or proof header before loading.
 - **Small goals that loop:** `arrayLengthIsAnInt` / `arrayLengthNotNegative` loop once other formulas are hidden; remove them.
 - **Always hide before arithmetic cuts** (DIVFIX/MODFIX); on full sequents they run for 30+ minutes or fail.
+- **Fastest way to work on a proof:** the interactive driver in `tools/proof-scripts/driver/interactive/` keeps it loaded and takes
+  commands. What closed the last Sorter/Permute proofs: symbex + simp-upd, rewrite all modulo terms to plain values, split into
+  single conjuncts, close each with only the relevant formulas kept.
+- `merge.py` misplaces branches if a worker pruned above an open goal: prune the base to the same node first.
 - Ideas for better tooling: `docs/key-cli-requirements.md`.
 

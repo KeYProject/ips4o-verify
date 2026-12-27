@@ -133,9 +133,8 @@ assumes a valid `Buffers` can close vacuously; it hid real spec bugs (`Buffers::
 `Classifier.countElement`'s `ensures \result >= 0`, false under int wrap). Only proofs under
 `intRules:javaSemantics` **and** `JavaCard:off` count.
 
-Status 2026-12-27: of the 188 non-block contracts in `main`'s `contracts/all.txt`, **181 replay closed** under these
-settings, 5 are open (`Sorter::partition`, `Sorter::sample_sort`, `Permute::swap_block`, `Permute::permute`,
-`Cleanup::cleanup`) and 2 are out of scope. Full replay: 362 of 430 proof files close; most of the rest are stale
+Status 2026-12-27: of the 188 non-block contracts in `main`'s `contracts/all.txt`, **184 replay closed** under these
+settings, 2 are open (`Permute::swap_block`, `Cleanup::cleanup`) and 2 are out of scope. Full replay: 366 of 431 proof files close; most of the rest are stale
 duplicates of closed contracts. Per-contract table:
 [Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status). Open work: `HANDOVER.md`.
 

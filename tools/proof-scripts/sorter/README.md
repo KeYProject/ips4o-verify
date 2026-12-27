@@ -1,11 +1,6 @@
-# Sorter partial proofs (JavaCard:off, javaSemantics)
+# Sorter proofs (JavaCard:off, javaSemantics)
 
-`\javaSource` is relative (`../../../../src/main/java`); `gunzip -k` before `key-cli replay`.
-
-| file | contract | open goals |
-|---|---|---|
-| `sample_sort-35open.proof.gz` | `Sorter::sample_sort` | 35 (DiffReplay port of the old proof + `AUTO=30000`) |
-| `partition-31open.proof.gz` | `Sorter::partition` | 31 (DiffReplay port; the 279 goals below the two block-validity nodes "valuesBeforePartition == before_from_sorted_samples / invariant_for(classifier)" and "seqPerm / classOf(split0) != classOf(split1) / exists" and the 18 seqPerm goals of the `before_from_sorted_samples == before_copy_unique` block were pruned back to those three block-validity nodes) |
+All Sorter contracts are closed. Recipes, for reuse on other proofs. `sample_sort`: see `sample_sort/README.md`.
 
 `Sorter::sample` closed (in `src/main/key/Sorter`, `.proof.gz`). Recipe that closed it, starting from the
 DiffReplay port (20 open), with `Drv13` (`PLANSEP=$'\n'`):
@@ -28,7 +23,7 @@ NarrayLengthIsAnInt+arrayLengthNotNegative
 A3000
 ```
 
-Lessons (apply to the two open proofs):
+Lessons:
 - These proofs carry `SPLITTING_OFF` and `NON_LIN_ARITH_NONE` in their header: auto never splits a succedent
   conjunction and never expands `moduloInt`. Set `SPLITTING_DELAYED` / `NON_LIN_ARITH_DEF_OPS` explicitly.
 - `arrayLengthIsAnInt`/`arrayLengthNotNegative` loop forever on small hidden goals: remove them (`N`).
@@ -40,12 +35,17 @@ Lessons (apply to the two open proofs):
 New Drv13 ops (driver/Drv13.java): `O<n>` unify equal-printing binder terms, `o<n>` unify the differing pair of
 a succedent goal, `L` equation chain, `a<n>` auto re-enabling goals, `q<regex>` term-difference diagnostics.
 
-Next steps:
-- sample_sort: run `L, A3000, o3000, A3000, SSPLITTING_OPTIONS_KEY=SPLITTING_DELAYED,
-  NarrayLengthIsAnInt+arrayLengthNotNegative, A10000` (was started, not finished), then work the remaining goals
-  (loop-invariant preservation / Pre+Post of `sample_sort_recurse_on`, the `sortednessFromPartitionSorted` block, final post).
-- partition: plain auto with splitting on the two pruned block goals case-splits on `classOf` values (91 open):
-  use main's hints instead (`tools/proof-hints/key/...Sorter__partition...`): instantiate the copy_unique postcondition
-  at 0 and 1, `Use Dependency Contract` of `Classifier::classOf` between `heapAfter_from_sorted_samples` and
-  `heapAfter_PartitionResult`, Classifier `<inv>` dependency contract. The `Pre (copy_unique)` goal must establish the new
-  `(\bigint) begin + (\bigint) count * step - 1 < end` (from `(\bigint) step * num_buckets - 1 <= num_samples`).
+`Sorter::partition` closed (in `src/main/key/Sorter`, `.proof.gz`; no JML change). What closed it, starting from the 31-open port:
+- Arithmetic and `Pre` goals: split all conjuncts (`andRight`), `D3000`, `A3000`, `A3000`. The leftovers needed the
+  `Storage` class invariant axiom or one `allLeft` instance.
+- Block-validity and final-post goals: prune back to the "Validity"/"Usage" node, hide the `result_partition_<n>` select
+  formulas (they cause case splits), set `CLASS_AXIOM_OFF`, `SPLITTING_OFF`, `NON_LIN_ARITH_NONE`, run auto to the end of the
+  symbolic execution, then split the conjuncts. Every conjunct is then a small goal. Afterwards set
+  `SPLITTING_DELAYED` and `NON_LIN_ARITH_DEF_OPS` again.
+- Per conjunct: `Contract_axiom_for_<lemma>_in_de_wiesler_Sorter` for the `*Lemma` asserts, `Definition_axiom_*` on the
+  antecedent lemmas for the final post, dependency contract of `classOf` for `split0`/`split1`, `applyEqReverse` or
+  `seqPermTrans` for `seqPerm`, and `exists` instances taken from the skolems (`j_0 - begin`).
+- Frame condition: apply `Class_invariant_axiom_for_de_wiesler_Storage` first (gives the non-null facts), hide everything
+  except the heap equations, bounds and disjointness, then auto.
+- Merge workers with `cleanup/merge.py`. If a worker pruned above an open goal of the base, prune the base to the same node
+  first, otherwise that branch is skipped or merged at the wrong place.
