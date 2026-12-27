@@ -1,0 +1,33 @@
+import sys; sys.path.insert(0, __file__.rsplit('/',1)[0]); from common import *
+K1 = "de.wiesler.BucketPointers::elementsToReadCountClassEq(heapAfter_BucketPointers, self_0, classifier, values, begin, end, b_0) = de.wiesler.Classifier::countClassOfSliceEq(heapAfter_classify_locally, classifier, values, begin, l_2*256+begin, b_0)"
+K2 = "0 <= select<int>(heapAfter_classify_locally, bucket_starts, arr(b_0)) & select<int>(heapAfter_classify_locally, bucket_starts, arr(b_0)) <= select<int>(heapAfter_classify_locally, bucket_starts, arr(b_0 + 1))"
+st = [PSN,
+ r"T^\\forall int bucket;.*elementsToReadCountClassEq\(@@b_0",
+ r"BelementsToReadCountClassEq\(classifier, values, begin, end, b_0\)@@countClassOfSliceEq\(values, begin, l_2 \* 256 \+ begin, b_0\) @heapAfter_BucketPointers@@heapAfter_classify_locally",
+ r"T^\\forall int b;.*countClassOfSliceEq\(values, begin, l_2 \* 256 \+ begin, b\) @heapAfter_classify_locally \* -1@@b_0",
+ r"T^\\forall int b; \( \( \( 2147483648 \+ jmod@@b_0",
+ r"T^\\forall int b;.*bucketSize\(self_0, b\)@@b_0",
+ r"T^\\forall int b;.*self.bufferLen\(b\) ?@heapAfter_classify_locally = 256 \|@@b_0",
+ r"T^\\forall int b;.*<= -256 \+ bucket_starts\[b\]@heapAfter_classify_locally \* -1@@b_0",
+ r"T^\\forall int b;.*self.indices\[b\]@heapAfter_classify_locally >= 0@@b_0",
+ r"T^\\forall int b;.*self.indices\[b\]@heapAfter_classify_locally <= 256@@b_0",
+ r"HContract_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier@@countClassOfSliceEq\(values, begin, l_2 \* 256 \+ begin, b_0\) @heapAfter_classify_locally@@^classifier.countClassOfSliceEq\(values, begin, l_2 \* 256 \+ begin, b_0\) @heapAfter_classify_locally",
+ "K!5000@@" + K1,
+ r"HDefinition_axiom_for_bufferLen_in_de_wiesler_Buffers@@self.bufferLen\(b_0\) ?@heapAfter_classify_locally@@^self.bufferLen\(b_0\) ?@heapAfter_classify_locally",
+ r"HDefinition_axiom_for_bufferLen_in_de_wiesler_Buffers@@self.bufferLen\(b_0\) ?@heapAfter_classify_locally@@^self.bufferLen\(b_0\) ?@heapAfter_classify_locally",
+ r"HDefinition_axiom_for_bufferLen_in_de_wiesler_Buffers@@self.bufferLen\(b_0\) ?@heapAfter_classify_locally@@^self.bufferLen\(b_0\) ?@heapAfter_classify_locally",
+ r"HDefinition_axiom_for_bufferLen_in_de_wiesler_Buffers@@self.bufferLen\(b_0\) ?@heapAfter_classify_locally@@^self.bufferLen\(b_0\) ?@heapAfter_classify_locally",
+ r"HDefinition_axiom_for_bufferLen_in_de_wiesler_Buffers@@self.bufferLen\(b_0\) ?@heapAfter_classify_locally@@^self.bufferLen\(b_0\) ?@heapAfter_classify_locally",
+ r"HDefinition_axiom_for_bufferLen_in_de_wiesler_Buffers@@self.bufferLen\(b_0\) ?@heapAfter_classify_locally@@^self.bufferLen\(b_0\) ?@heapAfter_classify_locally",
+ r"HDefinition_axiom_for_bufferLen_in_de_wiesler_Buffers@@self.bufferLen\(b_0\) ?@heapAfter_classify_locally@@^self.bufferLen\(b_0\) ?@heapAfter_classify_locally",
+ r"HDefinition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions@@isSortedSliceTransitive\(bucket_starts, 0, 1 \+ result_num_buckets\) @heapAfter_classify_locally@@^de.wiesler.Functions.isSortedSliceTransitive",
+ "A20",
+ r"T^\\forall int i;.*bucket_starts\[j\]@heapAfter_classify_locally@@0",
+ r"T^\\forall int j;.*bucket_starts\[0\]@heapAfter_classify_locally@@b_0",
+ r"T^\\forall int i;.*bucket_starts\[j\]@heapAfter_classify_locally@@b_0",
+ r"T^\\forall int j;.*bucket_starts\[b_0\]@heapAfter_classify_locally@@b_0 + 1",
+ r"Zbucket_starts\[0\]|^classifier.\$inv|^arr_[0-9]+<<selectSK>> = |\$created|^result_num_buckets [<>]=|= bucket_starts|bucket_starts =|null|bucket_starts\[j\]|anon\(|self_0.buffer|b_0|^l_2|^begin|^end|l_2 \* 256|countClassOfSliceEq|wellFormed|heapAfter_BucketPointers\]|disjoint",
+ "A3000", "D3000", "M3000", "A10000", "D3000", "M3000", "A10000",
+ "SSPLITTING_OPTIONS_KEY=SPLITTING_NORMAL", "A20000", "D3000", "A10000",
+]
+sys.stdout.write(out([seg("330623", st)]))
