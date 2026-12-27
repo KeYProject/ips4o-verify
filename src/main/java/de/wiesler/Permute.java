@@ -463,8 +463,10 @@ public final class Permute {
     /*@ model_behaviour
       @ requires 0 <= bucket < bucket_pointers.num_buckets;
       @ requires bucket_pointers.num_buckets == classifier.num_buckets;
-      @ static model int countBucketElementsEverywhere(int[] values, int begin, int end, int bucket, BucketPointers bucket_pointers, Classifier classifier) {
-      @     return bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, bucket) + bucket_pointers.writtenCountOfBucket(bucket);
+      @ // \bigint: under Java int semantics the sum may wrap, then the space precondition of swap_block/place_block
+      @ // (count + BUFFER_SIZE <= bucketSize) holds vacuously for a full bucket
+      @ static model \bigint countBucketElementsEverywhere(int[] values, int begin, int end, int bucket, BucketPointers bucket_pointers, Classifier classifier) {
+      @     return (\bigint) bucket_pointers.elementsToReadCountClassEq(classifier, values, begin, end, bucket) + bucket_pointers.writtenCountOfBucket(bucket);
       @ }
       @*/
 
