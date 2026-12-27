@@ -64,7 +64,8 @@ public class Drv13 {
       else if (c == 'C') concatPerm(p, env, Integer.parseInt(arg));
       else if (c == 'I') anyint(p, env, Integer.parseInt(arg));
       else if (c == 'F') itesplit(p, env, Integer.parseInt(arg));
-      else if (c == 'W') MATCH = arg;
+      else if (c == 'V') { SELOV = arg; }
+      else if (c == 'W') { MATCH = arg; if (System.getenv("WDBG") != null) for (Goal g : p.openGoals()) { StringBuilder sb = new StringBuilder(); for (var f : g.sequent().succedent().asList()) sb.append(pr(p, (de.uka.ilkd.key.logic.JTerm) f.formula())).append(" ;; "); System.out.println("  WD " + g.node().serialNr() + " sel=" + under(g, null) + " " + sb.substring(0, Math.min(250, sb.length()))); } }
       else if (c == 'E') eqinst(p, env, Integer.parseInt(arg));
       else if (c == 'U') uinst(p, env, arg);
       else if (c == 'P') pruneTo(p, arg);
@@ -73,6 +74,9 @@ public class Drv13 {
       else if (c == 'J') ksplit(p, env, arg);
       else if (c == 'V') vdiag(p);
       else if (c == 'G') gapply(p, env, arg);
+      else if (c == 'T') tinst(p, env, arg);
+      else if (c == 'H') happly(p, env, arg);
+      else if (c == 'Z') { var kp = java.util.regex.Pattern.compile(arg); int n = 0; List<Goal> td = new ArrayList<>(); for (Goal g : p.openGoals()) td.add(g); for (Goal g : td) { if (!under(g, selset())) continue; hideExcept(p, g, null, kp); n++; } System.out.println("ZHIDE " + n + " open " + p.openGoals().size()); }
       else if (c == 'Y') { for (Goal g : p.openGoals()) for (String tn : arg.split("\\+")) { if (g.ruleAppIndex().tacletIndex().lookup(tn) == null) { var tc = p.getInitConfig().lookupActiveTaclet(new org.key_project.logic.Name(tn)); if (tc != null) { g.ruleAppIndex().tacletIndex().add(de.uka.ilkd.key.rule.NoPosTacletApp.createNoPosTacletApp(tc)); g.ruleAppIndex().clearIndexes(); } } } }
       else if (c == 'F') fixca(p, env, arg);
       else if (c == 'S') { String[] q = arg.split("="); de.uka.ilkd.key.strategy.StrategyProperties sp = p.getSettings().getStrategySettings().getActiveStrategyProperties(); sp.setProperty(q[0], q[1]); de.uka.ilkd.key.strategy.JavaStrategy.updateStrategySettings(p, sp); p.setActiveStrategy(p.getServices().getProfile().getDefaultStrategyFactory().create(p, sp)); }
@@ -101,12 +105,14 @@ public class Drv13 {
     ProofSaver.saveToFile(Paths.get(a[1]), p);
   }
 
-  static java.util.Set<Integer> selset() { String s = System.getenv("AUTOSEL"); if (s == null) return null; java.util.Set<Integer> r = new java.util.HashSet<>(); for (String x : s.split(",")) r.add(Integer.parseInt(x.trim())); return r; }
+  static String SELOV = null;
+  static java.util.Set<Integer> selset() { String s = SELOV != null ? (SELOV.isEmpty() ? null : SELOV) : System.getenv("AUTOSEL"); if (s == null) return null; java.util.Set<Integer> r = new java.util.HashSet<>(); for (String x : s.split(",")) r.add(Integer.parseInt(x.trim())); return r; }
   static KeYEnvironment<?> ENV; static boolean DUMPING = false; static String MATCH = null;
   static boolean under(Goal g, java.util.Set<Integer> ss) {
     String m = DUMPING ? null : (MATCH != null ? (MATCH.isEmpty() ? null : MATCH) : System.getenv("AUTOMATCH"));
     boolean whole = m != null && m.startsWith("A:"); if (whole) m = m.substring(2);
-    if (m != null) { StringBuilder sb = new StringBuilder(); for (var f : (whole ? g.sequent().asList() : g.sequent().succedent().asList())) sb.append(de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) f.formula(), ENV.getServices()).replaceAll("\\s+", " ")).append(" ;; ");
+    boolean left = m != null && m.startsWith("L:"); if (left) m = m.substring(2);
+    if (m != null) { StringBuilder sb = new StringBuilder(); for (var f : (whole ? g.sequent().asList() : left ? g.sequent().antecedent().asList() : g.sequent().succedent().asList())) sb.append(de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) f.formula(), ENV.getServices()).replaceAll("\\s+", " ").trim()).append(" ;; ");
       boolean neg = m.startsWith("!"); boolean hit = java.util.regex.Pattern.compile(neg ? m.substring(1) : m).matcher(sb).find(); if (hit == neg) return false; }
     if (ss == null) return true; Node n = g.node(); while (n != null) { if (ss.contains(n.serialNr())) return true; n = n.parent(); } return false; }
   static void collectMods(de.uka.ilkd.key.logic.JTerm t, java.util.LinkedHashSet<de.uka.ilkd.key.logic.JTerm> out, String den) {
@@ -243,10 +249,33 @@ public class Drv13 {
     ImmutableList<Goal> res = g.apply(a2);
     Goal show = null, use = null;
     for (Goal c : res) { boolean inSucc = false; for (var sf2 : c.sequent().succedent()) if (sf2.formula().equals(f)) inSucc = true; if (inSucc) show = c; else use = c; }
+    if (KEEP != null) show = hideExcept(p, show, f, KEEP);
     p.getSettings().getStrategySettings().setMaxSteps(steps);
     env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(show));
     if (isClosedBelow(cutNode, use)) return use;
     p.pruneProof(cutNode); return null;
+  }
+  static java.util.regex.Pattern KEEP = null;
+  static Goal hideExcept(Proof p, Goal g, de.uka.ilkd.key.logic.JTerm f, java.util.regex.Pattern keep) {
+    var sv = p.getServices();
+    boolean changed = true;
+    while (changed) { changed = false;
+      for (boolean ante : new boolean[]{true, false}) {
+        for (var sf : (ante ? g.sequent().antecedent() : g.sequent().succedent()).asList()) {
+          var t = (de.uka.ilkd.key.logic.JTerm) sf.formula();
+          if (!ante && f != null && t.equals(f)) continue;
+          if (!ante && keep.matcher(pr(p, t)).find() && (keep.pattern().contains("null") || !pr(p, t).contains(" = null"))) continue;
+          if (ante && keep.matcher(pr(p, t)).find()) continue;
+          var pio = new org.key_project.prover.sequent.PosInOccurrence(sf, org.key_project.logic.PosInTerm.getTopLevel(), ante);
+          String tn = ante ? "hide_left" : "hide_right";
+          var apps = g.ruleAppIndex().getTacletAppAt(new org.key_project.prover.proof.rulefilter.TacletFilter() { protected boolean filter(org.key_project.prover.rules.Taclet tt) { return tt.name().toString().equals(tn); } }, pio, sv.getOverlay(g.getLocalNamespaces()));
+          if (apps.isEmpty()) continue;
+          g = g.apply(apps.head()).head(); changed = true; break;
+        }
+        if (changed) break;
+      }
+    }
+    return g;
   }
   static Goal cutSplitProve(Proof p, KeYEnvironment<?> env, Goal g, de.uka.ilkd.key.logic.JTerm f, de.uka.ilkd.key.logic.JTerm idx, int steps) {
     var services = p.getServices();
@@ -532,7 +561,9 @@ public class Drv13 {
     for (Goal g : p.openGoals()) { var tc = g.ruleAppIndex().tacletIndex(); boolean found = false; for (var a : tc.allNoPosTacletApps()) if (a.taclet().name().toString().equals("seqPermRefl")) found = true; System.out.println("REFL inIndex(noPos)=" + found); break; }
   }
   static void kcut(Proof p, KeYEnvironment<?> env, String arg) {
-    String[] q = arg.split("@@", 2); int steps = Integer.parseInt(q[0]); String fs = q[1];
+    String[] q = arg.split("@@", 2); boolean nouse = q[0].startsWith("!"); String st0 = nouse ? q[0].substring(1) : q[0]; KEEP = null;
+    if (st0.contains("~")) { KEEP = java.util.regex.Pattern.compile(st0.substring(st0.indexOf('~') + 1)); st0 = st0.substring(0, st0.indexOf('~')); }
+    int steps = Integer.parseInt(st0); String fs = q[1];
     int ok = 0, fail = 0;
     List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
     for (Goal g : todo) { if (!under(g, selset())) continue;
@@ -542,11 +573,11 @@ public class Drv13 {
         Goal u = cutProve(p, env, g, f, steps);
         if (u == null) { fail++; System.out.println("KCUT fail " + g.node().serialNr()); continue; }
         ok++;
-        p.getSettings().getStrategySettings().setMaxSteps(steps);
-        env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(u));
+        if (!nouse) { p.getSettings().getStrategySettings().setMaxSteps(steps);
+        env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(u)); }
       } catch (Throwable ex) { fail++; System.out.println("KCUT err " + g.node().serialNr() + " " + ex); }
     }
-    System.out.println("KCUT done ok=" + ok + " fail=" + fail + " open " + p.openGoals().size());
+    KEEP = null; System.out.println("KCUT done ok=" + ok + " fail=" + fail + " open " + p.openGoals().size());
   }
   static de.uka.ilkd.key.logic.JTerm parseIn(Proof p, Goal g, String fs) {
     var ns = p.getServices().getNamespaces().copy(); ns.add(g.getLocalNamespaces());
@@ -617,6 +648,75 @@ public class Drv13 {
       } catch (Throwable ex) { System.out.println("GAPPLY err " + g.node().serialNr() + " " + ex); }
     }
     System.out.println("GAPPLY " + tn + " " + n + " open " + p.openGoals().size());
+  }
+  // T<regex>@@<term>[@@<term2>...]: allLeft on antecedent foralls whose printout matches regex; successive terms instantiate nested quantifiers
+  static void tinst(Proof p, KeYEnvironment<?> env, String arg) {
+    String[] q = arg.split("@@"); var pat = java.util.regex.Pattern.compile(q[0]); int n = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g0 : todo) { if (!under(g0, selset())) continue; Goal g = g0;
+      org.key_project.prover.sequent.SequentFormula sf = null;
+      for (var x : g.sequent().antecedent().asList()) { var t = (de.uka.ilkd.key.logic.JTerm) x.formula(); if (t.op() == de.uka.ilkd.key.logic.op.Quantifier.ALL && pat.matcher(pr(p, t)).find()) { sf = x; break; } }
+      if (sf == null) { System.out.println("TINST nomatch " + g.node().serialNr()); if (System.getenv("TDBG") != null) for (var x : g.sequent().antecedent().asList()) { String z = pr(p, (de.uka.ilkd.key.logic.JTerm) x.formula()); if (z.startsWith("\\forall") && z.contains(System.getenv("TDBG"))) System.out.println("   TD " + z.substring(0, Math.min(400, z.length()))); } continue; }
+      try {
+        { de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces());
+          List<String> tqs = new ArrayList<>();
+          if (q[1].contains("%*")) { var m0 = java.util.regex.Pattern.compile("%\\*([A-Za-z]+)_").matcher(q[1]); m0.find(); String nm = m0.group(1);
+            StringBuilder sb = new StringBuilder(); for (var f : g.sequent().asList()) sb.append(pr(p, (de.uka.ilkd.key.logic.JTerm) f.formula())).append(" ;; ");
+            var mm = java.util.regex.Pattern.compile("\\b" + nm + "_(\\d+)\\b").matcher(sb); Set<String> ids = new LinkedHashSet<>(); while (mm.find()) ids.add(mm.group(1));
+            for (String id : ids) tqs.add(q[1].replace("%*" + nm + "_", nm + "_" + id)); }
+          else { String tq = skres(p, g, q[1]); if (tq == null) { System.out.println("TINST nosk " + g.node().serialNr()); continue; } tqs.add(tq); }
+          for (String tq : tqs) {
+          de.uka.ilkd.key.logic.JTerm ct = parseIn(p, g, tq);
+          var pio = new org.key_project.prover.sequent.PosInOccurrence(sf, org.key_project.logic.PosInTerm.getTopLevel(), true);
+          var apps = g.ruleAppIndex().getTacletAppAt(new org.key_project.prover.proof.rulefilter.TacletFilter() { protected boolean filter(org.key_project.prover.rules.Taclet tt) { return tt.name().toString().equals("allLeft"); } }, pio, sv);
+          if (apps.isEmpty()) { System.out.println("TINST noapp " + g.node().serialNr()); continue; }
+          var ap = apps.head(); org.key_project.logic.op.sv.SchemaVariable tsv = null; for (var x : ap.uninstantiatedVars()) if (x.name().toString().equals("t")) tsv = x;
+          g = g.apply(ap.addCheckedInstantiation(tsv, ct, sv, true)).head(); n++;
+          sf = null; for (var x : g.sequent().antecedent().asList()) { var t = (de.uka.ilkd.key.logic.JTerm) x.formula(); if (t.op() == de.uka.ilkd.key.logic.op.Quantifier.ALL && pat.matcher(pr(p, t)).find()) { sf = x; break; } } if (sf == null) break; } }
+      } catch (Throwable ex) { System.out.println("TINST err " + g0.node().serialNr() + " " + ex); }
+    }
+    System.out.println("TINST " + n + " open " + p.openGoals().size());
+  }
+  // H<taclet>@@<regex>: apply find-taclet at top level of first antecedent formula (or succedent if regex starts with S:) matching regex
+  static void happly(Proof p, KeYEnvironment<?> env, String arg) {
+    String[] q = arg.split("@@", 3); String tn = q[0]; String re = q[1]; boolean ante = true; if (re.startsWith("S:")) { ante = false; re = re.substring(2); }
+    java.util.regex.Pattern subPat = q.length > 2 ? java.util.regex.Pattern.compile(q[2]) : null;
+    var pat = java.util.regex.Pattern.compile(re); int n = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g : todo) { if (!under(g, selset())) continue;
+      org.key_project.prover.sequent.SequentFormula sf = null;
+      for (var x : (ante ? g.sequent().antecedent() : g.sequent().succedent()).asList()) { if (pat.matcher(pr(p, (de.uka.ilkd.key.logic.JTerm) x.formula())).find()) { sf = x; break; } }
+      if (sf == null) { System.out.println("HAPPLY nomatch " + g.node().serialNr()); continue; }
+      try { de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces());
+        var pio = new org.key_project.prover.sequent.PosInOccurrence(sf, org.key_project.logic.PosInTerm.getTopLevel(), ante);
+        var filt = new org.key_project.prover.proof.rulefilter.TacletFilter() { protected boolean filter(org.key_project.prover.rules.Taclet tt) { return tt.name().toString().equals(tn); } };
+        var apps = subPat == null ? g.ruleAppIndex().getTacletAppAt(filt, pio, sv) : null;
+        if (subPat != null) {
+          java.util.ArrayDeque<org.key_project.logic.PosInTerm> st = new java.util.ArrayDeque<>(); st.push(org.key_project.logic.PosInTerm.getTopLevel());
+          java.util.List<org.key_project.logic.PosInTerm> order = new java.util.ArrayList<>();
+          java.util.ArrayDeque<org.key_project.logic.PosInTerm> qq = new java.util.ArrayDeque<>(); qq.add(org.key_project.logic.PosInTerm.getTopLevel());
+          while (!qq.isEmpty()) { var pt = qq.poll(); order.add(pt); var tt = (de.uka.ilkd.key.logic.JTerm) pt.getSubTerm(sf.formula()); for (int i = 0; i < tt.arity(); i++) qq.add(pt.down(i)); }
+          for (var pt : order) { var tt = (de.uka.ilkd.key.logic.JTerm) pt.getSubTerm(sf.formula()); if (!subPat.matcher(pr(p, tt)).find()) continue;
+            var pio2 = new org.key_project.prover.sequent.PosInOccurrence(sf, pt, ante); var a2 = g.ruleAppIndex().getTacletAppAt(filt, pio2, sv);
+            if (System.getenv("HDBG") != null) { var all = g.ruleAppIndex().getTacletAppAt(new org.key_project.prover.proof.rulefilter.TacletFilter() { protected boolean filter(org.key_project.prover.rules.Taclet tt) { return true; } }, pio2, sv); StringBuilder sb = new StringBuilder(); for (var x : all) sb.append(x.taclet().name()).append(' '); System.out.println("HDBG " + pt + " " + pr(p, tt).substring(0, Math.min(80, pr(p, tt).length())) + " :: " + sb); }
+            if (!a2.isEmpty()) { apps = a2; break; } }
+          if (apps == null) { System.out.println("HAPPLY nosub " + g.node().serialNr()); continue; }
+        }
+        if (apps.isEmpty()) { System.out.println("HAPPLY noapp " + g.node().serialNr()); continue; }
+        var ap = apps.head(); if (!ap.complete()) ap = ap.tryToInstantiate(sv);
+        g.apply(ap); n++;
+      } catch (Throwable ex) { System.out.println("HAPPLY err " + g.node().serialNr() + " " + ex); }
+    }
+    System.out.println("HAPPLY " + tn + " " + n + " open " + p.openGoals().size());
+  }
+  // replace @name_ by newest skolem name_<n> occurring in the goal's sequent (max n); @@ is separator so use '%name_'
+  static String skres(Proof p, Goal g, String t) {
+    var m = java.util.regex.Pattern.compile("%([A-Za-z]+)_").matcher(t); StringBuffer out = new StringBuffer();
+    String txt = null;
+    while (m.find()) { if (txt == null) { StringBuilder sb = new StringBuilder(); for (var f : g.sequent().asList()) sb.append(pr(p, (de.uka.ilkd.key.logic.JTerm) f.formula())).append(" ;; "); txt = sb.toString(); }
+      var mm = java.util.regex.Pattern.compile("\\b" + m.group(1) + "_(\\d+)\\b").matcher(txt); int best = -1; while (mm.find()) best = Math.max(best, Integer.parseInt(mm.group(1)));
+      if (best < 0) return null; m.appendReplacement(out, m.group(1) + "_" + best); }
+    m.appendTail(out); return out.toString();
   }
   static void collectDivs(de.uka.ilkd.key.logic.JTerm t, java.util.LinkedHashSet<de.uka.ilkd.key.logic.JTerm> out, String den) {
     if (t.op().name().toString().equals("div") && t.arity() == 2 && t.sub(1).toString().equals(den) && t.freeVars().isEmpty() && !t.containsJavaBlockRecursive()) out.add(t);

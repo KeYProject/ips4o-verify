@@ -50,3 +50,17 @@ Used for the Sorter proofs after the switch to `JavaCard:off`: `Sorter::sort((I)
 `elementOf((X, $created), freshLocs(heap))` for the fresh Storage array X that aliases `values`,
 see `sorter/jcoff/README.md`), `allBucketsInRangeSorted` accessible clause (inRangeInt cuts),
 `nonEmptyBucketsLemma`/`equalityBucketsLemma` (`DIVFIX=15000 STRATR=CLASS_AXIOM_OPTIONS_KEY=CLASS_AXIOM_OFF AUTO=3000,20000`).
+
+`driver/Drv13.java` runs one `PLAN` (steps separated by `PLANSEP`, e.g. `PLANSEP=$'\n' PLAN="$(cat f.plan)"`).
+Steps act on the open goals selected by the last `W<regex>` (matched against the succedent; prefix `L:`
+antecedent, `A:` whole sequent, `!` negates). The steps used for `sample_sort_recurse_on` are:
+`A<n>` auto, `S<key>=<value>`, `N`/`Y<taclet>` remove/re-add a taclet, `D<n>`/`M<n>` DIVFIX/MODFIX,
+`J<n>@@<formula>` cut, `K[!]<n>[~<keepRegex>]@@<formula>` cut whose show branch auto must close,
+`T<regex>@@<term>` allLeft on the first antecedent quantifier matching regex (`%k_` = newest skolem
+`k_<n>`, `%*iv_` = each), `G<taclet>@@<assumesRegex>@@sv=term;...` no-find taclet such as
+`seqPermForall`, `H<taclet>@@[S:]<formulaRegex>[@@<subtermRegex>]` taclet at a formula or its first
+matching subterm, `Z<keepRegex>` hide every formula not matching keepRegex.
+`sorter/recurse_on/1-base.plan` and `2-tail.plan` close the last open goals of
+`Sorter::sample_sort_recurse_on`. In `2-tail.plan` the `Z` steps keep `wellFormed` and `values = null`:
+`narrowSelectArrayType` needs both to turn `(int)select<any>(h, values, arr(i))`, which
+`seqPermForall` produces from `\dl_seq_def_workaround`, into `select<int>(h, values, arr(i))`.
