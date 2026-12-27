@@ -1,6 +1,6 @@
 """gen_wiki.py <replay log> <output.md>: per-contract status table for the wiki page Contract-Status.
 Run from the root of the worktree the log was made in (needs the branch origin/main for the contract lists)."""
-import os, re, subprocess, collections, sys
+import gzip, os, re, subprocess, collections, sys
 LOG, OUT = sys.argv[1:3]
 W16 = REPO = os.getcwd()
 def git(*a): return subprocess.check_output(('git', '-c', 'core.quotepath=off') + a, text=True)
@@ -35,10 +35,10 @@ for l in open(LOG):
     r, p = l.rstrip('\n').split(' | ', 1)
     closed = 'closed 0' in r
     full = os.path.join(W16, p)
-    try:
-        t = open(full, errors='replace').read(8000)
-    except Exception:
-        t = ''
+    if os.path.exists(full):
+        t = open(full, errors='replace').read(12000)
+    else:  # stored gzipped; a missing proof is an error, not 'legacy settings'
+        t = gzip.open(full + '.gz', 'rt', errors='replace').read(12000)
     js = ('intRules:javaSemantics' in t) and ('JavaCard:off' in t)
     res[norm(p.rsplit('/', 1)[1])].append((p.rsplit('/', 1)[0], closed, js, r.strip()))
 
