@@ -1,0 +1,1 @@
+WisClassifiedBlock\(;;;T^\\forall int block;.*isClassifiedBlock@@block_0;;;ZisClassifiedBlock|block_0|l_2|begin|end|values|null|wellFormed|heapAfter|anon_heap|created|self_0.buffer|storage|classifier;;;D3000;;;M3000;;;A1000;;;A3000;;;BS:isClassifiedBlock@@^classifier.isClassifiedBlock\(;;;A100;;;R10;;;A3000;;;W

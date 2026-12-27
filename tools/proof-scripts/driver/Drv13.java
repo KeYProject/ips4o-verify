@@ -76,6 +76,7 @@ public class Drv13 {
       else if (c == 'G') gapply(p, env, arg);
       else if (c == 'T') tinst(p, env, arg);
       else if (c == 'H') happly(p, env, arg);
+      else if (c == 'B') udep(p, env, arg);
       else if (c == 'Z') { var kp = java.util.regex.Pattern.compile(arg); int n = 0; List<Goal> td = new ArrayList<>(); for (Goal g : p.openGoals()) td.add(g); for (Goal g : td) { if (!under(g, selset())) continue; hideExcept(p, g, null, kp); n++; } System.out.println("ZHIDE " + n + " open " + p.openGoals().size()); }
       else if (c == 'Y') { for (Goal g : p.openGoals()) for (String tn : arg.split("\\+")) { if (g.ruleAppIndex().tacletIndex().lookup(tn) == null) { var tc = p.getInitConfig().lookupActiveTaclet(new org.key_project.logic.Name(tn)); if (tc != null) { g.ruleAppIndex().tacletIndex().add(de.uka.ilkd.key.rule.NoPosTacletApp.createNoPosTacletApp(tc)); g.ruleAppIndex().clearIndexes(); } } } }
       else if (c == 'F') fixca(p, env, arg);
@@ -678,6 +679,37 @@ public class Drv13 {
     System.out.println("TINST " + n + " open " + p.openGoals().size());
   }
   // H<taclet>@@<regex>: apply find-taclet at top level of first antecedent formula (or succedent if regex starts with S:) matching regex
+  // U[S:]formulaRegex@@subtermRegex[@@stepRegex]: Use Dependency Contract at first (BFS) matching subterm; step = first candidate step whose subterm text matches stepRegex
+  static void udep(Proof p, KeYEnvironment<?> env, String arg) {
+    String[] q = arg.split("@@", 3); String re = q[0]; boolean ante = true; if (re.startsWith("S:")) { ante = false; re = re.substring(2); }
+    var subPat = java.util.regex.Pattern.compile(q[1]); var stepPat = q.length > 2 ? java.util.regex.Pattern.compile(q[2]) : null;
+    var pat = java.util.regex.Pattern.compile(re); int n = 0; var R = de.uka.ilkd.key.rule.UseDependencyContractRule.INSTANCE;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g : todo) { if (!under(g, selset())) continue;
+      try { de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces()); boolean done = false;
+        for (var sf : (ante ? g.sequent().antecedent() : g.sequent().succedent()).asList()) { if (done) break;
+          if (!pat.matcher(pr(p, (de.uka.ilkd.key.logic.JTerm) sf.formula())).find()) continue;
+          java.util.ArrayDeque<org.key_project.logic.PosInTerm> qq = new java.util.ArrayDeque<>(); qq.add(org.key_project.logic.PosInTerm.getTopLevel());
+          while (!qq.isEmpty() && !done) { var pt = qq.poll(); var tt = (de.uka.ilkd.key.logic.JTerm) pt.getSubTerm(sf.formula()); for (int i = 0; i < tt.arity(); i++) qq.add(pt.down(i));
+            if (!subPat.matcher(pr(p, tt)).find()) continue;
+            var pio = new org.key_project.prover.sequent.PosInOccurrence(sf, pt, ante);
+            if (System.getenv("HDBG") != null) System.out.println("  UDEP cand " + R.isApplicable(g, pio) + " " + pr(p, tt).substring(0, Math.min(150, pr(p, tt).length())));
+            if (!R.isApplicable(g, pio)) continue;
+            var app = R.createApp(pio, sv);
+            var steps = de.uka.ilkd.key.rule.UseDependencyContractRule.getSteps(app.getHeapContext(), pio, g.sequent(), sv);
+            org.key_project.prover.sequent.PosInOccurrence st = null;
+            for (var c : steps) { String txt = pr(p, (de.uka.ilkd.key.logic.JTerm) c.subTerm()); if (System.getenv("HDBG") != null) System.out.println("  UDEP step " + txt.substring(0, Math.min(200, txt.length())));
+              if (stepPat == null || stepPat.matcher(txt).find()) { st = c; break; } }
+            if (st == null) continue;
+            app = app.setStep(st); app = app.tryToInstantiateContract(sv);
+            if (app == null || !app.complete()) { System.out.println("UDEP incomplete " + g.node().serialNr()); continue; }
+            g.apply(app); n++; done = true; }
+        }
+        if (!done) System.out.println("UDEP nomatch " + g.node().serialNr());
+      } catch (Throwable ex) { System.out.println("UDEP err " + g.node().serialNr() + " " + ex); }
+    }
+    System.out.println("UDEP " + n + " open " + p.openGoals().size());
+  }
   static void happly(Proof p, KeYEnvironment<?> env, String arg) {
     String[] q = arg.split("@@", 3); String tn = q[0]; String re = q[1]; boolean ante = true; if (re.startsWith("S:")) { ante = false; re = re.substring(2); }
     java.util.regex.Pattern subPat = q.length > 2 ? java.util.regex.Pattern.compile(q[2]) : null;
@@ -703,7 +735,11 @@ public class Drv13 {
           if (apps == null) { System.out.println("HAPPLY nosub " + g.node().serialNr()); continue; }
         }
         if (apps.isEmpty()) { System.out.println("HAPPLY noapp " + g.node().serialNr()); continue; }
-        var ap = apps.head(); if (!ap.complete()) ap = ap.tryToInstantiate(sv);
+        de.uka.ilkd.key.rule.TacletApp ap = null;
+        for (var a0 : apps) { var a1 = a0; if (!a1.complete()) a1 = a1.tryToInstantiate(sv);
+          if (a1 == null) { for (var c : a0.findIfFormulaInstantiations(g.sequent(), sv)) { var c1 = c.complete() ? c : c.tryToInstantiate(sv); if (c1 != null) { a1 = c1; break; } } }
+          if (a1 != null) { ap = a1; break; } }
+        if (ap == null) { System.out.println("HAPPLY noinst " + g.node().serialNr() + " apps=" + apps.size() + " assumes=" + apps.head().taclet().assumesSequent()); continue; }
         g.apply(ap); n++;
       } catch (Throwable ex) { System.out.println("HAPPLY err " + g.node().serialNr() + " " + ex); }
     }
