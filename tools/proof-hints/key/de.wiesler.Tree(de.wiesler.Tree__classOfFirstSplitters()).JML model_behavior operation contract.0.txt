@@ -1,0 +1,24 @@
+# User interactions in main:src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classOfFirstSplitters()).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+notRight  formula=8
+Evaluate Query  formula=1  term=0
+notLeft  formula=1
+variableDeclaration  formula=8  term=1
+Use Operation Contract  formula=8  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0
+  hide_right  formula=9
+  Evaluate Query  formula=1  term=1
+  notLeft  formula=1
+  variableDeclaration  formula=9  term=1
+  Use Operation Contract  formula=9  contract=de.wiesler.Tree[de.wiesler.Tree::classify(int)].JML normal_behavior operation contract.0
+    hide_right  formula=10
+    eqTermCut  formula=11  term=0,3,0  s=Z(0(#))
+        Definition_axiom_for_isClassifiedAs_in_de_wiesler_Tree  formula=17  term=0
+        Definition_axiom_for_isClassifiedAs_in_de_wiesler_Tree  formula=12  term=0
+        impLeft  formula=12
+          Partial_inv_axiom_for_JML_class_invariant_nr_61_in_Tree  formula=7
+          Partial_inv_axiom_for_JML_class_invariant_nr_59_in_Tree  formula=8
+          Partial_inv_axiom_for_JML_class_invariant_nr_57_in_Tree  formula=9
+          hide_left  formula=10
+            Partial_inv_axiom_for_JML_class_invariant_nr_61_in_Tree  formula=7
+            impLeft  formula=14
+                impLeft  formula=20

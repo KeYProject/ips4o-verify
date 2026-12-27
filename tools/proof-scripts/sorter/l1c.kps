@@ -1,0 +1,2 @@
+rule equalityToSeqGetAndSeqLenRight formula="de.wiesler.Sorter::seqUpd(s, h, value) = s";
+rule Contract_axiom_for_seqUpd_in_de_wiesler_Sorter occ=0;

@@ -1,0 +1,12 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__nextWriteOf(int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Contract_axiom_for_bucketStart_in_BucketPointers  formula=10  term=1,0,0,0,0
+impLeft  formula=1
+    true_left  formula=5
+    impLeft  formula=4
+        Partial_inv_axiom_for_JML_class_invariant_nr_9_in_BucketPointers  formula=12  b=b
+        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=12  term=0,1,0
+        instAll  formula=15  term=1,1,0,0,0,0  ifseqformula=12
+        impLeft  formula=1
+            Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=1  term=0
+                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=22  term=0

@@ -1,0 +1,17 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__lastReadOf(int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Partial_inv_axiom_for_JML_class_invariant_nr_7_in_BucketPointers  formula=8
+Definition_axiom_for_isSortedSeqTransitive_in_de_wiesler_Functions  formula=9  term=0  j=j  i=i
+instAll  formula=12  term=0,1,1,1,0,0  ifseqformula=9
+impLeft  formula=1
+    Partial_inv_axiom_for_JML_class_invariant_nr_9_in_BucketPointers  formula=11  b=b
+    instAll  formula=14  term=1,0,2,1,1,0,0,0  ifseqformula=11
+    impLeft  formula=1
+        unlimit_de_wiesler_BucketPointers_isValidBucketPointerint  formula=1  term=0
+        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=1  term=0
+                Contract_axiom_for_bucketStart_in_BucketPointers  formula=21  term=1
+                      Contract_axiom_for_bucketStart_in_BucketPointers  formula=21  term=0
+                        Partial_inv_axiom_for_JML_class_invariant_nr_3_in_BucketPointers  formula=19
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=24  term=1
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=24  term=1
+                        impLeft  formula=1

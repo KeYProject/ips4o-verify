@@ -1,0 +1,100 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__BucketPointers((I,int,int,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=7  term=0  j=j  i=i
+                        allLeftHide  formula=7  t=Z(0(#))
+                        impLeft  formula=7
+                        allLeftHide  formula=7  t=bucket_0
+                        Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=7  term=0  j=j  i=i
+                        allLeftHide  formula=7  t=bucket_0
+                        impLeft  formula=7
+                        allLeftHide  formula=7  t=add(bucket_0, Z(1(#)))
+                        Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=7  term=0  j=j  i=i
+                        allLeftHide  formula=7  t=add(bucket_0, Z(1(#)))
+                        impLeft  formula=7
+                        allLeftHide  formula=7  t=num_buckets
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=33  term=0
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=31  term=0
+                        Definition_axiom_for_alignedBoundariesKeepEnoughSpace_in_de_wiesler_BucketPointers  formula=49  term=0
+                        Definition_axiom_for_bufferSizeForBucketLen_in_de_wiesler_Buffers  formula=49  term=1,0
+                        ifthenelse_split  formula=49  term=1,0
+                        andLeft  formula=1
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=51  term=1,1
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=52  term=0,1
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=50  term=0,1
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=51  term=1,1
+                        allRight  formula=50  sk=b_2
+                        eqTermCut  formula=50  term=0,0,0  s=bucket_0
+                        impRight  formula=51
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=52  term=0,0,0
+                        Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  formula=44  term=0
+                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=52  term=0
+                        Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  formula=44  term=0
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=52  term=0,0
+                        Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  formula=52  term=0,1
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=52  term=0,0,0
+                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=52  term=0
+                        impRight  formula=51
+                        allLeftHide  formula=27  t=b_2
+                        impLeft  formula=27
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=28  term=0
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=61  term=0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=31  term=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=29  term=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=31  term=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=61  term=0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=32  term=0,0
+                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=55  term=0
+                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=27  term=0
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=55  term=0,0
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=55  term=0,0,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=1,0,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=0,0,1
+                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=55  term=1,0,1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=2,0,1
+                        andLeft  formula=27
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=27  term=0
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=27  term=0,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=27  term=1,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=0,0
+                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=28  term=1,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=28  term=2,0
+                        Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  formula=55  term=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=0,1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=55  term=1,1
+                        Definition_axiom_for_bucketSize_in_de_wiesler_BucketPointers  formula=29  term=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=29  term=0,1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=29  term=1,1
+                        Definition_axiom_for_isAtInitialState_in_de_wiesler_BucketPointers  formula=31  term=0  b=b_2
+                        allRight  formula=31  sk=b_2_0
+                        impRight  formula=31
+                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=32  term=0
+                        allLeftHide  formula=25  t=b_2_0
+                        impLeft  formula=25
+                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=26  term=0
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=26  term=0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=27  term=0,0
+                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=27  term=1,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=27  term=2,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=26  term=1,0
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=26  term=0,0
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=36  term=0,0
+                        Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=36  term=0,0,0
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=36  term=1,0,0
+                        Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=36  term=1,0,1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=36  term=0,0,1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=36  term=2,0,1
+                        allRight  formula=31  sk=b_2
+                        allLeftHide  formula=24  t=b_2
+                        impLeft  formula=24
+                        Class_invariant_axiom_for_de_wiesler_BucketPointers  formula=31  b=b_2
+                        allRight  formula=31  sk=b_2_0
+                        allLeftHide  formula=24  t=b_2_0
+                        impLeft  formula=24
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=36  term=0
+                        Definition_axiom_for_isValidBucketPointer_in_de_wiesler_BucketPointers  formula=28  term=0

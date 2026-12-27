@@ -1,0 +1,18 @@
+# User interactions in main:src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__distribute(int,(I,int,int,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        allRight  formula=37  sk=element_0
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=20  term=0  element=element
+                        allLeftHide  formula=20  t=element_0
+                        allLeftHide  formula=30  t=element_0
+                        allLeftHide  formula=25  t=element_0
+                        Use Dependency Contract  formula=30  term=0  formula=20  term=1,1  formula=27  formula=22  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        Use Dependency Contract  formula=38  term=0,0  formula=25  term=1  formula=27  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=32
+                        impLeft  formula=31
+                        applyEqReverse  formula=39  term=1,0  ifseqformula=30
+                        applyEq  formula=39  term=0,0  ifseqformula=32
+                        applyEqReverse  formula=39  term=0,0  ifseqformula=25
+                        Use Dependency Contract  formula=39  term=0,0  formula=20  term=0,1  formula=22  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        Use Dependency Contract  formula=40  term=1,0  formula=31  term=1  formula=27  formula=22  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=34
+                        impLeft  formula=33

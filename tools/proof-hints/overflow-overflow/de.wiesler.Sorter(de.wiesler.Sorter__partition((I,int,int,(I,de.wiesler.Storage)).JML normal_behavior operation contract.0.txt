@@ -1,0 +1,8 @@
+# User interactions in main:src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__partition((I,int,int,(I,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Class_invariant_axiom_for_de_wiesler_Storage  formula=249
+                        Class_invariant_axiom_for_de_wiesler_Storage  formula=52
+                        Class_invariant_axiom_for_de_wiesler_Storage  formula=189
+                        Class_invariant_axiom_for_de_wiesler_Storage  formula=44
+                        Class_invariant_axiom_for_de_wiesler_Classifier  formula=189
+                        Class_invariant_axiom_for_de_wiesler_Classifier  formula=84

@@ -1,0 +1,20 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlocksRangeSplit((I,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=16  term=0  block=block
+equiv_right  formula=16
+  andRight  formula=17
+    Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=17  term=0  block=block
+    allRight  formula=17  sk=block_0
+    instAll  formula=17  term=1,0,0  ifseqformula=1
+      Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=17  term=0  block=block
+      allRight  formula=17  sk=block_0
+      impRight  formula=17
+      andLeft  formula=1
+        allRight  formula=17  sk=block_0
+        andLeft  formula=1
+        Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=2  term=0  block=block
+        Definition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier  formula=1  term=0  block=block
+        impRight  formula=18
+        andLeft  formula=1
+        instAll  formula=1  term=1  ifseqformula=3
+        impLeft  formula=1

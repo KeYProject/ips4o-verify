@@ -1,0 +1,35 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__build((I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+              eqTermCut  formula=17  term=1  s=pow(Z(2(#)), Z(6(#)))
+                applyEqRigid  formula=18  term=1  ifseqformula=1
+                powMonoConcrete  formula=18
+                        powSplitFactor  formula=5  term=0
+                        powSplitFactor  formula=5  term=0
+                        powSplitFactor  formula=36  term=0
+                        powPositive  formula=37  term=0
+                        applyEq  formula=45  term=1  ifseqformula=25
+                        applyEq  formula=45  term=1  ifseqformula=31
+                        pullOut  formula=45  term=1,1  sk=intfinal_0
+                        powSplitFactor  formula=47  term=1
+                        applyEq  formula=48  term=1  ifseqformula=25
+                        applyEq  formula=48  term=1  ifseqformula=31
+                        powSplitFactor  formula=50  term=1,0
+                        applyEqReverse  formula=52  term=0,1,0  ifseqformula=36
+                        pullOut  formula=52  term=1,1,0,1,0  sk=intfinal_0
+                        applyEq  formula=53  term=1,1  ifseqformula=1
+                        applyEq  formula=54  term=1,0  ifseqformula=1
+                        powAdd  formula=1  term=1,0
+                        powSplitFactor  formula=1  term=1,0
+                        powSplitFactor  formula=46  term=1,0
+                        logSqueeze  formula=66
+                        impLeft  formula=1
+                        cut  cutFormula=lt(pow(Z(2(#)), add(Z(1(#)), l_0)), tree_offset_1)
+                        cut  cutFormula=lt(tree_offset_1, pow(Z(2(#)), add(Z(1(#)), l_0)))
+                        applyEq  formula=36  term=1  ifseqformula=42
+                        applyEq  formula=44  term=0  ifseqformula=42
+                        hide_left  formula=42
+                        powPositive  formula=46  term=0
+                        impLeft  formula=46
+                        hide_left  formula=43
+                        hide_left  formula=41
+                        hide_left  formula=35

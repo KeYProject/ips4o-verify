@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Increment {
     public final boolean occupied;
     public final int position;

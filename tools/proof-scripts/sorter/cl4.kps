@@ -1,0 +1,2 @@
+rule Definition_axiom_for_countElement_in_de_wiesler_Functions;
+auto steps=2000 classAxioms=false;

@@ -1,0 +1,23 @@
+# User interactions in main:src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sortednessFromPartitionSorted((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+true_left  formula=4
+Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=11  term=0  b=b
+Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=15  term=0  i=i
+allRight  formula=15  sk=i_0
+impRight  formula=15
+Definition_axiom_for_bucketIndexFromOffset_in_de_wiesler_Sorter  formula=14  term=0  i=i  b=b
+allLeft  formula=14  t=sub(i_0, begin)
+impLeft  formula=14
+    exLeft  formula=14  sk=b_0
+      allLeftHide  formula=14  t=b_0
+      impLeft  formula=14
+          Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=14  term=0  i=i
+          instAll  formula=22  term=0,2,0  ifseqformula=14
+          impLeft  formula=1
+                Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=12  term=0  b=b
+                instAll  formula=19  term=0,0,2,1  ifseqformula=12
+                impLeft  formula=1
+                    Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=1  term=0  i=i  j=j
+                    allLeftHide  formula=1  t=i_0
+                    impLeft  formula=1
+                        allLeftHide  formula=1  t=add(i_0, Z(1(#)))

@@ -1,0 +1,3 @@
+rule andRight;
+rule andRight;
+auto steps=2000 classAxioms=false;

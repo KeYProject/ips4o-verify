@@ -1,0 +1,24 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  formula=17  term=0  b=b
+Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  formula=17  term=1  b=b
+equivAllRight  formula=17
+allRight  formula=17  sk=b_0
+cut_direct  formula=17  term=0,1
+  replace_known_left  formula=18  term=0,0  ifseqformula=1
+  eqTermCut  formula=18  term=4,1  s=int::select(heap, bucket_starts, arr(b_0))
+      applyEq  formula=20  term=4,1  ifseqformula=2
+      applyEq  formula=20  term=5,1  ifseqformula=1
+      Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=20  term=1
+      Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=20  term=0
+      Use Dependency Contract  formula=20  term=0,1,1  formula=20  term=0,1,0  contract=de.wiesler.Functions[de.wiesler.Functions::isSortedSlice([I,int,int)].JML accessible clause.0
+      impLeft  formula=18
+          Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=16  term=0
+          Definition_axiom_for_isSortedSliceTransitive_in_de_wiesler_Functions  formula=18  term=0  i=i  j=j
+          instAll  formula=19  term=0,2,0  ifseqformula=18
+          impLeft  formula=19
+              instAll  formula=22  term=0,2,1,1,1  ifseqformula=19
+              impLeft  formula=1
+                  instAll  formula=23  term=0,2,1,0,2,1  ifseqformula=19
+                  impLeft  formula=1
+                      instAll  formula=17  term=1  ifseqformula=1

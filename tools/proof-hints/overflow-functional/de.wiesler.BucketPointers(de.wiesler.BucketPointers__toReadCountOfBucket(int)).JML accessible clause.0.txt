@@ -1,0 +1,13 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__toReadCountOfBucket(int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+hide_left  formula=8
+Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  formula=9  term=0
+Definition_axiom_for_toReadCountOfBucket_in_de_wiesler_BucketPointers  formula=9  term=1
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=0,0,0
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=0,0,1
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=1,0,1
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=0,1,1
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=1,1,1
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=1,0,0
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=9  term=1,1,0
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=9  term=0,1,0

@@ -1,0 +1,32 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemmaRight(int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+translateJavaSubInt  formula=6  term=0,1,1
+translateJavaAddInt  formula=6  term=0,0,0
+translateJavaMulInt  formula=6  term=0,0,0,0
+translateJavaSubInt  formula=6  term=0
+Definition_axiom_for_pi_in_de_wiesler_Tree  formula=6  term=0,0
+Definition_axiom_for_pi_in_de_wiesler_Tree  formula=6  term=1,0
+pullOut  formula=6  term=1,1,1,0,0,0,0  sk=log_0
+translateJavaSubInt  formula=7  term=0,1,1,1,0
+translateJavaSubInt  formula=7  term=0,1,1,0,0
+applyEq  formula=7  term=1,1,1,0,0  ifseqformula=1
+pullOut  formula=7  term=1,1,1,0,0,1,0  sk=log_1
+applyEq  formula=8  term=1,1,1,1,0  ifseqformula=1
+cut  cutFormula=(log_0 = add(log_1, Z(1(#))))
+  applyEqRigid  formula=9  term=1,1,1,0,0,0,0  ifseqformula=1
+  powSplitFactor  formula=9  term=1,1,0,0,0,0
+  impLeft  formula=1
+    logPositive  formula=2  term=0
+      eqTermCut  formula=10  term=1,1,1,0  s=add(sub(sub(log_buckets, Z(1(#))), log_0), Z(1(#)))
+        applyEq  formula=11  term=1,1,1,0  ifseqformula=1
+        powAdd  formula=11  term=1,1,0
+        impLeft  formula=1
+          andRight  formula=11
+            andRight  formula=11
+      applyEqReverse  formula=11  term=0  ifseqformula=5
+      logLessThanPow  formula=11
+      impLeft  formula=1
+              translateJavaSubInt  formula=9  term=1,1
+              powSplitFactor  formula=11  term=1
+                        logDefinition  formula=2  term=0
+                        ifthenelse_split  formula=2  term=0

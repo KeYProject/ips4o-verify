@@ -1,0 +1,3 @@
+rule impLeft;
+rule close;
+rule applyEqReverse on="end" formula="de.wiesler.Functions.isSortedSlice(values, begin, end)@heap[anon(arrayRange(values, begin, moduloInt(-1 + end)), anon_heap_LOOP_0<<anonHeapFunction>>)] = TRUE";

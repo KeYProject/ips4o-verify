@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__Classifier((I,(I,int,boolean)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+          shiftLeftLowerBoundGe  formula=21  term=0  ifseqformula=6
+            shiftLeftUpperBoundLe  formula=21  term=1  ifseqformula=7
+                        Class_invariant_axiom_for_de_wiesler_Classifier  formula=40

@@ -1,0 +1,16 @@
+# User interactions in main:src/main/key/Partition/de.wiesler.Partition(de.wiesler.Partition__bucketCountsToTotalCount((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+auto_int_induction_geqZero  formula=14  sk=bucket_0
+  impRight  formula=14
+  allRight  formula=15  sk=element_0
+    impRight  formula=14
+    impRight  formula=15
+    impLeft  formula=4
+        allRight  formula=18  sk=element_0
+        allLeftHide  formula=4  t=element_0
+        bsum_induction_upper  formula=16  term=0
+        ifthenelse_split  formula=16  term=1,0
+          Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=17  term=1  i=i
+          eqTermCut  formula=17  term=0,2,1,2,1,0  s=bucket_0
+            applyEqRigid  formula=18  term=0,2,1,2,1,0  ifseqformula=1
+            Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=18  term=1,0  i=i

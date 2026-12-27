@@ -1,0 +1,6 @@
+macro "simp-upd";
+macro "nosplit-prop";
+rule andRight;
+rule andRight;
+rule andRight;
+auto steps=20000;

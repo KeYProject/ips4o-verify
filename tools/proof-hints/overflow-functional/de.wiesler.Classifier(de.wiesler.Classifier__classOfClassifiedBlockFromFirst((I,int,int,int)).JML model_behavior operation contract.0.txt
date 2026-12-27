@@ -1,0 +1,15 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfClassifiedBlockFromFirst((I,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+true_left  formula=5
+Definition_axiom_for_isClassifiedBlock_in_de_wiesler_Classifier  formula=6  term=0  bucket=bucket_1
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=11  term=0  i=i
+allRight  formula=11  sk=i_0
+impRight  formula=11
+exLeft  formula=7  sk=bucket_1_0
+andLeft  formula=7
+andLeft  formula=7
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=9  term=0  i=i
+instAll  formula=14  term=0,2,2,0  ifseqformula=9
+impLeft  formula=1
+    eqTermCut  formula=1  term=1  s=bucket
+        instAll  formula=12  term=0,2,2,0  ifseqformula=11

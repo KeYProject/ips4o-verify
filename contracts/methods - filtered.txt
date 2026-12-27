@@ -39,6 +39,6 @@ de.wiesler.Sorter[de.wiesler.Sorter::sample_sort_recurse_on([I,int,int,de.wiesle
 de.wiesler.Sorter[de.wiesler.Sorter::sort([I)]
 de.wiesler.Sorter[de.wiesler.Sorter::sort([I,int,int,de.wiesler.Storage)]
 de.wiesler.Storage[de.wiesler.Storage::createArray(int)]
-de.wiesler.Tree[de.wiesler.Tree::build(int,[I,int,int)]
+de.wiesler.Tree[de.wiesler.Tree::build([I)]
 de.wiesler.Tree[de.wiesler.Tree::classify(int)]
 de.wiesler.Tree[de.wiesler.Tree::classify_all([I,int,int,[I)]

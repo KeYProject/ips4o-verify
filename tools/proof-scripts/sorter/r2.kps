@@ -1,0 +1,8 @@
+instantiate var="q" with="q_0" occ=1;
+instantiate var="p" with="p_0";
+instantiate var="p" with="i_0" hide;
+instantiate var="q" with="i_0" occ=1;
+instantiate var="p" with="p_0" hide;
+auto steps=10000 classAxioms=false;
+rule allRight;
+rule impRight;

@@ -1,0 +1,5 @@
+macro symbex;
+select number=11;
+macro "simp-upd";
+select number=11;
+macro "nosplit-prop";

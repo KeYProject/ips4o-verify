@@ -166,3 +166,15 @@ $RECYCLE.BIN/
 
 .gradle
 
+
+# Unpacked copies of gzipped proofs (see Makefile target unpack-proofs)
+src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__partition((I,int,int,(I,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__SampleParameters(int)).JML normal_behavior operation contract.0.proof
+src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__copy_unique((I,int,int,int,int,(I)).JML normal_behavior operation contract.0.proof
+src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort_recurse_on((I,int,int,de.wiesler.Storage,(I,int,boolean,int)).JML normal_behavior operation contract.0.proof
+src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort_recurse_on((I,int,int,de.wiesler.Storage,(I,int,boolean,int)).JML normal_behavior operation contract.0.proof
+src/main/key/Partition/de.wiesler.Partition(de.wiesler.Partition__partition((I,int,int,(I,de.wiesler.Classifier,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+src/main/key-overflow/overflow/de.wiesler.Partition(de.wiesler.Partition__partition((I,int,int,(I,de.wiesler.Classifier,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+/src/main/key/Permute/de.wiesler.Permute(de.wiesler.Permute__permute((I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof

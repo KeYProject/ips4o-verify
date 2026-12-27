@@ -1,0 +1,9 @@
+rule Definition_axiom_for_seqUpdSamePermLemma_in_de_wiesler_Sorter;
+auto steps=40 classAxioms=false;
+cut "de.wiesler.Sorter::seqUpd(s, h, value) = s";
+rule applyEq formula="seqPerm(de.wiesler.Sorter::seqUpd(s, h, value), orig)" on="de.wiesler.Sorter::seqUpd(s, h, value)";
+rule close;
+rule equalityToSeqGetAndSeqLenRight formula="de.wiesler.Sorter::seqUpd(s, h, value) = s";
+rule Contract_axiom_for_seqUpd_in_de_wiesler_Sorter occ=0;
+rule impLeft;
+auto steps=200 classAxioms=false;

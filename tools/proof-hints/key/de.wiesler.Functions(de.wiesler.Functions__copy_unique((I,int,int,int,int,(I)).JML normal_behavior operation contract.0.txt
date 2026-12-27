@@ -1,0 +1,23 @@
+# User interactions in main:src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__copy_unique((I,int,int,int,int,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+      hide_left  formula=8
+                        hide_left  formula=8
+                        multiply_inEq0  formula=1  multFac=step
+                        hide_left  formula=23
+                        hide_left  formula=13
+                        hide_left  formula=2
+                        hide_left  formula=2
+                        hide_left  formula=23
+                        hide_left  formula=13
+                        hide_left  formula=2
+                        hide_left  formula=2
+                        hide_left  formula=22
+                        hide_left  formula=12
+                        hide_left  formula=1
+                        hide_left  formula=1
+                        hide_left  formula=22
+                        hide_left  formula=1
+                        hide_left  formula=1
+                        hide_left  formula=10
+                        allRight  formula=36  sk=j_0
+                        instAll  formula=36  term=0,0,0  ifseqformula=12

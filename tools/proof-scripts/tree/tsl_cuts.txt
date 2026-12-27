@@ -1,0 +1,27 @@
+self.log_buckets <= 8
+pow(2, self.log_buckets) <= pow(2, 8)
+pow(2, l + 1) = 2 * pow(2, l)
+pow(2, l + 2) = 2 * pow(2, l + 1)
+pow(2, self.log_buckets - l) = 2 * pow(2, self.log_buckets - l - 1)
+pow(2, self.log_buckets - l - 1) >= 1
+pow(2, self.log_buckets - l) <= pow(2, 8)
+pow(2, l + 1) <= pow(2, self.log_buckets)
+pow(2, l) >= 1
+b <= 255
+b_bin <= 255
+d_bin <= 256
+d_bin >= 2
+b >= 1
+b_bin >= 1
+inInt(l + 1)
+inInt(l + 2)
+inInt(self.log_buckets - 1)
+inInt(self.log_buckets - 2)
+inInt(self.log_buckets - l)
+inInt(self.log_buckets - l - 1)
+inInt(self.log_buckets - 2 - l)
+inInt(b * 2)
+inInt(b * 2 + 1)
+inInt(d_bin / 2)
+inInt(d_bin / 2 / 2)
+inInt(b_bin - d_bin / 2)

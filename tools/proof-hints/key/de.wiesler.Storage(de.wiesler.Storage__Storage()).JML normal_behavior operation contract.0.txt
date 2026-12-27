@@ -1,0 +1,3 @@
+# User interactions in main:src/main/key/de.wiesler.Storage(de.wiesler.Storage__Storage()).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Class_invariant_axiom_for_de_wiesler_Storage  formula=98

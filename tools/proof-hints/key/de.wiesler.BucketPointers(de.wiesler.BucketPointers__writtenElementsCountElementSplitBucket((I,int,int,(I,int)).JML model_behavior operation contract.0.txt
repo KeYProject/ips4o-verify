@@ -1,0 +1,23 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsCountElementSplitBucket((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+allRight  formula=18  sk=element_0
+translateJavaAddInt  formula=18  term=1
+translateJavaCastInt  formula=18  term=0,1
+Definition_axiom_for_writtenElementsCountElement_in_de_wiesler_BucketPointers  formula=18  term=0  b=b
+translateJavaCastInt  formula=18  term=0
+bsum_equal_except_one_index  formula=18  index=split_bucket
+        cut_direct  formula=18  term=0,0
+          Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=19  term=0,1
+          cut_direct  formula=19  term=0,0,1
+            Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=20  term=1,1  i=i
+            Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=20  term=0,0,1  i=i
+            translateJavaAddInt  formula=20  term=0,1
+                Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=19  term=1,1  i=i
+                Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=19  term=0,1
+                Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=19  term=0  i=i
+                Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=19  term=0,1  i=i
+                translateJavaSubInt  formula=19  term=0,0
+                translateJavaAddInt  formula=19  term=0,0,0
+                translateJavaAddInt  formula=19  term=1,0
+                pullOut  formula=19  term=0,0  sk=sub_0
+                bsum_split  formula=20  term=0,1  middle=sub_0

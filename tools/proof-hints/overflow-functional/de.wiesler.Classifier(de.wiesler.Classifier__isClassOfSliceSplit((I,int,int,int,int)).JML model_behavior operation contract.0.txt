@@ -1,0 +1,20 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceSplit((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+replace_known_left  formula=11  term=1  ifseqformula=8
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=11  term=0  i=i
+equiv_right  formula=11
+  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=12  term=0,0  i=i
+  Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=12  term=0,1  i=i
+  andRight  formula=12
+    allRight  formula=12  sk=i_0
+    instAll  formula=12  term=1,0,0  ifseqformula=1
+      allRight  formula=12  sk=i_0
+      instAll  formula=12  term=1,0,0  ifseqformula=1
+        andLeft  formula=1
+        allRight  formula=13  sk=i_0
+        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=2  term=0  i=i
+        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=1  term=0  i=i
+        impRight  formula=13
+        instAll  formula=1  term=1,0  ifseqformula=2
+        impLeft  formula=1
+          instAll  formula=12  term=1,0  ifseqformula=3

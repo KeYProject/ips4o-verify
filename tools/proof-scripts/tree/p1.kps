@@ -1,0 +1,4 @@
+auto;
+rule powSplitFactor on="pow(2, log_buckets)" formula="pow(2, -1 + log_buckets) = quotient_1 * -1 + pow(2, log_buckets)";
+rule powSplitFactor on="pow(2, log_buckets)" formula="pow(2, log_buckets) / 2 = quotient_1";
+auto;

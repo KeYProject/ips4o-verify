@@ -1,0 +1,65 @@
+WL:(^| ;; )b_5_0 < bucket( ;; |$)
+J0@@\forall int k; (begin + bucket_starts[bucket] <= k & k < begin + bucket_starts[1 + bucket] -> select<int>(heap, values, arr(i_5_0)) < select<int>(heap, values, arr(k)))
+W(^| ;; )\\forall int k; \( ?begin \+ bucket_starts\[bucket\]
+A40
+WL:values\[k_\d+\]
+T^\\forall int j; \( i_5_0 <= -2147483649@@%k_
+SNON_LIN_ARITH_OPTIONS_KEY=NON_LIN_ARITH_DEF_OPS
+D3000
+M3000
+SNON_LIN_ARITH_OPTIONS_KEY=NON_LIN_ARITH_NONE
+Z^(?!\\forall)(?!\\exists)(?!.*seqPerm).*(iv_|j_0|i_5_0|k_\d|arr_1<<|arr_4<<)|^(?!\\forall)(?!\\exists)(?!.*seq)(?!.*\\if)(?!.*anon).*$
+SSPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+A5000
+SSPLITTING_OPTIONS_KEY=SPLITTING_OFF
+WL:\\forall int k; \( ?begin \+ bucket_starts\[bucket\] <= k
+GseqPermForall@@^seqPerm\(seqDef\{int j;\}\(begin \+ bucket_starts\[bucket\], .*select<any>\(heap\[anon@@iv=iv;x=x;phi=lt(select<int>(heap, values, arr(i_5_0)), (int)x)
+WL:<->
+Hequiv_left@@<->
+WL:\\forall int k; \( ?begin \+ bucket_starts\[bucket\] <= k
+A100
+WL:iv_\d+ >= 0
+T^\\forall int k; @@begin + %*iv_ + bucket_starts[bucket]
+Ziv_\d|arr_4<<|^values\[i_5_0\] = 
+SSPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+A5000
+SSPLITTING_OPTIONS_KEY=SPLITTING_OFF
+WA:!values\[i_5_0\]@anonOut_heap<<anonHeapFunction>> >= values\[j_0\]
+T^\\forall int iv; .*i_5_0.*anonOut_heap@@j_0 - (begin + bucket_starts[bucket])
+Zj_0|arr_4<<|arr_1<<|^values\[i_5_0\] = |wellFormed|^values = null$
+SSPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+A5000
+SSPLITTING_OPTIONS_KEY=SPLITTING_OFF
+WA:values\[i_5_0\]@anonOut_heap<<anonHeapFunction>> >= values\[j_0\]
+J0@@\forall int k; (begin + bucket_starts[b_5_0] <= k & k < begin + bucket_starts[1 + b_5_0] -> select<int>(heap, values, arr(k)) < select<int>(heap, values, arr(j_0)))
+W(^| ;; )\\forall int k; \( ?begin \+ bucket_starts\[b_5_0\]
+A40
+WL:values\[k_\d+\]
+T^\\forall int i_5; \\forall int j; \( i_5 <= -2147483649 \| i_5 >= 2147483648 \| i_5 <= -1 \+ begin \+ bucket_starts\[b_5_0\] \| i_5 >= -2147483648 \+ \( 2147483648 \+ begin \+ bucket_starts\[1 \+ b_5_0\]\) % 4294967296 \|@@%k_
+T^\\forall int j; \( k_\d+ <= -2147483649@@j_0
+SNON_LIN_ARITH_OPTIONS_KEY=NON_LIN_ARITH_DEF_OPS
+D3000
+M3000
+SNON_LIN_ARITH_OPTIONS_KEY=NON_LIN_ARITH_NONE
+Z^(?!\\forall)(?!\\exists)(?!.*seqPerm).*(iv_|j_0|i_5_0|k_\d|arr_1<<|arr_4<<)|^(?!\\forall)(?!\\exists)(?!.*seq)(?!.*\\if)(?!.*anon).*$
+SSPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+A5000
+SSPLITTING_OPTIONS_KEY=SPLITTING_OFF
+WL:\\forall int k; \( ?begin \+ bucket_starts\[b_5_0\] <= k
+GseqPermForall@@^seqPerm\(seqDef\{int j;\}\(begin \+ bucket_starts\[b_5_0\], .*select<any>\(heap\[anon@@iv=iv;x=x;phi=lt((int)x, select<int>(heap, values, arr(j_0)))
+WL:<->
+Hequiv_left@@<->
+WL:\\forall int k; \( ?begin \+ bucket_starts\[b_5_0\] <= k
+A100
+WL:iv_\d+ >= 0
+T^\\forall int k; @@begin + %*iv_ + bucket_starts[b_5_0]
+Ziv_\d|wellFormed|^values = null$
+SSPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+A5000
+SSPLITTING_OPTIONS_KEY=SPLITTING_OFF
+WA:values\[i_5_0\]@anonOut_heap<<anonHeapFunction>> >= values\[j_0\]
+T^\\forall int iv; .*j_0.*anonOut_heap@@i_5_0 - (begin + bucket_starts[b_5_0])
+Zi_5_0|wellFormed|^values = null$
+SSPLITTING_OPTIONS_KEY=SPLITTING_DELAYED
+A5000
+SSPLITTING_OPTIONS_KEY=SPLITTING_OFF

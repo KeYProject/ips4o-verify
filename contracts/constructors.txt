@@ -5,6 +5,6 @@ de.wiesler.Increment[de.wiesler.Increment::Increment(boolean,int)].JML normal_be
 de.wiesler.PartitionResult[de.wiesler.PartitionResult::PartitionResult(int,boolean)].JML normal_behavior operation contract.0
 de.wiesler.SampleParameters[de.wiesler.SampleParameters::SampleParameters(int)].JML normal_behavior operation contract.0
 de.wiesler.Tree[de.wiesler.Tree::Tree([I,[I,int)].JML normal_behavior operation contract.0
-de.wiesler.Tree[de.wiesler.Tree::build(int,[I,int,int)].JML normal_behavior operation contract.0
+de.wiesler.Tree[de.wiesler.Tree::build([I)].JML normal_behavior operation contract.0
 de.wiesler.Storage[de.wiesler.Storage::Storage()].JML normal_behavior operation contract.0
 de.wiesler.Storage[de.wiesler.Storage::createArray(int)].JML normal_behavior operation contract.0

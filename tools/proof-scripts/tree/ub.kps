@@ -1,0 +1,5 @@
+auto;
+rule logPositive on="log(2, b)" occ=1;
+rule powLogMore2 on="pow(2, log(2, b))";
+rule powSplitFactor on="pow(2, 1 + log(2, b))";
+auto;

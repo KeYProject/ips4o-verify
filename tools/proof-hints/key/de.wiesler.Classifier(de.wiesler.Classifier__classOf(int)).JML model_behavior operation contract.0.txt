@@ -1,0 +1,3 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOf(int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+  Evaluate Query  formula=8  term=1,0,0

@@ -1,0 +1,3 @@
+rule Definition_axiom_for_shiftStepLemma_in_de_wiesler_Sorter;
+auto steps=40 classAxioms=false;
+rule seqPermFromSwap;

@@ -1,0 +1,24 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__disjointBucketsAreaLemma((I,int,int,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+allRight  formula=16  sk=element_0
+true_left  formula=6
+translateJavaAddInt  formula=15  term=1
+translateJavaCastInt  formula=15  term=0,1
+Definition_axiom_for_writtenElementsCountElement_in_de_wiesler_BucketPointers  formula=15  term=0  b=b
+translateJavaCastInt  formula=15  term=0
+bsum_split_in_three  formula=15  term=0  i1=split_bucket  uSub1=uSub1
+    bsum_split_in_three  formula=15  term=0,1  i1=split_bucket  uSub1=uSub1
+            Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=17  term=1,0,0
+            ifthenelse_split  formula=17  term=1,0,0
+                ifthenelse_split  formula=18  term=1,1
+                    Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=19  term=1,0,0  i=i
+                    pullOut  formula=19  term=2,1,1  sk=javaSubInt_0
+                    bsum_split  formula=20  term=1,0,0  middle=javaSubInt_0
+                    ifthenelse_split  formula=20  term=1,0,0
+                      Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=1,1  i=i
+                      Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=21  term=1,0,0,1  i=i
+                        notLeft  formula=1
+                        equal_bsum1  formula=13
+                        notLeft  formula=1
+                        equal_bsum1  formula=12
+                        allRight  formula=12  sk=b_0

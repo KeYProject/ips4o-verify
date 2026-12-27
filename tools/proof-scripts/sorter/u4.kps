@@ -1,0 +1,2 @@
+rule impLeft;
+auto steps=500 classAxioms=false;

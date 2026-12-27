@@ -1,0 +1,26 @@
+import sys,re; sys.path.insert(0,'/home/tmp/claude-5720/s/220923667373/scratchpad/bx')
+from lib import P
+p=P(sys.argv[1])
+NW='de.wiesler.BucketPointers::nextWriteOf(heap, self, bucket)'
+LR='de.wiesler.BucketPointers::lastReadOf(heap, self, bucket)'
+LOCS='setMinus(allLocs, union(union(union(arrayRange(values_0, addJint(begin, %s), subJint(addJint(begin, %s), 1)), arrayRange(self.buffer, mulJint(2, bucket), addJint(mulJint(2, bucket), 1))), allFields(classifier.sorted_splitters)), allFields(classifier.tree.tree)))'%(NW,LR)
+HA='anon(heap, %s, anon_heap)'%LOCS
+for x in ['rule impRight;']: p.st(x)
+p.rep('rule andLeft occ=0;')
+p.rep('rule notLeft occ=0;',6)
+p.st('macro "simp-upd";')
+print(p.show(p.g()).split('==>')[1])
+p.appat('Definition_axiom_for_elementsToReadOfBucketCountClassEq_in_de_wiesler_BucketPointers','R','.','self\\.elementsToReadOfBucketCountClassEq\\(classifier, values_0, begin, end, bucket, cls\\)\\s*@heap.*')
+p.appat('Definition_axiom_for_elementsToReadOfBucketCountClassEq_in_de_wiesler_BucketPointers','R','.','self\\.elementsToReadOfBucketCountClassEq\\(classifier, values_0, begin, end, bucket, cls\\)$')
+print(p.show(p.g()).split('==>')[1])
+p.depat('R','.','self\.nextWriteOf\(bucket\)\s*@heap\[anon.*')
+p.depat('R','.','self\.lastReadOf\(bucket\)\s*@heap\[anon.*')
+p.implprem('disjoint', steps='auto steps=20000;')
+p.implprem('disjoint', steps='auto steps=20000;')
+p.appat('applyEq','R','.','self\.nextWriteOf\(bucket\)\s*@heap\[anon.*')
+p.appat('applyEq','R','.','self\.lastReadOf\(bucket\)\s*@heap\[anon.*')
+p.depat('R','.','classifier\.countClassOfSliceEq\(.*\)\s*@heap\[anon.*')
+p.implprem('disjoint', steps='auto steps=40000;')
+p.st('auto steps=20000;')
+print('LEFT', p.goals())
+if not p.goals(): p.save('/home/tmp/claude-5720/s/220923667373/scratchpad/bx/ecc_closed.proof')

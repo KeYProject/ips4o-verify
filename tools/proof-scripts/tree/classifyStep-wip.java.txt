@@ -1,0 +1,29 @@
+    /*@ normal_behaviour
+      @ requires this.binarySearchInvariant(b_bin, d, value);
+      @ requires this.treeSearchInvariant(b, l, b_bin, d);
+      @ requires 0 <= l < this.log_buckets;
+      @ requires d == \dl_pow(2, this.log_buckets - l);
+      @ ensures d % 2 == 0 && d / 2 == \dl_pow(2, this.log_buckets - l - 1);
+      @ ensures this.binarySearchInvariant(this.sorted_splitters[b_bin - d / 2] < value ? b_bin : b_bin - d / 2, d / 2, value);
+      @ ensures this.treeSearchInvariant(2 * b + (this.tree[b] < value ? 1 : 0), l + 1, this.sorted_splitters[b_bin - d / 2] < value ? b_bin : b_bin - d / 2, d / 2);
+      @ ensures \result;
+      @ assignable \strictly_nothing;
+      @*/
+    boolean classifyStep(int b, int l, int b_bin, int d, int value) {
+        final int lb = this.log_buckets;
+        //@ assert 0 <= l <= 7 && l + 1 <= lb;
+        Tree.shiftPow(lb);
+        Tree.powDouble(l);
+        Tree.powDouble(lb - l);
+        Tree.powMono(lb, lb);
+        Tree.powMono(lb - l, lb);
+        //@ assert this.num_buckets == \dl_pow(2, lb) && this.num_buckets <= 256;
+        //@ assert 1 <= d;
+        this.bsiRange(b_bin, d, value);
+        this.classifyStepPre(b, l, b_bin, d, value);
+        this.treeSearchInvariantLemmaImpl(b, l, b_bin, d, value);
+        //@ assert 2 <= d <= this.num_buckets && d % 2 == 0;
+        //@ assert this.binarySearchInvariantLemma(b_bin, d, value, l);
+        return true;
+    }
+

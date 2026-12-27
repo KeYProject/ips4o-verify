@@ -1,0 +1,412 @@
+# User interactions in main:src/main/key/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanup((I,int,int,de.wiesler.Buffers,(I,de.wiesler.BucketPointers,de.wiesler.Classifier,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Contract_axiom_for_bucketStartsOrdering_in_Functions  formula=74  term=0
+                        Definition_axiom_for_bucketStartsOrdering_in_de_wiesler_Functions  formula=45  term=0  b=b
+                        instAll  formula=81  term=0,2,0,0  ifseqformula=37
+                        allLeftHide  formula=37  t=bucket_0
+                        allLeftHide  formula=37  t=add(bucket_0, Z(1(#)))
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=42  term=0
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=42  term=0
+                        allLeftHide  formula=39  t=bucket_0
+                        impLeft  formula=39
+                        Definition_axiom_for_bufferSizeForBucketLen_in_de_wiesler_Buffers  formula=43  term=0
+                        ifthenelse_split  formula=43  term=0
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=42  term=1,1
+                        allRight  formula=100  sk=element_0
+                        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=100  term=0
+                        ifthenelse_split  formula=100  term=0
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=101  term=0  i=i
+                        bsum_empty  formula=101  term=0
+                        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=103  term=0  i=i
+                        allRight  formula=103  sk=element_0
+                        allLeftHide  formula=67  t=element_0
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=54  term=0
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=54  term=0
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=43  term=0
+                        impLeft  formula=43
+                        notLeft  formula=45
+                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=76  term=0
+                        impLeft  formula=1
+                        Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  formula=3  term=0
+                        Definition_axiom_for_isBlockAligned_in_de_wiesler_Buffers  formula=52  term=0
+                        allLeftHide  formula=43  t=add(bucket_0, Z(1(#)))
+                        translateJavaAddInt  formula=81  term=1,0
+                        impLeft  formula=43
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=43  term=0
+                        impLeft  formula=43
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=56  term=0
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=73  term=0
+                        allLeftHide  formula=40  t=bucket_0
+                        impLeft  formula=40
+                        Use Dependency Contract  formula=112  term=1,0  formula=40  term=1,1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        Use Dependency Contract  formula=125  formula=14  formula=85  formula=80  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=125  formula=15  formula=85  formula=80  contract=de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
+                        andRight  formula=128
+                        allLeftHide  formula=13  t=bucket_0
+                        impLeft  formula=13
+                        andLeft  formula=13
+                        Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=13  term=0
+                        ifthenelse_split_for  formula=13
+                        andLeft  formula=14
+                        Use Dependency Contract  formula=131  term=0,0  formula=15  term=0  formula=88  formula=83  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=96
+                        applyEq  formula=96  term=1  ifseqformula=15
+                        replace_known_left  formula=132  term=0  ifseqformula=96
+                        applyEqReverse  formula=134  term=3,0  ifseqformula=15
+                        applyEq  formula=134  term=4,0  ifseqformula=1
+                        Use Dependency Contract  formula=134  term=0  formula=16  term=0  formula=90  formula=85  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=128  term=0
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=128  term=0
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=128  term=0
+                        Contract_axiom_for_isClassOfSliceCopy_in_Classifier  formula=134  term=0  i=i
+                        notLeft  formula=1
+                        allRight  formula=99  sk=i_0
+                        allLeftHide  formula=82  t=i_0
+                        impLeft  formula=82
+                        impRight  formula=100
+                        applyEqReverse  formula=101  term=0,2,0  ifseqformula=83
+                        selectOfAnonEQ  formula=101  term=0  ifseqformula=87
+                        ifthenelse_split  formula=101  term=0
+                        Contract_axiom_for_isClassOfSliceCopy_in_Classifier  formula=134  term=0  i=i
+                        impLeft  formula=1
+                        translateJavaAddInt  formula=99  term=4,0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=95  term=0
+                        allRight  formula=99  sk=i_0
+                        allLeftHide  formula=87  t=i_0
+                        allRight  formula=137  sk=element_0
+                        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=137  term=0
+                        ifthenelse_split  formula=137  term=0
+                        Use Dependency Contract  formula=138  term=0,1  formula=138  term=1,0  formula=86  formula=81  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=103
+                        applyEq  formula=141  term=2,1,1  ifseqformula=2
+                        applyEq  formula=141  term=3,1,1  ifseqformula=1
+                        allLeftHide  formula=16  t=bucket_0
+                        impLeft  formula=16
+                        andLeft  formula=16
+                        allLeftHide  formula=17  t=element_0
+                        andLeft  formula=17
+                        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=18  term=1
+                        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=18  term=0
+                        ifthenelse_split  formula=18  term=0
+                        ifthenelse_split  formula=19  term=1
+                        applyEqReverse  formula=145  term=3,1,1  ifseqformula=19
+                        Use Dependency Contract  formula=145  term=1,1  formula=20  term=0,0  formula=92  formula=87  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=110
+                        applyEq  formula=146  term=0,1  ifseqformula=109
+                        applyEq  formula=146  term=1,1  ifseqformula=110
+                        Use Dependency Contract  formula=20  term=1,0  formula=20  term=1,1  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=139  term=0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=139  term=0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=139  term=0
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=78  term=1,0
+                        Definition_axiom_for_isClassOfSliceCopy_in_de_wiesler_Classifier  formula=99  term=0
+                        Definition_axiom_for_isClassOfSliceCopy_in_de_wiesler_Classifier  formula=100  term=0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=97  term=0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=96  term=0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=95  term=0
+                        allRight  formula=143  sk=element_0
+                        allLeftHide  formula=102  t=element_0
+                        applyEq  formula=143  term=0  ifseqformula=102
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=106  term=0  element=element
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=105  term=0  element=element
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=104  term=0  element=element
+                        allLeftHide  formula=104  t=element_0
+                        allLeftHide  formula=105  t=element_0
+                        allLeftHide  formula=106  t=element_0
+                        allLeftHide  formula=88  t=element_0
+                        allLeftHide  formula=83  t=element_0
+                        applyEq  formula=143  term=1  ifseqformula=105
+                        applyEq  formula=143  term=0,1  ifseqformula=106
+                        Use Dependency Contract  formula=143  term=1,1  formula=83  term=0  formula=85  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=108
+                        applyEq  formula=144  term=1,1  ifseqformula=108
+                        applyEq  formula=144  term=1,1  ifseqformula=83
+                        applyEq  formula=144  term=0,0  ifseqformula=104
+                        Use Dependency Contract  formula=144  term=0,0,0  formula=144  term=1,1  formula=85  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=109
+                        hide_left  formula=102
+                        hide_left  formula=40
+                        hide_left  formula=39
+                        hide_left  formula=13
+                        hide_left  formula=12
+                        hide_left  formula=11
+                        hide_left  formula=78
+                        hide_left  formula=77
+                        hide_left  formula=81
+                        hide_left  formula=80
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=73  term=1,0
+                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=66  term=0
+                        impLeft  formula=66
+                        impLeft  formula=70
+                        allLeftHide  formula=39  t=add(bucket_0, Z(1(#)))
+                        impLeft  formula=39
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=79  term=0
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=85  term=1,0
+                        allLeftHide  formula=39  t=bucket_0
+                        impLeft  formula=39
+                        applyEqReverse  formula=116  term=0,0,0  ifseqformula=60
+                        Use Dependency Contract  formula=116  term=1,0  formula=43  term=1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=77  term=1,0
+                        Use Dependency Contract  formula=122  formula=13  formula=81  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=122  formula=14  formula=81  contract=de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
+                        allLeftHide  formula=12  t=bucket_0
+                        impLeft  formula=12
+                        andLeft  formula=12
+                        Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=12  term=0
+                        ifthenelse_split_for  formula=12
+                        translateJavaAddInt  formula=13  term=4,0
+                        applyEq  formula=13  term=1,4,0  ifseqformula=45
+                        applyEqReverse  formula=128  term=3,0  ifseqformula=12
+                        Use Dependency Contract  formula=128  term=0  formula=13  term=0  formula=83  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=127  term=0
+                        Contract_axiom_for_isClassOfSliceCopy_in_Classifier  formula=130  term=0  i=i
+                        notLeft  formula=1
+                        allLeftHide  formula=12  t=bucket_0
+                        impLeft  formula=12
+                        andLeft  formula=12
+                        Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=12  term=0
+                        ifthenelse_split_for  formula=12
+                        applyEq  formula=12  term=1,3,0  ifseqformula=66
+                        applyEq  formula=12  term=1,4,0  ifseqformula=44
+                        translateJavaAddInt  formula=12  term=4,0
+                        translateJavaAddInt  formula=12  term=3,0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=92  term=0
+                        ifthenelse_equals_2  formula=92
+                        replace_known_left  formula=92  term=0  ifseqformula=90
+                        allRight  formula=94  sk=i_0
+                        instAll  formula=94  term=1,0,0  ifseqformula=83
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=132  term=0
+                        allRight  formula=134  sk=element_0
+                        allLeftHide  formula=12  t=bucket_0
+                        impLeft  formula=12
+                        andLeft  formula=12
+                        allLeftHide  formula=13  t=element_0
+                        andLeft  formula=13
+                        applyEqReverse  formula=136  term=0  ifseqformula=14
+                        applyEq  formula=136  term=1,2,1  ifseqformula=67
+                        applyEq  formula=136  term=1,3,1  ifseqformula=56
+                        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=136  term=0
+                        ifthenelse_split  formula=136  term=0
+                        applyEq  formula=137  term=1,2,0  ifseqformula=67
+                        applyEq  formula=137  term=1,3,0  ifseqformula=45
+                        translateJavaAddInt  formula=137  term=2,0
+                        translateJavaAddInt  formula=137  term=3,0
+                        Use Dependency Contract  formula=137  term=1  formula=137  term=0  formula=83  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=136  term=0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=138  term=0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=96  term=0
+                        ifthenelse_equals_2  formula=96
+                        equiv_left  formula=96
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=91  term=0
+                        ifthenelse_equals_2  formula=91
+                        equiv_left  formula=91
+                        andLeft  formula=91
+                        replace_known_left  formula=104  term=1  ifseqformula=91
+                        Definition_axiom_for_isClassOfSliceCopy_in_de_wiesler_Classifier  formula=95  term=0
+                        allRight  formula=140  sk=element_0
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=102  term=0  element=element
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=100  term=0  element=element
+                        allLeftHide  formula=100  t=element_0
+                        allLeftHide  formula=102  t=element_0
+                        applyEq  formula=140  term=1  ifseqformula=102
+                        allLeftHide  formula=12  t=bucket_0
+                        impLeft  formula=12
+                        andLeft  formula=12
+                        allLeftHide  formula=13  t=element_0
+                        andLeft  formula=13
+                        applyEqReverse  formula=142  term=0  ifseqformula=14
+                        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=142  term=0
+                        ifthenelse_split  formula=142  term=0
+                        applyEq  formula=143  term=1,2,0  ifseqformula=67
+                        applyEq  formula=143  term=1,3,0  ifseqformula=45
+                        translateJavaAddInt  formula=143  term=2,0
+                        translateJavaAddInt  formula=143  term=3,0
+                        Use Dependency Contract  formula=102  term=0  formula=143  term=0  formula=83  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=106
+                        applyEqReverse  formula=144  term=0  ifseqformula=106
+                        applyEq  formula=144  term=0  ifseqformula=102
+                        allLeftHide  formula=87  t=element_0
+                        allLeftHide  formula=11  t=bucket_0
+                        impLeft  formula=11
+                        andLeft  formula=11
+                        Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=11  term=0
+                        ifthenelse_split_for  formula=11
+                        applyEq  formula=11  term=1,3,0  ifseqformula=65
+                        translateJavaAddInt  formula=11  term=3,0
+                        applyEq  formula=11  term=1,4,0  ifseqformula=43
+                        translateJavaAddInt  formula=11  term=4,0
+                        allRight  formula=107  sk=element_0
+                        allLeftHide  formula=11  t=bucket_0
+                        impLeft  formula=11
+                        andLeft  formula=11
+                        allLeftHide  formula=12  t=element_0
+                        andLeft  formula=12
+                        applyEqReverse  formula=109  term=0  ifseqformula=13
+                        Definition_axiom_for_writtenElementsOfBucketCountElement_in_de_wiesler_BucketPointers  formula=109  term=0
+                        ifthenelse_split  formula=109  term=0
+                        allLeftHide  formula=38  t=bucket_0
+                        Use Dependency Contract  formula=108  term=0  formula=38  term=1,1,1  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=117  term=0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=117  term=0
+                        Use Dependency Contract  formula=117  term=0  formula=74  term=0  formula=76  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        Use Dependency Contract  formula=117  formula=60  formula=76  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        allLeftHide  formula=38  t=bucket_0
+                        impLeft  formula=38
+                        Use Dependency Contract  formula=122  term=1,4,0  formula=38  term=1,1  formula=76  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        impLeft  formula=88
+                        applyEq  formula=123  term=1,4,0  ifseqformula=88
+                        Use Dependency Contract  formula=123  term=0  formula=38  term=0,1,0,0,0  formula=76  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=122  term=0
+                        Contract_axiom_for_isClassOfSliceCopy_in_Classifier  formula=125  term=0  i=i
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=89  term=0
+                        allRight  formula=91  sk=i_0
+                        allLeftHide  formula=78  t=i_0
+                        Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  formula=78  term=1,1
+                        Contract_axiom_for_isClassOfSliceCopy_in_Classifier  formula=125  term=0  i=i
+                        notLeft  formula=1
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=89  term=0
+                        allRight  formula=91  sk=i_0
+                        allLeftHide  formula=79  t=i_0
+                        Definition_axiom_for_bufferElement_in_de_wiesler_Buffers  formula=79  term=1,1
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=125  term=0
+                        Contract_axiom_for_isClassOfSliceSplit_in_Classifier  formula=125  term=0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=95  term=0
+                        Definition_axiom_for_isClassOfSliceSplit_in_de_wiesler_Classifier  formula=94  term=0
+                        Definition_axiom_for_isClassOfSliceCopy_in_de_wiesler_Classifier  formula=93  term=0
+                        Definition_axiom_for_isClassOfSliceCopy_in_de_wiesler_Classifier  formula=92  term=0
+                        ifthenelse_equals_2  formula=95
+                        ifthenelse_equals_2  formula=94
+                        replace_known_right  formula=94  term=0  ifseqformula=130
+                        notLeft  formula=94
+                        andRight  formula=95
+                        replace_known_right  formula=94  term=0  ifseqformula=95
+                        notLeft  formula=94
+                        andRight  formula=94
+                        Use Dependency Contract  formula=94  term=0  formula=70  term=0  formula=77  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        allRight  formula=130  sk=element_0
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=85  term=0  element=element
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=84  term=0  element=element
+                        allLeftHide  formula=84  t=element_0
+                        allLeftHide  formula=85  t=element_0
+                        allLeftHide  formula=81  t=element_0
+                        allLeftHide  formula=71  t=element_0
+                        applyEq  formula=130  term=1  ifseqformula=84
+                        translateJavaAddInt  formula=130  term=1
+                        applyEq  formula=130  term=1,0  ifseqformula=71
+                        applyEq  formula=130  term=1,1  ifseqformula=85
+                        translateJavaAddInt  formula=130  term=1,1
+                        polySimp_addAssoc  formula=130  term=1
+                        Use Dependency Contract  formula=130  term=1,0,1  formula=130  term=1,0  formula=77  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=96
+                        notLeft  formula=1
+                        Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  formula=97  term=1
+                        Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  formula=97  term=0
+                        Use Dependency Contract  formula=97  term=1,3,1  formula=97  term=1,3,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        impLeft  formula=97
+                        applyEq  formula=98  term=1,3,1  ifseqformula=97
+                        Use Dependency Contract  formula=98  term=1  formula=98  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        Use Dependency Contract  formula=109  formula=14  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+    equiv_left  formula=1
+      allRight  formula=101  sk=i_0
+      allLeftHide  formula=1  t=i_0
+        allRight  formula=66  sk=iv_0
+        impRight  formula=66
+        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=54  term=0  i=i
+    impLeft  formula=54
+      applyEqReverse  formula=68  term=2,0  ifseqformula=54
+      Use Dependency Contract  formula=68  term=0  formula=55  term=0  formula=61  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+      impLeft  formula=67
+          Use Dependency Contract  formula=67  formula=14  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  formula=100  term=0
+                        andRight  formula=100
+                        Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=100  term=0  i=i
+                        allRight  formula=100  sk=i_0
+          Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=100  term=0
+                        Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  formula=92  term=0
+                        Use Dependency Contract  formula=94  formula=12  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=94  formula=13  contract=de.wiesler.BucketPointers[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=94  formula=14  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+                        Contract_axiom_for_countElementSplit_in_Functions  formula=94  term=0
+                        allRight  formula=94  sk=b_0
+                        impRight  formula=94
+                        Definition_axiom_for_bucketStartsOrdering_in_de_wiesler_Functions  formula=46  term=0  b=b
+                        allLeftHide  formula=50  t=b_0
+                        impLeft  formula=50
+                        andRight  formula=100
+                        impRight  formula=100
+                        allLeftHide  formula=40  t=b_0
+                        impLeft  formula=40
+                        Contract_axiom_for_blockAligned_in_Buffers  formula=40  term=0
+                        allRight  formula=99  sk=b_0
+                        impRight  formula=99
+                        allLeftHide  formula=10  t=b_0
+                        eqTermCut  formula=1  term=1,1,1  s=b_0
+                        impLeft  formula=11
+                        Use Dependency Contract  formula=101  term=0  formula=11  term=0  contract=de.wiesler.Cleanup[de.wiesler.Cleanup::cleanedUpSlice([I,int,int,int,int,de.wiesler.Classifier,int)].JML accessible clause.0
+                        impLeft  formula=67
+                        allLeftHide  formula=66  t=b_0
+                        impLeft  formula=66
+                        allRight  formula=99  sk=element_0
+                        bsum_induction_upper  formula=99  term=0,0
+                        bsum_induction_upper  formula=99  term=1,0
+                        ifthenelse_split  formula=99  term=1,0,0
+                        ifthenelse_split  formula=100  term=1,1,0
+                        Definition_axiom_for_countElementSplit_in_de_wiesler_Functions  formula=64  term=0  element=element
+                        allLeftHide  formula=64  t=element_0
+                        allLeftHide  formula=58  t=element_0
+                        allLeftHide  formula=11  t=element_0
+                        Use Dependency Contract  formula=64  term=0,1  formula=11  term=1  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=66
+                        allRight  formula=99  sk=b_0
+                        impRight  formula=99
+                        allLeftHide  formula=12  t=b_0
+                        impLeft  formula=12
+                        Definition_axiom_for_bucketStartsOrdering_in_de_wiesler_Functions  formula=48  term=0  b=b
+                        allLeftHide  formula=70  t=b_0
+                        impLeft  formula=70
+                        impLeft  formula=71
+                        andRight  formula=109
+                        Use Dependency Contract  formula=109  term=0  formula=13  term=0  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsOfBucketClassified(de.wiesler.Classifier,[I,int,int,[I,int)].JML accessible clause.0
+                        impLeft  formula=75
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=75  term=1,0,2,0,0,0,0,1,1
+                        impLeft  formula=1
+                        disjointDefinition  formula=76
+                        distributeIntersection  formula=76  term=0
+                        distributeIntersection  formula=76  term=0,0
+                        unionEqualsEmpty  formula=76
+                        unionEqualsEmpty  formula=76  term=0
+                        distributeIntersection  formula=76  term=0
+                        distributeIntersection  formula=76  term=0,0
+                        unionEqualsEmpty  formula=76
+                        unionEqualsEmpty  formula=76  term=0
+                        disjointArrayRanges  formula=76
+                        notRight  formula=76
+                        andLeft  formula=1
+                        andLeft  formula=1
+                        orLeft  formula=3
+                        allRight  formula=109  sk=element_0
+                        andRight  formula=109
+                        Use Dependency Contract  formula=109  term=1  formula=14  term=0,1,0  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenElementsOfBucketCountElement([I,int,int,[I,int,int)].JML accessible clause.0
+                        impLeft  formula=75
+                        disjointDefinition  formula=75
+                        distributeIntersection  formula=75  term=0
+                        distributeIntersection  formula=75  term=0,0
+                        unionEqualsEmpty  formula=75
+                        unionEqualsEmpty  formula=75  term=0
+                        disjointArrayRanges  formula=75
+                        notRight  formula=75
+                        orLeft  formula=3
+                        allLeftHide  formula=14  t=element_0
+                        Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  formula=109  term=1
+                        Definition_axiom_for_countElementInBucket_in_de_wiesler_Buffers  formula=109  term=0
+                        Use Dependency Contract  formula=109  term=1,3,1  formula=109  term=1,3,0  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        impLeft  formula=75
+                        applyEq  formula=110  term=1,3,1  ifseqformula=75
+                        Use Dependency Contract  formula=110  term=1  formula=110  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        allRight  formula=71  sk=b_0
+                        allLeftHide  formula=4  t=b_0
+                        Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  formula=4  term=0,1
+                        allRight  formula=71  sk=element_0
+                        allLeftHide  formula=5  t=element_0
+                        Definition_axiom_for_countElement_in_de_wiesler_Buffers  formula=71  term=0,0  b=b
+                        Definition_axiom_for_writtenElementsCountElement_in_de_wiesler_BucketPointers  formula=71  term=1,0  b=b

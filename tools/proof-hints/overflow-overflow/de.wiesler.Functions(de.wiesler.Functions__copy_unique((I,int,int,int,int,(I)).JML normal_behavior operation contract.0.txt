@@ -1,0 +1,6 @@
+# User interactions in main:src/main/key-overflow/overflow/de.wiesler.Functions(de.wiesler.Functions__copy_unique((I,int,int,int,int,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+    expand_inInt  formula=24
+    andRight  formula=24
+                expand_inInt  formula=24
+                andRight  formula=24

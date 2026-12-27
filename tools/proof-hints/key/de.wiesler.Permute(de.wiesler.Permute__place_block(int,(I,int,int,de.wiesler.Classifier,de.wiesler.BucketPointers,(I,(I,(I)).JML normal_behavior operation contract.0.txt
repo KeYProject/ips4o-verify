@@ -1,0 +1,41 @@
+# User interactions in main:src/main/key/Permute/de.wiesler.Permute(de.wiesler.Permute__place_block(int,(I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        allRight  formula=75  sk=b_0
+                        impRight  formula=75
+                        allLeftHide  formula=44  t=b_0
+                        allLeftHide  formula=7  t=b_0
+                        allRight  formula=77  sk=b_0
+                        allLeftHide  formula=41  t=b_0
+                        impLeft  formula=41
+                        replace_known_left  formula=82  term=1,0  ifseqformula=43
+                        replace_known_left  formula=82  term=1  ifseqformula=44
+                        allLeftHide  formula=6  t=b_0
+                        allRight  formula=77  sk=element_0
+                        allLeftHide  formula=46  t=element_0
+                        allLeftHide  formula=11  t=element_0
+                        precOfInt  formula=77
+                        andRight  formula=77
+                        leq_to_geq  formula=77
+                        bsum_positive  formula=77
+                        allRight  formula=77  sk=b_0
+                        Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=77  term=0,1
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=77  term=1,0,1
+                        applyEq  formula=77  term=1,0  ifseqformula=23
+                        bsum_less_same_index  formula=77
+                        andRight  formula=77
+                        allRight  formula=77  sk=b0_0
+                        eqTermCut  formula=77  term=0,0,0  s=_target_bucket_0
+                        Use Dependency Contract  formula=78  term=0,1  formula=79  term=2,1  formula=40  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::remainingWriteCountOfBucket(int)].JML accessible clause.0
+                        instEx  formula=42  term=2,1  ifseqformula=77
+                        ifthenelse_split  formula=65  term=0,1
+                        ifthenelse_split  formula=65  term=0,1
+                        ifthenelse_split  formula=65  term=0,0
+                        ifthenelse_split  formula=65  term=0,0
+                        ifthenelse_split  formula=65  term=0,0
+                        ifthenelse_split  formula=65  term=0,0
+                        ifthenelse_split  formula=65  term=0,0
+                        ifthenelse_split  formula=65  term=0,0
+                        ifthenelse_split  formula=65  term=0,0
+                        allRight  formula=65  sk=b_0
+                        allLeftHide  formula=6  t=b_0
+                        allLeftHide  formula=39  t=b_0

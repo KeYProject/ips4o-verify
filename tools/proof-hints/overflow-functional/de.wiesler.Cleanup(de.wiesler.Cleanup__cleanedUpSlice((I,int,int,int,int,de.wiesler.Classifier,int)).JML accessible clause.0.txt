@@ -1,0 +1,7 @@
+# User interactions in main:src/main/key-overflow/functional/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanedUpSlice((I,int,int,int,int,de.wiesler.Classifier,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  formula=14  term=0
+Definition_axiom_for_cleanedUpSlice_in_de_wiesler_Cleanup  formula=14  term=1,1
+Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=14  term=0,1,1
+Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=14  term=0,1,0
+Use Dependency Contract  formula=14  term=0,0,1  formula=14  term=0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0

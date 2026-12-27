@@ -1,0 +1,13 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piInRangeUpper(int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_piLemmaUpperBound_in_de_wiesler_Tree  formula=6  term=0
+      powAdd  formula=8  term=1
+      impLeft  formula=1
+        logPositive  formula=8  term=0,0,0,0
+      logLessThanPow  formula=9
+            Definition_axiom_for_pi_in_de_wiesler_Tree  formula=7  term=0
+            eqTermCut  formula=7  term=1,1,1  s=sub(javaSubInt(log_buckets, Z(1(#))), log(Z(2(#)), b))
+              applyEqReverse  formula=8  term=1,1,0  ifseqformula=1
+              powPositive  formula=8  term=1,1
+              impLeft  formula=1
+                logLessThanPow  formula=8

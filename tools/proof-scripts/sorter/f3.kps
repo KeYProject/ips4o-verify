@@ -1,0 +1,2 @@
+instantiate var="element" with="element_0" hide;
+auto steps=3000 classAxioms=false;

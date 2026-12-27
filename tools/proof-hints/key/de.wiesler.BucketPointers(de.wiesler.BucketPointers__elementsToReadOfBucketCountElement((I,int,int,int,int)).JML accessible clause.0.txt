@@ -1,0 +1,13 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountElement((I,int,int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_elementsToReadOfBucketCountElement_in_de_wiesler_BucketPointers  formula=16  term=1
+Definition_axiom_for_elementsToReadOfBucketCountElement_in_de_wiesler_BucketPointers  formula=16  term=0
+Use Dependency Contract  formula=16  term=1,2,1  formula=16  term=1,1,0,1,1,0,1,3,1  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+impLeft  formula=14
+    Use Dependency Contract  formula=17  term=1,3,1  formula=17  term=1,0,2,0,1,1,0,1,3,1  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0
+    impLeft  formula=15
+        applyEq  formula=18  term=1,2,1  ifseqformula=14
+        applyEq  formula=18  term=1,3,1  ifseqformula=15
+        Use Dependency Contract  formula=18  term=1  formula=18  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+        impLeft  formula=16
+          andRight  formula=16

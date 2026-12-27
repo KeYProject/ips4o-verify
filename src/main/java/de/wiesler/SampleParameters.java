@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class SampleParameters {
     public final int num_samples;
     public final int num_buckets;
@@ -45,7 +46,20 @@ public final class SampleParameters {
       @         2 <= this.num_buckets <= 1 << Constants.LOG_MAX_BUCKETS &&
       @         this.num_buckets % 2 == 0 &&
       @         // there are enough samples to perform num_buckets selections with the given step size
-      @         this.step * this.num_buckets - 1 <= this.num_samples;
+      @         this.step * this.num_buckets - 1 <= this.num_samples &&
+      @         // the same without overflow
+      @         (\bigint) this.step * (\bigint) this.num_buckets - 1 <= this.num_samples;
+      @ }
+      @*/
+
+    /*@ public model_behaviour
+      @ requires true;
+      @ accessible \nothing;
+      @ model boolean isInInt() {
+      @     return
+      @         \dl_inInt(this.num_samples) &&
+      @         \dl_inInt(this.step) &&
+      @         \dl_inInt(this.num_buckets);
       @ }
       @*/
 
@@ -61,7 +75,7 @@ public final class SampleParameters {
 
     /*@ public normal_behaviour
       @ requires n >= Constants.ACTUAL_BASE_CASE_SIZE;
-      @ ensures_free this.isValidForLen(n);
+      @ ensures this.isValidForLen(n) && this.isInInt();
       @ assignable \nothing;
       @*/
     public SampleParameters(int n) {

@@ -1,0 +1,5 @@
+instantiate var="i" with="p_0" hide;
+rule impLeft;
+auto steps=2000 classAxioms=false;
+instantiate var="j" with="q_0" hide;
+auto steps=5000 classAxioms=false;

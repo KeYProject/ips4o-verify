@@ -1,0 +1,12 @@
+# User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_all((I,int,int,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        allLeftHide  formula=7  t=i_0
+                        impLeft  formula=7
+                        Evaluate Query  formula=7  term=0
+                        expand_inInt  formula=64
+                        andRight  formula=64
+                        expand_inInt  formula=64
+                        andRight  formula=64
+                        allLeft  formula=7  t=i_0
+                        impLeft  formula=7
+                        Evaluate Query  formula=7  term=0

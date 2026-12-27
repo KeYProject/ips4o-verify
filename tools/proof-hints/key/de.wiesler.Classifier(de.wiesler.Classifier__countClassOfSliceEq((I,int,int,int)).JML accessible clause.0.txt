@@ -1,0 +1,12 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEq((I,int,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=11  term=1  i=i
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=11  term=0  i=i
+equal_bsum1  formula=11
+allRight  formula=11  sk=i_0
+eqTermCut  formula=11  term=2,0,0,1,1  s=int::select(heap, values_0, arr(i_0))
+  impRight  formula=12
+  applyEq  formula=13  term=2,0,0,1  ifseqformula=2
+  Use Dependency Contract  formula=13  term=0,0,1  formula=13  term=0,0,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+  impLeft  formula=11
+    andRight  formula=11

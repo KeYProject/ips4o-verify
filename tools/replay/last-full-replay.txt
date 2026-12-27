@@ -1,0 +1,431 @@
+REPLAY incompatible proof repl | src/main/key-overflow/functional/de.wiesler.SampleParameters(de.wiesler.SampleParameters__oversampling_factor(int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/de.wiesler.Functions(de.wiesler.Functions__max(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.PartitionResult(de.wiesler.PartitionResult__PartitionResult(int,boolean)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/de.wiesler.Storage(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.Storage(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__isInInt()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/de.wiesler.Constants(de.wiesler.Constants__isLog2Of(int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/de.wiesler.Storage(de.wiesler.Storage__createArray(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__log_buckets(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__isInInt()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.Constants(de.wiesler.Constants__isLog2Of(int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/de.wiesler.Functions(de.wiesler.Functions__min(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/de.wiesler.Functions(de.wiesler.Functions__fill((I,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/de.wiesler.Increment(de.wiesler.Increment__Increment(boolean,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/de.wiesler.Functions(de.wiesler.Functions__select_n((I,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.Increment(de.wiesler.Increment__Increment(boolean,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.Storage(de.wiesler.Storage__createArray(int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/de.wiesler.Storage(de.wiesler.Storage__Storage()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/de.wiesler.SampleParameters(de.wiesler.SampleParameters__isValidForLen(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/de.wiesler.SampleParameters(de.wiesler.SampleParameters__isValidForLen(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__oversampling_factor(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__isValidForLen(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/de.wiesler.PartitionResult(de.wiesler.PartitionResult__PartitionResult(int,boolean)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/de.wiesler.SampleParameters(de.wiesler.SampleParameters__log_buckets(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__isValidForLen(int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/de.wiesler.SampleParameters(de.wiesler.SampleParameters__SampleParameters(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.Constants(de.wiesler.Constants__log2(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.Storage(de.wiesler.Storage__Storage()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/de.wiesler.Constants(de.wiesler.Constants__log2(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.Classifier(de.wiesler.Classifier__Classifier((I,(I,int,boolean)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariant(int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyEq(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__buildLevel(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__bsiRange(int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariant(int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__buildIdx(int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classOfFirstSplitters()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__buildInner(int,int,int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyExit(int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariantLemma(int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyInitT(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__Tree((I,(I,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyInitB(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyEqAll((I,int,int,(I,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyExitAll([I,int,int,[I,[I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyInitAll([I,int,int,[I,[I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__isClassifiedAs(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyInit(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyFirstLemma(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classify(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyBsi(int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyStepT(int,int,int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifiedUnique(int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyStep(int,int,int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyIdx(int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__levelBounds(int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__build((I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classify(int)).JML normal_behavior operation contract.1.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classifyStepPre(int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__mulNeg(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__pi(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piLastLevel(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piInRangeLower(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piInRangeUpper(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemma(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemmaUpperBound(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__powSum(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piOf1(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__powMono(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemmaLeft(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__powDouble(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__powCases(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__shiftPow(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemmaRight(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__quarterStep(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__shiftEq(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariant(int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariant(int,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__sortedAt(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__stepCore(int,int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSplitterLemma(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariant(int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__binarySearchInvariant(int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__piStep(int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__classOfFirstSplitters()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariantLemmaImpl(int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__isClassifiedAs(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__pi(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piLemma(int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible Load faile | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariantLemma(int,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__piInRangeLower(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariant(int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__blockAlignedInRange(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__bucketAreaNoOverflow(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__countClassOfSliceEqSplit(de.wiesler.Classifier,(I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__blockAlignedMonotone(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__alignedBoundariesKeepEnoughSpace(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__bucketStartMonotone(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__countElement((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__bucketSize(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__disjointBucketsLemma(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountClassEqBounded(de.wiesler.Classifier,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__disjointBucketsAreaLemma((I,int,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountClassEq(de.wiesler.Classifier,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountElement((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__decrement_read(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountClassEqSplitBucket(de.wiesler.Classifier,(I,int,int,int,int,boolean)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketBlockClassified(de.wiesler.Classifier,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__bucketStart(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountElementSplitBucket((I,int,int,int,int,boolean)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketBlockClassified(de.wiesler.Classifier,(I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountClassEq(de.wiesler.Classifier,(I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountClassEq(de.wiesler.Classifier,(I,int,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Tree/de.wiesler.Tree(de.wiesler.Tree__classify_all((I,int,int,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountElement((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__hasRemainingRead(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/de.wiesler.Partition(de.wiesler.Partition__partition((I,int,int,(I,de.wiesler.Classifier,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountClassEqBounds(de.wiesler.Classifier,(I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCount((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasBlockClassified(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialState()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountBucketElements(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isValidBucketPointer(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialBucketState(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialBucketState(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__lastReadOf(int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__nextWriteOf(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isValidBucketPointer(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__readIsMaximal(int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountElement((I,int,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__overflowBucketCharacteristic(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__overflowBucketUniqueLemma(int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__remainingWriteCountOfBucket(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountLemma((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__remainingWriteCountOfBucket(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__toReadCountOfBucket(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountBucketElementsLemma(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenCountOfBucket(int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__toReadCountOfBucket(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenCountOfBucket(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsCountElement((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsCountElementSplitBucket((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__BucketPointers((I,int,int,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__increment_write(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketClassified(de.wiesler.Classifier,(I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketCountElement((I,int,int,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketClassified(de.wiesler.Classifier,(I,int,int,(I,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketCountElement((I,int,int,(I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__Buffers((I,(I,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__align_to_next_block(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__blockAligned(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferElement(int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferElement(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferLen(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferLen(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferSizeForBucketLen(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__count()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__count()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__countElement(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__countElementInBucket(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__countElement(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBlockAligned(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBlockAlignedAdd(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBlockAlignedSub(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isClassifiedWith(de.wiesler.Classifier)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isEmpty()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__len(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__flush(int,(I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isClassifiedWith(de.wiesler.Classifier)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers[de.wiesler.Buffers__align_to_next_block(int)].JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers[de.wiesler.Buffers__blockAligned(int)].JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__allElementsCounted((I,int,int,(I)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__allElementsCounted((I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOf(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__push(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__distribute(int,(I,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfClassifiedBlockFromFirst((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfFirstSplitters()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOf(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classifyAllNeqHelper(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classifyNeqHelper(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfTrans()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classifyEqHelper(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify(int)).JML normal_behavior operation contract.1.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classifyLemma(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classifyAllEqHelper(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEq((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEq((I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEqLemma((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__equal_buckets()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countElement((I,int,int,int,int,de.wiesler.Buffers,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countElement((I,int,int,int,int,de.wiesler.Buffers,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__fromSortedLog(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__firstSplittersLemma()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_all((I,int,int,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSlice((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSlice((I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__calculate_bucket_starts((I,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceCopy((I,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceSplit((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedAs(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlock((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlock((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_locally_batched((I,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__from_sorted_samples((I,(I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlocksRange((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanedUpSlice((I,int,int,int,int,de.wiesler.Classifier,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedUntil((I,int,int,int,(I,de.wiesler.Buffers)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__num_buckets()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanedUpSlice((I,int,int,int,int,de.wiesler.Classifier,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlocksRange((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isValidBufferLen(int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanup((I,int,int,de.wiesler.Buffers,(I,de.wiesler.BucketPointers,de.wiesler.Classifier,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedUntil((I,int,int,int,(I,de.wiesler.Buffers)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__smallBufferSizeLemma(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/de.wiesler.SampleParameters(de.wiesler.SampleParameters__SampleParameters(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_locally((I,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__postDistributeLemma((I,(I,int,int,int,int,int,int,de.wiesler.Classifier,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__bucketStartsOrdering((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__countElement((I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__countElement((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlocksRangeSplit((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__countElementShift((I,int,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__copy_nonoverlapping((I,int,(I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__countElementSplit((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSeqTransitive(_seq)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSeqTransitiveFromSlice((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__fill((I,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSlice((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSliceTransitive((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSlice((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isValidBucketStarts((I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSliceTransitive((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__select_n((I,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__max(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__min(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__isValidBucketStarts((I,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Partition/de.wiesler.Partition(de.wiesler.Partition__allBucketsClassified((I,int,int,de.wiesler.Classifier,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Permute/de.wiesler.Permute(de.wiesler.Permute__countBucketElementsEverywhere((I,int,int,int,de.wiesler.BucketPointers,de.wiesler.Classifier)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitioned((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Partition/de.wiesler.Partition(de.wiesler.Partition__bucketCountsToTotalCount((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__finish_batch((I,(I,int,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitioned((I,int,int,(I,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__base_case_sort((I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Classifier/de.wiesler.Classifier(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__countElementSeqLemma((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__bucketIndexFromOffset((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Permute/de.wiesler.Permute(de.wiesler.Permute__place_block(int,(I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__countElementSeqLemma((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsInRange((I,int,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitionedLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__fallback_sort((I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Functions/de.wiesler.Functions(de.wiesler.Functions__copy_unique((I,int,int,int,int,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsInRange((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isBucketPartitioned((I,int,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isBucketPartitioned((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isEqualityBucket((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isEqualityBucket((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucket((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucket((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucketLemma((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucketFromClassesLemma(de.wiesler.Classifier,(I,int,int,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__nonEmptyBucketsLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__permContainsLemma(_seq,_seq,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__seqUpd(_seq,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__seqUpdSamePermLemma(_seq,_seq,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__seqUpdPermLemma(_seq,_seq,_seq,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__shiftStepLemma(_seq,_seq,_seq,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketIsSorted((I,int,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketIsSorted((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sortednessFromPartitionSorted((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__hasRemainingRead(int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__write(int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__Buffers((I,(I,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__insertion_sort((I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__len(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__flush(int,(I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__num_buckets()).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__equal_buckets()).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__alignedBoundariesKeepEnoughSpace(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__Classifier((I,(I,int,boolean)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sort((I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__push(int,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__disjointBucketsAreaLemma((I,int,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__countElement((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__disjointBucketsLemma(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__distribute(int,(I,int,int,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountClassEqSplitBucket(de.wiesler.Classifier,(I,int,int,int,int,boolean)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountClassEq(de.wiesler.Classifier,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__bucketSize(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountElement((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketBlockClassified(de.wiesler.Classifier,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountClassEq(de.wiesler.Classifier,(I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountElementSplitBucket((I,int,int,int,int,boolean)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__bucketStart(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_locally_batched((I,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountElement((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__calculate_bucket_starts((I,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCount((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountBucketElements(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__hasRemainingRead(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_locally((I,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasBlockClassified(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialBucketState(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadOfBucketCountElement((I,int,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialBucketState(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isValidBucketPointer(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialState()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__lastReadOf(int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__overflowBucketCharacteristic(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountBucketElementsLemma(de.wiesler.Classifier,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__lastReadOf(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountLemma((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__nextWriteOf(int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__overflowBucketUniqueLemma(int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__readIsMaximal(int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__nextWriteOf(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__remainingWriteCountOfBucket(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__remainingWriteCountOfBucket(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__toReadCountOfBucket(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__toReadCountOfBucket(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenCountOfBucket(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__write(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenCountOfBucket(int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsCountElement((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__finish_batch((I,(I,int,int,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Partition/de.wiesler.Partition(de.wiesler.Partition__partition((I,int,int,(I,de.wiesler.Classifier,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsCountElementSplitBucket((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketClassified(de.wiesler.Classifier,(I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketCountElement((I,int,int,(I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__align_to_next_block(int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__blockAligned(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferLen(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferElement(int,int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferElement(int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferLen(int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__count()).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__bufferSizeForBucketLen(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__countElement(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__count()).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__countElement(int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__countElementInBucket(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBlockAligned(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBlockAlignedAdd(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort_recurse_on((I,int,int,de.wiesler.Storage,(I,int,boolean,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isBlockAlignedSub(int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isEmpty()).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isClassifiedWith(de.wiesler.Classifier)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort_recurse_on((I,int,int,de.wiesler.Storage,(I,int,boolean,int)).JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(de.wiesler.Buffers__isClassifiedWith(de.wiesler.Classifier)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers[de.wiesler.Buffers__Buffers([I,[I,int)].JML normal_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers[de.wiesler.Buffers__align_to_next_block(int)].JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Buffers/de.wiesler.Buffers[de.wiesler.Buffers__blockAligned(int)].JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__allElementsCounted((I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOf(int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__allElementsCounted((I,int,int,(I)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOf(int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfClassifiedBlockFromFirst((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEq((I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfFirstSplitters()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEq((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfTrans()).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countClassOfSliceEqLemma((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSlice((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countElement((I,int,int,int,int,de.wiesler.Buffers,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedAs(int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceCopy((I,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__countElement((I,int,int,int,int,de.wiesler.Buffers,int)).JML accessible clause.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceSplit((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlock((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlocksRange((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlocksRangeSplit((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isValidBufferLen(int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedUntil((I,int,int,int,(I,de.wiesler.Buffers)).JML model_behavior operation contract.0.proof
+REPLAY incompatible proof repl | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(java.lang.Object___inv_()).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedUntil((I,int,int,int,(I,de.wiesler.Buffers)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Cleanup/de.wiesler.Cleanup(de.wiesler.Cleanup__cleanedUpSlice((I,int,int,int,int,de.wiesler.Classifier,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__bucketStartsOrdering((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__countElement((I,int,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__countElementSplit((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__countElement((I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSeqTransitive(_seq)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSeqTransitiveFromSlice((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSlice((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSliceTransitive((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSliceTransitive((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isSortedSlice((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Partition/de.wiesler.Partition(de.wiesler.Partition__allBucketsClassified((I,int,int,de.wiesler.Classifier,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isValidBucketStarts((I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Permute/de.wiesler.Permute(de.wiesler.Permute__countBucketElementsEverywhere((I,int,int,int,de.wiesler.BucketPointers,de.wiesler.Classifier)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isValidBucketStarts((I,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitioned((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsInRange((I,int,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__base_case_sort((I,int,int)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Partition/de.wiesler.Partition(de.wiesler.Partition__bucketCountsToTotalCount((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isBucketPartitioned((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__bucketIndexFromOffset((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isEqualityBucket((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__isEqualityBucket((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucket((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucket((I,int,int)).JML accessible clause.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__equalityBucketsLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__notAllValuesInOneBucketLemma((I,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketIsSorted((I,int,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__smallBucketsInRangeSorted((I,int,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__seqUpd(_seq,int,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__nonEmptyBucketsLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__allBucketsPartitionedLemma(de.wiesler.Classifier,(I,int,int,(I)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/functional/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sortednessFromPartitionSorted((I,int,int,(I,int)).JML model_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key-overflow/overflow/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Permute/de.wiesler.Permute(de.wiesler.Permute__permute((I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
+REPLAY closed 0 | src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__partition((I,int,int,(I,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof

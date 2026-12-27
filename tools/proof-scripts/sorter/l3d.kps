@@ -1,0 +1,10 @@
+rule andLeft;
+rule andRight;
+auto steps=300 classAxioms=false;
+rule equalityToSeqGetAndSeqLenRight;
+rule andRight;
+auto steps=200 classAxioms=false;
+rule allRight;
+instantiate var="x" with="iv_0" occ=1;
+instantiate var="x" with="iv_0" occ=2;
+instantiate var="x" with="iv_0" occ=3;

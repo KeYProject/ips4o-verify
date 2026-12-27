@@ -55,7 +55,7 @@ dependencies {
 ## Verified Properties
 
 In this case study, the following properties of the Java ips4o implementation
-have been specified and successfully verified:
+are specified:
 1. **Sorting Property:** The array is sorted after the method invocation.
 2. **Permutation Property:** The content of the input array after sorting is a permutation of the initial content.
 3. **Exception Safety:** No uncaught exceptions are thrown.
@@ -76,7 +76,66 @@ The top-level specification of the sorting routine reads as follows:
 public static void sort(int[] values) { ... }
 ```
 
-This repository contains the verified code incl. the specification and all proof files.
+This repository contains the annotated source code, its specifications, and
+the proof files.
+
+## Verification Overview
+
+The project counts as verified only if **every contract** generated from the
+unified source has a **closed proof** whose proof settings use overflow-aware
+Java arithmetic semantics (`intRules:javaSemantics`). Proofs generated from
+the constructor load files additionally use `finalFields:onHeap`.
+
+The unified implementation lives in [`src/main/java`](src/main/java). The
+existing proof archives are kept separately in
+[`src/main/key`](src/main/key) (functional and constructor proofs) and
+[`src/main/key-overflow`](src/main/key-overflow) (overflow proofs and
+additional functional/tree lemmas).
+
+### Contract and proof snapshot
+
+The numbers below are from `key-cli list src/main/key/project.key` and the
+proof files currently checked into the repository:
+
+| Class | Responsibility | Contracts | Proof file present | No proof file |
+| --- | --- | ---: | ---: | ---: |
+| [`BucketPointers`](src/main/java/de/wiesler/BucketPointers.java) | Block read/write pointers and invariants. | 51 | 46 | 5 |
+| [`Buffers`](src/main/java/de/wiesler/Buffers.java) | Per-bucket sample buffers. | 25 | 24 | 1 |
+| [`Classifier`](src/main/java/de/wiesler/Classifier.java) | Bucket classification and batching. | 40 | 31 | 9 |
+| [`Cleanup`](src/main/java/de/wiesler/Cleanup.java) | Cleanup after permutation. | 6 | 3 | 3 |
+| [`Constants`](src/main/java/de/wiesler/Constants.java) | Bucket/log constants and integer helpers. | 2 | 2 | 0 |
+| [`Functions`](src/main/java/de/wiesler/Functions.java) | Slice utilities and sortedness predicates. | 18 | 16 | 2 |
+| [`Increment`](src/main/java/de/wiesler/Increment.java) | Result pair for pointer increment operations. | 1 | 1 | 0 |
+| [`Partition`](src/main/java/de/wiesler/Partition.java) | In-place bucket partitioning phase. | 3 | 3 | 0 |
+| [`PartitionResult`](src/main/java/de/wiesler/PartitionResult.java) | Result metadata for partitioning. | 1 | 1 | 0 |
+| [`Permute`](src/main/java/de/wiesler/Permute.java) | Block permutation machinery. | 5 | 1 | 4 |
+| [`SampleParameters`](src/main/java/de/wiesler/SampleParameters.java) | Sampling parameters derived from input length. | 7 | 5 | 2 |
+| [`Sorter`](src/main/java/de/wiesler/Sorter.java) | Top-level sorting entry points and sample sort. | 45 | 22 | 23 |
+| [`Storage`](src/main/java/de/wiesler/Storage.java) | Reusable working arrays for the int variant. | 3 | 3 | 0 |
+| [`Tree`](src/main/java/de/wiesler/Tree.java) | Binary classifier tree over sorted splitters. | 23 | 10 | 13 |
+| **Total** | | **230** | **168** | **62** |
+
+The 230 contracts consist of 54 `normal_behavior` operation contracts, 106
+`model_behavior` operation contracts, 41 accessible clauses, and 29 block
+contracts. The 311 `.proof` files cover 168 distinct contracts (136 contracts
+have proof files in both proof directories). Of the 62 contracts without a
+proof file, 29 are block contracts that are checked inline inside their
+enclosing contracts; the remaining 33 non-block contracts still need explicit
+proofs. A present proof file does not by itself establish the verification
+goal above: it also has to replay closed with the overflow-aware settings.
+
+### Proof settings status
+
+At present, not all checked-in proofs satisfy the overflow-aware goal:
+251 proof files use `intRules:javaSemantics`, 55 still use the legacy
+`arithmeticSemanticsIgnoringOF`, and 5 use `arithmeticSemanticsCheckingOF`.
+Constructor proofs use `finalFields:onHeap`; method proofs use
+`finalFields:immutable`.
+
+The legacy `compat_legacy_*.key` compatibility taclets have been removed.
+Of the 54 contracts whose proofs depended on them, 3 accessible-invariant
+proofs were regenerated automatically with `javaSemantics`; the remaining 51
+contracts (60 proof files) still need new overflow-aware proofs.
 
 ## Usage
 
@@ -95,23 +154,40 @@ and find the jar file in `./build/libs/ips4o-verify-1.0.jar`.
 
 ### Verification
 
-In order to check / redo the proofs, you can load the interactive interface of KeY using
+This repository uses the headless KeY 3.1.0 command-line interface
+(`key-cli`) together with the KeY CI checker tool.  In order to prove
+the contracts in the default load file, invoke
 ```
 make run
 ```
+The overflow proofs can be run similarly with
+```
+make overflow-run
+```
 
-To check whether all proofs can be replpayed, invoke
+To run the complete proof replay check, invoke
 ```
 make check
 ```
-This may take some time (possible hours).
+This may take some time (possible hours).  The CI workflow splits the same
+`keycitool` checks into four shards (`methods`, `constructors`,
+`overflow-methods`, and `overflow-constructors`).
 
-You find the respective KeY binaries in the directory
-[`tools`](tools). The [`Makefile`](Makefile) gives you hints on how to
-execute the checker.
+You find the respective KeY jars in the directory [`tools`](tools):
+`key-cli-3.1.0-dev.jar` and `key-citool-1.7.0-mini.jar`.  The
+[`Makefile`](Makefile) shows how to invoke the headless checker
+(`io.github.wadoon.keycitool.CheckerKt`) for the normal and overflow
+proofs.  Individual contracts can be inspected and replayed directly with
+`key-cli`, for example `java -jar tools/key-cli-3.1.0-dev.jar list
+src/main/key/project.key`, `... replay <proof-file>.proof`, or `... prove
+<load-file>.key`.  Note that the interactive KeY GUI is not bundled here;
+use an external KeY 3.1.0 installation to inspect proofs interactively.
 
 The sources and proofs are located in [`src`](src) and can be loaded using
-the KeY binaries in [`tools`](tools).
+the KeY jars in [`tools`](tools).  The proof files are stored in the
+KeY 3.1 proof format and replay with `key-cli replay`.  Legacy KeY 2.11
+proof files that no longer matched the current sources or proof
+obligations were removed during the migration.
 
 The [`contracts`](contracts) folder contains listing of subsets of all
 contracts used for filtering.  The proof statistics can be found in
@@ -122,18 +198,19 @@ to java such that the contract order file is loaded.
 
 ## Caveats
 
-* The overflow proofs have been conducted after the other proofs. The
-  annotated sources can be found under
-  [`src/main/java-overflow`](src/main/java-overflow). In them most
-  artifacts are assumed without proving them (using the `_free`) since
-  they have been shown in the original proof obligations.  They have
-  to be loaded using the second KeY binary
-  [`key-2.11.0-o-exe.jar`](tools/key-2.11.0-o-exe.jar).
+* The overflow proofs have been conducted after the other proofs. Their
+  specifications have been merged into the single annotated source tree
+  under [`src/main/java`](src/main/java), keeping the stronger non-free
+  clauses where both versions existed. The proof sets remain in
+  [`src/main/key`](src/main/key) and
+  [`src/main/key-overflow`](src/main/key-overflow) and are run by the
+  `check`, `run` and `overflow-run` targets.
+  Both normal and overflow checks use the same KeY 3.1.0 CLI jar
+  [`key-cli-3.1.0-dev.jar`](tools/key-cli-3.1.0-dev.jar); no separate
+  overflow binary is required.
   
-* The functional proofs of the methods `Tree::classify`,
-  `Tree::classify_all` as well as `Tree::build` were mostly done
-  together with their overflow checks, so that they are also to be
-  found in the overflow directory.
+* The additional functional lemmas for `Tree` (such as the `pi` and
+  binary-search invariants) are located in the overflow proof directory.
 
 * To run proofs in
   [`contracts/constructors.txt`](contracts/constructors.txt) the
@@ -143,8 +220,6 @@ to java such that the contract order file is loaded.
   problem with constructors. There is currently no nicer way to do
   this in KeY automatically. The Makefile takes care of this
   adaptation.
-
-* To run the code use the `bench` branch which has the proper fallback sorting algorithm not commented out.
 
 * The sampling function `Functions::select_n` may permute elements
   within the input array for a better sample distribution. It

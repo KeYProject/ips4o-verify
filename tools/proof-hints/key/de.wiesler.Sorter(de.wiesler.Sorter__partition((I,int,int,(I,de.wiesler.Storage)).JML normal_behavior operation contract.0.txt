@@ -1,0 +1,89 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__partition((I,int,int,(I,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+    Class_invariant_axiom_for_de_wiesler_Storage  formula=13
+    applyEq  formula=50  term=1,0  ifseqformula=21
+                        applyEqReverse  formula=88  term=0  ifseqformula=35
+                        Use Dependency Contract  formula=99  formula=34  formula=36  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=135  formula=66  term=0  formula=66  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0
+                        applyEqReverse  formula=141  term=0  ifseqformula=76
+                        allLeft  formula=38  t=Z(0(#))
+                        allLeft  formula=39  t=Z(1(#))
+                        impLeft  formula=38
+                        impLeft  formula=39
+                        exLeft  formula=39  sk=j_0
+                        exLeft  formula=38  sk=j_1
+                        exRightHide  formula=143  t=j_0
+                        Definition_axiom_for_isValidForLen_in_de_wiesler_SampleParameters  formula=32  term=0
+                        exRightHide  formula=143  t=j_1
+                        eqTermCut  formula=1  term=2,0  s=int::select(heapAfter_copy_unique, values, arr(j_1))
+                        eqTermCut  formula=2  term=2,1  s=int::select(heapAfter_copy_unique, values, arr(j_0))
+                        applyEq  formula=3  term=2,0  ifseqformula=1
+                        applyEq  formula=3  term=2,1  ifseqformula=2
+                        Use Dependency Contract  formula=3  term=0  formula=77  term=0  formula=77  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+                        Use Dependency Contract  formula=3  term=1  formula=77  term=0  formula=77  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+                        Contract_axiom_for_bucketIndexFromOffset_in_Sorter  formula=162  term=0
+                        applyEqReverse  formula=101  term=2,0  ifseqformula=2
+                        applyEqReverse  formula=101  term=2,1  ifseqformula=3
+                        ifthenelse_split  formula=101  term=2,1
+                        ifthenelse_split  formula=102  term=2,0
+                        equiv_left  formula=3
+                        exLeft  formula=3  sk=iv_0
+                        andLeft  formula=3
+                        exLeft  formula=4  sk=j_1
+                        andLeft  formula=4
+                        exRightHide  formula=168  t=iv_0
+                        exRightHide  formula=168  t=j_1
+                        hide_right  formula=102
+                        hide_right  formula=165
+                        exRightHide  formula=102  t=sub(i_0, begin)
+                        equiv_left  formula=1
+                        exLeft  formula=1  sk=iv_0
+                        exRightHide  formula=106  t=iv_0
+                        exRightHide  formula=103  t=sub(j_0, begin)
+                      applyEq  formula=105  term=2,1,0  ifseqformula=2
+                      applyEq  formula=105  term=2,0,0  ifseqformula=1
+                      Use Dependency Contract  formula=105  term=0,0  formula=107  term=0  formula=94  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+                      Use Dependency Contract  formula=106  term=1,0  formula=108  term=1  formula=94  contract=de.wiesler.Classifier[de.wiesler.Classifier::classOf(int)].JML accessible clause.0
+                        exRightHide  formula=176  t=add(begin, i_1)
+                        exRightHide  formula=176  t=add(begin, j_1)
+                        Contract_axiom_for_nonEmptyBucketsLemma_in_Sorter  formula=176  term=0
+                        Contract_axiom_for_equalityBucketsLemma_in_Sorter  formula=176  term=0
+                        impLeft  formula=1
+                        Contract_axiom_for_notAllValuesInOneBucketLemma_in_Sorter  formula=189  term=0  c=c  b=b
+                        notLeft  formula=1
+                        allRight  formula=125  sk=b_0
+                        impRight  formula=125
+                        Definition_axiom_for_nonEmptyBucketsLemma_in_de_wiesler_Sorter  formula=122  term=0  i=i
+                        ifthenelse_split  formula=5  term=0
+                        ifthenelse_split  formula=4  term=0
+                        applyEqReverse  formula=130  term=2,0  ifseqformula=5
+                        applyEqReverse  formula=130  term=2,1  ifseqformula=8
+                        ifthenelse_split  formula=130  term=2,1
+                        instAll  formula=130  term=0,2,2,1  ifseqformula=125
+                        instAll  formula=131  term=0,2,2,0  ifseqformula=126
+                        impLeft  formula=1
+                        impLeft  formula=2
+                        andLeft  formula=1
+                      applyEq  formula=136  term=2,0  ifseqformula=11
+                      applyEqReverse  formula=136  term=2,0  ifseqformula=11
+                      applyEqReverse  formula=136  term=2,0  ifseqformula=1
+                      applyEqReverse  formula=136  term=2,1  ifseqformula=5
+                      instEx  formula=136  term=0  ifseqformula=135
+                      Contract_axiom_for_classOf_in_Classifier  formula=136  term=1,0,0,0
+                        instEx  formula=138  term=1  ifseqformula=136
+                        Contract_axiom_for_classOf_in_Classifier  formula=138  term=1,0,0,0
+                        impLeft  formula=1
+                        Contract_axiom_for_allBucketsPartitionedLemma_in_Sorter  formula=189  term=0
+                        impLeft  formula=1
+                        Contract_axiom_for_classOfTrans_in_Classifier  formula=125  term=0
+                        Definition_axiom_for_allBucketsPartitionedLemma_in_de_wiesler_Sorter  formula=127  term=0
+                        Definition_axiom_for_equalityBucketsLemma_in_de_wiesler_Sorter  formula=124  term=0
+                        Definition_axiom_for_notAllValuesInOneBucketLemma_in_de_wiesler_Sorter  formula=126  term=0
+                        Class_invariant_axiom_for_de_wiesler_Storage  formula=105
+                        applyEq  formula=236  term=2,1,0,0,0,0,0  ifseqformula=113
+                        allRight  formula=151  sk=b_0
+                        allLeftHide  formula=21  t=b_0
+                        Use Dependency Contract  formula=149  formula=69  term=0  formula=69  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                        allRight  formula=100  sk=j_0
+                        allLeftHide  formula=39  t=j_0
+                        Class_invariant_axiom_for_de_wiesler_Storage  formula=14

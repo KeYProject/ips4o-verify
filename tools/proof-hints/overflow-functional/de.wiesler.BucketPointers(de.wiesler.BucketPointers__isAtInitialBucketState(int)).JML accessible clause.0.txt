@@ -1,0 +1,7 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__isAtInitialBucketState(int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=11  term=1
+Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=11  term=0
+Use Dependency Contract  formula=11  term=0,0,0,1  formula=11  term=0,0,0,0  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::writtenCountOfBucket(int)].JML accessible clause.0
+impLeft  formula=10
+    Use Dependency Contract  formula=12  term=1,0,1,0,1  formula=12  term=1,0,1,0,0  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::lastReadOf(int)].JML accessible clause.0

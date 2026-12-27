@@ -1,0 +1,8 @@
+instantiate var="q" with="j_0" occ=2;
+instantiate var="q" with="j_0" occ=1;
+instantiate var="p" with="i_5" hide;
+instantiate var="q" with="i_0" occ=1;
+instantiate var="p" with="i_5" hide;
+auto steps=10000 classAxioms=false;
+auto steps=10000 classAxioms=false;
+auto steps=10000 classAxioms=false;

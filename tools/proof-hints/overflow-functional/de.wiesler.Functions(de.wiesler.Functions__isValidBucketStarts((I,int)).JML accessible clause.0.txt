@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key-overflow/functional/Functions/de.wiesler.Functions(de.wiesler.Functions__isValidBucketStarts((I,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=7  term=0
+Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions  formula=7  term=1,1
+equiv_right  formula=7

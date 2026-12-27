@@ -1,0 +1,8 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassOfSliceCopy((I,int,(I,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=14  term=0  i=i
+allRight  formula=14  sk=i_0
+impRight  formula=14
+allLeftHide  formula=10  t=sub(i_0, destPos)
+Definition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier  formula=9  term=0  i=i
+instAll  formula=10  term=0,2,1,1  ifseqformula=9

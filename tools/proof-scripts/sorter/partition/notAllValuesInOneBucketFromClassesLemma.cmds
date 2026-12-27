@@ -1,0 +1,58 @@
+RUN 0
+rule impRight;
+macro "simp-upd";
+macro "nosplit-prop";
+rule exLeft occ=0;
+macro "nosplit-prop";
+rule exLeft occ=0;
+macro "nosplit-prop";
+rule Definition_axiom_for_nonEmptyBucketsLemma_in_de_wiesler_Sorter;
+oss;
+macro "nosplit-prop";
+instantiate var="i" with="i_0";
+instantiate var="i" with="i_1";
+cut "de.wiesler.Sorter::notAllValuesInOneBucketLemma(heap, bucket_starts, final<int>(classifier, de.wiesler.Classifier::#num_buckets), subJint(end, begin)) = TRUE";
+rule Definition_axiom_for_notAllValuesInOneBucketLemma_in_de_wiesler_Sorter formula="de.wiesler.Sorter::notAllValuesInOneBucketLemma(heap, bucket_starts, final<int>(classifier, de.wiesler.Classifier::#num_buckets), subJint(end, begin)) = TRUE";
+auto steps=3000 expandQueries=false classAxioms=false;
+rule Contract_axiom_for_notAllValuesInOneBucketLemma_in_de_wiesler_Sorter formula="de.wiesler.Sorter::notAllValuesInOneBucketLemma(heap, bucket_starts, final<int>(classifier, de.wiesler.Classifier::#num_buckets), subJint(end, begin)) = TRUE";
+rule impLeft occ=0;
+GO
+RUN 47
+auto steps=200 expandQueries=false classAxioms=false;
+GO
+RUN 46
+rule andRight;
+GO
+RUN 50
+auto steps=100 expandQueries=false classAxioms=false;
+GO
+RUN 49
+rule andRight;
+GO
+RUN 52
+auto steps=500 expandQueries=false classAxioms=false;
+GO
+RUN 53
+rule andRight;
+GO
+RUN 94
+auto steps=300 expandQueries=false classAxioms=false;
+GO
+RUN 93
+rule allRight;
+rule impRight;
+rule Contract_axiom_for_classOf_in_de_wiesler_Classifier on="de.wiesler.Classifier::classOf(heap, classifier, x)";
+rule Contract_axiom_for_classOf_in_de_wiesler_Classifier on="de.wiesler.Classifier::classOf(heap, classifier, y)";
+rule Definition_axiom_for_isValidBucketStarts_in_de_wiesler_Functions;
+cut "b_0 = de.wiesler.Classifier::classOf(heap, classifier, x)";
+GO
+HIDE #0 forall int i;
+RUN #1
+instantiate var="c" with="de.wiesler.Classifier::classOf(heap, classifier, y)";
+auto steps=5000 expandQueries=false classAxioms=false;
+GO
+HIDE #0 forall int i;
+RUN #0
+instantiate var="c" with="de.wiesler.Classifier::classOf(heap, classifier, x)";
+auto steps=5000 expandQueries=false classAxioms=false;
+GO

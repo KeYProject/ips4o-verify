@@ -1,0 +1,53 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort((I,int,int,de.wiesler.Storage)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        seqPermTrans  formula=32  ifseqformula=27
+                        seqPermTrans  formula=27  ifseqformula=21
+                        cut_direct  formula=62  term=0,1,0,0,0,7,0
+                        ifthenelse_split  formula=63  term=7,0
+                        Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=53  term=0  b=b_3
+                        Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=64  term=0  b=b_3
+                        allRight  formula=64  sk=b_3_0
+                        instAll  formula=64  term=1,0,0  ifseqformula=53
+                        impLeft  formula=3
+                        eqTermCut  formula=2  term=0,1  s=b_3_0
+                        replace_known_left  formula=59  term=0  ifseqformula=5
+                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=59  term=0  b=b_3
+                        instAll  formula=68  term=0,2,1,2,0  ifseqformula=59
+                        Definition_axiom_for_isEqualityBucket_in_de_wiesler_Sorter  formula=1  term=0,1  i=i
+                        impLeft  formula=1
+                        applyEqReverse  formula=61  term=0,0  ifseqformula=2
+                        replace_known_left  formula=46  term=0  ifseqformula=5
+                        translateJavaMod  formula=61  term=0
+                        jmod_axiom  formula=61  term=0
+                        jmod_axiom  formula=46  term=0
+                        Definition_axiom_for_isSortedSlice_in_de_wiesler_Functions  formula=69  term=0  i=i
+                        allRight  formula=69  sk=i_0
+                        allLeftHide  formula=3  t=i_0
+                        ifthenelse_split  formula=62  term=1,1,6,0
+                        replace_known_left  formula=63  term=0,1,0,0,0,6,0  ifseqformula=1
+                        ifthenelse_split  formula=63  term=6,0
+                        Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  formula=64  term=0  b=b_3
+                        Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=64  term=0,1,0
+                        ifthenelse_split  formula=63  term=1,1,6,0
+                        replace_known_left  formula=55  term=0  ifseqformula=1
+                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=63  term=0  b=b_3
+                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=55  term=0  b=b_3
+                        allRight  formula=63  sk=b_3_0
+                        instAll  formula=63  term=1,0,0,0  ifseqformula=55
+                        Use Dependency Contract  formula=53  term=0  formula=29  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                        eqTermCut  formula=53  term=3,0  s=add(mul(begin, Z(neglit(1(#)))), end)
+                        applyEq  formula=54  term=3,0  ifseqformula=1
+                        Use Dependency Contract  formula=54  term=0  formula=36  term=0  contract=de.wiesler.Sorter[de.wiesler.Sorter::notAllValuesInOneBucket([I,int,int)].JML accessible clause.0
+                        Use Dependency Contract  formula=53  formula=36  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=55  term=0  formula=29  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                        Use Dependency Contract  formula=55  formula=36  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                        Contract_axiom_for_sortednessFromPartitionSorted_in_Sorter  formula=48  term=0
+                        impLeft  formula=1
+                        Use Dependency Contract  formula=42  term=0  formula=28  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                        Contract_axiom_for_bucketIndexFromOffset_in_Sorter  formula=42  term=0
+                        Use Dependency Contract  formula=1  term=0,0,0,0  formula=29  term=0  contract=de.wiesler.Functions[de.wiesler.Functions::isValidBucketStarts([I,int)].JML accessible clause.0
+                        Definition_axiom_for_sortednessFromPartitionSorted_in_de_wiesler_Sorter  formula=42  term=0
+                        Use Dependency Contract  formula=49  formula=35  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0
+                        allRight  formula=28  sk=b_0
+                        instAll  formula=28  term=1,0,0  ifseqformula=17
+                        Use Dependency Contract  formula=28  formula=14  term=0  formula=14  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0

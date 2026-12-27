@@ -1,0 +1,4 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__lastReadOf(int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=11  term=0
+Definition_axiom_for_lastReadOf_in_de_wiesler_BucketPointers  formula=11  term=1

@@ -1,0 +1,46 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_locally((I,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=53  term=0  b=b
+                        Use Dependency Contract  formula=94  term=0  formula=53  term=0,1,0,0,0,0,0  formula=56  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedBlocksRange([I,int,int)].JML accessible clause.0
+                        Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=53  term=0  b=b
+                        Use Dependency Contract  formula=94  term=0  formula=53  term=0,1,0,0,0,0  formula=56  contract=de.wiesler.Buffers[de.wiesler.Buffers::isClassifiedWith(de.wiesler.Classifier)].JML accessible clause.0
+                        allRight  formula=94  sk=b_0
+                        allLeftHide  formula=63  t=b_0
+                        Use Dependency Contract  formula=94  term=1,1,0,1  formula=63  term=1,1,1  formula=56  contract=de.wiesler.Classifier[de.wiesler.Classifier::countClassOfSliceEq([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=65
+                        Use Dependency Contract  formula=95  term=1,1,1  formula=63  term=0,1,1  formula=56  contract=de.wiesler.Buffers[de.wiesler.Buffers::bufferLen(int)].JML accessible clause.0
+                        impLeft  formula=66
+                        impLeft  formula=63
+                        impRight  formula=96
+                        andRight  formula=97
+                        Definition_axiom_for_isClassifiedUntil_in_de_wiesler_Classifier  formula=54  term=0  b=b
+                        allLeftHide  formula=57  t=b_0
+                        impLeft  formula=57
+                        Contract_axiom_for_isValidBufferLen_in_Classifier  formula=57  term=0
+                        Contract_axiom_for_bufferLen_in_Buffers  formula=57  term=1,0,0
+                        impLeft  formula=57
+                        doubleImpLeft  formula=60
+                        translateJavaAddInt  formula=60  term=0,0
+                        notLeft  formula=60
+                        Definition_axiom_for_allElementsCounted_in_de_wiesler_Classifier  formula=55  term=0  b_0=b_0  b=b
+                        andLeft  formula=55
+                        allLeftHide  formula=55  t=b_0
+                        allRight  formula=94  sk=element_0
+                        allLeftHide  formula=26  t=element_0
+                        applyEqReverse  formula=94  term=0  ifseqformula=26
+                        allLeftHide  formula=35  t=element_0
+                        allLeftHide  formula=54  t=element_0
+                        Use Dependency Contract  formula=54  term=1  formula=35  term=0  formula=41  contract=de.wiesler.Classifier[de.wiesler.Classifier::countElement([I,int,int,int,int,de.wiesler.Buffers,int)].JML accessible clause.0
+                        impLeft  formula=65
+                        Definition_axiom_for_countElement_in_de_wiesler_Classifier  formula=54  term=0
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=54  term=1,0,0  i=i_1
+                        bsum_lower_equals_upper  formula=54  term=1,0,0
+                        Use Dependency Contract  formula=95  term=1,1  formula=54  term=0,0,0  formula=56  contract=de.wiesler.Functions[de.wiesler.Functions::countElement([I,int,int,int)].JML accessible clause.0
+                        Use Dependency Contract  formula=96  term=0,1  formula=54  term=1,0  formula=56  contract=de.wiesler.Buffers[de.wiesler.Buffers::countElement(int)].JML accessible clause.0
+                        Use Dependency Contract  formula=94  formula=48  formula=56  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+                        Use Dependency Contract  formula=74  formula=30  formula=41  contract=de.wiesler.Buffers[java.lang.Object::<inv>()].JML accessible clause.0
+                        translateJavaSubInt  formula=74  term=0,0
+                        allRight  formula=74  sk=j_0
+                        instAll  formula=74  term=1,0,0  ifseqformula=43
+                        Use Dependency Contract  formula=74  term=0  formula=34  term=0  formula=41  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassifiedUntil([I,int,int,int,[I,de.wiesler.Buffers)].JML accessible clause.0
+                        Use Dependency Contract  formula=69  formula=36  contract=de.wiesler.Classifier[java.lang.Object::<inv>()].JML accessible clause.0

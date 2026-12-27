@@ -1,0 +1,3 @@
+instantiate var="x" with="iv_0" occ=1;
+instantiate var="x" with="iv_0" occ=2;
+auto steps=1000 classAxioms=false;

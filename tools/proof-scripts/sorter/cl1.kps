@@ -1,0 +1,2 @@
+rule Definition_axiom_for_countElementSeqLemma_in_de_wiesler_Sorter;
+auto steps=60 classAxioms=false;

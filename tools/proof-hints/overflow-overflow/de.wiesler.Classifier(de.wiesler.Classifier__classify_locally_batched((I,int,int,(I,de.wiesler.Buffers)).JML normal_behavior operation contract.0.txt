@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key-overflow/overflow/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classify_locally_batched((I,int,int,(I,de.wiesler.Buffers)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        expand_inInt  formula=87
+                        andRight  formula=87
+                        Class_invariant_axiom_for_de_wiesler_Buffers  formula=52

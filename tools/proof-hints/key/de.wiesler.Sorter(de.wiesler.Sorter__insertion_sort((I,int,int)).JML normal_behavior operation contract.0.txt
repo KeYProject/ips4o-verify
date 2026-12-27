@@ -1,0 +1,33 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__insertion_sort((I,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        applyEqReverse  formula=19  term=0  ifseqformula=11
+                        narrowSelectArrayType  formula=19  term=2,1  ifseqformula=3  ifseqformula=18
+                        close  formula=19  ifseqformula=12
+                        notLeft  formula=11
+                        Definition_axiom_for_seqUpd_in_de_wiesler_Sorter  formula=16  term=1
+                        equalityToSeqGetAndSeqLenRight  formula=16  iv=iv
+                        andRight  formula=16
+                        seqPermFromSwap  formula=32  iv=iv  jv=jv  ifseqformula=26
+                        andRight  formula=32
+                        exRightHide  formula=32  t=sub(add(i_0, Z(1(#))), begin)
+                        exRightHide  formula=32  t=sub(i_0, begin)
+                        Definition_axiom_for_seqUpd_in_de_wiesler_Sorter  formula=32  term=0
+                        equalityToSeqGetAndSeqLenRight  formula=32  iv=iv
+                        andRight  formula=32
+                        allRight  formula=32  sk=iv_0
+                        Definition_axiom_for_seqUpd_in_de_wiesler_Sorter  formula=32  term=0,0,1,1
+                        applyEq  formula=30  term=0  ifseqformula=1
+                        narrowSelectArrayType  formula=30  term=2,1  ifseqformula=4  ifseqformula=29
+                        close  formula=30  ifseqformula=23
+                        notLeft  formula=1
+                        Definition_axiom_for_seqUpd_in_de_wiesler_Sorter  formula=26  term=1
+                        equalityToSeqGetAndSeqLenRight  formula=26  iv=iv
+                        andRight  formula=26
+                        applyEqReverse  formula=33  term=0  ifseqformula=25
+                        narrowSelectArrayType  formula=33  term=2,1  ifseqformula=6  ifseqformula=32
+                        close  formula=33  ifseqformula=26
+                        notLeft  formula=25
+                        Definition_axiom_for_seqUpd_in_de_wiesler_Sorter  formula=29  term=0
+                        equalityToSeqGetAndSeqLenRight  formula=29  iv=iv
+                        andRight  formula=29
+                        orLeft  formula=23

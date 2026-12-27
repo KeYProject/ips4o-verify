@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOf(int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_classOf_in_de_wiesler_Classifier  formula=9  term=1
+Definition_axiom_for_classOf_in_de_wiesler_Classifier  formula=9  term=0
+Use Dependency Contract  formula=9  term=1  formula=9  term=0  contract=de.wiesler.Classifier[de.wiesler.Classifier::classify(int)].JML accessible clause.0

@@ -1,0 +1,71 @@
+# User interactions in main:src/main/key/Sorter/de.wiesler.Sorter(de.wiesler.Sorter__sample_sort_recurse_on((I,int,int,de.wiesler.Storage,(I,int,boolean,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+              Contract_axiom_for_bucketStartsOrdering_in_Functions  formula=26  term=0,1
+                        Definition_axiom_for_bucketStartsOrdering_in_de_wiesler_Functions  formula=23  term=0  b=b
+                        allRight  formula=31  sk=b_0
+                        instAll  formula=31  term=0,0,0,0  ifseqformula=26
+                        Definition_axiom_for_notAllValuesInOneBucket_in_de_wiesler_Sorter  formula=20  term=0  b=b
+                        instAll  formula=35  term=1,0,2,1,0,0,0  ifseqformula=20
+                        seqPermConcatFW  formula=39  ifseqformula=31
+                        seqPermConcatFW  formula=39  ifseqformula=38
+                        cut_direct  formula=46  term=0,0
+                        Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=44  term=0  b=b
+                        allRight  formula=44  sk=b_0
+                        eqTermCut  formula=44  term=0,1,0  s=bucket
+                        Definition_axiom_for_allBucketsInRangeSorted_in_de_wiesler_Sorter  formula=18  term=0  b=b
+                        allLeftHide  formula=18  t=b_0
+                        impLeft  formula=18
+                        translateJavaAddInt  formula=47  term=2,0
+                        translateJavaAddInt  formula=47  term=3,0
+                        allLeftHide  formula=39  t=b_0
+                        Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=44  term=0  b=b
+                        allRight  formula=44  sk=b_0
+                        Definition_axiom_for_allBucketsPartitioned_in_de_wiesler_Sorter  formula=18  term=0  b=b
+                        allLeftHide  formula=18  t=b_0
+                        impLeft  formula=18
+                        Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=18  term=0  j=j  i=i
+                        Definition_axiom_for_isBucketPartitioned_in_de_wiesler_Sorter  formula=46  term=0  j=j  i=i
+                        allRight  formula=46  sk=i_0
+                        allRight  formula=48  sk=j_0
+                        impRight  formula=48
+                        allLeftHide  formula=35  t=b_0
+                        cut_direct  formula=35  term=0,1,0
+                        true_left  formula=36
+                        eqTermCut  formula=50  term=1  s=int::select(heap, values, arr(j_0))
+                        applyEq  formula=51  term=1  ifseqformula=1
+                        seqPermForall  phi=lt((int)x, int::select(heap, values, arr(j_0)))  iv=iv  x=x  ifseqformula=38
+                        equiv_left  formula=1
+                        allRight  formula=48  sk=iv_0
+      impLeft  formula=25
+              allLeftHide  formula=25  t=j_0
+                        impLeft  formula=35
+                        cut_direct  formula=36  term=0
+                        eqTermCut  formula=55  term=1  s=int::select(heap, values, arr(j_0))
+                        eqTermCut  formula=56  term=0  s=int::select(heap, values, arr(i_0))
+                        allLeftHide  formula=24  t=i_0
+                        impLeft  formula=24
+                        allLeftHide  formula=24  t=j_0
+                        true_left  formula=36
+                        impLeft  formula=35
+                        eqTermCut  formula=54  term=0  s=int::select(heap, values, arr(i_0))
+                        applyEq  formula=55  term=0  ifseqformula=1
+                        allLeft  formula=23  t=i_0
+                        impLeft  formula=23
+                        allLeftHide  formula=23  t=j_0
+                        impLeft  formula=23
+        seqPermForall  phi=lt(int::select(heap, values, arr(i_0)), (int)x)  iv=iv  x=x  ifseqformula=42
+        equiv_left  formula=1
+      impLeft  formula=1
+                allRight  formula=52  sk=iv_0
+                allLeftHide  formula=28  t=i_0
+                impLeft  formula=28
+                        Definition_axiom_for_smallBucketsInRangeSorted_in_de_wiesler_Sorter  formula=44  term=0  b=b
+                        Definition_axiom_for_smallBucketIsSorted_in_de_wiesler_Sorter  formula=44  term=0,1,0,0,0
+                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=45  term=0  b=b
+                        allRight  formula=45  sk=b_0
+                        impLeft  formula=22
+                        Definition_axiom_for_equalityBucketsInRange_in_de_wiesler_Sorter  formula=22  term=0,0  b=b
+                        allLeftHide  formula=22  t=b_0
+                        impLeft  formula=22
+                        allLeftHide  formula=34  t=b_0
+                        Use Dependency Contract  formula=44  formula=22  contract=de.wiesler.Storage[java.lang.Object::<inv>()].JML accessible clause.0

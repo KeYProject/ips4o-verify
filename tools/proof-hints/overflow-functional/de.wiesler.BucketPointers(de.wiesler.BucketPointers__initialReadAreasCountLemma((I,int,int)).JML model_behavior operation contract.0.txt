@@ -1,0 +1,45 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__initialReadAreasCountLemma((I,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+auto_int_induction_geqZero  formula=15  sk=iv_0
+  impRight  formula=15
+  allRight  formula=16  sk=element_0
+  Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=16  term=0  i=i
+  bsum_empty  formula=16  term=0
+            impLeft  formula=4
+                allRight  formula=18  sk=element_0
+                allLeftHide  formula=4  t=element_0
+                translateJavaCastInt  formula=4  term=1
+                translateJavaCastInt  formula=18  term=1
+                bsum_induction_upper  formula=18  term=1
+                ifthenelse_split  formula=18  term=1,1
+                  Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=5  term=0  i=i
+                  Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=19  term=0  i=i
+                  pullOut  formula=5  term=1,0  sk=javaAddInt_0
+                  Contract_axiom_for_bucketStart_in_BucketPointers  formula=5  term=0,0,1,0
+                  impLeft  formula=5
+                      Definition_axiom_for_isAtInitialState_in_de_wiesler_BucketPointers  formula=22  term=0  b=b
+                      allLeftHide  formula=22  t=iv_0
+                      impLeft  formula=22
+                        Definition_axiom_for_isAtInitialBucketState_in_de_wiesler_BucketPointers  formula=22  term=0
+                        Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=22  term=0
+                        Definition_axiom_for_readIsMaximal_in_de_wiesler_BucketPointers  formula=23  term=0
+                        ifthenelse_split  formula=27  term=1,1,0
+                        ifthenelse_split  formula=12  term=1,0
+                        bsum_split  formula=29  term=0  middle=javaAddInt_0
+                        ifthenelse_split  formula=29  term=0
+                        Definition_axiom_for_elementsToReadOfBucketCountElement_in_de_wiesler_BucketPointers  formula=30  term=1,1
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=30  term=1,1  i=i
+                        ifthenelse_split  formula=11  term=1,0
+                        bsum_split  formula=29  term=0  middle=javaAddInt_0
+                        ifthenelse_split  formula=29  term=0
+                        Definition_axiom_for_elementsToReadOfBucketCountElement_in_de_wiesler_BucketPointers  formula=30  term=1,1
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=30  term=1,1  i=i
+                        notLeft  formula=1
+                        notLeft  formula=1
+                        ifthenelse_split  formula=26  term=1
+                        ifthenelse_split  formula=26  term=1
+                        eqTermCut  formula=29  term=1,1  s=Z(0(#))
+                        notLeft  formula=1
+                        Definition_axiom_for_elementsToReadOfBucketCountElement_in_de_wiesler_BucketPointers  formula=25  term=0
+                        Definition_axiom_for_countElement_in_de_wiesler_Functions  formula=25  term=0  i=i
+                        bsum_empty  formula=25  term=0

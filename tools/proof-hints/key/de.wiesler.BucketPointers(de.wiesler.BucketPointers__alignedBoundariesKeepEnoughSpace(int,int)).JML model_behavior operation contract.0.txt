@@ -1,0 +1,5 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__alignedBoundariesKeepEnoughSpace(int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_alignedBoundariesKeepEnoughSpace_in_de_wiesler_BucketPointers  formula=7  term=0
+Contract_axiom_for_blockAligned_in_Buffers  formula=6  term=0,1
+Contract_axiom_for_blockAligned_in_Buffers  formula=7  term=0,1,1

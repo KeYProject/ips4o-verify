@@ -1,0 +1,5 @@
+
+cut "inRangeInt(num_buckets + 1) & inRangeInt(end - begin) & inRangeInt(end - 1)";
+cut "lower <= b_0 & b_0 < upper";
+cut "0 <= bucket_starts[b_0] & bucket_starts[b_0] <= bucket_starts[b_0 + 1] & bucket_starts[b_0 + 1] <= end - begin";
+cut "inRangeInt(b_0 + 1) & inRangeInt(begin + bucket_starts[b_0]) & inRangeInt(begin + bucket_starts[b_0 + 1])";

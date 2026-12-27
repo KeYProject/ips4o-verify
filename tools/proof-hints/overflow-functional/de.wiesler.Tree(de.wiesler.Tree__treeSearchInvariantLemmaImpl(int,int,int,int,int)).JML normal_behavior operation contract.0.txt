@@ -1,0 +1,32 @@
+# User interactions in main:src/main/key-overflow/functional/Tree/de.wiesler.Tree(de.wiesler.Tree__treeSearchInvariantLemmaImpl(int,int,int,int,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+          powPositive  formula=24  term=0
+                        powSplitFactor  formula=26  term=0
+                        powSplitFactor  formula=28  term=0
+                        geq_to_leq  formula=30
+                        logDefinition  formula=34  term=0
+                        geq_to_leq  formula=37
+                        Contract_axiom_for_piLemma_in_Tree  formula=39  term=0
+                        Definition_axiom_for_piLemma_in_de_wiesler_Tree  formula=39  term=0
+                        Definition_axiom_for_piLemmaLeft_in_de_wiesler_Tree  formula=39  term=0
+                        Definition_axiom_for_piLemmaRight_in_de_wiesler_Tree  formula=40  term=0
+                        ifthenelse_split  formula=42  term=0
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=17  term=0
+                        powSplitFactor  formula=24  term=0
+                        impLeft  formula=24
+                        powSplitFactor  formula=24  term=1,1
+                        impLeft  formula=24
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=45  term=0
+                        applyEq  formula=46  term=0,0,0,0  ifseqformula=34
+                        translateJavaDivInt  formula=46  term=1,0
+                        translateJavaDivInt  formula=44  term=0,1
+                        applyEqReverse  formula=46  term=1,0  ifseqformula=44
+                        Definition_axiom_for_treeSearchInvariant_in_de_wiesler_Tree  formula=18  term=0
+                        powSplitFactor  formula=25  term=0
+                        impLeft  formula=25
+                        powPositive  formula=26  term=0
+                        impLeft  formula=26
+                        translateJavaDivInt  formula=48  term=0,0,2,0
+                        translateJavaDivInt  formula=48  term=0,1,0
+                        applyEq  formula=52  term=1,0  ifseqformula=50
+                        ifthenelse_split  formula=52  term=0,0

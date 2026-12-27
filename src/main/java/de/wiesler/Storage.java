@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Storage {
     /*@ public normal_behaviour
       @ requires length >= 0;

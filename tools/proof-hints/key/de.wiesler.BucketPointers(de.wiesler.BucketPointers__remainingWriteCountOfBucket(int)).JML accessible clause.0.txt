@@ -1,0 +1,7 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__remainingWriteCountOfBucket(int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=11  term=0
+Definition_axiom_for_remainingWriteCountOfBucket_in_de_wiesler_BucketPointers  formula=11  term=1
+hide_left  formula=9
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=10  term=1,0
+Definition_axiom_for_nextWriteOf_in_de_wiesler_BucketPointers  formula=10  term=1,1

@@ -1,0 +1,11 @@
+# User interactions in main:src/main/key/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__isClassifiedBlock((I,int,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_isClassifiedBlock_in_de_wiesler_Classifier  formula=12  term=0  bucket=bucket
+Definition_axiom_for_isClassifiedBlock_in_de_wiesler_Classifier  formula=12  term=1,1  bucket=bucket
+equiv_right  formula=12
+  exLeft  formula=1  sk=bucket_0
+  instEx  formula=1  term=1,0,0  ifseqformula=13
+          Use Dependency Contract  formula=11  term=0  formula=1  term=0,1  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+            exLeft  formula=1  sk=bucket_0
+            instEx  formula=1  term=1  ifseqformula=15
+                    Use Dependency Contract  formula=3  term=0  formula=16  term=0,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0

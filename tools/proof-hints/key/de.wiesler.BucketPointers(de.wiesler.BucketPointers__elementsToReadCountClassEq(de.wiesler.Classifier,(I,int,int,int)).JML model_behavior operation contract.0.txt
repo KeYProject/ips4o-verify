@@ -1,0 +1,9 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__elementsToReadCountClassEq(de.wiesler.Classifier,(I,int,int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+translateJavaCastInt  formula=17  term=0
+bsum_positive  formula=17
+allRight  formula=17  sk=b_0
+impRight  formula=17
+Definition_axiom_for_elementsToReadOfBucketCountClassEq_in_de_wiesler_BucketPointers  formula=18  term=0
+Definition_axiom_for_countClassOfSliceEq_in_de_wiesler_Classifier  formula=18  term=0  i=i
+bsum_positive1  formula=18  term=0

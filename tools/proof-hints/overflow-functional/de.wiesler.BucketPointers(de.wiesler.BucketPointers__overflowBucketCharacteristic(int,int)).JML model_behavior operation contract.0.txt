@@ -1,0 +1,20 @@
+# User interactions in main:src/main/key-overflow/functional/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__overflowBucketCharacteristic(int,int)).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+allRight  formula=11  sk=b_0
+    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=2  term=1
+    Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=1  term=1
+    impLeft  formula=1
+        Contract_axiom_for_bucketStart_in_BucketPointers  formula=19  term=0
+        impLeft  formula=1
+                  Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=14  term=0
+                  impLeft  formula=1
+                      Contract_axiom_for_bucketStart_in_BucketPointers  formula=19  term=1
+                      impLeft  formula=1
+                        Definition_axiom_for_bucketStart_in_de_wiesler_BucketPointers  formula=9  term=1
+                        Contract_axiom_for_nextWriteOf_in_BucketPointers  formula=1  term=1
+                        impLeft  formula=1
+                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=15  term=0
+                        impLeft  formula=1
+                        Contract_axiom_for_bucketStart_in_BucketPointers  formula=24  term=1
+                        impLeft  formula=1
+                        hide_left  formula=23

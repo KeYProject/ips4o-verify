@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Buffers {
     public static final int BUFFER_SIZE = 1024 / 4;
     public static final int MAX_INT = 0x7FFFFFFF;
@@ -202,6 +203,13 @@ public final class Buffers {
       @ assignable this.buffer[bucket * BUFFER_SIZE + this.bufferLen(bucket)];
       @*/
     public void push(int bucket, int value) {
+        /*@ normal_behaviour
+          @ ensures value == \old(value);
+          @ assignable \nothing;
+          @*/
+        {
+            value = value;
+        }
         int buffer_offset = bucket * BUFFER_SIZE;
         int index = this.indices[bucket];
         this.buffer[buffer_offset + index] = value;

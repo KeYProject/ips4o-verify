@@ -1,5 +1,6 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class PartitionResult {
     public final int num_buckets;
     public final boolean equal_buckets;

@@ -1,0 +1,20 @@
+# User interactions in main:src/main/key-overflow/overflow/de.wiesler.Tree(de.wiesler.Tree__Tree((I,(I,int)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+    powPositive  formula=25  term=1,0
+        powMonoConcrete  formula=21
+              powPositive  formula=26  term=1,0
+                powMonoConcrete  formula=20
+                        ifthenelse_split  formula=27  term=1,0,1,0
+                    applyEq  formula=29  term=1,0  ifseqformula=1
+                    pow_literals  formula=1  term=1
+                      powMonoConcreteRev  formula=23
+                        notLeft  formula=1
+                      andRight  formula=22
+                        powMonoConcrete  formula=22
+                        ifthenelse_split  formula=33  term=1,0,1,0,1
+                        powPositive  formula=34  term=1,0,1,0,1
+                        replaceKnownSelect_taclet0012111_4  formula=35  term=0,1,1,0,1,0
+                        replaceKnownAuxiliaryConstant_taclet0012111_9  formula=35  term=0,1,1,0,1,0
+                      notLeft  formula=1
+                      andRight  formula=30
+                        powMonoConcrete  formula=29

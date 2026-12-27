@@ -1,9 +1,11 @@
 package de.wiesler;
 
+/*@ spec_java_math @*/
 public final class Partition {
     /*@ public model_behaviour
       @ requires Functions.isValidBucketStarts(bucket_starts, num_buckets);
       @ requires 0 <= begin <= end <= values.length;
+      @ requires bucket_starts[num_buckets] <= end - begin;
       @
       @ ensures \result;
       @ static model boolean bucketCountsToTotalCount(int[] values, int begin, int end, int[] bucket_starts, int num_buckets) {
@@ -28,6 +30,7 @@ public final class Partition {
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
+      @ requires values.length <= Buffers.MAX_LEN;
       @ requires bucket_starts.length == Constants.MAX_BUCKETS + 1;
       @ requires (\forall int b; 0 <= b < bucket_starts.length; bucket_starts[b] == 0);
       @ requires end - begin > Constants.ACTUAL_BASE_CASE_SIZE;

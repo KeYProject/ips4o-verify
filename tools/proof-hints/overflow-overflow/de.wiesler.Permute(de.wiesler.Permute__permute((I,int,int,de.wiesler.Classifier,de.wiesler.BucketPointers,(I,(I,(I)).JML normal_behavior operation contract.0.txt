@@ -1,0 +1,8 @@
+# User interactions in main:src/main/key-overflow/overflow/de.wiesler.Permute(de.wiesler.Permute__permute((I,int,int,de.wiesler.Classifier,de.wiesler.BucketPointers,(I,(I,(I)).JML normal_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+                        precOfInt  formula=166
+                        impLeft  formula=94
+                        Contract_axiom_for_toReadCountOfBucket_in_BucketPointers  formula=166  term=1,0
+                        andRight  formula=167
+                        instAll  formula=167  term=2,0  ifseqformula=134
+                        impLeft  formula=1

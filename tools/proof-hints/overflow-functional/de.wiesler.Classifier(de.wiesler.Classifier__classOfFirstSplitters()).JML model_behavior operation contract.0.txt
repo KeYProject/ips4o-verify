@@ -1,0 +1,9 @@
+# User interactions in main:src/main/key-overflow/functional/Classifier/de.wiesler.Classifier(de.wiesler.Classifier__classOfFirstSplitters()).JML model_behavior operation contract.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_classOfFirstSplitters_in_de_wiesler_Tree  formula=5  term=0
+notLeft  formula=5
+notRight  formula=8
+Definition_axiom_for_classOf_in_de_wiesler_Classifier  formula=1  term=0
+Definition_axiom_for_classOf_in_de_wiesler_Classifier  formula=1  term=1
+Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=1  term=0  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_0  ifseqformula=4
+Query_axiom_for_classify_int__in_de_wiesler_Classifier  formula=2  term=1  #res=x  #self=c  #p0=x_1  classify_sk=classify_sk_1  ifseqformula=5

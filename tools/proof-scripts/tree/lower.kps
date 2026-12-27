@@ -1,0 +1,7 @@
+auto;
+rule powLogLess on="pow(2, log(2, b))";
+cut "log(2, b) < log_buckets";
+rule powPositive on="pow(2, -1 + log_buckets + log(2, b) * -1)" occ=1;
+auto;
+rule logLessThanPowConcrete on="log(2, b) < log_buckets";
+auto;

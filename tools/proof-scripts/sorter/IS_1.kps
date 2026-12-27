@@ -1,0 +1,6 @@
+macro symbex;
+auto steps=20000;
+auto steps=20000;
+auto steps=20000;
+macro "simp-upd";
+macro "nosplit-prop";

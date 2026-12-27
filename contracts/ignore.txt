@@ -165,3 +165,6 @@ de.wiesler.Sorter[de.wiesler.Sorter::sample_sort_recurse_on([I,int,int,de.wiesle
 de.wiesler.Sorter[de.wiesler.Sorter::sample_sort_recurse_on([I,int,int,de.wiesler.Storage,[I,int,boolean,int)].JML normal_behavior block contract.2
 de.wiesler.Sorter[de.wiesler.Sorter::sort([I)].JML normal_behavior block contract.0
 de.wiesler.Tree[de.wiesler.Tree::<init>([I,[I,int)].JML normal_behavior block contract.0
+# no_state instance model methods hit a KeY 3.1 proof-obligation bug in buildFreePre
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketStart(int)].JML model_behavior operation contract.0
+de.wiesler.BucketPointers[de.wiesler.BucketPointers::bucketSize(int)].JML model_behavior operation contract.0

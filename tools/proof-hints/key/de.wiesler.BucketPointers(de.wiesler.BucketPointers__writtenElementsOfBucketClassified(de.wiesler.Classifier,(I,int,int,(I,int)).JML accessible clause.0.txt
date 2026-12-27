@@ -1,0 +1,34 @@
+# User interactions in main:src/main/key/BucketPointers/de.wiesler.BucketPointers(de.wiesler.BucketPointers__writtenElementsOfBucketClassified(de.wiesler.Classifier,(I,int,int,(I,int)).JML accessible clause.0.proof
+# (rule name, position, instantiation); indentation = branch depth
+Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=19  term=1
+Definition_axiom_for_writtenElementsOfBucketClassified_in_de_wiesler_BucketPointers  formula=19  term=0
+Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=19  term=1,1,0,1
+Use Dependency Contract  formula=19  term=1,0,0,1  formula=19  term=1,0,2,0,0,0,0,1,1,0,1,4,0,2,1  contract=de.wiesler.BucketPointers[de.wiesler.BucketPointers::nextWriteOf(int)].JML accessible clause.0
+impLeft  formula=15
+    applyEq  formula=20  term=1,0,0,1  ifseqformula=15
+    applyEq  formula=20  term=0,1,1,0,1  ifseqformula=15
+    Definition_axiom_for_writtenCountOfBucket_in_de_wiesler_BucketPointers  formula=20  term=1,1,0,0
+    applyEq  formula=20  term=1,0,4,0,0,1,1  ifseqformula=15
+    Use Dependency Contract  formula=20  term=0,1,1,1  formula=20  term=0,1,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+    impLeft  formula=16
+                        disjointDefinition  formula=16
+                        distributeIntersection  formula=16  term=0
+                        distributeIntersection  formula=16  term=0,0
+                        unionEqualsEmpty  formula=16
+                        unionEqualsEmpty  formula=16  term=0
+                        applyEq  formula=21  term=1,4,0,2,1  ifseqformula=15
+                        Use Dependency Contract  formula=21  term=0,2,1  formula=21  term=0,2,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=17
+                        disjointDefinition  formula=17
+                        distributeIntersection  formula=17  term=0
+                        distributeIntersection  formula=17  term=0,0
+                        unionEqualsEmpty  formula=17
+                        unionEqualsEmpty  formula=17  term=0
+                        Use Dependency Contract  formula=22  term=0,0,1,1  formula=22  term=0,0,1,0  contract=de.wiesler.Classifier[de.wiesler.Classifier::isClassOfSlice([I,int,int,int)].JML accessible clause.0
+                        impLeft  formula=18
+                        disjointDefinition  formula=18
+                        distributeIntersection  formula=18  term=0
+                        distributeIntersection  formula=18  term=0,0
+                        unionEqualsEmpty  formula=18
+                        unionEqualsEmpty  formula=18  term=0
+                        equalityToElementOfRight  formula=18  fv=fv  ov=ov
