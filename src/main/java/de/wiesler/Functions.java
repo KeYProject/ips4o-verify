@@ -168,7 +168,9 @@ public final class Functions {
       @
       @ requires count > 0;
       @ requires step > 0;
-      @ requires begin + count * step - 1 < end;
+      @ // \bigint: with int wrap-around count * step can overflow to a small value
+      @ // (begin = 0, end = 1, count = 2, step = MAX_INT gives -3 < 1), then values[begin + step - 1] is out of bounds
+      @ requires (\bigint) begin + (\bigint) count * step - 1 < end;
       @
       @ ensures (\forall
       @     int i;
@@ -204,9 +206,9 @@ public final class Functions {
           @ loop_invariant 1 <= i && i <= count;
           @ loop_invariant 1 <= target_offset && target_offset <= i;
           @
-          @ loop_invariant begin <= offset;
-          @ loop_invariant offset == begin + (step * (i + 1)) - 1;
-          @ loop_invariant i < count ==> offset < end;
+          @ // offset may wrap after the last increment, so it is only constrained while i < count
+          @ loop_invariant i < count ==> (begin <= offset && offset < end &&
+          @     (\bigint) offset == (\bigint) begin + (\bigint) step * (i + 1) - 1);
           @
           @ loop_invariant (\forall
           @     int j;
