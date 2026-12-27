@@ -90,6 +90,9 @@ public final class Permute {
             int[] overflow
     ) {
         //@ assert bucket_pointers.bucketStart(classifier.num_buckets) == Buffers.blockAligned(end - begin) && bucket_pointers.disjointBucketsLemma(target_bucket);
+        /*@ assert 0 <= begin && (\bigint) begin + bucket_pointers.bucketStart(classifier.num_buckets) <= Integer.MAX_VALUE &&
+          @     end - begin == (\bigint) end - begin && target_bucket + 1 == (\bigint) target_bucket + 1;
+          @*/
 
         /*@ loop_invariant (\forall int b; 0 <= b < classifier.num_buckets;
           @     countBucketElementsEverywhere(values, begin, end, b, bucket_pointers, classifier) ==
@@ -117,6 +120,9 @@ public final class Permute {
         while (true) {
             //@ ghost \dl_Heap heapAtLoopBodyBegin = \dl_heap();
 
+            /*@ assert bucket_pointers.writtenCountOfBucket(target_bucket) == (\bigint) bucket_pointers.nextWriteOf(target_bucket) - bucket_pointers.bucketStart(target_bucket) &&
+              @     0 <= bucket_pointers.writtenCountOfBucket(target_bucket) && bucket_pointers.writtenCountOfBucket(target_bucket) <= bucket_pointers.bucketSize(target_bucket);
+              @*/
             //@ assert bucket_pointers.bucketSize(target_bucket) - bucket_pointers.writtenCountOfBucket(target_bucket) >= Buffers.BUFFER_SIZE;
             Increment increment = bucket_pointers.increment_write(target_bucket);
             boolean occupied = increment.occupied;
@@ -126,6 +132,19 @@ public final class Permute {
               @     Buffers.isBlockAligned(increment.position) &&
               @     begin <= write <= end &&
               @     bucket_pointers.lastReadOf(target_bucket) == \at(bucket_pointers.lastReadOf(target_bucket), heapAtLoopBodyBegin);
+              @*/
+            /*@ assert
+              @     0 <= bucket_pointers.bucketStart(target_bucket) && bucket_pointers.bucketStart(target_bucket) <= increment.position &&
+              @     (\bigint) increment.position + Buffers.BUFFER_SIZE == bucket_pointers.nextWriteOf(target_bucket) &&
+              @     bucket_pointers.nextWriteOf(target_bucket) <= bucket_pointers.bucketStart(target_bucket + 1) &&
+              @     bucket_pointers.bucketStart(target_bucket + 1) <= bucket_pointers.bucketStart(classifier.num_buckets) &&
+              @     (\bigint) begin + increment.position == write &&
+              @     write + Buffers.BUFFER_SIZE == (\bigint) write + Buffers.BUFFER_SIZE &&
+              @     bucket_pointers.bucketStart(target_bucket) <= bucket_pointers.lastReadOf(target_bucket) &&
+              @     bucket_pointers.lastReadOf(target_bucket) <= bucket_pointers.bucketStart(target_bucket + 1) &&
+              @     begin + bucket_pointers.lastReadOf(target_bucket) == (\bigint) begin + bucket_pointers.lastReadOf(target_bucket) &&
+              @     begin + bucket_pointers.bucketStart(target_bucket) == (\bigint) begin + bucket_pointers.bucketStart(target_bucket) &&
+              @     bucket_pointers.writtenCountOfBucket(target_bucket) == (\bigint) \at(bucket_pointers.writtenCountOfBucket(target_bucket), heapAtLoopBodyBegin) + Buffers.BUFFER_SIZE;
               @*/
 
             /*@ assert

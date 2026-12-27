@@ -1,0 +1,92 @@
+0 6199 Usage / Usage / Invariant Preserved and Used / if true true / Validity
+       inters::bucketStart(_bucket_pointers, _target_bucket) & 0 <= _bucket_pointers.writtenCountOfBucket(_target_bucket))<<SC>> & _bucket_pointers.writtenCountOfBucket(_target_bucket) <= de.wiesler.BucketPointers::bucketSize(_bucket_pointers, _target_bucket))<<SC>>)
+1 6210 Usage / Usage / Invariant Preserved and Used / if true true / Usage / Validity
+       duloInt( 1 + moduloInt( target_bucket * 2))))}, anon_heap_LOOP_0<<anonHeapFunction>>)]} ( subJint(de.wiesler.BucketPointers::bucketSize(_bucket_pointers, _target_bucket), _bucket_pointers.writtenCountOfBucket(_target_bucket)) >= de.wiesler.Buffers.BUFFER_SIZE)
+2 6312 ost (increment_write) / Normal Execution (increment != null) / Normal Execution (increment != null) / Validity
+       ement_write.position)} (( ( de.wiesler.Buffers::isBlockAligned(increment.position) = TRUE & (_begin <= write & write <= _end))<<SC>> & _bucket_pointers.lastReadOf(_target_bucket) = {heap:=heapAtLoopBodyBegin} _bucket_pointers.lastReadOf(_target_bucket))<<SC>>)
+3 6321 rement_write) / Normal Execution (increment != null) / Normal Execution (increment != null) / Usage / Validity
+       de.wiesler.BucketPointers::bucketStart(_bucket_pointers, _target_bucket))<<SC>> & _bucket_pointers.writtenCountOfBucket(_target_bucket) = {heap:=heapAtLoopBodyBegin} _bucket_pointers.writtenCountOfBucket(_target_bucket) + de.wiesler.Buffers.BUFFER_SIZE)<<SC>>)
+4 6375 rite) / Normal Execution (increment != null) / Normal Execution (increment != null) / Usage / Usage / Validity
+       , addJint(write, de.wiesler.Buffers.BUFFER_SIZE)) @heapBefore_swap_block = TRUE & {heap:=heapAtLoopBodyBegin} _bucket_pointers.disjointBucketsAreaLemma(_values, _begin, _end, _target_bucket, write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE)) = TRUE)<<SC>>)
+5 6397 ncrement != null) / Normal Execution (increment != null) / Usage / Usage / Usage / if occupied true / Validity
+       r_increment_write || write:=begin + result_increment_write.position} ( subJint({heap:=heapAtLoopBodyBegin} _bucket_pointers.lastReadOf(_target_bucket), {heap:=heapAtLoopBodyBegin} _bucket_pointers.nextWriteOf(_target_bucket)) >= de.wiesler.Buffers.BUFFER_SIZE)
+6 6406  != null) / Normal Execution (increment != null) / Usage / Usage / Usage / if occupied true / Usage / Validity
+       UFFER_SIZE), _end, _target_bucket, \if (true) \then (TRUE) \else (FALSE)) = TRUE)<<SC>> & de.wiesler.Buffers.isBlockAlignedSub(_bucket_pointers.lastReadOf(_target_bucket), {heap:=heapAtLoopBodyBegin} _bucket_pointers.nextWriteOf(_target_bucket)) = TRUE)<<SC>>)
+7 6427 ) / Normal Execution (increment != null) / Usage / Usage / Usage / if occupied true / Usage / Usage / Validity
+       rement_write.position} (( addJint(write, de.wiesler.Buffers.BUFFER_SIZE) <= _end & de.wiesler.Buffers::isBlockAligned(subJint(_bucket_pointers.lastReadOf(_target_bucket), {heap:=heapAtLoopBodyBegin} _bucket_pointers.nextWriteOf(_target_bucket))) = TRUE)<<SC>>)
+8 6440 al Execution (increment != null) / Usage / Usage / Usage / if occupied true / Usage / Usage / Usage / Validity
+       || heapAtLoopBodyBegin:=heap[anon({(bucket_pointers.buffer, arr(moduloInt( 1 + moduloInt( target_bucket * 2))))}, anon_heap_LOOP_0<<anonHeapFunction>>)] || heap:=heapAfter_increment_write || write:=begin + result_increment_write.position} inInt(_values[write])
+9 6476 ccupied true / Usage / Usage / Usage / Usage / Index Out of Bounds (_values != null, but write Out of Bounds!)
+       heapAtLoopBodyBegin:=heap[anon({(bucket_pointers.buffer, arr(moduloInt( 1 + moduloInt( target_bucket * 2))))}, anon_heap_LOOP_0<<anonHeapFunction>>)] || heap:=heapAfter_increment_write || write:=begin + result_increment_write.position || var:=classifier} false
+10 6482 Usage / if occupied true / Usage / Usage / Usage / Usage / Normal Execution (_values != null) / Pre (classify)
+       sition || var:=classifier || var_1:=values[ begin + result_increment_write.position]} {heapBefore_classify:=heap} ( ( (inInt(var_1) & var.$inv<<impl>>)<<SC>> | (inInt(var_1) & var.$inv<<impl>>)<<SC>>) & ( wellFormed(heap) & var.$created = TRUE & inInt(var_1)))
+11 6504 ccupied true / Usage / Usage / Usage / Usage / Normal Execution (_values != null) / Post (classify) / Validity
+       nonHeapFunction>>)] || heap:=heapAfter_increment_write || write:=begin + result_increment_write.position || new_target:=result_classify} ( _classifier.isClassifiedBlocksRange(_values, write, addJint(_begin, _bucket_pointers.lastReadOf(_target_bucket))) = TRUE)
+12 6510 true / Usage / Usage / Usage / Usage / Normal Execution (_values != null) / Post (classify) / Usage / Validity
+       e || write:=begin + result_increment_write.position || new_target:=result_classify} ( _classifier.isClassifiedBlocksRangeSplit(_values, write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE), addJint(_begin, _bucket_pointers.lastReadOf(_target_bucket))) = TRUE)
+13 6520 sage / Usage / Usage / Usage / Normal Execution (_values != null) / Post (classify) / Usage / Usage / Validity
+       pFunction>>)] || heap:=heapAfter_increment_write || write:=begin + result_increment_write.position || new_target:=result_classify} ( _classifier.classOfClassifiedBlockFromFirst(_values, write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE), new_target) = TRUE)
+14 6912 sage / Usage / Normal Execution (_values != null) / Post (classify) / Usage / Usage / Usage / Usage / Validity
+       :=heapAfter_increment_write || write:=begin + result_increment_write.position || new_target:=result_classify} ( {heap:=heapAtLoopBodyBegin} _classifier.countClassOfSliceEqLemma(_values, write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE), new_target) = TRUE)
+15 7238 ormal Execution (_values != null) / Post (classify) / Usage / Usage / Usage / Usage / Usage / Usage / Validity
+       OP_0<<anonHeapFunction>>)] || heap:=heapAfter_increment_write || write:=begin + result_increment_write.position || new_target:=result_classify} ( _bucket_pointers.elementsToReadOfBucketBlockClassified(_classifier, _values, _begin, _end, _target_bucket) = TRUE)
+16 7294  / Usage / Usage / Usage / Usage / Usage / Usage / Usage / if b_1 true / Post (copy_nonoverlapping) / Validity
+        + moduloInt( target_bucket * 2))))}, anon_heap_LOOP_0<<anonHeapFunction>>)] || write:=begin + result_increment_write.position || new_target:=result_classify || heapBeforeWrite:=heapAfter_increment_write || heap:=heapAfter_copy_nonoverlapping} _classifier.$inv
+17 7301  / Usage / Usage / Usage / Usage / Usage / Usage / if b_1 true / Post (copy_nonoverlapping) / Usage / Validity
+       t_increment_write.position || new_target:=result_classify || heapBeforeWrite:=heapAfter_increment_write || heap:=heapAfter_copy_nonoverlapping} ( _classifier.isClassOfSliceCopy(_values, write, _other_swap, 0, de.wiesler.Buffers.BUFFER_SIZE, new_target) = TRUE)
+18 7341 age / Usage / if b_1 true / Post (copy_nonoverlapping) / Usage / Usage / Post (copy_nonoverlapping) / Validity
+       $inv)<<SC>> & _bucket_pointers.lastReadOf(_target_bucket) = {heap:=heapBeforeWrite} _bucket_pointers.lastReadOf(_target_bucket))<<SC>> & _bucket_pointers.nextWriteOf(_target_bucket) = {heap:=heapBeforeWrite} _bucket_pointers.nextWriteOf(_target_bucket))<<SC>>)
+19 7368 age / if b_1 true / Post (copy_nonoverlapping) / Usage / Usage / Post (copy_nonoverlapping) / Usage / Validity
+       apFunction>>)] || write:=begin + result_increment_write.position || new_target:=result_classify || heap:=heapAfter_copy_nonoverlapping_0} ( _classifier.isClassOfSliceCopy(_current_swap, 0, _values, write, de.wiesler.Buffers.BUFFER_SIZE, _target_bucket) = TRUE)
+20 7372  b_1 true / Post (copy_nonoverlapping) / Usage / Usage / Post (copy_nonoverlapping) / Usage / Usage / Validity
+       etPointers::bucketStart(_bucket_pointers, _target_bucket)), write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE), _target_bucket) = TRUE & _bucket_pointers.writtenElementsCountElementSplitBucket(_values, _begin, _end, _overflow, _target_bucket) = TRUE)<<SC>>)
+21 7383 e / Post (copy_nonoverlapping) / Usage / Usage / Post (copy_nonoverlapping) / Usage / Usage / Usage / Validity
+       eadCountClassEq(_classifier, _values, _begin, _end, b) & _bucket_pointers.writtenCountOfBucket(b) = addJint({heap:=heapAtLoopBodyBegin} _bucket_pointers.writtenCountOfBucket(b), \if (b = _target_bucket) \then (de.wiesler.Buffers.BUFFER_SIZE) \else (0)))<<SC>>)
+22 7395  (copy_nonoverlapping) / Usage / Usage / Post (copy_nonoverlapping) / Usage / Usage / Usage / Usage / Validity
+       t({heap:=heapAtLoopBodyBegin} _bucket_pointers.writtenElementsCountElement(_values, _begin, _end, _overflow, element), de.wiesler.Functions.countElement(_current_swapBefore_swap_block, 0, de.wiesler.Buffers.BUFFER_SIZE, element) @heapBefore_swap_block))<<SC>>)
+23 7416 ost (copy_nonoverlapping) / Usage / Usage / Post (copy_nonoverlapping) / Usage / Usage / Usage / Usage / Usage
+       > & \forall Field f; \forall java.lang.Object o; ( o = _bucket_pointers.buffer & f = arr(moduloInt( 1 + moduloInt( _target_bucket * 2))) | !o = null & !o.$created@h = TRUE | o.f@h = o.f) & prec(_bucket_pointers.remainingWriteCountOfBucket(_target_bucket), a)))
+24 22416 s != null) / Post (classify) / Usage / Usage / Usage / Usage / Usage / Usage / Usage / if b_1 false / Validity
+       etPointers::bucketStart(_bucket_pointers, _target_bucket)), write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE), _target_bucket) = TRUE & _bucket_pointers.writtenElementsCountElementSplitBucket(_values, _begin, _end, _overflow, _target_bucket) = TRUE)<<SC>>)
+25 22427 l) / Post (classify) / Usage / Usage / Usage / Usage / Usage / Usage / Usage / if b_1 false / Usage / Validity
+       eadCountClassEq(_classifier, _values, _begin, _end, b) & _bucket_pointers.writtenCountOfBucket(b) = addJint({heap:=heapAtLoopBodyBegin} _bucket_pointers.writtenCountOfBucket(b), \if (b = _target_bucket) \then (de.wiesler.Buffers.BUFFER_SIZE) \else (0)))<<SC>>)
+26 22440 t (classify) / Usage / Usage / Usage / Usage / Usage / Usage / Usage / if b_1 false / Usage / Usage / Validity
+       verflow, element) = addJint({heap:=heapAtLoopBodyBegin} _bucket_pointers.writtenElementsCountElement(_values, _begin, _end, _overflow, element), de.wiesler.Functions.countElement(_values, write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE), element)))<<SC>>)
+27 22460 Post (classify) / Usage / Usage / Usage / Usage / Usage / Usage / Usage / if b_1 false / Usage / Usage / Usage
+       > & \forall Field f; \forall java.lang.Object o; ( o = _bucket_pointers.buffer & f = arr(moduloInt( 1 + moduloInt( _target_bucket * 2))) | !o = null & !o.$created@h = TRUE | o.f@h = o.f) & prec(_bucket_pointers.remainingWriteCountOfBucket(_target_bucket), a)))
+28 22512 alues != null) / Exceptional Post (classify) / Normal execution / if exc_1 instanceof java.lang.Throwable true
+       > & \forall Field f; \forall java.lang.Object o; ( o = _bucket_pointers.buffer & f = arr(moduloInt( 1 + moduloInt( _target_bucket * 2))) | !o = null & !o.$created@h = TRUE | o.f@h = o.f) & prec(_bucket_pointers.remainingWriteCountOfBucket(_target_bucket), a)))
+29 22621  Execution (increment != null) / Usage / Usage / Usage / if occupied false / Validity / if b_1 true / Validity
+       ncrement_write.position || heapBeforeWrite:=heapAfter_increment_write || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null} ( addJint(write, de.wiesler.Buffers.BUFFER_SIZE) = addJint(_begin, de.wiesler.Buffers::blockAligned(subJint(_end, _begin))))
+30 22672 e / Usage / Usage / if occupied false / Validity / if b_1 true / Usage / Post (copy_nonoverlapping) / Validity
+       tion>>)] || write:=begin + result_increment_write.position || heapBeforeWrite:=heapAfter_increment_write || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ((_classifier.$inv & _bucket_pointers.$inv)<<SC>>)
+31 22683 e / Usage / if occupied false / Validity / if b_1 true / Usage / Post (copy_nonoverlapping) / Usage / Validity
+       foreWrite:=heapAfter_increment_write || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ( _bucket_pointers.nextWriteOf(_target_bucket) = {heap:=heapBeforeWrite} _bucket_pointers.nextWriteOf(_target_bucket))
+32 22690 e / if occupied false / Validity / if b_1 true / Usage / Post (copy_nonoverlapping) / Usage / Usage / Validity
+        + result_increment_write.position || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ( _classifier.isClassOfSliceCopy(_current_swap, 0, _overflow, 0, de.wiesler.Buffers.BUFFER_SIZE, _target_bucket) = TRUE)
+33 22694 ccupied false / Validity / if b_1 true / Usage / Post (copy_nonoverlapping) / Usage / Usage / Usage / Validity
+       <<anonHeapFunction>>)] || write:=begin + result_increment_write.position || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ( _bucket_pointers.overflowBucketUniqueLemma(_begin, _end, _target_bucket) = TRUE)
+34 22700 false / Validity / if b_1 true / Usage / Post (copy_nonoverlapping) / Usage / Usage / Usage / Usage / Validity
+       begin + result_increment_write.position || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ( _bucket_pointers.writtenElementsCountElementSplitBucket(_values, _begin, _end, _overflow, _target_bucket) = TRUE)
+35 22708 ed false / Validity / if b_1 true / Usage / Post (copy_nonoverlapping) / Usage / Usage / Usage / Usage / Usage
+        ( o = _values & \exists int iv; ( f = arr(iv) & iv >= write & iv <= moduloInt( write + \if ( moduloInt( 256 + write) <= _end) \then (moduloInt(255)) \else (0))) | o = _overflow | !o = null & !o.$created@heap_Before_BLOCK = TRUE | o.f@heap_Before_BLOCK = o.f))
+36 22918  / Usage / Usage / Usage / if occupied false / Validity / if b_1 false / Post (copy_nonoverlapping) / Validity
+       tion>>)] || write:=begin + result_increment_write.position || heapBeforeWrite:=heapAfter_increment_write || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ((_classifier.$inv & _bucket_pointers.$inv)<<SC>>)
+37 22929  / Usage / Usage / if occupied false / Validity / if b_1 false / Post (copy_nonoverlapping) / Usage / Validity
+       foreWrite:=heapAfter_increment_write || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ( _bucket_pointers.nextWriteOf(_target_bucket) = {heap:=heapBeforeWrite} _bucket_pointers.nextWriteOf(_target_bucket))
+38 22936  / Usage / if occupied false / Validity / if b_1 false / Post (copy_nonoverlapping) / Usage / Usage / Validity
+        result_increment_write.position || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ( _classifier.isClassOfSliceCopy(_current_swap, 0, _values, write, de.wiesler.Buffers.BUFFER_SIZE, _target_bucket) = TRUE)
+39 22940  / if occupied false / Validity / if b_1 false / Post (copy_nonoverlapping) / Usage / Usage / Usage / Validity
+       1:=null || heap:=heapAfter_copy_nonoverlapping} ( _classifier.isClassOfSliceSplit(_values, addJint(_begin, de.wiesler.BucketPointers::bucketStart(_bucket_pointers, _target_bucket)), write, addJint(write, de.wiesler.Buffers.BUFFER_SIZE), _target_bucket) = TRUE)
+40 22951 cupied false / Validity / if b_1 false / Post (copy_nonoverlapping) / Usage / Usage / Usage / Usage / Validity
+       begin + result_increment_write.position || heap_Before_BLOCK:=heapAfter_increment_write || exc_1_1:=null || heap:=heapAfter_copy_nonoverlapping} ( _bucket_pointers.writtenElementsCountElementSplitBucket(_values, _begin, _end, _overflow, _target_bucket) = TRUE)
+41 22959  occupied false / Validity / if b_1 false / Post (copy_nonoverlapping) / Usage / Usage / Usage / Usage / Usage
+        ( o = _values & \exists int iv; ( f = arr(iv) & iv >= write & iv <= moduloInt( write + \if ( moduloInt( 256 + write) <= _end) \then (moduloInt(255)) \else (0))) | o = _overflow | !o = null & !o.$created@heap_Before_BLOCK = TRUE | o.f@heap_Before_BLOCK = o.f))
+42 30728 al Execution (increment != null) / Usage / Usage / Usage / if occupied false / Usage / if b_1 false / Validity
+       HeapFunction>>)]} (( _bucket_pointers.lastReadOf(_target_bucket) = {heap:=heapBeforeWrite} _bucket_pointers.lastReadOf(_target_bucket) & _bucket_pointers.nextWriteOf(_target_bucket) = {heap:=heapBeforeWrite} _bucket_pointers.nextWriteOf(_target_bucket))<<SC>>)
+43 30734 tion (increment != null) / Usage / Usage / Usage / if occupied false / Usage / if b_1 false / Usage / Validity
+       eadCountClassEq(_classifier, _values, _begin, _end, b) & _bucket_pointers.writtenCountOfBucket(b) = addJint({heap:=heapAtLoopBodyBegin} _bucket_pointers.writtenCountOfBucket(b), \if (b = _target_bucket) \then (de.wiesler.Buffers.BUFFER_SIZE) \else (0)))<<SC>>)
+44 30745 crement != null) / Usage / Usage / Usage / if occupied false / Usage / if b_1 false / Usage / Usage / Validity
+        anonOut_heap<<anonHeapFunction>>)]} \forall int element; ( inInt(element) -> _bucket_pointers.elementsToReadCountElement(_values, _begin, _end, element) = {heap:=heapAtLoopBodyBegin} _bucket_pointers.elementsToReadCountElement(_values, _begin, _end, element))
+45 30758 (increment != null) / Usage / Usage / Usage / if occupied false / Usage / if b_1 false / Usage / Usage / Usage
+       > & \forall Field f; \forall java.lang.Object o; ( o = _bucket_pointers.buffer & f = arr(moduloInt( 1 + moduloInt( _target_bucket * 2))) | !o = null & !o.$created@h = TRUE | o.f@h = o.f) & prec(_bucket_pointers.remainingWriteCountOfBucket(_target_bucket), a)))
