@@ -44,7 +44,7 @@ User rules (from the session):
    `\javaSource` must be RELATIVE: `../../java` in `src/main/key/<Class>/`, `../java` directly in `src/main/key/`,
    `../../../java` in `key-overflow/{functional,overflow}/<Class>/`; constructor proofs use `java-constr[-overflow]`.
    KeY drivers that save proofs write ABSOLUTE paths: fix them (`relsrc.py` in the scratchpad did this).
-2. `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew compileJava`, `make unpack-proofs`, then create the
+2. `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew compileJava`, `make unpack-proofs` (only needed for `key-cli replay`), then create the
    `java-constr` and `java-constr-overflow` copies (`cp -r src/main/java ...` plus a `sed` removing `no_state` from
    `bucketStart`/`bucketSize`).
 3. Full replay, parallel (128 cores / 1 TB, `-P24..32`):
@@ -71,7 +71,7 @@ User rules (from the session):
 - **Script commands.** `dependency on=... heap=...` needs `heap=` and silently does nothing if not applicable.
   The parser rejects `addJint`, Skolem heap constants, some model-method terms in `on=` (use `occ=`).
 - **Arithmetic.** KeY has no `binaryAnd` theory: the `ensures_free` of `Buffers.blockAligned` and `Constants.log2` can't be proved.
-- **Large proofs.** Proofs over 100 MB are stored as `.proof.gz`; `make unpack-proofs` restores them; `key-cli` can't read `.gz`.
+- **Large proofs.** Large proofs are stored as `.proof.gz`. KeY and the `make check` checker (key-citool) read `.gz` directly; only `key-cli replay` can't, so `make unpack-proofs` unpacks them for it.
   When changing proof headers, change the `.gz` too (the `JavaCard:off` sed missed them).
 - **Drivers.** `tools/proof-scripts/driver/Drv7` (fresh proof, auto rounds), `Drv8` (load saved/partial proof, SCRIPT, AUTO, dump, save),
   `Drv12` (Drv8 + PRUNE, HIDES, DIVFIX, FIXCA, STRATR ...). See `tools/proof-scripts/README.md`.
