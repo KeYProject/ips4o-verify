@@ -88,7 +88,7 @@ Full replay: 332 of 423 proof files close (89 fail replay, 2 fail to load). Per 
 2. **Classifier:** `calculate_bucket_starts`, `classify_locally` (must establish `countElement`'s new `\bigint` precondition),
    `classify_locally_batched`, `from_sorted_samples`, `isClassifiedUntil` accessible clause, `finish_batch` (15 goals; never install a JavaCard:on proof of it).
 3. **Sorter/Partition:** `allBucketsPartitionedLemma`, `sample`, `sample_sort`, `sample_sort_recurse_on`, both `Partition::partition`, `Sorter::partition`, `insertion_sort`.
-4. **Cleanup::cleanup:** old proof was vacuous; `main` needed ~412 interactions; partial proof after symbex (84 goals).
+4. **Cleanup::cleanup:** old proof was vacuous; `main` needed ~412 interactions. WIP (pinning asserts + `postDistributeLemma` ghost lemma, partial proofs) in `tools/proof-scripts/cleanup/`, see its README.
 5. **Permute** (`swap_block`, `place_block`, `permute`) with the `values.length <= MAX_LEN` chain from `unify-src-wip`.
 6. **BucketPointers:** constructor; the `writtenElementsOfBucket*` and `elementsToReadOfBucketBlockClassified`
    accessible clauses are false without `0 <= begin && (\bigint) begin + bucketStart(num_buckets) <= MAX_INT`.
