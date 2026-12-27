@@ -1,19 +1,45 @@
 # Hand-over: unified source, javaSemantics + JavaCard:off re-verification
 
-Date: 2026-12-26 (updated after merging `unify-src-jcoff` into `unify-src` at 36ece23)
+Date: 2026-12-27. All agents are stopped and all their results are merged; nothing is running.
 
-## Branches
+## Where things stand
 
-| branch | what | trust |
-|---|---|---|
-| `unify-src` | verified state. Every commit was full-replayed in a clean worktree with no regressions. Since 36ece23 all load files and proof headers use `JavaCard:off` | PR #4 (draft) |
-| `unify-src-jcoff` | the branch the `JavaCard:off` switch was done on; identical to `unify-src` at 36ece23 | merged |
-| `unify-src-wip` | old `unify-src` (86d3745, `JavaCard:on`) + the Permute work (`values.length <= Buffers.MAX_LEN` along Sorter → Partition → Permute). Partition::partition and Sorter::partition not re-proved for it | **not** merged; rebase onto `unify-src` and redo under `JavaCard:off` |
-| `unify-src-next` (PR #6) | OpenCode session's consolidation, built on `JavaCard:on`. See `HANDOVER-OPENCODE.md` (untracked in the main checkout) | its proofs don't count; re-apply on top of `unify-src` and re-prove under `JavaCard:off` |
+**181 of the 188 contracts that need a proof are closed. 5 are open in scope, 2 are out of scope.** The project is NOT fully
+proven yet. Last full replay: 362 of 430 proof files close, no regressions. (The 179 quoted before was too low: the
+table generator mis-encoded file names containing `\seq`. `tools/replay/gen_wiki.py` is fixed.)
 
-Status table (per contract, regenerated from a full replay): wiki page
-[Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status).
-Summary and spec changes: PR #4 description and `docs/unification-report.md` §6.
+| place | content |
+|---|---|
+| `unify-src` / [PR #4](https://github.com/KeYProject/ips4o-verify/pull/4) (draft) | everything, including all partial proofs |
+| [wiki: Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status) | status per contract, from the last full replay |
+| `unify-src-next` / PR #6 | OpenCode session's work, built on `JavaCard:on`: its proofs don't count. Re-apply on top of `unify-src` and re-prove |
+| `unify-src-jcoff`, `unify-src-wip` | superseded; `-wip` is not merged, its Permute precondition chain was redone on `unify-src` |
+
+## Open work: 5 contracts
+
+| contract | open goals | continue from | next step |
+|---|---:|---|---|
+| `Cleanup::cleanup` | 25 of 82 | `tools/proof-scripts/cleanup/` (README, `v2/cleanup-partial-25open.proof.gz`) | the goals after `distribute`, then the sort block |
+| `Permute::swap_block` | 35 of 62 | `tools/proof-scripts/permute/swap_block/` (README, 35-open partial) | `solr.arsolve` on the ~11 arithmetic goals; then a ghost lemma "moving one block updates the counts" |
+| `Permute::permute` | 24 of 38, **partial is stale** | `tools/proof-scripts/permute/permute-partial-24open.proof.gz` | it no longer loads since `countBucketElementsEverywhere` returns `\bigint` (a108840): port it with `DiffReplay` first |
+| `Sorter::sample_sort` | 35 | `tools/proof-scripts/sorter/partial/` (README, 35-open partial) | run the recipe that closed `sample` (in the README); it was started, not finished |
+| `Sorter::partition` | 31 | same folder, 31-open partial | 3 of the 31 are whole block proofs (297 goals were pruned back into them): use `main`'s hints, plain auto case-splits on `classOf` |
+
+`swap_block`, `permute` and `cleanup` are used by `Partition::partition` and `place_block`, which are closed relative to
+their contracts. The contracts of `swap_block` and `cleanup` have already turned out false under int wrap once (fixed
+since), so a further spec fix could still reopen a closed caller.
+
+Everything can be worked on in parallel: one agent and one git worktree per contract. `main`'s manual steps for each are in
+`tools/proof-hints/<tree>/<proof>.txt`.
+
+Smaller items:
+- 68 proof files don't replay. 62 of them are stale duplicates: the same contract closes from the other tree
+  (6 of these sit in `src/main/key`, 56 in `key-overflow`). `make check` fails on them. Delete them or replace them by the
+  closing twin. The other 6: 4 old proofs of open contracts, plus stale `treeSearchInvariantLemma` and Buffers
+  constructor files in `key-overflow/functional` (check these two against `src/main/key` first).
+- The `ensures_free` clauses of `Buffers.blockAligned` and `Constants.log2` stay assumed (KeY has no `binaryAnd` theory).
+- Out of scope: the `Tree::classify` accessible clause (`main` has no proof either, but Classifier proofs use it!) and
+  `Tree::build(int,[I,int,int)` (no longer exists; its replacement `Tree::build([I)` is proved).
 
 ## Goal / acceptance
 
@@ -21,11 +47,8 @@ The project counts as proven iff every contract generated from `src/main/java/de
 KeY proof under `intRules:javaSemantics` **and `JavaCard:off`** (constructors also `finalFields:onHeap`).
 Proofs under IgnoringOF/CheckingOF, legacy compat taclets, or `JavaCard:on` do not count.
 
-Why `JavaCard:off` (user confirmed 2026-12-26): `JavaCard:on` enables taclet `arrayLengthIsAShort`
-(every array length <= 32767). That contradicts the Buffers invariant `buffer.length == 256 * 512 == 131072`,
-so every proof that assumes a valid `Buffers` closes vacuously, and all other results only cover short arrays.
-It hid real spec bugs: `Buffers::push`'s block contract lost `value`; `Classifier.countElement`'s
-`ensures \result >= 0` is false under int wrap (2^31-1 equal elements give -2). `main` has the same problem.
+Why `JavaCard:off`: `JavaCard:on` (used on `main`) enables `arrayLengthIsAShort` (every array length <= 32767). That
+contradicts the Buffers invariant `buffer.length == 131072`, so every proof that assumes a valid `Buffers` closes vacuously.
 
 User rules (from the session):
 - (0) Only prove what `main` proved (`tools/proof-hints/TODO.md` = in-scope open list). New helper lemmas are fine.
@@ -38,22 +61,20 @@ User rules (from the session):
   "Deviations from the soundness rules"): add or remove an item whenever a deviation changes.
 - Don't ask for confirmation; spawn parallel agents; commit/push only verified work.
 
-## How to verify and commit (the procedure that has worked)
+## How to verify and commit
 
-1. `git worktree add --detach <scratch>/wtNN origin/unify-src`, apply the agent's diff or copy its files.
-   `\javaSource` must be RELATIVE: `../../java` in `src/main/key/<Class>/`, `../java` directly in `src/main/key/`,
-   `../../../java` in `key-overflow/{functional,overflow}/<Class>/`; constructor proofs use `java-constr[-overflow]`.
-   KeY drivers that save proofs write ABSOLUTE paths: fix them (`relsrc.py` in the scratchpad did this).
-2. `JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew compileJava`, `make unpack-proofs` (only needed for `key-cli replay`), then create the
-   `java-constr` and `java-constr-overflow` copies (`cp -r src/main/java ...` plus a `sed` removing `no_state` from
-   `bucketStart`/`bucketSize`).
-3. Full replay, parallel (128 cores / 1 TB, `-P24..32`):
-   `java -Djava.io.tmpdir=<scratch>/jtmp -Dkey.contractOrder=$PWD/contract-order.txt -jar tools/key-cli-3.1.0-dev.jar replay <proof>`.
-4. Compare against the previous full-replay log (nothing that closed before may fail). Commit and push only then.
-   Proof-only changes: replaying the changed files is enough.
-5. Wiki table: generator `gen_wiki3.py` (scratchpad; counts only `javaSemantics` + `JavaCard:off` headers). Clone the wiki with
-   `git -c credential.helper= -c "credential.helper=!$GH auth git-credential" clone https://github.com/KeYProject/ips4o-verify.wiki.git`,
-   `GH=/home/local/weigl/gh_2.107.0_linux_386/bin/gh`.
+1. `git worktree add --detach <dir> origin/unify-src`, apply the change there. `\javaSource` must be RELATIVE
+   (`tools/replay/relsrc.py <worktree>` fixes absolute paths; KeY drivers write absolute ones).
+2. Compile (`JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ./gradlew compileJava`) and check that `javap -c -p` is unchanged.
+3. Proof-only change: `tools/replay/replay.sh <proof>` on the changed proofs must print `REPLAY closed 0`.
+   JML or `contract-order.txt` change: `tools/replay/replay-all.sh <log> 32` (the machine easily takes 32 parallel proofs),
+   then `tools/replay/compare.py <old log> <new log>`. There must be no regressions. Last log: `tools/replay/last-full-replay.txt`.
+4. Commit, push, and then **always update all three**: the wiki table (`tools/replay/gen_wiki.py <log> <out.md>`), the PR #4
+   description (counts, spec changes, "Deviations from the soundness rules", "Still open"), and this file.
+   Wiki: `git -c credential.helper= -c "credential.helper=!$GH auth git-credential" clone https://github.com/KeYProject/ips4o-verify.wiki.git`
+   with `GH=/home/local/weigl/gh_2.107.0_linux_386/bin/gh`.
+
+`key-cli replay` can't read `.proof.gz` (`make unpack-proofs`, done by `replay-all.sh`). `make check` can.
 
 ## KeY facts learned (important)
 
@@ -72,33 +93,16 @@ User rules (from the session):
   The parser rejects `addJint`, Skolem heap constants, some model-method terms in `on=` (use `occ=`).
 - **Arithmetic.** KeY has no `binaryAnd` theory: the `ensures_free` of `Buffers.blockAligned` and `Constants.log2` can't be proved.
 - **Large proofs.** Large proofs are stored as `.proof.gz`. KeY and the `make check` checker (key-citool) read `.gz` directly; only `key-cli replay` can't, so `make unpack-proofs` unpacks them for it.
-  When changing proof headers, change the `.gz` too (the `JavaCard:off` sed missed them).
+  When changing proof headers, change the `.gz` too. Store proofs over ~50 MB as `.proof.gz` and list the unpacked name in `.gitignore`.
 - **Drivers.** `tools/proof-scripts/driver/Drv7` (fresh proof, auto rounds), `Drv8` (load saved/partial proof, SCRIPT, AUTO, dump, save),
-  `Drv12` (Drv8 + PRUNE, HIDES, DIVFIX, FIXCA, STRATR ...). See `tools/proof-scripts/README.md`.
+  `Drv12` (Drv8 + PRUNE, HIDES, DIVFIX, FIXCA, STRATR ...), `Drv13` (plan-driven, the current one),
+  `DiffReplay` (ports an old proof to a changed spec by formula text; `SPLITAND=1 NOLAB=1 FUZZY=0.9`). See `tools/proof-scripts/README.md`.
+- **KeY bug:** `div_axiom` on a division that already has a `= quotient_N` equation throws IndexOutOfBounds and ruins the
+  proof. Step the strategy and skip those applications (`safeauto` in `tools/proof-scripts/cleanup/lib.py`).
+- **Nested block contracts:** KeY 3.1 does not apply a block contract inside the validity branch of another one; the inner
+  block is executed inline and duplicated. Replace the outer one by an `assert` (done in `Cleanup::cleanup`).
+- **Strategy settings:** `STRAT` changes don't reach existing goals; set them in the load file or proof header before loading.
+- **Small goals that loop:** `arrayLengthIsAnInt` / `arrayLengthNotNegative` loop once other formulas are hidden; remove them.
+- **Always hide before arithmetic cuts** (DIVFIX/MODFIX); on full sequents they run for 30+ minutes or fail.
+- Ideas for better tooling: `docs/key-cli-requirements.md`.
 
-## Status at 36ece23
-
-Full replay: 332 of 423 proof files close (89 fail replay, 2 fail to load). Per contract (wiki):
-162 of the 188 non-block contracts of `main`'s `contracts/all.txt` close under javaSemantics + JavaCard:off;
-2 close only under JavaCard:on (the two `.gz` proofs below); 24 open.
-
-## Open work, suggested order
-
-1. **`.gz` proofs still `JavaCard:on`:** `SampleParameters` constructor (auto repair was started) and `Sorter::partition`.
-2. **Classifier:** `calculate_bucket_starts`, `classify_locally` (must establish `countElement`'s new `\bigint` precondition),
-   `classify_locally_batched`, `from_sorted_samples`, `isClassifiedUntil` accessible clause, `finish_batch` (15 goals; never install a JavaCard:on proof of it).
-3. **Sorter/Partition:** `allBucketsPartitionedLemma`, `sample`, `sample_sort`, `sample_sort_recurse_on`, both `Partition::partition`, `Sorter::partition`, `insertion_sort`.
-4. **Cleanup::cleanup:** old proof was vacuous; `main` needed ~412 interactions. WIP (pinning asserts + `postDistributeLemma` ghost lemma, partial proofs) in `tools/proof-scripts/cleanup/`, see its README.
-5. **Permute** (`swap_block`, `place_block`, `permute`) with the `values.length <= MAX_LEN` chain from `unify-src-wip`.
-6. **BucketPointers:** constructor; the `writtenElementsOfBucket*` and `elementsToReadOfBucketBlockClassified`
-   accessible clauses are false without `0 <= begin && (\bigint) begin + bucketStart(num_buckets) <= MAX_INT`.
-7. `Functions.copy_unique` (contract false under int wrap; needs `\bigint` preconditions like `copy_nonoverlapping`).
-8. Re-apply PR #6 (`unify-src-next`) on top and re-prove its changed proofs under `JavaCard:off`.
-
-Unproved dependency to keep in mind: the `Tree::classify` accessible clause (out of scope; `main` never proved it).
-
-## Scratch locations (may be wiped on reboot)
-
-`/home/tmp/claude-5720/s/220923667373/scratchpad`: `rp.sh` (replay helper), `fix.sh` (Drv8 load + auto + replay + install),
-`relsrc.py`, `gen_wiki3.py`, `wt42_replay.log` (full replay of 36ece23), agents' worktrees `wjK` (Classifier),
-`wjQ` (Sorter/Partition), `wjU` (Cleanup), branch worktree `wtJ2`.

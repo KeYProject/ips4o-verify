@@ -11,6 +11,10 @@ public class Repl5 {
   static KeYEnvironment<DefaultUserInterfaceControl> env;
   static String pr(Goal g) { return de.uka.ilkd.key.pp.LogicPrinter.quickPrintSequent(g.sequent(), env.getServices()); }
   static String succ(Goal g, int w) { String s = pr(g); int i = s.lastIndexOf("==>"); s = (i >= 0 ? s.substring(i) : s).replaceAll("\\s+", " "); return s.length() > w ? s.substring(0, w) : s; }
+  static boolean selBad = false;
+  static int blockedCount = 0;
+  static java.util.Map<String, de.uka.ilkd.key.rule.Taclet> removedTaclets = new java.util.HashMap<>();
+  static void restoreTaclets(Proof p) { for (Goal g : p.openGoals()) { boolean ch = false; for (var e : removedTaclets.entrySet()) { if (g.ruleAppIndex().tacletIndex().lookup(e.getKey()) == null) { g.ruleAppIndex().tacletIndex().add(e.getValue()); ch = true; } } if (ch) g.ruleAppIndex().clearIndexes(); } }
   static Goal find(Proof p, int id) { for (Goal g : p.openGoals()) if (g.node().serialNr() == id) return g; return null; }
   static void list(Proof p, int w) { System.out.println("OPEN " + p.openGoals().size()); for (Goal g : p.openGoals()) System.out.println("GOAL " + g.node().serialNr() + " " + succ(g, w)); System.out.println("END"); System.out.flush(); }
   public static void main(String[] a) throws Exception {
@@ -89,12 +93,15 @@ public class Repl5 {
         // APPALL goal taclet subtermRegex [maxn]  -- apply taclet once at each distinct matching subterm (both sides)
         String[] q = line.substring(7).split(" \\|\\|\\| ");
         String[] h = q[0].trim().split(" ", 2);
-        Goal g = find(p, Integer.parseInt(h[0])); final String tn = h[1].trim();
+        Goal g = find(p, Integer.parseInt(h[0])); String tn0 = h[1].trim(); int onlySide = -1;
+        if (tn0.endsWith("@L")) { onlySide = 0; tn0 = tn0.substring(0, tn0.length()-2); } else if (tn0.endsWith("@R")) { onlySide = 1; tn0 = tn0.substring(0, tn0.length()-2); }
+        final String tn = tn0;
         java.util.regex.Pattern sp = java.util.regex.Pattern.compile(q[1].trim());
         int maxn = q.length > 2 ? Integer.parseInt(q[2].trim()) : 50;
         de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces());
         List<Object[]> targets = new ArrayList<>(); java.util.Set<org.key_project.logic.Term> seen = new java.util.HashSet<>();
         for (int side = 0; side < 2; side++) {
+          if (onlySide >= 0 && side != onlySide) continue;
           boolean left = side == 0;
           for (org.key_project.prover.sequent.SequentFormula f : (left ? g.sequent().antecedent() : g.sequent().succedent()).asList()) {
             Deque<org.key_project.logic.PosInTerm> st = new ArrayDeque<>(); st.push(org.key_project.logic.PosInTerm.getTopLevel());
@@ -106,6 +113,8 @@ public class Repl5 {
           }
         }
         int n = 0;
+        boolean readd = removedTaclets.containsKey(tn) && g.ruleAppIndex().tacletIndex().lookup(tn) == null;
+        if (readd) { g.ruleAppIndex().tacletIndex().add(removedTaclets.get(tn)); g.ruleAppIndex().clearIndexes(); }
         for (Object[] tg : targets) {
           if (n >= maxn) break;
           boolean left = (Boolean) tg[2]; org.key_project.prover.sequent.SequentFormula f = null;
@@ -122,6 +131,7 @@ public class Repl5 {
           }
           if (ok) n++;
         }
+        if (readd) { var ap2 = g.ruleAppIndex().tacletIndex().lookup(tn); if (ap2 != null) { g.ruleAppIndex().tacletIndex().remove(ap2); g.ruleAppIndex().clearIndexes(); } }
         System.out.println("APPALL " + n + " of " + targets.size()); list(p, width); continue;
       }
       if (line.startsWith("TACLETS ")) {
@@ -131,8 +141,9 @@ public class Repl5 {
         System.out.println(names); System.out.println("END"); System.out.flush(); continue;
       }
       if (line.startsWith("NOTACLET ")) {
-        String tn = line.substring(9).trim(); int n = 0;
-        for (Goal g : p.openGoals()) { var ap = g.ruleAppIndex().tacletIndex().lookup(tn); if (ap != null) { g.ruleAppIndex().tacletIndex().remove(ap); g.ruleAppIndex().clearIndexes(); n++; } }
+        String[] nq = line.substring(9).trim().split(" "); String tn = nq[0]; int n = 0;
+        Goal only = nq.length > 1 ? find(p, Integer.parseInt(nq[1])) : null;
+        for (Goal g : p.openGoals()) { if (nq.length > 1 && g != only) continue; var ap = g.ruleAppIndex().tacletIndex().lookup(tn); if (ap != null) { removedTaclets.put(tn, ap.taclet()); g.ruleAppIndex().tacletIndex().remove(ap); g.ruleAppIndex().clearIndexes(); g.getRuleAppManager().clearCache(); n++; } }
         System.out.println("NOTACLET removed " + n); System.out.println("END"); System.out.flush(); continue;
       }
       if (line.startsWith("DEP ")) {
@@ -204,15 +215,16 @@ public class Repl5 {
       }
       if (line.equals("LIST")) { list(p, width); continue; }
       if (line.startsWith("SHOW ")) { Goal g = find(p, Integer.parseInt(line.substring(5).trim())); System.out.println(g == null ? "NOGOAL" : pr(g)); System.out.println("END"); System.out.flush(); continue; }
-      if (line.startsWith("SEL ")) { sel = find(p, Integer.parseInt(line.substring(4).trim())); continue; }
+      if (line.startsWith("SEL ")) { sel = find(p, Integer.parseInt(line.substring(4).trim())); if (sel == null) selBad = true; continue; }
       if (line.startsWith("PATH ")) { Goal g = find(p, Integer.parseInt(line.substring(5).trim())); Node x = g.node(); StringBuilder sb = new StringBuilder();
         while (x.parent() != null) { Node par = x.parent(); if (par.childrenCount() > 1) { String lab = x.getNodeInfo().getBranchLabel(); sb.insert(0, " / [" + x.serialNr() + "] " + lab); } x = par; }
         System.out.println("PATH" + sb); System.out.println("END"); System.out.flush(); continue; }
-      if (line.startsWith("PRUNEPARENT ")) { int id = Integer.parseInt(line.substring(12).trim()); Deque<Node> st = new ArrayDeque<>(); st.push(p.root()); Node f = null; while (!st.isEmpty()) { Node x = st.pop(); if (x.serialNr() == id) { f = x; break; } for (int i = 0; i < x.childrenCount(); i++) st.push(x.child(i)); } if (f != null && f.parent() != null) { System.out.println("PARENT " + f.parent().serialNr()); p.pruneProof(f.parent()); } list(p, width); continue; }
+      if (line.startsWith("PRUNEPARENT ")) { int id = Integer.parseInt(line.substring(12).trim()); Deque<Node> st = new ArrayDeque<>(); st.push(p.root()); Node f = null; while (!st.isEmpty()) { Node x = st.pop(); if (x.serialNr() == id) { f = x; break; } for (int i = 0; i < x.childrenCount(); i++) st.push(x.child(i)); } if (f != null && f.parent() != null) { System.out.println("PARENT " + f.parent().serialNr()); p.pruneProof(f.parent()); restoreTaclets(p); } list(p, width); continue; }
       if (line.startsWith("STEPS ")) { String[] q = line.substring(6).trim().split(" "); int n = Integer.parseInt(q[1]); Goal g = find(p, Integer.parseInt(q[0]));
         java.util.ArrayDeque<Goal> todo = new java.util.ArrayDeque<>(); todo.add(g); int k = 0;
         while (!todo.isEmpty() && k < n) { Goal x = todo.poll(); if (x.node().isClosed()) continue;
           var app = x.getRuleAppManager().next(); if (app == null) continue; k++;
+          { String rn = app.rule().name().toString(); if (removedTaclets.containsKey(rn) && x.ruleAppIndex().tacletIndex().lookup(rn) == null) { blockedCount++; if (blockedCount <= 3) { String dd = app.posInOccurrence() == null ? "" : de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) app.posInOccurrence().subTerm(), env.getServices()).replaceAll("\\s+"," "); System.out.println("BLOCKED " + rn + " @" + x.node().serialNr() + " " + dd.substring(0, Math.min(200, dd.length()))); } todo.addFirst(x); continue; } }
           String desc = app.rule().name() + " @" + x.node().serialNr() + " " + (app.posInOccurrence() == null ? "" : de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) app.posInOccurrence().subTerm(), env.getServices()).replaceAll("\\s+"," "));
           if (app.rule().name().toString().equals("div_axiom") && app.posInOccurrence() != null) {
             String ft = de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) app.posInOccurrence().subTerm(), env.getServices()).replaceAll("\\s+"," ").trim();
@@ -221,10 +233,11 @@ public class Repl5 {
           }
           try { var res = x.apply(app); for (Goal y : res) todo.add(y); } catch (Throwable e) { System.out.println("CRASH k=" + k + " " + desc.substring(0, Math.min(600, desc.length()))); System.out.println("CRASHFORMULA " + (app.posInOccurrence()==null? "" : de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm((de.uka.ilkd.key.logic.JTerm) app.posInOccurrence().sequentFormula().formula(), env.getServices()).replaceAll("\\s+"," ").substring(0,300)) + " inAntec=" + (app.posInOccurrence()==null?"":app.posInOccurrence().isInAntec())); break; }
         }
-        System.out.println("STEPS done " + k); list(p, width); continue; }
-      if (line.startsWith("PRUNE ")) { int id = Integer.parseInt(line.substring(6).trim()); Node n = p.root(); Deque<Node> st = new ArrayDeque<>(); st.push(p.root()); Node f = null; while (!st.isEmpty()) { Node x = st.pop(); if (x.serialNr() == id) { f = x; break; } for (int i = 0; i < x.childrenCount(); i++) st.push(x.child(i)); } if (f != null) p.pruneProof(f); list(p, width); continue; }
+        System.out.println("STEPS done " + k + " blocked " + blockedCount); blockedCount = 0; list(p, width); continue; }
+      if (line.startsWith("PRUNE ")) { int id = Integer.parseInt(line.substring(6).trim()); Node n = p.root(); Deque<Node> st = new ArrayDeque<>(); st.push(p.root()); Node f = null; while (!st.isEmpty()) { Node x = st.pop(); if (x.serialNr() == id) { f = x; break; } for (int i = 0; i < x.childrenCount(); i++) st.push(x.child(i)); } if (f != null) { p.pruneProof(f); restoreTaclets(p); } list(p, width); continue; }
       if (line.equals("GO")) {
         String sc = cur.toString(); cur.setLength(0);
+        if (selBad) { selBad = false; System.out.println("SCRIPT ERR selected goal is not open"); list(p, width); continue; }
         Path tmp = Files.createTempFile("repl", ".kps"); Files.writeString(tmp, sc);
         try {
           de.uka.ilkd.key.scripts.ProofScriptEngine eng = new de.uka.ilkd.key.scripts.ProofScriptEngine(p);

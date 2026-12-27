@@ -97,11 +97,8 @@ All six remaining `assume`s were turned into `assert`s
   from `tree.num_buckets <= index < 2 * tree.num_buckets` and the invariant
   `tree.num_buckets <= sorted_splitters.length`.
 
-The tree compiles (`./gradlew compileJava`). Whether the new asserts close is
-**not yet known**: a 100 s auto-prove of `Classifier::classify_all` with a
-1,000,000-step cap timed out with 129 open goals, which is inconclusive because
-that contract has no proof yet. Until the `Classifier` / `Permute` contracts
-are proved (section 6), these assertions are unproved obligations.
+Status 2026-12-27: the asserts in `Classifier` are proved (all its operation contracts are closed). The two in
+`Permute` are still open obligations: they sit in `swap_block` and `permute`, which are not proved yet (section 6).
 
 ## 4. Specification fix found during re-proving
 
@@ -136,18 +133,19 @@ assumes a valid `Buffers` can close vacuously; it hid real spec bugs (`Buffers::
 `Classifier.countElement`'s `ensures \result >= 0`, false under int wrap). Only proofs under
 `intRules:javaSemantics` **and** `JavaCard:off` count.
 
-Of the 188 non-block contracts in `main`'s `contracts/all.txt`, **162 replay closed** under these settings,
-2 close only under `JavaCard:on` (the two `.proof.gz` proofs, `Sorter::partition` and the `SampleParameters`
-constructor) and 24 are open. Full replay: 332 of 423 proof files close. Per-contract table:
-[Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status). Open work in order: `HANDOVER.md`.
+Status 2026-12-27: of the 188 non-block contracts in `main`'s `contracts/all.txt`, **181 replay closed** under these
+settings, 5 are open (`Sorter::partition`, `Sorter::sample_sort`, `Permute::swap_block`, `Permute::permute`,
+`Cleanup::cleanup`) and 2 are out of scope. Full replay: 362 of 430 proof files close; most of the rest are stale
+duplicates of closed contracts. Per-contract table:
+[Contract-Status](https://github.com/KeYProject/ips4o-verify/wiki/Contract-Status). Open work: `HANDOVER.md`.
 
 Remaining unproved `ensures_free` clauses: `Buffers.blockAligned` and `Constants.log2` (KeY has no `binaryAnd` theory).
 
 ## 7. Risks and open items
 
-1. The only real code change from unification is in `Tree` and has no closed
-   proofs yet. Until `Tree::build`, `classify`, `classify_all` are proved,
-   the unified tree is not verified.
+1. The only real code change from unification is in `Tree` (`build`, `classify`,
+   `classify_all`). Their operation contracts are proved now. The `classify`
+   accessible clause has no proof (`main` has none either).
 2. `ensures_free` clauses remain assumed (3.2); replace by proved `ensures`
    or discharge them with lemmas.
 3. Block contracts must be checked inside their enclosing proofs; confirm via

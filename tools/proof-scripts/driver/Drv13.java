@@ -57,6 +57,8 @@ public class Drv13 {
     if (System.getenv("PLAN") != null) for (String st : System.getenv("PLAN").split(System.getenv("PLANSEP") == null ? "," : System.getenv("PLANSEP"))) {
       char c = st.charAt(0); String arg = st.substring(1);
       if (c == 'A') { p.getSettings().getStrategySettings().setMaxSteps(Integer.parseInt(arg)); List<Goal> gs = new ArrayList<>(); for (Goal g : p.openGoals()) gs.add(g); for (Goal g : gs) { if (!p.openGoals().contains(g)) continue; if (!under(g, selset())) continue; env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(g)); } }
+      else if (c == 'a') { p.getSettings().getStrategySettings().setMaxSteps(Integer.parseInt(arg)); List<Goal> gs = new ArrayList<>(); for (Goal g : p.openGoals()) gs.add(g); for (Goal g : gs) { if (!p.openGoals().contains(g)) continue; if (!under(g, selset())) continue; System.out.println("AUTOMATIC " + g.node().serialNr() + " " + g.isAutomatic()); g.setEnabled(true); env.getUi().getProofControl().startAndWaitForAutoMode(p, ImmutableList.of(g)); } }
+      else if (c == 'q') { for (Goal g : p.openGoals()) { if (!under(g, selset())) continue; java.util.LinkedHashMap<String, List<de.uka.ilkd.key.logic.JTerm>> m = new java.util.LinkedHashMap<>(); for (var sf : g.sequent()) collAll((de.uka.ilkd.key.logic.JTerm) sf.formula(), p, m, arg); for (var e : m.entrySet()) if (e.getValue().size() > 1) for (int i = 1; i < e.getValue().size(); i++) System.out.println("TDIFF " + g.node().serialNr() + " " + e.getKey() + " :: " + tdiff(e.getValue().get(0), e.getValue().get(i)) + " | ops " + e.getValue().get(0).op().getClass().getSimpleName() + "@" + System.identityHashCode(e.getValue().get(0).op()) + " " + e.getValue().get(i).op().getClass().getSimpleName() + "@" + System.identityHashCode(e.getValue().get(i).op())); } }
       else if (c == 'D') divfix(p, env, Integer.parseInt(arg));
       else if (c == 'M') modfix(p, env, Integer.parseInt(arg));
       else if (c == 'R') andsplit(p, env, Integer.parseInt(arg));
@@ -70,6 +72,9 @@ public class Drv13 {
       else if (c == 'U') uinst(p, env, arg);
       else if (c == 'P') pruneTo(p, arg);
       else if (c == 'X') refl(p);
+      else if (c == 'O') unify(p, env, Integer.parseInt(arg));
+      else if (c == 'L') eqchain(p, env);
+      else if (c == 'o') unifyGoal(p, env, Integer.parseInt(arg));
       else if (c == 'K') kcut(p, env, arg);
       else if (c == 'J') ksplit(p, env, arg);
       else if (c == 'V') vdiag(p);
@@ -534,6 +539,150 @@ public class Drv13 {
     if (!a.getLabels().equals(b.getLabels())) return "labels " + a.getLabels() + " vs " + b.getLabels();
     for (int i = 0; i < a.arity(); i++) { String r = tdiff(a.sub(i), b.sub(i)); if (r != null) return "sub" + i + "/" + r; }
     return null;
+  }
+
+  // O<steps>: alpha-unify binder terms (seqDef etc.) that print identically but are different objects
+  // (KeY compares bound variables by identity). For each such pair cut "x = canonical" (built from the
+  // existing term objects), prove the show branch by auto within <steps>, keep the use branch.
+  static void collBinder(de.uka.ilkd.key.logic.JTerm t, Proof p, java.util.LinkedHashMap<String, List<de.uka.ilkd.key.logic.JTerm>> m) {
+    for (int i = 0; i < t.arity(); i++) collBinder(t.sub(i), p, m);
+    boolean bnd = false; for (int i = 0; i < t.arity(); i++) if (!t.varsBoundHere(i).isEmpty()) bnd = true;
+    if (!bnd || t.sort() == de.uka.ilkd.key.ldt.JavaDLTheory.FORMULA || !t.freeVars().isEmpty()) return;
+    String k = pr(p, t); var l = m.computeIfAbsent(k, z -> new ArrayList<>());
+    for (var x : l) if (x.equals(t)) return; l.add(t);
+  }
+
+  static de.uka.ilkd.key.logic.JTerm AVOID = null;
+  static org.key_project.logic.PosInTerm findSub(de.uka.ilkd.key.logic.JTerm t, de.uka.ilkd.key.logic.JTerm x, org.key_project.logic.PosInTerm pt) {
+    if (same(t, x) && (AVOID == null || !t.equals(AVOID))) return pt;
+    for (int i = 0; i < t.arity(); i++) { var r = findSub(t.sub(i), x, pt.down(i)); if (r != null) return r; }
+    return null;
+  }
+  static Goal rewriteAll(Proof p, Goal g, de.uka.ilkd.key.logic.JTerm eq, de.uka.ilkd.key.logic.JTerm x) {
+    int n = 0;
+    for (int it = 0; it < 300; it++) {
+      org.key_project.prover.sequent.SequentFormula eqf = null; for (var a : g.sequent().antecedent().asList()) if (a.formula().equals(eq)) eqf = a;
+      if (eqf == null) for (var a : g.sequent().antecedent().asList()) if (same((de.uka.ilkd.key.logic.JTerm) a.formula(), eq)) { eqf = a; }
+      if (eqf == null) { System.out.println("REWALL noeq it=" + it + " nAnte=" + g.sequent().antecedent().size()); for (var a : g.sequent().antecedent().asList()) if (pr(p, (de.uka.ilkd.key.logic.JTerm) a.formula()).equals(pr(p, eq))) System.out.println("REWALL noeq printed-match tdiff=" + tdiff((de.uka.ilkd.key.logic.JTerm) a.formula(), eq)); return g; }
+      org.key_project.prover.sequent.PosInOccurrence pio = null; AVOID = ((de.uka.ilkd.key.logic.JTerm) eqf.formula()).sub(1);
+      for (boolean ante : new boolean[]{true, false}) { if (pio != null) break;
+        for (var sf : (ante ? g.sequent().antecedent() : g.sequent().succedent()).asList()) { if (sf == eqf) continue;
+          var pt = findSub((de.uka.ilkd.key.logic.JTerm) sf.formula(), x, org.key_project.logic.PosInTerm.getTopLevel());
+          if (pt != null) { pio = new org.key_project.prover.sequent.PosInOccurrence(sf, pt, ante); break; } } }
+      if (pio == null) break;
+      de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces()); boolean done = false;
+      for (String tn : new String[]{"applyEq", "applyEqRigid"}) {
+        var apps = g.ruleAppIndex().getTacletAppAt(new org.key_project.prover.proof.rulefilter.TacletFilter() { protected boolean filter(org.key_project.prover.rules.Taclet tt) { return tt.name().toString().equals(tn); } }, pio, sv);
+        for (var ap : apps) { for (var inst : ap.findIfFormulaInstantiations(g.sequent(), sv))
+          if (inst.assumesFormulaInstantiations() != null && inst.assumesFormulaInstantiations().head().getSequentFormula() == eqf) { var r = inst.tryToInstantiate(sv); if (r != null) { g = g.apply(r).head(); done = true; break; } }
+          if (done) break; }
+        if (done) break; }
+      if (!done) { System.out.println("REWALL noapp at " + pio.posInTerm()); break; }
+      n++;
+    }
+    System.out.println("REWALL " + n);
+    return g;
+  }
+
+  // L: for a succedent equation a = b (non-formula) find a chain of antecedent equations linking a to b
+  // (terms compared with equals) and rewrite a along it with applyEq/applyEqReverse; then close with eqClose.
+  static Goal applyAtWith(Proof p, Goal g, org.key_project.prover.sequent.PosInOccurrence pio, String tn, org.key_project.prover.sequent.SequentFormula eqf) {
+    de.uka.ilkd.key.java.Services sv = p.getServices().getOverlay(g.getLocalNamespaces());
+    var apps = g.ruleAppIndex().getTacletAppAt(new org.key_project.prover.proof.rulefilter.TacletFilter() { protected boolean filter(org.key_project.prover.rules.Taclet tt) { return tt.name().toString().equals(tn); } }, pio, sv);
+    for (var ap : apps) for (var inst : ap.findIfFormulaInstantiations(g.sequent(), sv))
+      if (inst.assumesFormulaInstantiations() != null && inst.assumesFormulaInstantiations().head().getSequentFormula() == eqf) { var r = inst.tryToInstantiate(sv); if (r != null) return g.apply(r).head(); }
+    return null;
+  }
+  static void eqchain(Proof p, KeYEnvironment<?> env) {
+    int ok = 0, fail = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g0 : todo) { if (!under(g0, selset())) continue; Goal g = g0; boolean done = false;
+      List<org.key_project.prover.sequent.SequentFormula> eqs = new ArrayList<>();
+      for (var a : g.sequent().antecedent().asList()) { var t = (de.uka.ilkd.key.logic.JTerm) a.formula(); if (t.op() == de.uka.ilkd.key.logic.op.Equality.EQUALS && t.sub(0).sort() != de.uka.ilkd.key.ldt.JavaDLTheory.FORMULA) eqs.add(a); }
+      for (var sf : g.sequent().succedent().asList()) { var t = (de.uka.ilkd.key.logic.JTerm) sf.formula();
+        if (t.op() != de.uka.ilkd.key.logic.op.Equality.EQUALS || t.sub(0).sort() == de.uka.ilkd.key.ldt.JavaDLTheory.FORMULA) continue;
+        if (t.sub(0).varsBoundHere(0).isEmpty() && t.sub(0).arity() == 0) continue;
+        var a0 = t.sub(0); var b0 = t.sub(1);
+        // BFS
+        List<de.uka.ilkd.key.logic.JTerm> nodes = new ArrayList<>(); Map<Integer, int[]> prev = new HashMap<>(); nodes.add(a0); int found = -1;
+        for (int qi = 0; qi < nodes.size() && found < 0 && nodes.size() < 500; qi++) { var cur = nodes.get(qi);
+          for (int ei = 0; ei < eqs.size(); ei++) { var e = (de.uka.ilkd.key.logic.JTerm) eqs.get(ei).formula();
+            for (int dir = 0; dir < 2; dir++) { var from = e.sub(dir); var to = e.sub(1 - dir); if (!same(from, cur)) continue;
+              boolean seen = false; for (var x : nodes) if (same(x, to)) seen = true; if (seen) continue;
+              nodes.add(to); prev.put(nodes.size() - 1, new int[]{qi, ei, dir}); if (same(to, b0)) { found = nodes.size() - 1; break; } }
+            if (found >= 0) break; } }
+        int modRen = 0; for (var e : eqs) for (int dir = 0; dir < 2; dir++) { var x = ((de.uka.ilkd.key.logic.JTerm) e.formula()).sub(dir); if (!x.equals(a0) && !x.equals(b0) && (x.equalsModProperty(a0, de.uka.ilkd.key.logic.equality.RenamingTermProperty.RENAMING_TERM_PROPERTY) || x.equalsModProperty(b0, de.uka.ilkd.key.logic.equality.RenamingTermProperty.RENAMING_TERM_PROPERTY))) modRen++; }
+        for (var e : eqs) for (int dir = 0; dir < 2; dir++) { var x = ((de.uka.ilkd.key.logic.JTerm) e.formula()).sub(dir); for (var nd : new de.uka.ilkd.key.logic.JTerm[]{a0, b0}) if (!x.equals(nd) && pr(p, x).equals(pr(p, nd))) System.out.println("EQCHAIN tdiff " + tdiff(x, nd) + " | " + tdiff(nd, x)); }
+        for (var nd : nodes) for (var e : eqs) for (int dir = 0; dir < 2; dir++) { var x = ((de.uka.ilkd.key.logic.JTerm) e.formula()).sub(dir); if (!x.equals(nd) && pr(p, x).equals(pr(p, nd))) System.out.println("EQCHAIN ndiff " + tdiff(x, nd)); }
+        System.out.println("EQCHAIN " + g0.node().serialNr() + " found=" + (found >= 0) + " reach=" + nodes.size() + " modRenOnly=" + modRen + " :: " + pr(p, t).substring(0, Math.min(160, pr(p, t).length())));
+        if (found < 0) continue;
+        List<int[]> path = new ArrayList<>(); for (int k = found; k != 0; k = prev.get(k)[0]) path.add(0, prev.get(k));
+        Goal h = g; var cursf = sf; boolean bad = false;
+        for (var st : path) { var pio = new org.key_project.prover.sequent.PosInOccurrence(cursf, org.key_project.logic.PosInTerm.getTopLevel().down(0), false);
+          Goal h2 = applyAtWith(p, h, pio, st[2] == 0 ? "applyEq" : "applyEqReverse", eqs.get(st[1]));
+          if (h2 == null && st[2] == 0) h2 = applyAtWith(p, h, pio, "applyEqRigid", eqs.get(st[1]));
+          if (h2 == null) { System.out.println("EQCHAIN noapp " + (st[2] == 0 ? "applyEq" : "applyEqReverse")); bad = true; break; }
+          h = h2; cursf = null; for (var x : h.sequent().succedent().asList()) { var xt = (de.uka.ilkd.key.logic.JTerm) x.formula(); if (xt.op() == de.uka.ilkd.key.logic.op.Equality.EQUALS && same(xt.sub(1), b0)) cursf = x; }
+          if (cursf == null) { bad = true; System.out.println("EQCHAIN lost formula"); break; } }
+        if (bad) break;
+        var pio = new org.key_project.prover.sequent.PosInOccurrence(cursf, org.key_project.logic.PosInTerm.getTopLevel(), false);
+        var cl = findAt(h, p, "eqClose", pio); if (cl != null) { h = h.apply(cl).head(); }
+        System.out.println("EQCHAIN applied " + path.size() + " eqClose=" + (cl != null)); ok++; done = true; break;
+      }
+      if (!done) fail++;
+    }
+    System.out.println("EQCHAIN ok=" + ok + " fail=" + fail + " open " + p.openGoals().size());
+  }
+
+  // o<steps>: for each succedent formula a ~ b (equation or seqPerm) descend while both sides have the same
+  // binder-free operator and exactly one differing argument; cut "x = y" for the differing pair, prove it by
+  // auto within <steps>, rewrite x to y everywhere.
+  static boolean same(de.uka.ilkd.key.logic.JTerm a, de.uka.ilkd.key.logic.JTerm b) { return a.equals(b) || a.equalsModProperty(b, de.uka.ilkd.key.logic.equality.RenamingTermProperty.RENAMING_TERM_PROPERTY); }
+  static de.uka.ilkd.key.logic.JTerm[] diffPair(de.uka.ilkd.key.logic.JTerm a, de.uka.ilkd.key.logic.JTerm b) {
+    if (a.equals(b)) return null;
+    boolean bnd = false; for (int i = 0; i < a.arity(); i++) if (!a.varsBoundHere(i).isEmpty()) bnd = true;
+    if (a.op() != b.op() || a.arity() != b.arity() || bnd || a.arity() == 0) return new de.uka.ilkd.key.logic.JTerm[]{a, b};
+    int k = -1; for (int i = 0; i < a.arity(); i++) if (!a.sub(i).equals(b.sub(i))) { if (k >= 0) return new de.uka.ilkd.key.logic.JTerm[]{a, b}; k = i; }
+    return diffPair(a.sub(k), b.sub(k));
+  }
+  static void unifyGoal(Proof p, KeYEnvironment<?> env, int steps) {
+    var tb = p.getServices().getTermBuilder(); int ok = 0, fail = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g0 : todo) { if (!under(g0, selset())) continue; Goal g = g0;
+      for (var sf : g0.sequent().succedent().asList()) { var t = (de.uka.ilkd.key.logic.JTerm) sf.formula();
+        if (!(t.op().name().toString().equals("seqPerm") || (t.op() == de.uka.ilkd.key.logic.op.Equality.EQUALS && t.sub(0).sort() != de.uka.ilkd.key.ldt.JavaDLTheory.FORMULA))) continue;
+        if (t.sub(0).arity() == 0 || t.sub(1).arity() == 0) continue;
+        var pr2 = diffPair(t.sub(0), t.sub(1)); if (pr2 == null) continue;
+        if (pr2[0].sort() == de.uka.ilkd.key.ldt.JavaDLTheory.FORMULA) continue;
+        boolean bnd = false; for (int i = 0; i < pr2[0].arity(); i++) if (!pr2[0].varsBoundHere(i).isEmpty()) bnd = true; if (!bnd) continue;
+        Node cn = g.node(); var eq = tb.equals(pr2[0], pr2[1]); Goal u = cutProve(p, env, g, eq, steps);
+        if (u != null) { ok++; g = rewriteAll(p, u, eq, pr2[0]); System.out.println("UNIFYG ok " + g0.node().serialNr() + " " + pr(p, eq).substring(0, Math.min(200, pr(p, eq).length()))); }
+        else { fail++; g = null; for (Goal og : p.openGoals()) if (og.node() == cn) g = og; System.out.println("UNIFYG fail " + g0.node().serialNr() + " " + pr(p, eq).substring(0, Math.min(200, pr(p, eq).length()))); }
+        if (g == null) break;
+      }
+    }
+    System.out.println("UNIFYG ok=" + ok + " fail=" + fail + " open " + p.openGoals().size());
+  }
+
+  static void collAll(de.uka.ilkd.key.logic.JTerm t, Proof p, java.util.LinkedHashMap<String, List<de.uka.ilkd.key.logic.JTerm>> m, String re) {
+    for (int i = 0; i < t.arity(); i++) collAll(t.sub(i), p, m, re);
+    String k = pr(p, t); if (!k.matches(re)) return; var l = m.computeIfAbsent(k, z -> new ArrayList<>());
+    for (var x : l) if (x.equals(t)) return; l.add(t);
+  }
+  static void unify(Proof p, KeYEnvironment<?> env, int steps) {
+    var tb = p.getServices().getTermBuilder(); int ok = 0, fail = 0;
+    List<Goal> todo = new ArrayList<>(); for (Goal g : p.openGoals()) todo.add(g);
+    for (Goal g0 : todo) { if (!under(g0, selset())) continue; Goal g = g0;
+      java.util.LinkedHashMap<String, List<de.uka.ilkd.key.logic.JTerm>> m = new java.util.LinkedHashMap<>();
+      for (var sf : g.sequent()) collBinder((de.uka.ilkd.key.logic.JTerm) sf.formula(), p, m);
+      for (var e : m.entrySet()) { var l = e.getValue(); if (l.size() < 2) continue;
+        for (int i = 1; i < l.size() && g != null; i++) {
+          Node cn = g.node(); Goal u = cutProve(p, env, g, tb.equals(l.get(i), l.get(0)), steps);
+          if (u != null) { ok++; System.out.println("UNIFY pair " + g0.node().serialNr() + " " + e.getKey().substring(0, Math.min(120, e.getKey().length()))); g = rewriteAll(p, u, tb.equals(l.get(i), l.get(0)), l.get(i)); } else { fail++; g = null; for (Goal og : p.openGoals()) if (og.node() == cn) g = og; System.out.println("UNIFY fail " + g0.node().serialNr() + " " + e.getKey().substring(0, Math.min(150, e.getKey().length()))); }
+        }
+        if (g == null) break; }
+    }
+    System.out.println("UNIFY ok=" + ok + " fail=" + fail + " open " + p.openGoals().size());
   }
   static void refl(Proof p) {
     int n = 0, m = 0;

@@ -18,7 +18,7 @@
 
 ## Partial proof
 
-`v2/cleanup-partial-45open.proof.gz`: `macro "symbex"` + oss, then parallel passes of
+(Round 2, 45 open; superseded by the 25-open proof below, file removed.) `macro "symbex"` + oss, then parallel passes of
 (a) relfocus/auto 20000 (`worker2.sh`, CLASS_AXIOM_OFF), (b) the same with CLASS_AXIOM_DELAYED in the header,
 (c) `h.py:solve` (definition of `bucketStartsOrdering`/`isValidBucketStarts`/`bufferSizeForBucketLen`,
 contract axioms of `blockAligned`, `bucketStart`, `nextWriteOf`, `bufferLen`, `writtenCountOfBucket`, ...,
@@ -38,3 +38,31 @@ taclet once at each distinct matching subterm). Compile with `javac -cp tools/ke
 `rstart.sh`, `worker2.sh`, `worker3.sh` hard-code scratch paths. `merge.py` (one level up) merges closed subtrees.
 Important: strategy changes via `STRAT` do not reach existing goals; set CLASS_AXIOM/QUERYAXIOM/DEP in the
 load file (`project-off.key`) or the proof header before loading.
+
+## Status after round 3 (based on 79f30c9; applies unchanged to a108840)
+
+- Spec additions: ghost lemma `smallBufferSizeLemma` (`0 <= len <= BUFFER_SIZE ==>
+  bufferSizeForBucketLen(len) == len`), plus pinning asserts (pre-state facts at loop start,
+  `write == begin + relative_write`, small branch `writtenCountOfBucket == 0`). Its proof is
+  `src/main/key/Cleanup/...smallBufferSizeLemma(int)...proof` (replayed closed 0 earlier).
+  It comes after `postDistributeLemma` in contract-order.txt, before cleanup.
+- Partial proof `v2/cleanup-partial-25open.proof.gz` has **25 open goals** (it was 45).
+  Closed with handlers in `v2/py/hd.py` (keyed by branch-label suffix, run by `run(p, gs=[...])`):
+  F1–F4, write pin, small-branch goals, Pre fallback_sort, b_3 alignment, overflow b_4=false
+  arithmetic, heap-size, Pre copy, `$inv` after copy, `isClassOfSlice` after copy (`wcls` + DEP
+  `cls_after`), the four `*Split` goals (`h_split`: Contract_axiom + implkeep), and the b_4=true
+  goals `h_t_align` (isBlockAligned/jmod) and `h_t_arith` (jfix/modfix + keepauto2).
+- Open (labels in the proof): Initially Valid (713); b_4=true: 48309, Split/Copy/count conjunctions
+  (49736, 49769, 49775, 49794), block post 49920; b_4=false: Copy 98482 (`h_copy`: premise open,
+  the copy forall `values[moduloInt(X+i)]` needs matching), count forall 98504, block post 98647;
+  b_3=false post 111247 (`h_b3f`: wcls ok, keepauto2 fails); after inner block 113478/113498;
+  post distribute 113602/113623/113630/113637/113643; sort 122339/122376/123807/125507/125572;
+  Pre distribute 125581; b_1 false 127748.
+- Key techniques: never let auto run `expand_moduloInteger`. Use `rangefix` (cut inRangeInt(X) with a
+  tight keep set, then moduloIntFixpoint), `jfix`/`modfix` for addJint/subJint/moduloInt, and
+  `appallrep` (APPALL rewrites only one occurrence of equal terms). Heap terms must be written
+  with `anon_heap_LOOP_0<<anonHeapFunction>>` to match. `implkeep` may close the goal: it returns 'CLOSED'.
+- Driver: `v2/Repl5.java` (NOTACLET, BLOCKED skip in STEPS, restoreTaclets on PRUNE).
+  NOTACLET does not stop the strategy from proposing removed taclets. This is still an unresolved
+  KeY caching issue.
+- `v2/py/merge.py base out workers..` merges closed subtrees by branch path.

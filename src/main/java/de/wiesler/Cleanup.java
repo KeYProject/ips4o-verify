@@ -34,6 +34,17 @@ public final class Cleanup {
       @ }
       @*/
 
+    /*@ public model_behaviour
+      @ requires 0 <= len <= Buffers.BUFFER_SIZE;
+      @
+      @ ensures \result;
+      @ ensures Buffers.bufferSizeForBucketLen(len) == len;
+      @
+      @ static no_state model boolean smallBufferSizeLemma(int len) {
+      @     return true;
+      @ }
+      @*/
+
     /*@ public normal_behaviour
       @ requires 0 <= begin <= end <= values.length;
       @ requires end - begin <= Buffers.MAX_LEN;
@@ -137,12 +148,27 @@ public final class Cleanup {
 
             //@ assert \dl_inInt((\bigint) begin + bucket_pointers.bucketStart(bucket)) && \dl_inInt((\bigint) begin + bucket_pointers.bucketStart(bucket + 1));
 
+            // Clean (unbounded) facts about this bucket, stated once (observers in the pre-state, where the
+            // precondition talks about them); later assertions refer to the same terms
+            /*@ assert Buffers.blockAligned(relative_start) == bucket_pointers.bucketStart(bucket) &&
+              @     Buffers.blockAligned(relative_stop) == bucket_pointers.bucketStart(bucket + 1) &&
+              @     relative_write == \old(bucket_pointers.nextWriteOf(bucket));
+              @*/
+            /*@ assert relative_start <= bucket_pointers.bucketStart(bucket) &&
+              @     bucket_pointers.bucketStart(bucket) <= relative_write &&
+              @     relative_write <= bucket_pointers.bucketStart(bucket + 1) &&
+              @     (\bigint) bucket_pointers.bucketStart(bucket) < (\bigint) relative_start + Buffers.BUFFER_SIZE &&
+              @     (\bigint) bucket_pointers.bucketStart(bucket + 1) < (\bigint) relative_stop + Buffers.BUFFER_SIZE;
+              @*/
+            //@ assert \old(bucket_pointers.writtenCountOfBucket(bucket)) == (\bigint) relative_write - bucket_pointers.bucketStart(bucket);
+            //@ assert relative_stop - relative_start == (\bigint) relative_stop - relative_start;
+            /*@ assert 0 <= \old(buffers.bufferLen(bucket)) && \old(buffers.bufferLen(bucket)) <= Buffers.BUFFER_SIZE &&
+              @     \old(buffers.bufferLen(bucket)) == Buffers.bufferSizeForBucketLen(relative_stop - relative_start) &&
+              @     (\bigint) relative_stop - relative_start ==
+              @         (\bigint) \old(buffers.bufferLen(bucket)) + \old(bucket_pointers.writtenCountOfBucket(bucket));
+              @*/
+
             {
-                /*@ assert relative_write == \old(bucket_pointers.nextWriteOf(bucket)) &&
-                  @     Buffers.blockAligned(bucket_starts[bucket]) == bucket_pointers.bucketStart(bucket) &&
-                  @     Buffers.blockAligned(bucket_starts[bucket + 1]) == bucket_pointers.bucketStart(bucket + 1);
-                  @*/
-                //@ assert Buffers.blockAligned(bucket_starts[bucket]) <= relative_write <= Buffers.blockAligned(bucket_starts[bucket + 1]);
                 //@ assert write == (\bigint) begin + relative_write;
 
                 final int head_start = start;
@@ -167,7 +193,6 @@ public final class Cleanup {
                   @ assignable values[start..stop - 1];
                   @*/
                 {
-                    //@ assert relative_stop - relative_start == (\bigint) relative_stop - relative_start;
                     // Overflow happened:
                     // - block was written at least once
                     // - write was out of bounds
@@ -175,6 +200,7 @@ public final class Cleanup {
                     if (relative_stop - relative_start <= Buffers.BUFFER_SIZE) {
                         // Nothing written
                         // Valid: use precondition and split on the buffer length
+                        //@ assert smallBufferSizeLemma(relative_stop - relative_start);
                         //@ assert \old(bucket_pointers.writtenCountOfBucket(bucket)) == 0;
                         //@ assert (\forall int element; true; \old(bucket_pointers.writtenElementsOfBucketCountElement(values, begin, end, overflow, bucket, element)) == 0);
 
@@ -213,7 +239,7 @@ public final class Cleanup {
 
                                 // There must be space for all elements
                                 // Valid: Precondition and observer
-                                //@ assert Buffers.BUFFER_SIZE + buffers.bufferLen(bucket) == (tail_stop - tail_start) + (head_stop - head_start);
+                                //@ assert Buffers.BUFFER_SIZE + \old(buffers.bufferLen(bucket)) == (tail_stop - tail_start) + (head_stop - head_start);
 
                                 // Fill tail
                                 Functions.copy_nonoverlapping(overflow, 0, values, tail_start, tail_len);
@@ -267,7 +293,7 @@ public final class Cleanup {
 
                                 // Must fit, no other empty space left
                                 // Follows from precondition and lots of observers
-                                //@ assert overflow_len + buffers.bufferLen(bucket) == head_stop - head_start;
+                                //@ assert overflow_len + \old(buffers.bufferLen(bucket)) == head_stop - head_start;
                                 // Follows from previous and buffer length >= 0
                                 //@ assert head_start <= head_stop - overflow_len;
 
@@ -310,7 +336,7 @@ public final class Cleanup {
                 int head_len = head_stop - head_start;
                 int tail_len = tail_stop - tail_start;
                 //@ assert head_len == (\bigint) head_stop - head_start && tail_len == (\bigint) tail_stop - tail_start;
-                //@ assert buffers.bufferLen(bucket) == head_len + tail_len;
+                //@ assert \old(buffers.bufferLen(bucket)) == head_len + tail_len && buffers.bufferLen(bucket) == \old(buffers.bufferLen(bucket));
                 // Write remaining elements from buffer to head and tail
                 buffers.distribute(
                         bucket,

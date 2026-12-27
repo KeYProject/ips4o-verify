@@ -183,6 +183,7 @@ de.wiesler.BucketPointers[de.wiesler.BucketPointers::overflowBucketCharacteristi
 
 de.wiesler.Cleanup[de.wiesler.Cleanup::cleanedUpSlice([I,int,int,int,int,de.wiesler.Classifier,int)].JML model_behavior operation contract.0
 de.wiesler.Cleanup[de.wiesler.Cleanup::postDistributeLemma([I,[I,int,int,int,int,int,int,de.wiesler.Classifier,int)].JML model_behavior operation contract.0
+de.wiesler.Cleanup[de.wiesler.Cleanup::smallBufferSizeLemma(int)].JML model_behavior operation contract.0
 
 de.wiesler.Permute[de.wiesler.Permute::countBucketElementsEverywhere([I,int,int,int,de.wiesler.BucketPointers,de.wiesler.Classifier)].JML model_behavior operation contract.0
 
