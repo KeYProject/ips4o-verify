@@ -419,7 +419,7 @@ public final class Permute {
           @ assignable bucket_pointers.buffer[*];
           @ assignable swap_1[*], swap_2[*], overflow[*];
           @
-          @ decreases (\sum int b; 0 <= b < classifier.num_buckets; bucket_pointers.remainingWriteCountOfBucket(b));
+          @ decreases (\sum int b; 0 <= b < classifier.num_buckets; (\bigint) bucket_pointers.remainingWriteCountOfBucket(b));
           @*/
         while (true) {
             int new_target = swap_block(
