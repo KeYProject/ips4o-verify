@@ -564,7 +564,7 @@ public final class Classifier {
       @
       @ requires 0 <= begin <= end <= values.length;
       @
-      @ requires begin <= write <= i && i + indices.length <= end;
+      @ requires begin <= write <= i && (\bigint) i + indices.length <= end;
       @ requires Buffers.isBlockAligned(write - begin);
       @ requires (i - begin) % BATCH_SIZE == 0;
       @ requires indices.length <= BATCH_SIZE;
@@ -649,7 +649,7 @@ public final class Classifier {
             {
                 if (buffers.len(bucket) == Buffers.BUFFER_SIZE) {
                     // Use element lower bound
-                    /*@ assert write + 256 <= i &&
+                    /*@ assert (\bigint) write + 256 <= i &&
                       @     Buffers.isBlockAlignedAdd(write - begin, Buffers.BUFFER_SIZE) &&
                       @     Buffers.isBlockAlignedAdd(bucket_starts[bucket], Buffers.BUFFER_SIZE);
                       @*/
@@ -679,8 +679,8 @@ public final class Classifier {
                       @ );
                       @*/
 
-                    /*@ assert (\sum int b; 0 <= b < this.num_buckets; bucket_starts[b]) ==
-                      @         (\sum int b; 0 <= b < this.num_buckets; \at(bucket_starts[b], heapAtLoopBodyBegin)) + Buffers.BUFFER_SIZE;
+                    /*@ assert (\sum int b; 0 <= b < this.num_buckets; (\bigint) bucket_starts[b]) ==
+                      @         (\sum int b; 0 <= b < this.num_buckets; (\bigint) \at(bucket_starts[b], heapAtLoopBodyBegin)) + Buffers.BUFFER_SIZE;
                       @*/
 
                     write += Buffers.BUFFER_SIZE;
