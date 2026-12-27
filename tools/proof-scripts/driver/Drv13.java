@@ -137,7 +137,7 @@ public class Drv13 {
         if (pick == null) break;
         tried.add(pick.toString());
         List<de.uka.ilkd.key.logic.JTerm> cands = new ArrayList<>();
-        if (pick.op().name().toString().equals("moduloInt")) { cands.add(pick.sub(0)); }
+        if (pick.op().name().toString().equals("moduloInt")) { if (de.uka.ilkd.key.pp.LogicPrinter.quickPrintTerm(pick.sub(0), services).contains("4294967296")) { cands.add(tb.zero()); cands.add(pick.sub(0)); } else { cands.add(pick.sub(0)); cands.add(tb.zero()); } }
         else { de.uka.ilkd.key.logic.JTerm a = pick.sub(0); cands.add(a); cands.add(tb.add(a, tb.zTerm(-4294967296L))); cands.add(tb.add(a, den)); }
         boolean ok = false;
         for (de.uka.ilkd.key.logic.JTerm v : cands) {

@@ -23,7 +23,7 @@ H3 = r"HContract_axiom_for_initialReadAreasCountBucketElementsLemma_in_de_wiesle
 INIT = r"WisAtInitialState\(\)|b < self_0.num_buckets;;;" + G3 + ";;;Zb_0|isAtInitialBucketState|num_buckets;;;SSPLITTING_OPTIONS_KEY=SPLITTING_NORMAL;;;A3000;;;SSPLITTING_OPTIONS_KEY=SPLITTING_OFF"
 MOD = r"WmoduloInt\(begin;;;D3000;;;M3000;;;A5000"
 CLS = r"WisClassifiedBlock;;;HDefinition_axiom_for_isClassifiedBlocksRange_in_de_wiesler_Classifier@@S:^classifier.isClassifiedBlocksRange@@^classifier.isClassifiedBlocksRange;;;A20000"
-CLS3 = open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'cls3_frag.txt')).read()
+CLS3 = open(__import__('os').path.join(__import__('os').path.dirname(__file__), 'cls5_frag.txt')).read()
 segs['16508'] = f"{PS};;;R10;;;{H1};;;{H2};;;A3000;;;{H3};;;A3000;;;R10;;;{INIT};;;{MOD};;;{CLS};;;W;;;{PSN};;;{CLS3}"
 I1 = "HimpLeft@@-> de.wiesler.Partition.bucketCountsToTotalCount"
 D1 = "HDefinition_axiom_for_bucketCountsToTotalCount_in_de_wiesler_Partition@@^de.wiesler.Partition.bucketCountsToTotalCount@@^de.wiesler.Partition.bucketCountsToTotalCount"
@@ -39,7 +39,7 @@ SB2 = r"WsmallBucketIsSorted;;;HDefinition_axiom_for_smallBucketIsSorted_in_de_w
 AB2 = r"WisClassOfSlice\(values;;;HDefinition_axiom_for_isClassOfSlice_in_de_wiesler_Classifier@@S:isClassOfSlice\(values@@^classifier.isClassOfSlice;;;W!seqPerm;;;A100;;;T^\\forall int b; \( \\forall int i;@@b_0;;;A50;;;T^\\forall int i;.*classOf\(values\[i\]@heapAfter_cleanup@@%i_;;;A3000"
 SPC = r"WseqPerm;;;HseqPermCountsInt@@S:^seqPerm@@^seqPerm;;;W;;;A300"
 segs['144910'] = f"{PS};;;R10;;;A3000;;;R10;;;A3000;;;W;;;{PSN};;;{FR};;;{AB};;;{SB};;;W;;;{PSN};;;{SB2};;;{AB2};;;W;;;{PSN};;;{SPC}"
-order = sys.argv[1].split(',') if len(sys.argv) > 1 else ['228319','200034,222393','44275','60072','30519','4601','16508','94500','176508','144910']
+order = sys.argv[1].split(',') if len(sys.argv) > 1 else ['228319','200034,222393','44275','60072','30519','4601','94500','176508','144910','16508']
 keys = {k: k for k in segs}; keys.update({k.split(',')[0]: k for k in segs})
 out = ";;;".join(seg(keys[o], segs[keys[o]]) for o in order) + ";;;V;;;W"
 sys.stdout.write(out)
